@@ -33,12 +33,14 @@ public:
         ::std::string const&          armorTexture,
         ::TrimMaterialRegistry const& trimMaterialRegistry
     );
+#endif
 
+    MCNAPI ~ArmorTrimTextureData();
+
+#if defined(LL_PLAT_A)
     MCNAPI void setCustomMaterialPalettePath(::std::string materialPalettePath);
 
     MCNAPI void setCustomPatternPath(::std::string patternPath);
-
-    MCNAPI ~ArmorTrimTextureData();
 #endif
     // NOLINTEND
 
@@ -77,8 +79,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -99,6 +99,22 @@ public:
         ::HashedString mEffect;
         ::mce::Color   mColor;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~BiomeParticleKey();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct BiomeParticleKeyHash {};
@@ -215,7 +231,13 @@ public:
 
     virtual void onDimensionChanged(::Player& player) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void recalculateRenderDistance(float renderDistanceScalar) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void recalculateRenderDistance(float const renderDistanceScalar) /*override*/;
+#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -239,7 +261,13 @@ public:
 
     virtual bool getForceFog(::Actor const& cameraActor) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setupFog(::ScreenContext& screenContext, float skyIntensityOverride) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setupFog(::ScreenContext& screenContext, float const skyIntensityOverride) /*override*/;
+#endif
 
     virtual void levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data) /*override*/;
 
@@ -330,7 +358,7 @@ public:
         ::BlockSource&            region,
         ::Block const&            block,
         ::BlockPos const&         pos,
-        bool const                renderSecondPart,
+        bool                      renderSecondPart,
         bool                      fancyGraphics
     ) const;
 #endif
@@ -570,7 +598,13 @@ public:
 
     MCNAPI void $onDimensionChanged(::Player& player);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $preRenderUpdate(
@@ -593,7 +627,13 @@ public:
 
     MCNAPI bool $getForceFog(::Actor const& cameraActor) const;
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#if defined(LL_PLAT_C)
+    MCAPI void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#endif
 
     MCNAPI void $levelEvent(::SharedTypes::Legacy::LevelEvent type, ::Vec3 const& pos, int data);
 

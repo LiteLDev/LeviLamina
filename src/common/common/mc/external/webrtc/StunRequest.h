@@ -33,9 +33,9 @@ public:
 
     virtual bool CheckSkip();
 
-    virtual void OnResponse(::webrtc::StunMessage* response);
+    virtual void OnResponse(::webrtc::StunMessage*);
 
-    virtual void OnErrorResponse(::webrtc::StunMessage* response);
+    virtual void OnErrorResponse(::webrtc::StunMessage*);
 
     virtual void OnSkip();
 
@@ -121,9 +121,9 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $CheckSkip();
 
-    MCNAPI void $OnResponse(::webrtc::StunMessage* response);
+    MCNAPI void $OnResponse(::webrtc::StunMessage*);
 
-    MCNAPI void $OnErrorResponse(::webrtc::StunMessage* response);
+    MCNAPI void $OnErrorResponse(::webrtc::StunMessage*);
 
     MCNAPI void $OnSkip();
 

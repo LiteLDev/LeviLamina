@@ -53,6 +53,14 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~DeferredChangeNotification();
+#endif
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         DeferredChangeNotification(
@@ -65,6 +73,14 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         DeferredChangeNotification();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -167,13 +183,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> BEDROCK_PREFIX();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[14]> BEDROCK_PREFIX();
-#endif
     // NOLINTEND
 
 public:

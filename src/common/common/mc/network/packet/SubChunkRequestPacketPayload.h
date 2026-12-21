@@ -43,7 +43,7 @@ public:
 
 #if defined(LL_PLAT_S)
     SubChunkRequestPacketPayload(
-        ::DimensionType const               dimensionType,
+        ::DimensionType                     dimensionType,
         ::SubChunkPos const&                playerPos,
         ::std::vector<::SubChunkPos> const& positions
     );

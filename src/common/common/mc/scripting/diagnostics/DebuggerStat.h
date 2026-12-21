@@ -52,6 +52,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::DebuggerStat& operator=(::DebuggerStat const&);
+
+    MCNAPI ::DebuggerStat& operator=(::DebuggerStat&&);
 #endif
 
 #if defined(LL_PLAT_A)

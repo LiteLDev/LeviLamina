@@ -49,6 +49,20 @@ public:
         // member functions
         // NOLINTBEGIN
         LL_PLATVAL_CA(MCAPI, MCNAPI) ~Group();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::CraftingItemCatalogMergeResult::Group& operator=(::CraftingItemCatalogMergeResult::Group&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Group& operator=(Group const&);
+        Group();
+        Group(Group const&);
+#endif
         // NOLINTEND
 
     public:
@@ -68,8 +82,20 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Category();
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI ::CraftingItemCatalogMergeResult::Group* findGroup(::std::string_view groupName);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

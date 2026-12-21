@@ -24,6 +24,8 @@ public:
     // NOLINTBEGIN
     MCNAPI Sound(::Json::Value const& root, ::std::string const& name, float vmin, float vmax, float pmin, float pmax);
 
+    MCNAPI Sound(::Sound const&);
+
 #if defined(LL_PLAT_C)
     MCNAPI ~Sound();
 #endif
@@ -32,8 +34,8 @@ public:
 
     MCNAPI float getVolume(::Random& random) const;
 
-#if defined(LL_PLAT_A)
-    MCNAPI Sound(::Sound const&);
+#if defined(LL_PLAT_C)
+    MCNAPI ::Sound& operator=(::Sound const&);
 #endif
     // NOLINTEND
 
@@ -61,9 +63,7 @@ public:
     MCNAPI void*
     $constructor(::Json::Value const& root, ::std::string const& name, float vmin, float vmax, float pmin, float pmax);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Sound const&);
-#endif
     // NOLINTEND
 
 public:

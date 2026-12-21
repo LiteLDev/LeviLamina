@@ -38,6 +38,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptItems();
+
     MCNAPI ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     _registerItemType(
         ::std::unordered_map<
@@ -57,16 +59,18 @@ public:
 
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType>>
     getAll(::Scripting::WeakLifetimeScope& scope, bool allowAirBlockItem);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ScriptItems();
-#endif
     // NOLINTEND
 
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptItems(::ItemRegistryRef);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit ScriptItems(::ItemRegistryRef const);
+#endif
     // NOLINTEND
 
 public:
@@ -110,9 +114,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

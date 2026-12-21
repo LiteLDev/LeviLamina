@@ -143,9 +143,6 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit EditorServerMinimapService(::Editor::ServiceProviderCollection& providers);
 
-    MCNAPI ::std::vector<::Editor::Services::MinimapMarkerData>
-    _filterOutDimension(::std::vector<::Editor::Services::MinimapMarkerData> const& markers, ::DimensionType dim);
-
     MCNAPI ::mce::Color _getOrAssignPlayerColor(::ActorUniqueID playerId);
 
     MCNAPI void _handleServerTick();
@@ -171,6 +168,13 @@ public:
     EditorServerMinimapService& operator=(EditorServerMinimapService const&);
     EditorServerMinimapService();
     EditorServerMinimapService(EditorServerMinimapService const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::vector<::Editor::Services::MinimapMarkerData>
+    _filterOutDimension(::std::vector<::Editor::Services::MinimapMarkerData> const& markers, ::DimensionType dim);
     // NOLINTEND
 
 public:

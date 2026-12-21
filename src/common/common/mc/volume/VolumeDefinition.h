@@ -28,11 +28,33 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~VolumeDescription();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         VolumeDescription& operator=(VolumeDescription const&);
         VolumeDescription();
+#endif
+
+#if defined(LL_PLAT_C)
+        VolumeDescription& operator=(VolumeDescription const&);
+        VolumeDescription();
+        VolumeDescription(VolumeDescription const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

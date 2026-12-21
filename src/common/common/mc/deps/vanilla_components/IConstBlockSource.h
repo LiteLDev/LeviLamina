@@ -52,7 +52,13 @@ public:
 
     virtual ::Material const& getMaterial(int x, int y, int z) const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual bool hasBorderBlock(::BlockPos pos) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool hasBorderBlock(::BlockPos const pos) const = 0;
+#endif
 
     virtual bool hasChunk(::ChunkPos const& pos, bool serverSideOnly) const = 0;
 

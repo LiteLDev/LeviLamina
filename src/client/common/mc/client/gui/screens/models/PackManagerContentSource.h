@@ -60,13 +60,7 @@ public:
     virtual void
     _createAvailablePackContentItems(::PackManagerContentSourceData& packData, ::std::vector<::PackModel>& available);
 
-#if defined(LL_PLAT_C)
-    virtual ~PackManagerContentSource() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~PackManagerContentSource() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

@@ -33,6 +33,9 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleGameTest::ScriptPlayerPersonaPiece&
     operator=(::ScriptModuleGameTest::ScriptPlayerPersonaPiece const&);
+
+    MCNAPI ::ScriptModuleGameTest::ScriptPlayerPersonaPiece&
+    operator=(::ScriptModuleGameTest::ScriptPlayerPersonaPiece&&);
 #endif
     // NOLINTEND
 

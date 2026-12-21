@@ -35,9 +35,7 @@ public:
     // NOLINTBEGIN
     MCNAPI ViewRenderObject(::ViewRenderObject&&);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ViewRenderObject();
-#endif
     // NOLINTEND
 
 public:
@@ -76,8 +74,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

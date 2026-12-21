@@ -80,7 +80,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    explicit PhysicalASTCBlock(::astc_codec::base::UInt128 const astc_block);
+    explicit PhysicalASTCBlock(::astc_codec::base::UInt128 astc_block);
 #endif
 
 #if !defined(LL_PLAT_A)

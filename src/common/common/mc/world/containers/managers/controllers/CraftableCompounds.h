@@ -44,8 +44,6 @@ public:
     // NOLINTBEGIN
     MCNAPI CraftableCompounds();
 
-    MCNAPI ::std::string _getCompoundId(::std::vector<::ItemStack> const& input);
-
     MCNAPI void _registerCompound(
         ::std::vector<::ChemistryIngredient> const& input,
         ::ItemStack const&                          result,
@@ -74,6 +72,12 @@ public:
     MCNAPI ::LabTableReactionType getReaction(::std::vector<::ItemStack> const& components);
 
     MCNAPI void registerCompounds();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _getCompoundId(::std::vector<::ItemStack> const& input);
     // NOLINTEND
 
 public:

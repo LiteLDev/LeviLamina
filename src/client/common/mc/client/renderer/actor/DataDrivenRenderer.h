@@ -65,7 +65,13 @@ public:
 
     virtual void addAdditionalRenderingIfNeeded(::std::shared_ptr<::mce::TextureGroup> textureGroup) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setIsOnScreen(::Actor& actor, bool const isOnScreen, float distance) const;
+#endif
 
     virtual bool shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const /*override*/;
 
@@ -161,7 +167,13 @@ public:
 
     MCNAPI void $addAdditionalRenderingIfNeeded(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setIsOnScreen(::Actor& actor, bool isOnScreen, float distance) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setIsOnScreen(::Actor& actor, bool const isOnScreen, float distance) const;
+#endif
 
     MCNAPI bool $shouldUpdateBonesAndEffectsIfOffScreen(::RenderParams& renderParams) const;
 

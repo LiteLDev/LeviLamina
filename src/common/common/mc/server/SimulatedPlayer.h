@@ -136,9 +136,6 @@ public:
 
     MCNAPI void _addMoveComponent();
 
-    MCNAPI ::ScriptModuleGameTest::ScriptNavigationResult
-    _createNavigationResult(::NavigationComponent* navigation) const;
-
     MCNAPI void _updateDestroyBlock();
 
     MCNAPI void _updateMovement();
@@ -258,6 +255,11 @@ public:
     );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void simulateWorldMove(::Vec3 const& worldDirection, float);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleGameTest::ScriptNavigationResult
+    _createNavigationResult(::NavigationComponent* navigation) const;
+#endif
     // NOLINTEND
 
 public:
@@ -270,6 +272,9 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static ::ScriptModuleGameTest::ScriptNavigationResult
+    _createNavigationResult(::NavigationComponent* navigation);
+
     MCAPI static ::SimulatedPlayer* create(
         ::std::string const&                                  name,
         ::Vec3 const&                                         spawnPos,

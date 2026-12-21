@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/util/Reference.h"
+#endif
 #include "mc/deps/shared_types/v1_20_60/biome/components/IBiomeJsonComponent.h"
 #include "mc/deps/shared_types/v1_20_60/block/BlockSpecifier.h"
 

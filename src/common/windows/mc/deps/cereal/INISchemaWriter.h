@@ -52,7 +52,7 @@ public:
 
     virtual bool write(double) /*override*/;
 
-    virtual bool write(::std::string_view const) /*override*/;
+    virtual bool write(::std::string_view) /*override*/;
 
     virtual bool write(::gsl::span<uchar const>) /*override*/;
 
@@ -60,9 +60,9 @@ public:
 
     virtual void writeAdditionalData(uint) /*override*/;
 
-    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+    virtual void writeAdditionalData(::std::string_view) /*override*/;
 
-    virtual bool pushMember(::std::string_view const) /*override*/;
+    virtual bool pushMember(::std::string_view) /*override*/;
 
     virtual void popMember() /*override*/;
 

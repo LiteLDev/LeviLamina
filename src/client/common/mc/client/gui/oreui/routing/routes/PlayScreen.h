@@ -92,23 +92,11 @@ public:
     MCNAPI static ::std::add_lvalue_reference_t<char const[12]> BASE_SCREEN_ID();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> EDITOR_ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[18]> EDITOR_ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[13]> LEGACY_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[6]> ROUTE();
-#endif
     // NOLINTEND
 
 public:

@@ -45,20 +45,23 @@ public:
     // NOLINTBEGIN
     MCNAPI ~ConsoleChunkBlender();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void _blendChunkOverworld(
+        ::LevelChunk&                          generatedChunk,
+        ::LevelChunk&                          lc,
+        ::ConsoleChunkBlender::ShiftBlockTypes shiftBlockType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _blendChunkOverworld(
         ::LevelChunk&                                generatedChunk,
         ::LevelChunk&                                lc,
         ::ConsoleChunkBlender::ShiftBlockTypes const shiftBlockType
     );
+#endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::ChunkLocalHeight _findTopMostWaterHeight(
-        ::LevelChunk&                                   lc,
-        int                                             x,
-        int                                             z,
-        ::std::unordered_set<::BlockType const*> const& waterBlocks
-    );
-
     MCNAPI void _prepInterpTable();
 #endif
     // NOLINTEND
@@ -73,15 +76,22 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static ::ChunkLocalHeight _findTopMostWaterHeight(
+        ::LevelChunk&                                   lc,
+        int                                             x,
+        int                                             z,
+        ::std::unordered_set<::BlockType const*> const& waterBlocks
+    );
+
     MCNAPI static void _shiftColumnBySetBlocks(
-        ::LevelChunk&                                lc,
-        int                                          x,
-        int                                          z,
-        int                                          adj,
-        bool                                         isSeaBlock,
-        ::ChunkLocalHeight const                     topSeaBlockHeight,
-        ::ConsoleChunkBlender::ShiftBlockTypes const shiftBlockType,
-        ::OverworldBlendRules const&                 blendRules
+        ::LevelChunk&                          lc,
+        int                                    x,
+        int                                    z,
+        int                                    adj,
+        bool                                   isSeaBlock,
+        ::ChunkLocalHeight                     topSeaBlockHeight,
+        ::ConsoleChunkBlender::ShiftBlockTypes shiftBlockType,
+        ::OverworldBlendRules const&           blendRules
     );
 #endif
     // NOLINTEND

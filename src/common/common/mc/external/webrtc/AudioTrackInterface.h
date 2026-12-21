@@ -21,11 +21,11 @@ public:
     // NOLINTBEGIN
     virtual ::webrtc::AudioSourceInterface* GetSource() const = 0;
 
-    virtual void AddSink(::webrtc::AudioTrackSinkInterface* a1) = 0;
+    virtual void AddSink(::webrtc::AudioTrackSinkInterface*) = 0;
 
-    virtual void RemoveSink(::webrtc::AudioTrackSinkInterface* a1) = 0;
+    virtual void RemoveSink(::webrtc::AudioTrackSinkInterface*) = 0;
 
-    virtual bool GetSignalLevel(int* a1);
+    virtual bool GetSignalLevel(int*);
 
     virtual ::webrtc::scoped_refptr<::webrtc::AudioProcessorInterface> GetAudioProcessor();
 
@@ -43,7 +43,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $GetSignalLevel(int* a1);
+    MCNAPI bool $GetSignalLevel(int*);
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::AudioProcessorInterface> $GetAudioProcessor();
     // NOLINTEND

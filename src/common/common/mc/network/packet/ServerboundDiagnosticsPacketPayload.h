@@ -23,17 +23,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
-    MCNAPI ~ServerboundDiagnosticsPacketPayload();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI ServerboundDiagnosticsPacketPayload(::ServerboundDiagnosticsPacketPayload const&);
+
+    MCNAPI ~ServerboundDiagnosticsPacketPayload();
 
     MCNAPI ::ServerboundDiagnosticsPacketPayload& operator=(::ServerboundDiagnosticsPacketPayload const&);
 
     MCNAPI ::ServerboundDiagnosticsPacketPayload& operator=(::ServerboundDiagnosticsPacketPayload&&);
-#endif
     // NOLINTEND
 
 public:
@@ -51,16 +47,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ServerboundDiagnosticsPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

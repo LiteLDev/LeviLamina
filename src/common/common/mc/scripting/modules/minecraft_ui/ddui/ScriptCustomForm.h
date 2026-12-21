@@ -78,16 +78,9 @@ public:
         ::Scripting::WeakLifetimeScope                                            scope
     );
 
-    MCNAPI ::ScriptModuleMinecraftServerUI::CustomFormButtonData _createCustomFormButtonData(
-        ::Scripting::WeakLifetimeScope& scope,
-        ::std::variant<
-            ::std::string,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptObservableString>,
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptObservableUIRawMessage>,
-            ::ScriptModuleMinecraftServerUI::ScriptUIRawMessage>&             label,
-        ::Scripting::Closure<void()>&                                         onClick,
-        ::std::optional<::ScriptModuleMinecraftServerUI::ScriptButtonOptions> options
-    );
+    MCNAPI ScriptCustomForm(::ScriptModuleMinecraftServerUI::ScriptCustomForm&&);
+
+    MCNAPI ~ScriptCustomForm();
 
     MCNAPI ::Scripting::Result<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptCustomForm>,
@@ -113,6 +106,9 @@ public:
         ::std::optional<::ScriptModuleMinecraftServerUI::ScriptTextOptions> options
     );
 
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptCustomForm&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptCustomForm&&);
+
     MCNAPI ::Scripting::Result<
         ::Scripting::Promise<
             ::ScriptModuleMinecraftServerUI::ScriptDataDrivenScreenClosedReason,
@@ -127,35 +123,30 @@ public:
         ::Scripting::ScriptObjectFactory& factory,
         ::Scripting::WeakLifetimeScope&   scope
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptCustomForm(::ScriptModuleMinecraftServerUI::ScriptCustomForm&&);
-
-    MCNAPI ~ScriptCustomForm();
-
-    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptCustomForm&
-    operator=(::ScriptModuleMinecraftServerUI::ScriptCustomForm&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptCustomForm& operator=(ScriptCustomForm const&);
-    ScriptCustomForm();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptCustomForm& operator=(ScriptCustomForm const&);
     ScriptCustomForm();
     ScriptCustomForm(ScriptCustomForm const&);
-#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::ScriptModuleMinecraftServerUI::CustomFormButtonData _createCustomFormButtonData(
+        ::Scripting::WeakLifetimeScope& scope,
+        ::std::variant<
+            ::std::string,
+            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptObservableString>,
+            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptObservableUIRawMessage>,
+            ::ScriptModuleMinecraftServerUI::ScriptUIRawMessage>&             label,
+        ::Scripting::Closure<void()>&                                         onClick,
+        ::std::optional<::ScriptModuleMinecraftServerUI::ScriptButtonOptions> options
+    );
+
     MCNAPI static ::Scripting::ClassBinding bind(::IGameplayUserManagerConnector& userManagerConnector);
     // NOLINTEND
 
@@ -185,17 +176,13 @@ public:
         ::Scripting::WeakLifetimeScope                                            scope
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptCustomForm&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

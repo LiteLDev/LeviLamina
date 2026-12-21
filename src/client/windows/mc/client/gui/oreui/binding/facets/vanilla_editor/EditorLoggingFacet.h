@@ -40,6 +40,8 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~LogMessage();
+
         MCNAPI ::std::string const& getContentMessage() const;
 
         MCNAPI ::Editor::LogContext getLogContext() const;
@@ -62,6 +64,12 @@ public:
         // NOLINTBEGIN
         LogMessage();
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct LogNotification {
@@ -75,6 +83,12 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~LogNotification();
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         explicit LogNotification(::Editor::LogMessage const&);
@@ -84,6 +98,12 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         LogNotification();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -161,7 +181,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
     // NOLINTEND
 
 public:

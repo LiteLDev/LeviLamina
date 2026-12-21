@@ -15,32 +15,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~RowData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RowData& operator=(RowData const&);
-    RowData();
-#endif
-
-#if defined(LL_PLAT_A)
     RowData& operator=(RowData const&);
     RowData();
     RowData(RowData const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

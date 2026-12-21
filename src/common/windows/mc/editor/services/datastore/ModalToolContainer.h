@@ -89,11 +89,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_DATA();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[15]> TAG_DATA();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_SELECTED_TOOL();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> TAG_SELECTED_TOOL();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_SORT_ORDER();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[20]> TAG_SORT_ORDER();
     // NOLINTEND
 
 public:

@@ -29,6 +29,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit AddPaintingPacketPayload(::Painting const& painting);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~AddPaintingPacketPayload();
+#endif
     // NOLINTEND
 
 public:
@@ -46,6 +50,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Painting const& painting);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

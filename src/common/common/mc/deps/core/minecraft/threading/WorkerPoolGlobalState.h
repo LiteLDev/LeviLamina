@@ -22,31 +22,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~WorkerPoolGlobalState();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    WorkerPoolGlobalState& operator=(WorkerPoolGlobalState const&);
-    WorkerPoolGlobalState();
-#endif
-
-#if defined(LL_PLAT_A)
     WorkerPoolGlobalState& operator=(WorkerPoolGlobalState const&);
     WorkerPoolGlobalState();
     WorkerPoolGlobalState(WorkerPoolGlobalState const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -83,12 +83,23 @@ public:
     // NOLINTBEGIN
     virtual ~TextureGroup() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::mce::TexturePtr getTexture(
+        ::ResourceLocation const& resourceLocation,
+        bool                      forceReload,
+        ::std::optional<uint>     optLoadOrder,
+        ::cg::TextureSetLayerType textureType
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::mce::TexturePtr getTexture(
         ::ResourceLocation const&       resourceLocation,
         bool const                      forceReload,
         ::std::optional<uint>           optLoadOrder,
         ::cg::TextureSetLayerType const textureType
     );
+#endif
     // NOLINTEND
 
 public:
@@ -107,15 +118,24 @@ public:
         ::std::shared_ptr<::mce::ImageResourceLoader>             imageResourceLoader
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _loadTextureAsyncUrgentlyIfTouched(
+        ::std::pair<::ResourceLocation, ::TextureLoadMode> const& textureLoadKey,
+        ::std::optional<::ResourceLoadType>                       optionalLoadType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _loadTextureAsyncUrgentlyIfTouched(
         ::std::pair<::ResourceLocation, ::TextureLoadMode> const& textureLoadKey,
         ::std::optional<::ResourceLoadType> const                 optionalLoadType
     );
+#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _loadTexturesAsync(
-        ::gsl::span<::ResourceLocationPair> const locationPairs,
-        ::std::optional<::ResourceLoadType> const resourceLoadType
+        ::gsl::span<::ResourceLocationPair> locationPairs,
+        ::std::optional<::ResourceLoadType> resourceLoadType
     );
 
     MCNAPI void addEmptyTexture(::ResourceLocation const& resourceLocation, int width, int height);
@@ -326,12 +346,23 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ::mce::TexturePtr $getTexture(
+        ::ResourceLocation const& resourceLocation,
+        bool                      forceReload,
+        ::std::optional<uint>     optLoadOrder,
+        ::cg::TextureSetLayerType textureType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::mce::TexturePtr $getTexture(
         ::ResourceLocation const&       resourceLocation,
         bool const                      forceReload,
         ::std::optional<uint>           optLoadOrder,
         ::cg::TextureSetLayerType const textureType
     );
+#endif
     // NOLINTEND
 
 public:

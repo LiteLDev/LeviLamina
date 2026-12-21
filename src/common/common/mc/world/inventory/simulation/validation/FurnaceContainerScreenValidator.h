@@ -37,19 +37,20 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::ContainerValidationCommitObject>
+    postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::ContainerValidationCommitObject> postCommitItemRemoved(
         ::ContainerEnumName const containerEnumName,
         int const                 slot,
         ::ItemStack const&        item
     ) /*override*/;
-
-#if !defined(LL_PLAT_A)
-    virtual ~FurnaceContainerScreenValidator() /*override*/;
 #endif
 
-#if defined(LL_PLAT_A)
     virtual ~FurnaceContainerScreenValidator() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -73,8 +74,15 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
+    $postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
     $postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const& item);
+#endif
     // NOLINTEND
 
 public:

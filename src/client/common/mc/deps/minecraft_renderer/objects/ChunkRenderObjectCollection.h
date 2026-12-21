@@ -30,11 +30,14 @@ public:
     MCNAPI ChunkRenderObjectCollection(::ChunkRenderObjectCollection&& other);
 
 #if defined(LL_PLAT_C)
-    MCNAPI ChunkRenderObjectCollection(
-        uint64                                            lastQueueSize,
-        ::std::type_identity_t<uint64 const (*const)[17]> lastLayerQueueSizes
-    );
+    MCNAPI ChunkRenderObjectCollection(uint64 lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
 #endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ChunkRenderObjectCollection(uint64 const lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
+#endif
+
+    MCNAPI ~ChunkRenderObjectCollection();
 
     MCNAPI uint64 addToChunkQueue(
         ::std::variant<
@@ -55,10 +58,6 @@ public:
     addToTerrainLayerChunkQueue(int cloudSide, uint64 layerId, ::ChunkLayerRenderObject&& chunkLayerRenderObject);
 
     MCNAPI void resetTerrainTextureList(::std::vector<::mce::ServerTexture>&& terrainTextures);
-
-    MCNAPI ChunkRenderObjectCollection(uint64 const lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
-
-    MCNAPI ~ChunkRenderObjectCollection();
 #endif
     // NOLINTEND
 
@@ -76,8 +75,7 @@ public:
     MCNAPI void* $constructor(::ChunkRenderObjectCollection&& other);
 
 #if defined(LL_PLAT_C)
-    MCNAPI void*
-    $constructor(uint64 lastQueueSize, ::std::type_identity_t<uint64 const (*const)[17]> lastLayerQueueSizes);
+    MCNAPI void* $constructor(uint64 lastQueueSize, uint64 const (*lastLayerQueueSizes)[17]);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -88,8 +86,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

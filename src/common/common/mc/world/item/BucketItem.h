@@ -71,12 +71,23 @@ public:
 
     virtual bool isDestructive(int auxValue) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     virtual ::InteractionResult _useOn(
         ::ItemStack&  instance,
@@ -190,13 +201,23 @@ public:
 
     MCNAPI bool $isDestructive(int auxValue) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $appendFormattedHovertext(
+#if !defined(LL_PLAT_A)
+    MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::InteractionResult $_useOn(
         ::ItemStack&  instance,

@@ -4,12 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/world/containers/controllers/ContainerController.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/item/ItemStack.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/item/ItemStackBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class ContainerModel;
+#if !defined(LL_PLAT_S)
 class ItemStackBase;
+#endif
 // clang-format on
 
 class TradeIngredientContainerController : public ::ContainerController {

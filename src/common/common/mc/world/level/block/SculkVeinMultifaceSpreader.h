@@ -16,14 +16,31 @@ class SculkVeinMultifaceSpreader : public ::MultifaceSpreader {
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadFrom(::Block const& block, uchar facing) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _canSpreadFrom(::Block const& block, uchar const facing) const /*override*/;
+#endif
 
     virtual bool _isOtherBlockValidAsSource(::Block const& block) const /*override*/;
 
@@ -45,14 +62,31 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $_canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar facing) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
+#endif
 
     MCNAPI bool $_isOtherBlockValidAsSource(::Block const& block) const;
     // NOLINTEND

@@ -34,11 +34,15 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI explicit EduConfigData(::Json::Value const& config);
+
+    MCNAPI EduConfigData(::EduConfigData const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI EduConfigData(::EduConfigData&&);
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI EduConfigData(::EduConfigData const&);
-
     MCNAPI ~EduConfigData();
 #endif
     // NOLINTEND
@@ -72,10 +76,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Json::Value const& config);
+
+    MCNAPI void* $constructor(::EduConfigData const&);
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::EduConfigData const&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::EduConfigData&&);
 #endif
     // NOLINTEND
 

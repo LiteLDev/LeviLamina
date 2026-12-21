@@ -88,7 +88,7 @@ public:
 
     virtual void loadRealmsWorldSlots(::std::string const& worldId) /*override*/;
 
-    virtual void downloadRealmWorld(::std::string const& worldId, int const slotId) /*override*/;
+    virtual void downloadRealmWorld(::std::string const& worldId, int slotId) /*override*/;
 
     virtual bool const canUploadWorld() const /*override*/;
 
@@ -168,7 +168,7 @@ public:
 
     MCNAPI void $loadRealmsWorldSlots(::std::string const& worldId);
 
-    MCNAPI void $downloadRealmWorld(::std::string const& worldId, int const slotId);
+    MCNAPI void $downloadRealmWorld(::std::string const& worldId, int slotId);
 
     MCNAPI bool const $canUploadWorld() const;
 

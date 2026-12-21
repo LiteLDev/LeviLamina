@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/editor/network/NetworkPayload.h"
-#if defined(LL_PLAT_S)
 #include "mc/server/editor/selection/INetworkPayload.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -31,13 +29,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
     virtual ~DataTransferServiceCreateSettingResponsePayload() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~DataTransferServiceCreateSettingResponsePayload() /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -62,7 +54,7 @@ public:
     DataTransferServiceCreateSettingResponsePayload() = default;
 
     DataTransferServiceCreateSettingResponsePayload(
-        ::mce::UUID const,
+        ::mce::UUID,
         ::std::string const&,
         ::std::string const&,
         ::std::string const&,
@@ -96,9 +88,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -32,10 +32,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ServerInitTuple();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         ServerInitTuple& operator=(ServerInitTuple const&);
         ServerInitTuple();
+        ServerInitTuple(ServerInitTuple const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 

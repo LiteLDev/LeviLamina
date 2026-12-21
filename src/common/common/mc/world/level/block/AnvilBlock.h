@@ -52,7 +52,13 @@ public:
 
     virtual bool isCraftingBlock() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual bool isInteractiveBlock() const /*override*/;
 
@@ -121,7 +127,13 @@ public:
 
     MCNAPI bool $isCraftingBlock() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI bool $isInteractiveBlock() const;
 

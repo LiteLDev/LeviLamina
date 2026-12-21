@@ -13,31 +13,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~PackAccessStrategies();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    PackAccessStrategies& operator=(PackAccessStrategies const&);
-    PackAccessStrategies();
-#endif
-
-#if !defined(LL_PLAT_S)
     PackAccessStrategies& operator=(PackAccessStrategies const&);
     PackAccessStrategies();
     PackAccessStrategies(PackAccessStrategies const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

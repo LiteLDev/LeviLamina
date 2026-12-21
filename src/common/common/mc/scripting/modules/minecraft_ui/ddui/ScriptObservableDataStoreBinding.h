@@ -49,32 +49,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Subscription();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        Subscription& operator=(Subscription const&);
-        Subscription();
-#endif
-
-#if defined(LL_PLAT_A)
         Subscription& operator=(Subscription const&);
         Subscription();
         Subscription(Subscription const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -92,6 +81,10 @@ public:
     // NOLINTBEGIN
     MCNAPI
     ScriptObservableDataStoreBinding(::IGameplayUserManagerConnector& userManagerConnector, ::ServerPlayer& player);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptObservableDataStoreBinding();
+#endif
 
     MCNAPI void _onGameplayUserRemoved(::EntityContext& entity);
 
@@ -137,6 +130,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::IGameplayUserManagerConnector& userManagerConnector, ::ServerPlayer& player);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

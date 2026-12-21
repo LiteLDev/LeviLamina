@@ -40,13 +40,7 @@ public:
         ::BoundingBox const& chunkBB
     ) = 0;
 
-#if !defined(LL_PLAT_A)
-    virtual ~TemplateStructurePiece() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~TemplateStructurePiece() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

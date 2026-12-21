@@ -18,12 +18,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ServerBlockProperty(::ServerBlockProperty const& other);
 
+    MCNAPI ~ServerBlockProperty();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::ServerBlockProperty& operator=(::ServerBlockProperty const& other);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ServerBlockProperty();
 #endif
     // NOLINTEND
 
@@ -52,8 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

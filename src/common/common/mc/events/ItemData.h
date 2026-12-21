@@ -23,12 +23,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ItemData();
+
 #if !defined(LL_PLAT_S)
     MCNAPI void addToJsonData(::Json::Value& json) const;
 
     MCNAPI ::std::string getKey(::std::string_view extraKey) const;
-
-    MCNAPI ~ItemData();
 #endif
     // NOLINTEND
 
@@ -41,24 +41,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    ItemData& operator=(ItemData const&);
-    ItemData();
-#endif
-
-#if !defined(LL_PLAT_S)
     ItemData& operator=(ItemData const&);
     ItemData();
     ItemData(ItemData const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

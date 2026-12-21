@@ -38,11 +38,21 @@ public:
 
     virtual void savePersona(::persona::PersonaCharacterHandle const& characterHandle) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void sendNewPlayerSkinPacket(
+        ::persona::ProfileType profileType,
+        ::std::string const&   oldSkinName,
+        bool                   isClassicSkin
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void sendNewPlayerSkinPacket(
         ::persona::ProfileType const profileType,
         ::std::string const&         oldSkinName,
         bool                         isClassicSkin
     ) = 0;
+#endif
 
     virtual void setPersonaLegacySlotSkin(::SkinHandle const& skin) const = 0;
 

@@ -60,8 +60,6 @@ public:
     MCNAPI BellBlock(::std::string const& nameId, int id);
 #endif
 
-    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view const itemName) const;
-
     MCNAPI bool hasValidAttachment(::Block const& block, ::BlockSource& region, ::BlockPos const& pos) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
@@ -69,6 +67,8 @@ public:
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
 #if defined(LL_PLAT_A)
+    MCNAPI short _getItemId(::BlockSource const& region, ::std::string_view const itemName) const;
+
     MCNAPI void _sendBellUsedEventToClient(::BlockSource const& region, ::Actor const& sourceActor) const;
 #endif
     // NOLINTEND
@@ -91,6 +91,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static short _getItemId(::BlockSource const& region, ::std::string_view itemName);
+
     MCNAPI static void _sendBellUsedEventToClient(::BlockSource const& region, ::Actor const& sourceActor);
 #endif
     // NOLINTEND

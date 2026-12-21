@@ -31,6 +31,8 @@ public:
     // NOLINTBEGIN
     MCNAPI EnumValue(::cereal::internal::EnumValue const&);
 
+    MCNAPI EnumValue(::cereal::internal::EnumValue&&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~EnumValue();
 
@@ -38,8 +40,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI EnumValue(::cereal::internal::EnumValue&&);
-
     MCNAPI ::cereal::internal::EnumValue& operator=(::cereal::internal::EnumValue&&);
 #endif
     // NOLINTEND
@@ -57,9 +57,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::cereal::internal::EnumValue const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::cereal::internal::EnumValue&&);
-#endif
     // NOLINTEND
 
 public:

@@ -32,21 +32,23 @@ public:
         ::std::string second
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI ~DurationFieldKeys();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::DurationFieldKeys& operator=(::DurationFieldKeys const&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if !defined(LL_PLAT_C)
     DurationFieldKeys& operator=(DurationFieldKeys const&);
     DurationFieldKeys();
+    DurationFieldKeys(DurationFieldKeys const&);
 #endif
 
-#if defined(LL_PLAT_A)
-    DurationFieldKeys& operator=(DurationFieldKeys const&);
+#if defined(LL_PLAT_C)
     DurationFieldKeys();
     DurationFieldKeys(DurationFieldKeys const&);
 #endif
@@ -72,8 +74,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

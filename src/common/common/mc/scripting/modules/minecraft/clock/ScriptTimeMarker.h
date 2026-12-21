@@ -27,6 +27,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ScriptTimeMarker(::HashedString const& timeMarkerName, ::gsl::not_null<::WorldClock const*> clock);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptTimeMarker();
+#endif
     // NOLINTEND
 
 public:
@@ -54,6 +58,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::HashedString const& timeMarkerName, ::gsl::not_null<::WorldClock const*> clock);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

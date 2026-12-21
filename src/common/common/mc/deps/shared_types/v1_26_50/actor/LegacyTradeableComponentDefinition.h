@@ -25,16 +25,16 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI LegacyTradeableComponentDefinition(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&);
+#endif
 
+    MCNAPI ~LegacyTradeableComponentDefinition();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition&
     operator=(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::v1_26_50::LegacyTradeableComponentDefinition const&) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~LegacyTradeableComponentDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -78,9 +78,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

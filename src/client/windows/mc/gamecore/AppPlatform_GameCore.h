@@ -150,7 +150,7 @@ public:
 
     virtual uint64 getTotalPhysicalMemory() const /*override*/;
 
-    virtual void setFullscreenMode(::FullscreenMode const fullscreenMode) /*override*/;
+    virtual void setFullscreenMode(::FullscreenMode fullscreenMode) /*override*/;
 
     virtual bool isWebviewSupported() const /*override*/;
 
@@ -317,7 +317,7 @@ public:
 
     MCNAPI uint64 $getTotalPhysicalMemory() const;
 
-    MCNAPI void $setFullscreenMode(::FullscreenMode const fullscreenMode);
+    MCNAPI void $setFullscreenMode(::FullscreenMode fullscreenMode);
 
     MCNAPI bool $isWebviewSupported() const;
 

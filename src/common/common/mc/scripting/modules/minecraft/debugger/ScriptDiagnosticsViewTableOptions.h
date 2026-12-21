@@ -29,18 +29,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptDiagnosticsViewTableOptions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions&
+    operator=(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const&);
+#endif
+
     MCNAPI bool operator==(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const& other) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ScriptDiagnosticsViewTableOptions(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewTableOptions const&);
-
-    MCNAPI ~ScriptDiagnosticsViewTableOptions();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptDiagnosticsViewTableOptions();
+    ScriptDiagnosticsViewTableOptions(ScriptDiagnosticsViewTableOptions const&);
+#endif
+
 #if defined(LL_PLAT_A)
     ScriptDiagnosticsViewTableOptions& operator=(ScriptDiagnosticsViewTableOptions const&);
 #endif
@@ -65,9 +75,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

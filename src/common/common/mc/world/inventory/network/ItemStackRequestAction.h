@@ -56,7 +56,7 @@ public:
     ItemStackRequestAction(::ItemStackRequestAction&&) = default;
 
 #if !defined(LL_PLAT_A)
-    explicit ItemStackRequestAction(::ItemStackRequestActionType const actionType);
+    explicit ItemStackRequestAction(::ItemStackRequestActionType actionType);
 #endif
 
     ::ItemStackRequestAction& operator=(::ItemStackRequestAction const&) = default;

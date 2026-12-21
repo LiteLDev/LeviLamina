@@ -21,12 +21,10 @@ public:
     // NOLINTBEGIN
     virtual ~VideoSourceInterface() = default;
 
-    virtual void AddOrUpdateSink(
-        ::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* sink,
-        ::webrtc::VideoSinkWants const&                     wants
-    ) = 0;
+    virtual void
+    AddOrUpdateSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*, ::webrtc::VideoSinkWants const&) = 0;
 
-    virtual void RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* sink) = 0;
+    virtual void RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*) = 0;
 
     virtual void RequestRefreshFrame();
     // NOLINTEND

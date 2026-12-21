@@ -5,12 +5,12 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_S)
 #include "mc/deps/certificates/MinecraftServiceKeyInfo.h"
-#endif
-#if defined(LL_PLAT_A)
 #include "mc/deps/certificates/WebKey.h"
 #endif
 #if defined(LL_PLAT_S)
+#include "mc/deps/core/http/HeaderCollection.h"
 #include "mc/deps/core/http/Response.h"
+#include "mc/deps/core/http/Status.h"
 #endif
 #include "mc/deps/core/http/StatusCode.h"
 #if defined(LL_PLAT_S)
@@ -28,7 +28,7 @@
 #include "mc/deps/core/threading/SharedAsync.h"
 #endif
 #include "mc/deps/core/threading/TaskRunResult.h"
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
 #include "mc/deps/crypto/asymmetric/system/System.h"
 #endif
 #if !defined(LL_PLAT_A)

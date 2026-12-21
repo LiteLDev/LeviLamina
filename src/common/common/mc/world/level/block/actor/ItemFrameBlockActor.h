@@ -3,33 +3,25 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec3.h"
-#endif
 #include "mc/deps/ecs/WeakEntityRef.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/safety/RedactableString.h"
 #include "mc/world/actor/ActorTerrainInterlockData.h"
-#endif
 #include "mc/world/item/ClockSpriteCalculator.h"
 #include "mc/world/item/CompassSpriteCalculator.h"
 #include "mc/world/item/ItemInstance.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemStackBase.h"
 #include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
-#endif
 #include "mc/world/level/block/actor/BlockActorType.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
 #include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
 #include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
 #include "mc/world/phys/AABB.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -84,13 +76,7 @@ public:
 
     virtual void _onUpdatePacket(::CompoundTag const& data, ::BlockSource& region) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~ItemFrameBlockActor() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ItemFrameBlockActor() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

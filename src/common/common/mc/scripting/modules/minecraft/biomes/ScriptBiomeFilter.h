@@ -28,6 +28,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptBiomeFilter(::ScriptModuleMinecraft::ScriptBiomeFilter const&);
 
+    MCNAPI ~ScriptBiomeFilter();
+
     MCNAPI ::std::optional<::std::vector<::std::string>> getExcludeBiomes() const;
 
     MCNAPI ::std::optional<::std::vector<::std::string>> getExcludeTags() const;
@@ -40,11 +42,6 @@ public:
     MCNAPI bool isEmpty() const;
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI void
-    setBiomes(::std::vector<::std::string>& biomeContainer, ::std::optional<::std::vector<::std::string>> biomes);
-#endif
-
     MCNAPI void setExcludeBiomes(::std::optional<::std::vector<::std::string>> biomes);
 
     MCNAPI void setExcludeTags(::std::optional<::std::vector<::std::string>> tags);
@@ -53,13 +50,7 @@ public:
 
     MCNAPI void setIncludeTags(::std::optional<::std::vector<::std::string>> tags);
 
-#if !defined(LL_PLAT_A)
-    MCNAPI void setTags(::std::vector<::std::string>& tagContainer, ::std::optional<::std::vector<::std::string>> tags);
-#endif
-
 #if defined(LL_PLAT_A)
-    MCNAPI ~ScriptBiomeFilter();
-
     MCNAPI ::ScriptModuleMinecraft::ScriptBiomeFilter& operator=(::ScriptModuleMinecraft::ScriptBiomeFilter&&);
 #endif
     // NOLINTEND
@@ -82,6 +73,14 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void
+    setBiomes(::std::vector<::std::string>& biomeContainer, ::std::optional<::std::vector<::std::string>> biomes);
+
+    MCNAPI static void
+    setTags(::std::vector<::std::string>& tagContainer, ::std::optional<::std::vector<::std::string>> tags);
+#endif
     // NOLINTEND
 
 public:
@@ -93,9 +92,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

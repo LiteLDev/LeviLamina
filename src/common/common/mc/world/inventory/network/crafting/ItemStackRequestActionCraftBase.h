@@ -44,7 +44,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ItemStackRequestActionCraftBase(::ItemStackRequestActionType, uchar);
+#endif
+
+#if defined(LL_PLAT_A)
     ItemStackRequestActionCraftBase(::ItemStackRequestActionType const, uchar);
+#endif
     // NOLINTEND
 
 public:

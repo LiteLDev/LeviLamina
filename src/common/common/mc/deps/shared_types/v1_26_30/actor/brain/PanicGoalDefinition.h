@@ -27,6 +27,8 @@ public:
     // NOLINTBEGIN
     MCNAPI PanicGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
 
+    MCNAPI PanicGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~PanicGoalDefinition();
 #endif
@@ -35,8 +37,6 @@ public:
     operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
 
 #if defined(LL_PLAT_A)
-    MCNAPI PanicGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
-
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
 #endif
@@ -69,9 +69,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::PanicGoalDefinition&&);
-#endif
     // NOLINTEND
 
 public:

@@ -21,9 +21,25 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~AxisOffsetContainer();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     AxisOffsetContainer() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

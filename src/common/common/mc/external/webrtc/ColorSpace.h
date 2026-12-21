@@ -96,9 +96,9 @@ public:
     MCNAPI ColorSpace();
 #endif
 
-    MCNAPI ColorSpace(::webrtc::ColorSpace const&);
+    MCNAPI ColorSpace(::webrtc::ColorSpace const& other);
 
-    MCNAPI ColorSpace(::webrtc::ColorSpace&&);
+    MCNAPI ColorSpace(::webrtc::ColorSpace&& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI ColorSpace(
@@ -129,7 +129,7 @@ public:
 
     MCNAPI ::webrtc::ColorSpace::MatrixID matrix() const;
 
-    MCNAPI ::webrtc::ColorSpace& operator=(::webrtc::ColorSpace const&);
+    MCNAPI ::webrtc::ColorSpace& operator=(::webrtc::ColorSpace const& other);
 
     MCNAPI ::webrtc::ColorSpace::PrimaryID primaries() const;
 
@@ -186,9 +186,9 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $constructor(::webrtc::ColorSpace const&);
+    MCNAPI void* $constructor(::webrtc::ColorSpace const& other);
 
-    MCNAPI void* $constructor(::webrtc::ColorSpace&&);
+    MCNAPI void* $constructor(::webrtc::ColorSpace&& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(

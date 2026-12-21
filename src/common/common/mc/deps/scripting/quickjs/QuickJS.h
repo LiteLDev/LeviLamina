@@ -213,13 +213,14 @@ NativeEnumToJSValue(::JSContext* ctx, ::entt::meta_any& any, bool addRef, bool a
 
 MCNAPI ::JSValue NativeErrorToJSValue(::JSContext* ctx, ::entt::meta_any& any);
 
+#if !defined(LL_PLAT_A)
 MCNAPI ::JSValue NativeErrorToJSValueInternal(
-    ::JSContext* ctx,
-    ::Scripting::QuickJS::ContextUserData&,
+    ::JSContext*                   ctx,
     ::entt::meta_any&              any,
     uint                           jsClassId,
     ::Scripting::LifetimeRegistry& registry
 );
+#endif
 
 MCNAPI ::Scripting::QuickJS::ArgConversionResult NativeInterfaceToJSValue(
     ::JSContext*                                     ctx,
@@ -317,6 +318,14 @@ MCNAPI void FillNativeErrorInfoFromJS(
 );
 
 MCNAPI bool IsHandleConvertibleTo(::entt::meta_any const& handleValue, ::entt::meta_type const& expectedType);
+
+MCNAPI ::JSValue NativeErrorToJSValueInternal(
+    ::JSContext* ctx,
+    ::Scripting::QuickJS::ContextUserData&,
+    ::entt::meta_any&              any,
+    uint                           jsClassId,
+    ::Scripting::LifetimeRegistry& registry
+);
 
 MCNAPI ::entt::meta_any fetchFromAnyCopy(
     ::entt::basic_registry<::Scripting::ObjectHandleValue>& registry,

@@ -22,7 +22,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptImageOptions(::ScriptModuleMinecraftServerUI::ScriptImageOptions const&);
 
     MCNAPI ScriptImageOptions(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
@@ -31,7 +30,6 @@ public:
 
     MCNAPI ::ScriptModuleMinecraftServerUI::ScriptImageOptions&
     operator=(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
-#endif
     // NOLINTEND
 
 public:
@@ -50,19 +48,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptImageOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptImageOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

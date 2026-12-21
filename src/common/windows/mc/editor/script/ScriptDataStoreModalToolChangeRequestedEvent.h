@@ -14,6 +14,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptDataStoreModalToolChangeRequestedEvent();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptDataStoreModalToolChangeRequestedEvent(::std::optional<::std::string>, ::std::optional<::std::string>);
@@ -24,6 +30,13 @@ public:
     // NOLINTBEGIN
     ScriptDataStoreModalToolChangeRequestedEvent& operator=(ScriptDataStoreModalToolChangeRequestedEvent const&);
     ScriptDataStoreModalToolChangeRequestedEvent();
+    ScriptDataStoreModalToolChangeRequestedEvent(ScriptDataStoreModalToolChangeRequestedEvent const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -26,12 +26,16 @@ public:
         ::Core::Keyframes<float, float> const& zeroDensityHeight
     );
 
-    MCNAPI ~FogVolumetricDensitySetting();
-
-#if defined(LL_PLAT_A)
     MCNAPI FogVolumetricDensitySetting(::FogVolumetricDensitySetting const&);
 
     MCNAPI FogVolumetricDensitySetting(::FogVolumetricDensitySetting&&);
+
+    MCNAPI ~FogVolumetricDensitySetting();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::FogVolumetricDensitySetting& operator=(::FogVolumetricDensitySetting const&);
+
+    MCNAPI ::FogVolumetricDensitySetting& operator=(::FogVolumetricDensitySetting&&);
 #endif
     // NOLINTEND
 
@@ -66,11 +70,9 @@ public:
         ::Core::Keyframes<float, float> const& zeroDensityHeight
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::FogVolumetricDensitySetting const&);
 
     MCNAPI void* $constructor(::FogVolumetricDensitySetting&&);
-#endif
     // NOLINTEND
 
 public:

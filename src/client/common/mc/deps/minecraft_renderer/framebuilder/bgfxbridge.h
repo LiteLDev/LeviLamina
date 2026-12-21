@@ -2180,12 +2180,12 @@ MCNAPI void drawPlayerHUD(
         ::mce::framebuilder::bgfxbridge::RTXMinecraftFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::VibrantVisualsFrameRendererResources,
         ::mce::framebuilder::bgfxbridge::FancyFrameRendererResources> const& frame,
-    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const> const     cameras,
+    ::gsl::span<::mce::framebuilder::bgfxbridge::PassCamera const>           cameras,
     ::dragon::framegraph::dependency::BindFramebufferColor<::dragon::framerenderer::RenderContext> const&
         frameOutputColor,
     ::dragon::framegraph::dependency::BindFramebufferDepth<::dragon::framerenderer::RenderContext> const&
                                                       frameOutputDepth,
-    bool const                                        isCapturingScreenshot,
+    bool                                              isCapturingScreenshot,
     ::std::optional<::dragon::rendering::BufferClear> clear
 );
 

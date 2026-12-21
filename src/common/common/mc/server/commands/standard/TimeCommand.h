@@ -72,9 +72,9 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
         MCNAPI explicit InitProxy(::Level const& level);
+#endif
 
         MCNAPI ~InitProxy();
-#endif
         // NOLINTEND
 
     public:
@@ -102,9 +102,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

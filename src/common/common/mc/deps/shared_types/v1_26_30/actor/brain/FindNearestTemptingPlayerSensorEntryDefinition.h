@@ -39,6 +39,10 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestTemptingPlayerSensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&
+    );
+
     MCNAPI ~FindNearestTemptingPlayerSensorEntryDefinition();
 
     MCNAPI bool operator==(
@@ -46,10 +50,6 @@ public:
     ) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI FindNearestTemptingPlayerSensorEntryDefinition(
-        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&
-    );
-
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&);
 
@@ -86,10 +86,8 @@ public:
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestTemptingPlayerSensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

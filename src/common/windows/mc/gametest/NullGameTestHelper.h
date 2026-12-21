@@ -111,7 +111,7 @@ public:
     assertEntityPresent(::ActorDefinitionIdentifier const&, ::BlockPos const&, bool) /*override*/;
 
     virtual ::std::optional<::gametest::GameTestError>
-    assertEntityPresent(::ActorDefinitionIdentifier const&, ::BlockPos const&, float const, bool) /*override*/;
+    assertEntityPresent(::ActorDefinitionIdentifier const&, ::BlockPos const&, float, bool) /*override*/;
 
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityInstancePresent(::Actor const*, ::BlockPos const&, bool) /*override*/;

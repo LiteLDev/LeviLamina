@@ -191,13 +191,11 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
+    MCNAPI PersonaPiece(::PersonaPiece const&);
+
     MCNAPI PersonaPiece(::PersonaPiece&&);
 
     MCNAPI ~PersonaPiece();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PersonaPiece(::PersonaPiece const&);
 #endif
     // NOLINTEND
 
@@ -226,12 +224,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    PersonaPiece& operator=(PersonaPiece const&);
-    PersonaPiece(PersonaPiece const&);
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     PersonaPiece& operator=(PersonaPiece const&);
 #endif
     // NOLINTEND
@@ -260,11 +253,9 @@ public:
         bool                              allowsTintOverride
     );
 
-    MCNAPI void* $constructor(::PersonaPiece&&);
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::PersonaPiece const&);
+
+    MCNAPI void* $constructor(::PersonaPiece&&);
 #endif
     // NOLINTEND
 

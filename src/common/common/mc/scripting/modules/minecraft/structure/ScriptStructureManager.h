@@ -38,8 +38,6 @@ public:
     MCNAPI ScriptStructureManager(::Scripting::WeakLifetimeScope const& scope, ::gsl::not_null<::ServerLevel*> level);
 #endif
 
-    MCNAPI ::std::string_view _getPlaceErrorMessage(::std::string_view const key) const;
-
     MCNAPI ::StructureTemplate const* _getStructure(
         ::std::variant<
             ::std::string,
@@ -59,6 +57,8 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ~ScriptStructureManager();
+
+    MCNAPI ::std::string_view _getPlaceErrorMessage(::std::string_view const key) const;
 #endif
     // NOLINTEND
 
@@ -79,6 +79,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view _getPlaceErrorMessage(::std::string_view key);
+#endif
+
     MCNAPI static ::Scripting::ClassBinding bind();
     // NOLINTEND
 

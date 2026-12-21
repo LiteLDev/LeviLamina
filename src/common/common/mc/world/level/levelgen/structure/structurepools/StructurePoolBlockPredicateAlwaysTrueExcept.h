@@ -51,10 +51,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    StructurePoolBlockPredicateAlwaysTrueExcept(
-        ::std::set<::Block const*> const& cannotReplace,
-        float const                       probability
-    );
+    StructurePoolBlockPredicateAlwaysTrueExcept(::std::set<::Block const*> const& cannotReplace, float probability);
 #endif
     // NOLINTEND
 

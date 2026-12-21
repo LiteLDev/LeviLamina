@@ -65,17 +65,35 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+        MCNAPI DelayedStandardModalScreenData(::RealmsSettingsScreenController::DelayedStandardModalScreenData&&);
+#endif
+
         MCNAPI ~DelayedStandardModalScreenData();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        DelayedStandardModalScreenData& operator=(DelayedStandardModalScreenData const&);
+        DelayedStandardModalScreenData();
+        DelayedStandardModalScreenData(DelayedStandardModalScreenData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::RealmsSettingsScreenController::DelayedStandardModalScreenData&&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -99,9 +117,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~RealmsVersionState();
-#endif
         // NOLINTEND
 
     public:
@@ -113,9 +129,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -260,7 +274,9 @@ public:
 
     MCNAPI void _renewRealmHandler();
 
-    MCNAPI void _saveSettings(bool showRealmsLoadingLevelProgressHandler, ::std::function<void(bool)> actionAfterSave);
+#if defined(LL_PLAT_C)
+    MCNAPI void _saveSettings(::std::function<void(bool)> actionAfterSave);
+#endif
 
     MCNAPI void _setUpCallbacksBooleanGameRuleSettings(
         ::std::vector<::std::pair<::std::string, ::GameRuleId>> const& rules,
@@ -275,6 +291,10 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI void activateInitialPack();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _saveSettings(bool showRealmsLoadingLevelProgressHandler, ::std::function<void(bool)> actionAfterSave);
 #endif
     // NOLINTEND
 

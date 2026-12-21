@@ -31,18 +31,34 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI MeshInstanceConstants(::MeshInstanceConstants&&);
+#endif
+
     MCNAPI explicit MeshInstanceConstants(::ScreenContext& screenContext);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MeshInstanceConstants& operator=(MeshInstanceConstants const&);
     MeshInstanceConstants();
+    MeshInstanceConstants(MeshInstanceConstants const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    MeshInstanceConstants();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::MeshInstanceConstants&&);
+#endif
+
     MCNAPI void* $constructor(::ScreenContext& screenContext);
     // NOLINTEND
 };

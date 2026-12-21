@@ -249,11 +249,15 @@ public:
 
     MCNAPI ::webrtc::RtpParameters $GetParameters() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> frame_decryptor);
+#endif
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> $GetFrameDecryptor() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer);
+#endif
 
     MCNAPI void $Stop();
 

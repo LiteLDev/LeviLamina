@@ -16,6 +16,8 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI SentryEnvelopeHeader(::SentryEnvelopeHeader const&);
 
+    MCNAPI ~SentryEnvelopeHeader();
+
     MCNAPI ::SentryEnvelopeHeader& operator=(::SentryEnvelopeHeader&&);
 #endif
     // NOLINTEND
@@ -34,6 +36,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SentryEnvelopeHeader const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

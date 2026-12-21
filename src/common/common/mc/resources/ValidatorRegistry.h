@@ -56,14 +56,14 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ValidatorRegistryValidators();
+
 #if defined(LL_PLAT_A)
         MCNAPI ::std::function<::ContentTierIncompatibleReason(::PackInstance const&, ::ContentTierInfo const&)>
         getPackInstanceValidatorFunction() const;
 
         MCNAPI ::std::function<::ContentTierIncompatibleReason(::SubpackInfo const&, ::ContentTierInfo const&)>
         getSubpackInfoValidatorFunction() const;
-
-        MCNAPI ~ValidatorRegistryValidators();
 #endif
         // NOLINTEND
 
@@ -81,22 +81,14 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        ValidatorRegistryValidators& operator=(ValidatorRegistryValidators const&);
-#endif
-
-#if defined(LL_PLAT_A)
         ValidatorRegistryValidators& operator=(ValidatorRegistryValidators const&);
         ValidatorRegistryValidators(ValidatorRegistryValidators const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -115,24 +107,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ValidatorRegistry();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    ValidatorRegistry& operator=(ValidatorRegistry const&);
-    ValidatorRegistry();
-    ValidatorRegistry(ValidatorRegistry const&);
-#endif
-
-#if !defined(LL_PLAT_S)
     ValidatorRegistry& operator=(ValidatorRegistry const&);
     ValidatorRegistry(ValidatorRegistry const&);
-#endif
     // NOLINTEND
 
 public:
@@ -151,7 +133,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
+#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 #endif
     // NOLINTEND

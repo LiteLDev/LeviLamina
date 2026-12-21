@@ -50,17 +50,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~BlockSounds();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -90,17 +86,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~EntitySoundList();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::SoundMapping::EntitySoundList& operator=(::SoundMapping::EntitySoundList&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        EntitySoundList& operator=(EntitySoundList const&);
+        EntitySoundList();
+        EntitySoundList(EntitySoundList const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -147,29 +153,23 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~EntitySounds();
 
         MCNAPI ::SoundMapping::EntitySounds& operator=(::SoundMapping::EntitySounds&&);
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         EntitySounds& operator=(EntitySounds const&);
         EntitySounds();
         EntitySounds(EntitySounds const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

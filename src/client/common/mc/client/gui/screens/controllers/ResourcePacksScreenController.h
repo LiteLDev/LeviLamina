@@ -183,9 +183,13 @@ public:
         bool                                        forceMove
     );
 
-    MCNAPI void activatePack(::std::string const packId);
+#if defined(LL_PLAT_C)
+    MCNAPI void activatePack(::std::string packId);
+#endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI void activatePack(::std::string const packId);
+
     MCNAPI void setOtherPacksTabController(::ResourcePacksScreenController* otherPacksTab);
 
     MCNAPI bool _hasRestrictedContent(::ContentView& view) const;

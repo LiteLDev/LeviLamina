@@ -83,32 +83,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~EventWithDelay();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        EventWithDelay& operator=(EventWithDelay const&);
-        EventWithDelay();
-#endif
-
-#if defined(LL_PLAT_A)
         EventWithDelay& operator=(EventWithDelay const&);
         EventWithDelay();
         EventWithDelay(EventWithDelay const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -141,6 +130,8 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI explicit BlockNamedTickEventManager(::LevelChunk& owningChunk);
+
+    MCNAPI ~BlockNamedTickEventManager();
 
 #if !defined(LL_PLAT_A)
     MCNAPI void _removeFromPositionIndex(
@@ -185,8 +176,6 @@ public:
     tryGet(::ChunkBlockPos const& chunkBlockPos, ::std::string_view nameSpace, ::std::string_view eventName) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~BlockNamedTickEventManager();
-
     MCNAPI void _removeFromPositionIndex(
         ::ChunkBlockPos const& chunkBlockPos,
         ::std::__tree_const_iterator<
@@ -212,8 +201,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

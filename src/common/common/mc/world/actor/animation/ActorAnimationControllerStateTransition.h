@@ -25,13 +25,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ActorAnimationControllerStateTransition(
+        ::std::string const& targetStateName,
+        ::std::string const& expression,
+        ::MolangVersion      molangVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ActorAnimationControllerStateTransition(
         ::std::string const&  targetStateName,
         ::std::string const&  expression,
         ::MolangVersion const molangVersion
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI float shouldTransition(::RenderParams& renderParams) const;
 #endif
     // NOLINTEND
@@ -45,10 +53,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void*
+    $constructor(::std::string const& targetStateName, ::std::string const& expression, ::MolangVersion molangVersion);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string const&  targetStateName,
         ::std::string const&  expression,
         ::MolangVersion const molangVersion
     );
+#endif
     // NOLINTEND
 };

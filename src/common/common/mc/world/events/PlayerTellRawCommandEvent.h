@@ -22,27 +22,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerTellRawCommandEvent();
-
-#if defined(LL_PLAT_A)
     MCNAPI PlayerTellRawCommandEvent(::PlayerTellRawCommandEvent const&);
-#endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~PlayerTellRawCommandEvent();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     PlayerTellRawCommandEvent& operator=(PlayerTellRawCommandEvent const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::PlayerTellRawCommandEvent const&);
-#endif
     // NOLINTEND
 
 public:

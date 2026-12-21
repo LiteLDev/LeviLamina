@@ -58,9 +58,21 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~MinimapData();
+        // NOLINTEND
+
+    public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::std::add_lvalue_reference_t<char const[18]> NAME();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -75,9 +87,21 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~MinimapHoverInfo();
+        // NOLINTEND
+
+    public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::std::add_lvalue_reference_t<char const[23]> NAME();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -96,9 +120,32 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI MinimapOreUIMarkerData(::OreUI::EditorMinimapFacet::MinimapOreUIMarkerData const&);
+
+        MCNAPI ~MinimapOreUIMarkerData();
+
+        MCNAPI ::OreUI::EditorMinimapFacet::MinimapOreUIMarkerData&
+        operator=(::OreUI::EditorMinimapFacet::MinimapOreUIMarkerData const&);
+        // NOLINTEND
+
+    public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::std::add_lvalue_reference_t<char const[24]> NAME();
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::OreUI::EditorMinimapFacet::MinimapOreUIMarkerData const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -155,7 +202,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
     // NOLINTEND
 
 public:

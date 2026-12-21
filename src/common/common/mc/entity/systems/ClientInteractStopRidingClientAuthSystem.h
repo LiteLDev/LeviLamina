@@ -6,15 +6,11 @@
 // clang-format off
 #if !defined(LL_PLAT_A)
 class StrictEntityContext;
-struct ActorRemovedFlagComponent;
 struct DoesServerAuthOnlyDismountFlagComponent;
-struct LocalPlayerComponent;
 struct PassengerComponent;
 struct RuntimeIDComponent;
 struct SendPacketsComponent;
 struct StateVectorComponent;
-struct StopRidingRequestComponent;
-struct SwitchingVehiclesFlagComponent;
 #endif
 #if defined(LL_PLAT_A)
 struct TickingSystemWithInfo;
@@ -34,9 +30,6 @@ namespace ClientInteractStopRidingClientAuthSystem {
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI void tick(
-    ::entt::type_list<
-        ::Include<::LocalPlayerComponent, ::StopRidingRequestComponent>,
-        ::Exclude<::ActorRemovedFlagComponent, ::SwitchingVehiclesFlagComponent>>,
     ::StrictEntityContext const&                    entity,
     ::PassengerComponent const&                     passengerComponent,
     ::StateVectorComponent const&                   stateVectorComponent,

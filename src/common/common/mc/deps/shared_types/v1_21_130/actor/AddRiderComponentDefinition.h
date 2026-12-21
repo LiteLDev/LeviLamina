@@ -28,8 +28,31 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI RiderData(::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData const&);
+
+        MCNAPI ::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData&
+        operator=(::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData&&);
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI bool operator==(::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData const&) const;
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        RiderData& operator=(RiderData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::SharedTypes::v1_21_130::AddRiderComponentDefinition::RiderData const&);
 #endif
         // NOLINTEND
     };

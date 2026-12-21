@@ -16,6 +16,10 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ResourcePackChunkRequestPacketPayload(::std::string const& name, int chunk);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ResourcePackChunkRequestPacketPayload();
+#endif
     // NOLINTEND
 
 public:
@@ -33,6 +37,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::std::string const& name, int chunk);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -86,7 +86,7 @@ public:
         ::std::unordered_set<::std::string> const& allowListUrls,
         ::std::string                              creatorId,
         ::std::string                              creatorName,
-        bool const                                 requireXBL,
+        bool                                       requireXBL,
         ::std::string const&                       experienceId
     );
 #endif

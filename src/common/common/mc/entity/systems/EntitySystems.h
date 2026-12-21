@@ -122,7 +122,13 @@ public:
     ) /*override*/;
 #endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -269,7 +275,13 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $_hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const;
+#endif
     // NOLINTEND
 
 public:

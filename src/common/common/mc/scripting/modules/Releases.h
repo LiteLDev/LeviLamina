@@ -11,13 +11,7 @@ namespace ScriptModuleCommon::Releases {
 
 // static variables
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<::Scripting::Version const[]> ALL_V1_RELEASES();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<::Scripting::Version const[4]> ALL_V1_RELEASES();
-#endif
 
 MCNAPI ::Scripting::Version const& LATEST();
 

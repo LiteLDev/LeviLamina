@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/editor/network/NetworkPayload.h"
+#include "mc/server/editor/selection/INetworkPayload.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -25,7 +26,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~ThemeSettingsNewThemeCreatedPayload() /*override*/;
+    virtual ~ThemeSettingsNewThemeCreatedPayload() /*override*/ = default;
     // NOLINTEND
 
 public:

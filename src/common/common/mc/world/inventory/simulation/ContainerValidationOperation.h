@@ -35,7 +35,16 @@ public:
     // NOLINTBEGIN
     ContainerValidationOperation() = default;
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    ContainerValidationOperation(
+        ::ContainerValidationOperationType   type,
+        ::ContainerValidationSlotData const& slotData,
+        int                                  amount,
+        ::ItemStack const&                   stack
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     ContainerValidationOperation(
         ::ContainerValidationOperationType const type,
         ::ContainerValidationSlotData const&     slotData,

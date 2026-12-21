@@ -196,10 +196,6 @@ LL_PLATVAL_CA(
 
 MCNAPI ::std::unordered_map<::HashedString, ::persona::Rarity> const& StringToRarityMap();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::string_view const& UNKNOWN_TYPE_STR();
-#endif
-
 MCNAPI ::HashedString const& USE_BLINKING_ANIMATION_VARIABLE();
 
 #if !defined(LL_PLAT_S)
@@ -226,6 +222,10 @@ MCNAPI ::std::string const& PIECE_SIDE_LEFT_STR();
 MCNAPI ::std::string const& PIECE_SIDE_RIGHT_STR();
 
 MCNAPI uint const& RANDOM_DEFAULT_APPEARANCE_INDEX();
+#endif
+
+#if defined(LL_PLAT_C)
+MCNAPI ::std::string_view const& UNKNOWN_TYPE_STR();
 #endif
 // NOLINTEND
 

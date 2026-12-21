@@ -81,9 +81,9 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         MCNAPI Stream(
-            ::dcsctp::InterleavedReassemblyStreams::FullStreamId stream_id,
-            ::dcsctp::InterleavedReassemblyStreams*              parent,
-            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>        next_mid
+            ::dcsctp::InterleavedReassemblyStreams::FullStreamId,
+            ::dcsctp::InterleavedReassemblyStreams*,
+            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>
         );
 #endif
 
@@ -122,9 +122,9 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
         Stream(
-            ::dcsctp::InterleavedReassemblyStreams::FullStreamId stream_id,
-            ::dcsctp::InterleavedReassemblyStreams*              parent,
-            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>        next_mid
+            ::dcsctp::InterleavedReassemblyStreams::FullStreamId,
+            ::dcsctp::InterleavedReassemblyStreams*,
+            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>
         );
 #endif
         // NOLINTEND
@@ -141,9 +141,9 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
-            ::dcsctp::InterleavedReassemblyStreams::FullStreamId stream_id,
-            ::dcsctp::InterleavedReassemblyStreams*              parent,
-            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>        next_mid
+            ::dcsctp::InterleavedReassemblyStreams::FullStreamId,
+            ::dcsctp::InterleavedReassemblyStreams*,
+            ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>
         );
 #endif
         // NOLINTEND

@@ -83,6 +83,8 @@ public:
         ::Dimension&                                        dimension
     );
 
+    MCNAPI ~JigsawPlacement();
+
     MCNAPI void _addPiece(
         ::PoolElementStructurePiece const&         sourcePiece,
         ::BlockPos const&                          position,
@@ -112,25 +114,14 @@ public:
         ::std::string_view                         startAnchorName,
         ::PoolAliasBinding::PoolAliasLookup const& poolAliasLookup
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~JigsawPlacement();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    JigsawPlacement& operator=(JigsawPlacement const&);
-    JigsawPlacement();
-#endif
-
-#if defined(LL_PLAT_A)
     JigsawPlacement& operator=(JigsawPlacement const&);
     JigsawPlacement();
     JigsawPlacement(JigsawPlacement const&);
-#endif
     // NOLINTEND
 
 public:
@@ -158,8 +149,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

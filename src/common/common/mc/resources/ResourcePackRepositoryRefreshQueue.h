@@ -63,32 +63,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~RefreshResult();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        RefreshResult& operator=(RefreshResult const&);
-        RefreshResult();
-#endif
-
-#if defined(LL_PLAT_A)
         RefreshResult& operator=(RefreshResult const&);
         RefreshResult();
         RefreshResult(RefreshResult const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

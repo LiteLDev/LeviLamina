@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/item/Item.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemIconInfoType.h"
-#endif
 #include "mc/world/item/RangedWeaponItem.h"
 #include "mc/world/item/ResolvedItemIconInfo.h"
 

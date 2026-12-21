@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ServerHelloGreeting();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ServerHelloGreeting& operator=(ServerHelloGreeting const&);
     ServerHelloGreeting();
+    ServerHelloGreeting(ServerHelloGreeting const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -32,9 +32,9 @@ public:
         ::BlockPos     pos,
         ::Actor const& accessSourceActor
     );
+#endif
 
     MCNAPI ~ScriptBlockContainerAccessAfterEventIntermediateData();
-#endif
     // NOLINTEND
 
 public:
@@ -54,18 +54,10 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptBlockContainerAccessAfterEventIntermediateData&
-    operator=(ScriptBlockContainerAccessAfterEventIntermediateData const&);
-    ScriptBlockContainerAccessAfterEventIntermediateData();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptBlockContainerAccessAfterEventIntermediateData&
     operator=(ScriptBlockContainerAccessAfterEventIntermediateData const&);
     ScriptBlockContainerAccessAfterEventIntermediateData();
     ScriptBlockContainerAccessAfterEventIntermediateData(ScriptBlockContainerAccessAfterEventIntermediateData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -79,9 +71,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

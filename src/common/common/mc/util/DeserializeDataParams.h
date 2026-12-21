@@ -30,7 +30,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DeserializeDataParams(::Json::Value&, ::SemVersion const&, ::MinEngineVersion const&, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     DeserializeDataParams(::Json::Value&, ::SemVersion const&, ::MinEngineVersion const&, bool const);
+#endif
 
 #if !defined(LL_PLAT_A)
     DeserializeDataParams(::Json::Value& value, ::DeserializeDataSettings const& parent);

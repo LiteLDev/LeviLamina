@@ -49,6 +49,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~LogDetails();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _appendLogEntryMetadata(
         ::std::string&     logEntry,
@@ -76,8 +78,18 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI void closeLog();
+
+    MCNAPI void createLog(
+        ::Core::Path const&   _logFilePath,
+        ::std::string const&  _logFileName,
+        ::std::string const&  _debugLogTimestamp,
+        bool                  createLogFile,
+        ::LogSettingsUpdater* _settings,
+        double                _logCycleInS
+    );
 #endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void createLog(
         ::Core::Path const&   _logFilePath,
         ::std::string const&  _logFileName,
@@ -87,7 +99,6 @@ public:
         double const          _logCycleInS
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void log_fmt(
         ::LogAreaID                                        area,
         uint                                               priority,
@@ -112,8 +123,6 @@ public:
     MCNAPI void updateLogSetting(::std::string const& setting, bool newValue);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~LogDetails();
-
     MCNAPI void log_va(
         ::LogAreaID       _area,
         uint              _priority,
@@ -137,22 +146,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    LogDetails& operator=(LogDetails const&);
-#endif
-
-#if defined(LL_PLAT_A)
     LogDetails& operator=(LogDetails const&);
     LogDetails(LogDetails const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

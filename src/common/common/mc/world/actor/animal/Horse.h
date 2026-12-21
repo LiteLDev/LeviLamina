@@ -60,7 +60,13 @@ public:
 
     virtual void openContainerComponent(::Player& player) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Vec3 getInterpolatedRidingOffset(float a, int) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float a, int const) const /*override*/;
+#endif
 
     virtual float getShadowRadius() const /*override*/;
 
@@ -172,7 +178,13 @@ public:
 
     MCNAPI void $openContainerComponent(::Player& player);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float a, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float a, int const) const;
+#endif
 
     MCNAPI float $getShadowRadius() const;
 

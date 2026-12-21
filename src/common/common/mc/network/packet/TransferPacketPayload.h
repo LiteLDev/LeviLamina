@@ -23,9 +23,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~TransferPacketPayload();
+#if !defined(LL_PLAT_A)
+    MCNAPI TransferPacketPayload(::TransferPacketPayload const&);
 #endif
+
+    MCNAPI ~TransferPacketPayload();
     // NOLINTEND
 
 public:
@@ -41,10 +43,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TransferPacketPayload& operator=(TransferPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::TransferPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

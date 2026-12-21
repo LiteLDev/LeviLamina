@@ -11,10 +11,6 @@ MCNAPI ::std::string GetCharacterCreatorOfferPageId(::std::string const& product
 
 // static variables
 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[14]> CharacterCreatorOfferDeepLink();
-#endif
-
 MCNAPI ::std::string const& CoinScreen();
 
 MCNAPI ::std::string const& CsbViewAllPacksScreen();
@@ -60,6 +56,10 @@ MCNAPI ::std::string const& SkinsRoot();
 MCNAPI ::std::string const& StoreRoot();
 
 MCNAPI ::std::string const& Wishlist();
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::add_lvalue_reference_t<char const[14]> CharacterCreatorOfferDeepLink();
+#endif
 // NOLINTEND
 
 } // namespace KnownPageIds

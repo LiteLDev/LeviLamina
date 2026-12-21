@@ -62,7 +62,13 @@ public:
 
     virtual bool isWallBlock() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual ::HitResult clip(
         ::Block const&                                     block,
@@ -89,11 +95,15 @@ public:
     MCNAPI WallBlock(::std::string const& nameId, int id, ::Material const& material);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::WallConnectionType _desiredConnectionState(
-        ::BlockSource&    region,
-        ::BlockPos const& pos,
-        uchar const       neighbor
-    ) const;
+#if !defined(LL_PLAT_A)
+    MCAPI ::WallConnectionType
+    _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar neighbor) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::WallConnectionType
+    _desiredConnectionState(::BlockSource& region, ::BlockPos const& pos, uchar const neighbor) const;
+#endif
 
     MCNAPI bool _tryAddToTickingQueue(::BlockSource& region, ::BlockPos const& pos) const;
 
@@ -192,7 +202,13 @@ public:
 
     MCNAPI bool $isWallBlock() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI ::HitResult $clip(
         ::Block const&                                     block,

@@ -17,11 +17,6 @@ namespace Editor { struct CoroutineStatus; }
 namespace Editor { template <typename T0, typename T1> class Task; }
 namespace Editor::BlockUtils::Task { class BlockUtilityChunkedVolume; }
 namespace Editor::BlockUtils::Task { struct BlockUtilityFillResult; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityShapeVolumeOptionsCone; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityShapeVolumeOptionsCuboid; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityShapeVolumeOptionsCylinder; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityShapeVolumeOptionsEllipsoid; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityShapeVolumeOptionsPyramid; }
 namespace Editor::Coroutine { class CoroutineTaskContext; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
 struct Bounds;
@@ -59,39 +54,6 @@ MCNAPI ::Editor::BlockUtils::Task::BlockUtilityChunkedVolume captureChunkedVolum
 
 MCNAPI ::Editor::BlockUtils::Task::BlockUtilityChunkedVolume
 captureChunkedVolume(::Editor::RelativeVolumeListBlockVolume const& volume);
-
-MCNAPI ::Editor::Task<
-    ::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>,
-    ::Editor::CoroutineStatus>
-_createCone(::Editor::Coroutine::CoroutineTaskContext&, ::Editor::BlockUtils::Task::BlockUtilityShapeVolumeOptionsCone);
-
-MCNAPI ::Editor::
-    Task<::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>, ::Editor::CoroutineStatus>
-    _createCuboid(
-        ::Editor::Coroutine::CoroutineTaskContext&,
-        ::Editor::BlockUtils::Task::BlockUtilityShapeVolumeOptionsCuboid
-    );
-
-MCNAPI ::Editor::
-    Task<::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>, ::Editor::CoroutineStatus>
-    _createCylinder(
-        ::Editor::Coroutine::CoroutineTaskContext&,
-        ::Editor::BlockUtils::Task::BlockUtilityShapeVolumeOptionsCylinder
-    );
-
-MCNAPI ::Editor::
-    Task<::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>, ::Editor::CoroutineStatus>
-    _createEllipsoid(
-        ::Editor::Coroutine::CoroutineTaskContext&,
-        ::Editor::BlockUtils::Task::BlockUtilityShapeVolumeOptionsEllipsoid
-    );
-
-MCNAPI ::Editor::
-    Task<::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>, ::Editor::CoroutineStatus>
-    _createPyramid(
-        ::Editor::Coroutine::CoroutineTaskContext&,
-        ::Editor::BlockUtils::Task::BlockUtilityShapeVolumeOptionsPyramid
-    );
 // NOLINTEND
 
 // static variables

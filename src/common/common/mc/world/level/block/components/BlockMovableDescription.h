@@ -49,9 +49,9 @@ public:
     BlockMovableDescription() = default;
 
 #if !defined(LL_PLAT_A)
-    explicit BlockMovableDescription(::MovementType const movableType);
+    explicit BlockMovableDescription(::MovementType movableType);
 
-    BlockMovableDescription(::MovementType const movableType, ::StickyType const stickyType);
+    BlockMovableDescription(::MovementType movableType, ::StickyType stickyType);
 #endif
     // NOLINTEND
 

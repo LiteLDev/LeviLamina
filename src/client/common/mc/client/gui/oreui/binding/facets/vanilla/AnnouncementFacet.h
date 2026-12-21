@@ -4,26 +4,18 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/ImageDimensions.h"
-#endif
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageButton.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageGamedrop.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessageImage.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MessagePatchnote.h"
-#endif
 #include "mc/client/gui/oreui/interface/IFacet.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
 #include "mc/client/services/messaging/player_messaging/ButtonActionType.h"
-#endif
 #include "mc/client/services/messaging/player_messaging/MessageStyle.h"
 #include "mc/client/services/messaging/player_messaging/MessagingFacetStatus.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -70,11 +62,11 @@ public:
             ::MessageData const&                                       message,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
         );
+
+        MCNAPI FacetMessage(::OreUI::AnnouncementFacet::FacetMessage&&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~FacetMessage();
-#endif
         // NOLINTEND
 
     public:
@@ -91,7 +83,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        FacetMessage& operator=(FacetMessage const&);
         FacetMessage();
+        FacetMessage(FacetMessage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        FacetMessage();
+#endif
         // NOLINTEND
 
     public:
@@ -102,15 +102,15 @@ public:
             ::MessageData const&                                       message,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
         );
+
+        MCNAPI void* $constructor(::OreUI::AnnouncementFacet::FacetMessage&&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -183,13 +183,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
-#endif
     // NOLINTEND
 
 public:

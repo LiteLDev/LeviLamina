@@ -24,9 +24,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI explicit ScriptInvalidFormError(::std::string formId);
+#endif
 
     MCNAPI ~ScriptInvalidFormError();
-#endif
     // NOLINTEND
 
 public:
@@ -40,16 +40,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptInvalidFormError& operator=(ScriptInvalidFormError const&);
-    ScriptInvalidFormError();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptInvalidFormError& operator=(ScriptInvalidFormError const&);
     ScriptInvalidFormError();
     ScriptInvalidFormError(ScriptInvalidFormError const&);
-#endif
     // NOLINTEND
 
 public:
@@ -69,9 +62,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -39,6 +39,10 @@ public:
 
     MCNAPI int minAffectedY() const;
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::br::worldgen::Beardifier& operator=(::br::worldgen::Beardifier&&);
+#endif
     // NOLINTEND
 
 public:
@@ -49,6 +53,15 @@ public:
 #endif
 
     Beardifier(::std::vector<::br::worldgen::Rigid>&&, ::std::vector<::br::worldgen::JigsawJunction>&&);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Beardifier& operator=(Beardifier const&);
+    Beardifier(Beardifier const&);
+#endif
     // NOLINTEND
 
 public:

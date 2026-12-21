@@ -6,7 +6,7 @@ namespace WerRegister {
 
 // functions
 // NOLINTBEGIN
-MCNAPI int callWerRegisterCustomMetadata(::std::string const& key, ::std::string const& data);
+MCNAPI HRESULT callWerRegisterCustomMetadata(::std::string const& key, ::std::string const& data);
 // NOLINTEND
 
 } // namespace WerRegister

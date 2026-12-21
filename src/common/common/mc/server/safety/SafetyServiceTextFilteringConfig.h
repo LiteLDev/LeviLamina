@@ -41,6 +41,8 @@ public:
 #if defined(LL_PLAT_S)
     MCNAPI SafetyServiceTextFilteringConfig(::Safety::SafetyServiceTextFilteringConfig const&);
 
+    MCNAPI ~SafetyServiceTextFilteringConfig();
+
     MCNAPI ::Safety::SafetyServiceTextFilteringConfig& operator=(::Safety::SafetyServiceTextFilteringConfig&&);
 #endif
     // NOLINTEND
@@ -68,6 +70,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Safety::SafetyServiceTextFilteringConfig const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

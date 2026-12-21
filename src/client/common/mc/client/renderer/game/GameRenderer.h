@@ -67,32 +67,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Overlays();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        Overlays& operator=(Overlays const&);
-        Overlays();
-#endif
-
-#if defined(LL_PLAT_A)
         Overlays& operator=(Overlays const&);
         Overlays();
         Overlays(Overlays const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

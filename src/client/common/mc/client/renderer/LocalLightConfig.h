@@ -69,24 +69,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~LocalLightConfigSettingsV0();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        LocalLightConfigSettingsV0& operator=(LocalLightConfigSettingsV0 const&);
-        LocalLightConfigSettingsV0();
-#endif
-
-#if defined(LL_PLAT_A)
         LocalLightConfigSettingsV0& operator=(LocalLightConfigSettingsV0 const&);
         LocalLightConfigSettingsV0();
         LocalLightConfigSettingsV0(LocalLightConfigSettingsV0 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -98,9 +89,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

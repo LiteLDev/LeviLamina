@@ -29,6 +29,22 @@ public:
         ::OreUI::GamepadButton button;
         ::std::string          locKey;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~Shortcut();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:

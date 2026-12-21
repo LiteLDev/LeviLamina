@@ -26,6 +26,11 @@ public:
     // NOLINTBEGIN
     RuinedPortalStart() = default;
 
+#if !defined(LL_PLAT_A)
+    RuinedPortalStart(::BiomeRegistry&, ::BiomeSource const&, int, int, ::IPreliminarySurfaceProvider const&);
+#endif
+
+#if defined(LL_PLAT_A)
     RuinedPortalStart(
         ::BiomeRegistry&,
         ::BiomeSource const&,
@@ -33,6 +38,7 @@ public:
         int const,
         ::IPreliminarySurfaceProvider const&
     );
+#endif
     // NOLINTEND
 
 public:

@@ -12,7 +12,6 @@ struct HKEY__;
 struct HWND__;
 struct SC_HANDLE__;
 struct _CERT_CONTEXT;
-struct _CRYPT_BIT_BLOB;
 struct _CRYPT_DECODE_PARA;
 struct _CRYPT_PROVIDER_CERT;
 struct _CRYPT_PROVIDER_DATA;
@@ -37,29 +36,11 @@ namespace ngx {
 
 // functions
 // NOLINTBEGIN
-MCNAPI wchar_t* CreateSHFolderFilePath(int nFolderId, wchar_t const* szFilePath);
-
-MCNAPI wchar_t* CreateSystemFilePath(wchar_t const* szFileName);
-
-MCNAPI int IsCryptSvcPausedOrRunning();
-
-MCNAPI int IsNvidiaSubordinatePublicKey(::_CRYPT_BIT_BLOB const* pPublicKey);
-
-MCNAPI int IsPeNvidiaSigned(::_CERT_CONTEXT const* pCertContext);
-
-MCNAPI int IsTrustedLocation(wchar_t const* szFilePath);
-
-MCNAPI int IsWindowsBuildOrGreater(uint dwBuildNumber);
-
-MCNAPI int QueryRegistryValueFromKey(::HKEY__* hKey, wchar_t const* pValueName, uint* pValueType, uchar** ppValueData);
-
-MCNAPI int VerifySingleSignature(::_NVWINTRUST_DATA* pWVTData, void* hStore, void* hMsg, int* pSignedByNvidia);
-
-MCNAPI int _preloadSystemDlls(int bWin7);
+MCNAPI int VerifySingleSignature(::_NVWINTRUST_DATA*, void*, void*, int*);
 
 MCNAPI int nvLoadWVTCryptModule();
 
-MCNAPI int nvVerifyFileSignatureW(wchar_t const* fileName, int* pSignedByNvidia);
+MCNAPI int nvVerifyFileSignatureW(wchar_t const*, int*);
 // NOLINTEND
 
 // static variables

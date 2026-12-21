@@ -32,6 +32,11 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ~WorldLoadPerformanceData();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::Resources::WorldLoadPerformanceData&
+    operator=(::Bedrock::Resources::WorldLoadPerformanceData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -42,7 +47,12 @@ public:
     WorldLoadPerformanceData();
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    WorldLoadPerformanceData();
+    WorldLoadPerformanceData(WorldLoadPerformanceData const&);
+#endif
+
+#if defined(LL_PLAT_A)
     WorldLoadPerformanceData& operator=(WorldLoadPerformanceData const&);
     WorldLoadPerformanceData();
     WorldLoadPerformanceData(WorldLoadPerformanceData const&);

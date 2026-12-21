@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BlockUtilityManifestEntry();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     BlockUtilityManifestEntry& operator=(BlockUtilityManifestEntry const&);
     BlockUtilityManifestEntry();
+    BlockUtilityManifestEntry(BlockUtilityManifestEntry const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

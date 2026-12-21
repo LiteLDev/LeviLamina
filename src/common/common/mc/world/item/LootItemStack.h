@@ -20,7 +20,7 @@ public:
 
     virtual void reinit(::Item const& item, int count, int auxValue) /*override*/;
 
-    virtual void reinit(::std::string_view item, int count, int auxValue);
+    virtual void reinit(::std::string_view item, int count, int auxValue) /*override*/;
 
     virtual void setNull(::std::optional<::std::string> reason) /*override*/;
 

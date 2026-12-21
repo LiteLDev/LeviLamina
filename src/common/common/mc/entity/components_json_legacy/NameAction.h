@@ -16,18 +16,36 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addNameFilterByName(::std::string const& name);
+#if !defined(LL_PLAT_A)
+    MCNAPI NameAction(::NameAction&&);
+#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~NameAction();
+
+    MCNAPI void addNameFilterByName(::std::string const& name);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NameAction& operator=(NameAction const&);
+    NameAction();
+    NameAction(NameAction const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::NameAction&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

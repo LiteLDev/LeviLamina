@@ -27,8 +27,9 @@ public:
     MCNAPI explicit PacketLimitAlgorithmDeserializer(::Core::Path const& filePath);
 #endif
 
-    MCNAPI ::Bedrock::Result<::std::unique_ptr<::IPacketLimitAlgorithm>>
-    _deserializeAlgorithm(::Json::Value& algorithmNode);
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PacketLimitAlgorithmDeserializer();
+#endif
 
     MCNAPI ::Bedrock::Result<::PacketGroupDefinition::PacketGroupBuilder> deserializePacketLimitConfig();
     // NOLINTEND
@@ -44,13 +45,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PacketLimitAlgorithmDeserializer& operator=(PacketLimitAlgorithmDeserializer const&);
     PacketLimitAlgorithmDeserializer();
+    PacketLimitAlgorithmDeserializer(PacketLimitAlgorithmDeserializer const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PacketLimitAlgorithmDeserializer& operator=(PacketLimitAlgorithmDeserializer const&);
+    PacketLimitAlgorithmDeserializer();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Bedrock::Result<::std::unique_ptr<::IPacketLimitAlgorithm>>
+    _deserializeAlgorithm(::Json::Value& algorithmNode);
+
 #if defined(LL_PLAT_S)
     MCNAPI static ::PacketLimitAlgorithmDeserializer createFromDefaultLocation();
 #endif
@@ -61,6 +73,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

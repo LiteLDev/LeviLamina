@@ -43,6 +43,18 @@ public:
         ::std::string mLabel;
         int           mOrder;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BindingCategoryFacet();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct KeyBindingFacet {
@@ -65,6 +77,8 @@ public:
         // member functions
         // NOLINTBEGIN
         MCNAPI KeyBindingFacet(::Editor::Input::ContextKeyBinding const& binding, bool useDefault);
+
+        MCNAPI ~KeyBindingFacet();
         // NOLINTEND
 
     public:
@@ -77,6 +91,12 @@ public:
         // constructor thunks
         // NOLINTBEGIN
         MCNAPI void* $constructor(::Editor::Input::ContextKeyBinding const& binding, bool useDefault);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -184,7 +204,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[27]> NAME();
     // NOLINTEND
 
 public:

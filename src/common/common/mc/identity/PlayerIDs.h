@@ -15,27 +15,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PlayerIDs();
+
 #if defined(LL_PLAT_C)
     MCNAPI PlayerIDs(::Social::PlayerIDs const&);
-#endif
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~PlayerIDs();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    PlayerIDs& operator=(PlayerIDs const&);
-    PlayerIDs();
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_C)
     PlayerIDs& operator=(PlayerIDs const&);
     PlayerIDs();
     PlayerIDs(PlayerIDs const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    PlayerIDs& operator=(PlayerIDs const&);
+    PlayerIDs();
 #endif
     // NOLINTEND
 
@@ -50,9 +48,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

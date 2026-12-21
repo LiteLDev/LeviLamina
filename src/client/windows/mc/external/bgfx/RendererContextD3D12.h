@@ -140,6 +140,18 @@ public:
         ::ll::UntypedStorage<2, 2>                  m_asHandle;
         ::std::vector<::bgfx::TopLevelInstanceDesc> m_tlasInstanceDescs;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~TlasBuildRequest();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:

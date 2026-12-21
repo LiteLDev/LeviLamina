@@ -23,32 +23,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI ~Dependencies();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-        Dependencies& operator=(Dependencies const&);
-        Dependencies();
-#endif
-
-#if !defined(LL_PLAT_S)
         Dependencies& operator=(Dependencies const&);
         Dependencies();
         Dependencies(Dependencies const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

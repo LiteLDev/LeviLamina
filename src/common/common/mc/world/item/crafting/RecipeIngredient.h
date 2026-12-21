@@ -60,7 +60,7 @@ public:
 
     explicit RecipeIngredient(::ReadOnlyBinaryStream& stream);
 
-    RecipeIngredient(::std::string_view const item, int auxValue, ushort stackSize);
+    RecipeIngredient(::std::string_view item, int auxValue, ushort stackSize);
 #endif
 
     RecipeIngredient(::ItemTag const&, ushort);

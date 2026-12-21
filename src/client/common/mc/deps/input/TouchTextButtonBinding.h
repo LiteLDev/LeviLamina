@@ -34,6 +34,8 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ~TouchTextButtonBinding();
+
+    MCNAPI ::TouchTextButtonBinding& operator=(::TouchTextButtonBinding const&);
 #endif
     // NOLINTEND
 
@@ -78,8 +80,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchTextButtonBinding();
+#endif
+
+#if defined(LL_PLAT_A)
     TouchTextButtonBinding& operator=(TouchTextButtonBinding const&);
     TouchTextButtonBinding();
+#endif
     // NOLINTEND
 
 public:

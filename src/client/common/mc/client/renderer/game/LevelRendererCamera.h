@@ -190,17 +190,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~RainState();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -382,11 +378,23 @@ public:
 
     virtual bool getForceFog(::Actor const& cameraActor) const;
 
+#if defined(LL_PLAT_C)
+    virtual void setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#endif
 
     virtual float getAmbientBrightness() const;
 
+#if defined(LL_PLAT_C)
+    virtual void recalculateRenderDistance(float renderDistanceScalar);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void recalculateRenderDistance(float const renderDistanceScalar);
+#endif
 
     virtual void preRenderUpdate(
         ::ScreenContext&                        screenContext,
@@ -403,7 +411,13 @@ public:
 
     virtual void notifyGeoChangedForAffectedEntities(::RenderChunkShared& renderChunkShared, uchar version);
 
+#if defined(LL_PLAT_C)
+    virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) = 0;
+#endif
 
     virtual void queueRenderEntities(::LevelRenderPreRenderUpdateParameters const& preRenderUpdateParameters);
 
@@ -419,6 +433,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void _addToRenderChunkQueue(
+        ::ChunkRenderObjectCollection&           collection,
+        ::TerrainMaterialVariationManager const& terrainVariationMgr,
+        ::TerrainLayer const&                    layer,
+        ::TerrainLayerLOD                        layerLOD,
+        ::RenderChunkInstanced const&            renderChunkInstanced,
+        uint64                                   chunkIdx,
+        ::BlockPos const&                        chunkPos
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _addToRenderChunkQueue(
         ::ChunkRenderObjectCollection&           collection,
         ::TerrainMaterialVariationManager const& terrainVariationMgr,
@@ -428,12 +455,7 @@ public:
         uint64                                   chunkIdx,
         ::BlockPos const&                        chunkPos
     );
-
-    MCNAPI ::std::shared_ptr<::LevelCullerBase> _createCuller(
-        ::LevelCullerType                      type,
-        ::std::weak_ptr<::LevelRendererCamera> levelRendererCamera,
-        ::LevelBuilder&                        levelBuilder
-    );
+#endif
 
     MCNAPI ::ResolvedFogVolumetricCoefficientSetting
     _getCurrentCoefficientFogSetting(::FogDefinition::CoefficientSettingType settingType) const;
@@ -618,6 +640,16 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::shared_ptr<::LevelCullerBase> _createCuller(
+        ::LevelCullerType                      type,
+        ::std::weak_ptr<::LevelRendererCamera> levelRendererCamera,
+        ::LevelBuilder&                        levelBuilder
+    );
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
     MCNAPI void $destructor();
@@ -663,11 +695,23 @@ public:
 
     MCNAPI bool $getForceFog(::Actor const& cameraActor) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setupFog(::ScreenContext& screenContext, float skyIntensityOverride);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setupFog(::ScreenContext& screenContext, float const skyIntensityOverride);
+#endif
 
     MCNAPI float $getAmbientBrightness() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $recalculateRenderDistance(float renderDistanceScalar);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void $preRenderUpdate(

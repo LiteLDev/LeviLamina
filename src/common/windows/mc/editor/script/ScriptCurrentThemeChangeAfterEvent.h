@@ -17,6 +17,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptCurrentThemeChangeAfterEvent();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     explicit ScriptCurrentThemeChangeAfterEvent(::std::string const&);
@@ -27,12 +33,19 @@ public:
     // NOLINTBEGIN
     ScriptCurrentThemeChangeAfterEvent& operator=(ScriptCurrentThemeChangeAfterEvent const&);
     ScriptCurrentThemeChangeAfterEvent();
+    ScriptCurrentThemeChangeAfterEvent(ScriptCurrentThemeChangeAfterEvent const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

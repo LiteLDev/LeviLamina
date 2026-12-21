@@ -21,10 +21,20 @@ public:
 
     virtual ::std::shared_ptr<::AbstractScene> createStartMenuScreen(bool shouldSendEvent) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
+        ::StoreDataDrivenScreenParams const& params,
+        bool                                 forceDisableProgressScreen,
+        ::std::function<void()>              initializedCallback
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
         ::StoreDataDrivenScreenParams const& params,
         bool const                           forceDisableProgressScreen,
         ::std::function<void()>              initializedCallback
     ) = 0;
+#endif
     // NOLINTEND
 };

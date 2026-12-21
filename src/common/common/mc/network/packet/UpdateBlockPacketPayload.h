@@ -39,7 +39,7 @@ public:
     UpdateBlockPacketPayload() = default;
 
 #if !defined(LL_PLAT_A)
-    UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint const runtimeId, uchar updateFlags);
+    UpdateBlockPacketPayload(::BlockPos const& pos, uint layer, uint runtimeId, uchar updateFlags);
 #endif
     // NOLINTEND
 

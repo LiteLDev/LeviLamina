@@ -6,15 +6,11 @@
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/NetworkWorldData.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
 #include "mc/client/world/WorldPingStatus.h"
-#endif
 #include "mc/client/world/lists/ExternalServerWorldError.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -77,13 +73,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[32]> NAME();
-#endif
     // NOLINTEND
 
 public:

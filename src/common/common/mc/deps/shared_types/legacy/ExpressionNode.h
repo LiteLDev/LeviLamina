@@ -31,6 +31,10 @@ public:
 #if defined(LL_PLAT_A)
         MCNAPI StringRepresentation();
 #endif
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ~StringRepresentation();
+#endif
         // NOLINTEND
 
     public:
@@ -48,6 +52,14 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
         MCNAPI void* $constructor();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -80,7 +92,7 @@ public:
     ExpressionNode() = default;
 
 #if !defined(LL_PLAT_A)
-    explicit ExpressionNode(float const f);
+    explicit ExpressionNode(float f);
 #endif
     // NOLINTEND
 

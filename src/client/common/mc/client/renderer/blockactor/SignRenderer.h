@@ -58,6 +58,25 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_SC(MCNAPI, MCAPI) explicit SignRenderer(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderSign(
+        ::BaseActorRenderContext&                               renderContext,
+        ::Block const&                                          block,
+        float                                                   size,
+        int                                                     breakingAmount,
+        float                                                   frameAlpha,
+        ::ScreenContext&                                        screenContext,
+        ::BlockSource&                                          renderSource,
+        ::IVanillaRenderBlockActorComponent&                    renderComponent,
+        ::BlockPos const&                                       worldPos,
+        ::mce::MaterialPtr const&                               forcedMat,
+        ::mce::ClientTexture const&                             forcedTex,
+        ::Model&                                                model,
+        ::mce::framebuilder::CustomSurfaceShaderMetadata const& cssMetadata
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderSign(
         ::BaseActorRenderContext&                               renderContext,
         ::Block const&                                          block,
@@ -73,6 +92,7 @@ public:
         ::Model&                                                model,
         ::mce::framebuilder::CustomSurfaceShaderMetadata const& cssMetadata
     );
+#endif
 
     MCNAPI void _renderText(
         ::BaseActorRenderContext&            renderContext,
@@ -98,9 +118,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -45,15 +45,19 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~IntermediateStorage();
-#endif
         // NOLINTEND
 
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        IntermediateStorage(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot);
+#endif
+
+#if defined(LL_PLAT_A)
         IntermediateStorage(::ItemOnUseResult&, ::ItemStack&, ::Player&, ::HandSlot const);
+#endif
         // NOLINTEND
 
     public:
@@ -65,9 +69,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

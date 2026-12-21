@@ -21,6 +21,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI SinglePoolElement(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement&
+    operator=(::SharedTypes::v1_21_20::JigsawStructureTemplatePool::SinglePoolElement&&);
 #endif
     // NOLINTEND
 

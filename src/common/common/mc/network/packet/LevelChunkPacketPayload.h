@@ -48,13 +48,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI LevelChunkPacketPayload(::LevelChunkPacketPayload const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool clientNeedsToRequestSubchunks() const;
 
     MCNAPI uint64 getCacheBlobsCount() const;
 
     MCNAPI ::std::vector<::LevelChunkPacketPayload::SubChunkMetadata> const& getMetadata() const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::LevelChunkPacketPayload& operator=(::LevelChunkPacketPayload&&);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void pushSubChunkMetadata(uint64 id);
 #endif
     // NOLINTEND
@@ -65,5 +75,21 @@ public:
     LevelChunkPacketPayload() = default;
 
     LevelChunkPacketPayload(::ChunkPos const&, bool, ::DimensionType);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    LevelChunkPacketPayload& operator=(LevelChunkPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LevelChunkPacketPayload const&);
+#endif
     // NOLINTEND
 };

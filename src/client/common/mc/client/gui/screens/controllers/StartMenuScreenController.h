@@ -119,7 +119,13 @@ public:
 
     MCNAPI bool _YHelperVisible() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _fetchUserOrientedContent(bool signInFailed);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _fetchUserOrientedContent(bool const signInFailed);
+#endif
 
     MCNAPI bool _isProfileButtonAEnabled() const;
 

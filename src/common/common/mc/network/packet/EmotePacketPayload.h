@@ -35,7 +35,15 @@ public:
     MCNAPI bool isEmoteChatMuted() const;
 
     MCNAPI bool isServerSide() const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::EmotePacketPayload& operator=(::EmotePacketPayload const&);
+
+    MCNAPI ::EmotePacketPayload& operator=(::EmotePacketPayload&&);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void setEmoteChatMute();
 
     MCNAPI void setServerSide();
@@ -53,7 +61,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     EmotePacketPayload& operator=(EmotePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:

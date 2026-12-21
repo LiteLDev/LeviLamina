@@ -20,6 +20,10 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ~Gif();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::gif::Gif& operator=(::gif::Gif&&);
+#endif
     // NOLINTEND
 
 public:

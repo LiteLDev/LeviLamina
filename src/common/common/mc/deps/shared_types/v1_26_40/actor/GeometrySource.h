@@ -44,13 +44,13 @@ public:
 
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&
     operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource const&);
+
+    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&
+    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&&);
 #endif
 
 #if defined(LL_PLAT_A)
     MCNAPI GeometrySource(::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&&);
-
-    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&
-    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::GeometrySource&&);
 #endif
     // NOLINTEND
 

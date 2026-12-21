@@ -32,7 +32,7 @@ public:
     ) = 0;
 
     virtual ::std::vector<::Editor::EditorStructureDBMetadata>
-    queryDB(::Editor::EditorStructureMetadataQueryParams const& params, bool const reprocessLevelStructures) = 0;
+    queryDB(::Editor::EditorStructureMetadataQueryParams const& params, bool reprocessLevelStructures) = 0;
 
     virtual ::Editor::EditorStructureMetadataDeleteEditResult const
     editStructureMetadata(::Editor::EditorStructureMetadataEditParams& params) = 0;

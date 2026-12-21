@@ -26,11 +26,9 @@ public:
     MCNAPI explicit LegacyBlendedNoise(::IRandom& random);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI LegacyBlendedNoise(::LegacyBlendedNoise const&);
 
     MCNAPI ~LegacyBlendedNoise();
-#endif
     // NOLINTEND
 
 public:
@@ -44,14 +42,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    LegacyBlendedNoise();
-#endif
-
-#if defined(LL_PLAT_A)
     LegacyBlendedNoise& operator=(LegacyBlendedNoise const&);
     LegacyBlendedNoise();
-#endif
     // NOLINTEND
 
 public:
@@ -69,16 +61,12 @@ public:
     MCNAPI void* $constructor(::IRandom& random);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::LegacyBlendedNoise const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

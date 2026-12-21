@@ -19,16 +19,31 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EditorExtensionOptionalParameters();
+
+    MCNAPI ::Editor::API::EditorExtensionOptionalParameters&
+    operator=(::Editor::API::EditorExtensionOptionalParameters const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    EditorExtensionOptionalParameters& operator=(EditorExtensionOptionalParameters const&);
     EditorExtensionOptionalParameters();
+    EditorExtensionOptionalParameters(EditorExtensionOptionalParameters const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindInterface();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -30,11 +30,9 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ~Node();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI Node(::glTF::Node const&);
+
+    MCNAPI ~Node();
 #endif
     // NOLINTEND
 
@@ -49,14 +47,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     Node& operator=(Node const&);
-#endif
-
-#if defined(LL_PLAT_C)
-    Node& operator=(Node const&);
-    Node(Node const&);
-#endif
     // NOLINTEND
 
 public:
@@ -64,7 +55,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::glTF::Node const&);
 #endif
     // NOLINTEND

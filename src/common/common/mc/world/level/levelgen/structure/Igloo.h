@@ -4,20 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/util/Mirror.h"
 #include "mc/util/Rotation.h"
-#endif
 #include "mc/world/level/BlockPos.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
-#endif
 #include "mc/world/level/levelgen/structure/LegacyStructureSettings.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/structure/Projection.h"
-#endif
 #include "mc/world/level/levelgen/structure/ScatteredFeaturePiece.h"
 #include "mc/world/level/levelgen/structure/StructurePiece.h"
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
@@ -25,9 +19,6 @@
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
-#if !defined(LL_PLAT_A)
-class BoundingBox;
-#endif
 class Random;
 // clang-format on
 

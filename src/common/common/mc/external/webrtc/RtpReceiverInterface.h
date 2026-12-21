@@ -51,13 +51,13 @@ public:
 
     virtual bool SetParameters(::webrtc::RtpParameters const&);
 
-    virtual void SetObserver(::webrtc::RtpReceiverObserverInterface* a1) = 0;
+    virtual void SetObserver(::webrtc::RtpReceiverObserverInterface*) = 0;
 
-    virtual void SetJitterBufferMinimumDelay(::std::optional<double> a1) = 0;
+    virtual void SetJitterBufferMinimumDelay(::std::optional<double>) = 0;
 
     virtual ::std::vector<::webrtc::RtpSource> GetSources() const;
 
-    virtual void SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> a1);
+    virtual void SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface>);
 
     virtual ::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> GetFrameDecryptor() const;
 
@@ -65,7 +65,7 @@ public:
         ::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> frame_transformer
     );
 
-    virtual void SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> a1) /*override*/;
+    virtual void SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface>) /*override*/;
 
 #if !defined(LL_PLAT_A)
     virtual ~RtpReceiverInterface() /*override*/ = default;
@@ -100,7 +100,7 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::webrtc::RtpSource> $GetSources() const;
 
-    MCNAPI void $SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> a1);
+    MCNAPI void $SetFrameDecryptor(::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface>);
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::FrameDecryptorInterface> $GetFrameDecryptor() const;
 #endif
@@ -110,7 +110,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    MCNAPI void $SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> a1);
+    MCNAPI void $SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface>);
 #endif
     // NOLINTEND
 

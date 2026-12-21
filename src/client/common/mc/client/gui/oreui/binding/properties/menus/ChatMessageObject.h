@@ -37,6 +37,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ChatMessageObject(::OreUI::ChatMessageObject&&);
+
     MCNAPI ChatMessageObject(
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::std::string                                     id,
@@ -46,29 +48,21 @@ public:
         ::Social::ChatMessageType                         type,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ChatMessageObject(::OreUI::ChatMessageObject&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    ChatMessageObject();
-#endif
-
-#if defined(LL_PLAT_A)
     ChatMessageObject& operator=(ChatMessageObject const&);
     ChatMessageObject();
     ChatMessageObject(ChatMessageObject const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::ChatMessageObject&&);
+
     MCNAPI void* $constructor(
         ::OreUI::Detail::IPropertyObject*                 parent,
         ::std::string                                     id,
@@ -78,18 +72,12 @@ public:
         ::Social::ChatMessageType                         type,
         ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> profanityContext
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::OreUI::ChatMessageObject&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

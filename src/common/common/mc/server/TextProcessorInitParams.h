@@ -16,31 +16,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~TextProcessorInitParams();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TextProcessorInitParams& operator=(TextProcessorInitParams const&);
-    TextProcessorInitParams();
-#endif
-
-#if defined(LL_PLAT_A)
     TextProcessorInitParams& operator=(TextProcessorInitParams const&);
     TextProcessorInitParams();
     TextProcessorInitParams(TextProcessorInitParams const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

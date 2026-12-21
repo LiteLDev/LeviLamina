@@ -150,8 +150,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     DecoratedPotRenderer(
-        ::std::shared_ptr<::mce::TextureGroup> const       textureGroup,
-        ::std::shared_ptr<::ActorResourceDefinition> const definition
+        ::std::shared_ptr<::mce::TextureGroup>       textureGroup,
+        ::std::shared_ptr<::ActorResourceDefinition> definition
     );
 #endif
     // NOLINTEND

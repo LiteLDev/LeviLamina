@@ -30,6 +30,8 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+        MCNAPI ApplyKnockbackRulesPreset();
+
         MCNAPI bool operator==(
             ::SharedTypes::Legacy::ApplyKnockbackRulesComponentDefinition::ApplyKnockbackRulesPreset const& other
         ) const;
@@ -41,6 +43,14 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         MCAPI static ::std::string_view const& NAME();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor();
 #endif
         // NOLINTEND
     };

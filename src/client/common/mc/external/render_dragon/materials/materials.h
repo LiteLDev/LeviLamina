@@ -43,21 +43,9 @@ _getSamplerSlotType(::dragon::materials::definition::SamplerType samplerType);
 
 // static variables
 // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uint[]> kShaderCodePlatformComputeMaxThreadGroupSize();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<uint[14]> kShaderCodePlatformComputeMaxThreadGroupSize();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<char const*[]> kShaderCodePlatformNames();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const* [14]> kShaderCodePlatformNames();
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::

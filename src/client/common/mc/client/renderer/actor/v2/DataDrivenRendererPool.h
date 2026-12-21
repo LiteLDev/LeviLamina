@@ -35,18 +35,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~DataDrivenRendererPool();
-
-#if defined(LL_PLAT_A)
     MCNAPI DataDrivenRendererPool(::DataDrivenRendererPool&&);
 
-    MCNAPI ::DataDrivenRendererPool& operator=(::DataDrivenRendererPool&&);
+    MCNAPI ~DataDrivenRendererPool();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::DataDrivenRendererPool& operator=(::DataDrivenRendererPool const&);
 #endif
+
+    MCNAPI ::DataDrivenRendererPool& operator=(::DataDrivenRendererPool&&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataDrivenRendererPool();
+    DataDrivenRendererPool(DataDrivenRendererPool const&);
+#endif
+
 #if defined(LL_PLAT_A)
     DataDrivenRendererPool& operator=(DataDrivenRendererPool const&);
     DataDrivenRendererPool();
@@ -57,9 +64,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::DataDrivenRendererPool&&);
-#endif
     // NOLINTEND
 
 public:

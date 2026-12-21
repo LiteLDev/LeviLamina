@@ -78,7 +78,7 @@ public:
         ::Experiments const&,
         ::ResourcePackManager const&,
         ::cereal::ReflectionCtx const&,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>,
         ::IMinecraftEventing&,
         ::IEducationOptions const&
     );
@@ -95,9 +95,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ItemAlias();
-#endif
         // NOLINTEND
 
     public:
@@ -111,9 +109,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -149,17 +145,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~LoadedItemAsset();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -174,17 +166,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ItemLoadResult();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -201,17 +189,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ParsedName();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

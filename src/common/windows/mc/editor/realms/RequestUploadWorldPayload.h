@@ -34,7 +34,7 @@ public:
     // NOLINTBEGIN
     RequestUploadWorldPayload() = default;
 
-    RequestUploadWorldPayload(::std::string const&, int const, ::std::string const&);
+    RequestUploadWorldPayload(::std::string const&, int, ::std::string const&);
     // NOLINTEND
 
 public:

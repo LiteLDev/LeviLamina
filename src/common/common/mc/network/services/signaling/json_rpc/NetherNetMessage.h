@@ -26,17 +26,37 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+        MCNAPI Params(::JsonRpc::NetherNetMessage::Params const&);
+#endif
+
         MCNAPI ~Params();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::JsonRpc::NetherNetMessage::Params& operator=(::JsonRpc::NetherNetMessage::Params&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Params& operator=(Params const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::JsonRpc::NetherNetMessage::Params const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -51,9 +71,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) NetherNetMessage(::std::string netherNetId, ::std::string message);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~NetherNetMessage();
-#endif
     // NOLINTEND
 
 public:
@@ -71,9 +89,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

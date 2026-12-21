@@ -20,24 +20,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptModalFormDataToggleOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptModalFormDataToggleOptions& operator=(ScriptModalFormDataToggleOptions const&);
-    ScriptModalFormDataToggleOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptModalFormDataToggleOptions& operator=(ScriptModalFormDataToggleOptions const&);
     ScriptModalFormDataToggleOptions();
     ScriptModalFormDataToggleOptions(ScriptModalFormDataToggleOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -49,9 +40,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

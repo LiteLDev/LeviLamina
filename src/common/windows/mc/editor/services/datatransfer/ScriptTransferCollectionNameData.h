@@ -18,6 +18,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptTransferCollectionNameData(::Editor::ScriptModule::ScriptTransferCollectionNameData const&);
+
+    MCNAPI ~ScriptTransferCollectionNameData();
+
+    MCNAPI ::Editor::ScriptModule::ScriptTransferCollectionNameData&
+    operator=(::Editor::ScriptModule::ScriptTransferCollectionNameData&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptTransferCollectionNameData& operator=(ScriptTransferCollectionNameData const&);
@@ -28,6 +39,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindInterface();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptTransferCollectionNameData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

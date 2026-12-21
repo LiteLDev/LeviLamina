@@ -41,6 +41,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI EditorExtension(::Editor::API::EditorExtension const&);
+
+    MCNAPI ::Editor::API::EditorExtension& operator=(::Editor::API::EditorExtension const&);
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     EditorExtension(
@@ -57,15 +65,19 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    EditorExtension& operator=(EditorExtension const&);
     EditorExtension();
-    EditorExtension(EditorExtension const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::API::EditorExtension const&);
     // NOLINTEND
 };
 

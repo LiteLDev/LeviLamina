@@ -36,12 +36,23 @@ public:
 
     virtual ::std::string buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               item,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& item, bool) const /*override*/;
 
@@ -105,13 +116,23 @@ public:
 
     MCNAPI ::std::string $buildDescriptionId(::ItemDescriptor const&, ::CompoundTag const*) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $appendFormattedHovertext(
+#if !defined(LL_PLAT_A)
+    MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               item,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               item,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
     MCNAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& item, bool) const;
 

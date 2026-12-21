@@ -67,7 +67,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_CONTROL_DATA();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[23]> TAG_CONTROL_DATA();
     // NOLINTEND
 
 public:

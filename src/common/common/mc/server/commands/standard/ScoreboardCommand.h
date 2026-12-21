@@ -105,6 +105,22 @@ public:
         int           mFirstNewScore;
         ::std::string mFirstSuccess;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~SetScoreOutput();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -148,6 +164,19 @@ public:
     ) const;
 #endif
 
+    MCNAPI void addPlayerScore(
+        ::Scoreboard&                                                 scoreboard,
+        ::PlayerScoreSetFunction                                      fn,
+        ::ScoreboardId const&                                         targetId,
+        ::Objective&                                                  objective,
+        ::std::function<::std::string const&(::ActorUniqueID)> const& playerNameResolver,
+        ::CommandOutput&                                              output,
+        ::ScoreboardCommand::SetScoreOutput&                          cumulativeOutput
+    ) const;
+
+    MCNAPI void players(::Scoreboard& scoreboard, ::CommandOrigin const& origin, ::CommandOutput& output) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Objective* _getObjective(
         ::Scoreboard const&  scoreboard,
         ::std::string const& name,
@@ -162,18 +191,7 @@ public:
         ::CommandOutput&                          output,
         bool                                      shouldCreateMissingId
     ) const;
-
-    MCNAPI void addPlayerScore(
-        ::Scoreboard&                                                 scoreboard,
-        ::PlayerScoreSetFunction                                      fn,
-        ::ScoreboardId const&                                         targetId,
-        ::Objective&                                                  objective,
-        ::std::function<::std::string const&(::ActorUniqueID)> const& playerNameResolver,
-        ::CommandOutput&                                              output,
-        ::ScoreboardCommand::SetScoreOutput&                          cumulativeOutput
-    ) const;
-
-    MCNAPI void players(::Scoreboard& scoreboard, ::CommandOrigin const& origin, ::CommandOutput& output) const;
+#endif
     // NOLINTEND
 
 public:
@@ -187,6 +205,17 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::std::string> _getNonSortableDisplaySlots(::Scoreboard& scoreboard);
+
+    MCNAPI static ::Objective*
+    _getObjective(::Scoreboard const& scoreboard, ::std::string const& name, bool forWrite, ::CommandOutput& output);
+
+    MCNAPI static ::std::vector<::ScoreboardId> _getScoreboardIdsForSelector(
+        ::Scoreboard&                             scoreboard,
+        ::WildcardCommandSelector<::Actor> const& selector,
+        ::CommandOrigin const&                    origin,
+        ::CommandOutput&                          output,
+        bool                                      shouldCreateMissingId
+    );
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)

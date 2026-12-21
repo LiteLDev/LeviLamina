@@ -29,7 +29,6 @@ namespace ScriptModuleMinecraftNet { struct ScriptNetModuleConfig; }
 namespace ScriptModuleMinecraftNet { struct ScriptNetRequest; }
 namespace ScriptModuleMinecraftNet { struct ScriptNetResponse; }
 namespace Scripting { class ScriptObjectFactory; }
-namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }
 namespace Scripting { template <typename T0, typename... T1> class Promise; }
@@ -67,11 +66,28 @@ public:
             // NOLINTEND
 
         public:
+            // member functions
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI ~PreparedRequest();
+#endif
+            // NOLINTEND
+
+        public:
             // prevent constructor by default
             // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
             PreparedRequest& operator=(PreparedRequest const&);
             PreparedRequest();
+            PreparedRequest(PreparedRequest const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
 #endif
             // NOLINTEND
         };
@@ -92,6 +108,8 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+        MCNAPI ~RequestProcessor();
+
         MCNAPI void _encodeAndSendRequest(
             uint                                                                               requestId,
             ::ScriptModuleMinecraftNet::ScriptNetHttpClient::RequestProcessor::PreparedRequest request,
@@ -120,7 +138,6 @@ public:
             ::ScriptModuleMinecraftNet::ScriptMalformedUriError,
             ::ScriptModuleMinecraftNet::ScriptUriNotAllowedError>
         process(
-            ::Scripting::WeakLifetimeScope const&,
             ::Scripting::ScriptObjectFactory&                                                         factory,
             ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftNet::ScriptNetRequest> const& requestHandle
         );
@@ -143,8 +160,24 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         RequestProcessor& operator=(RequestProcessor const&);
         RequestProcessor();
+        RequestProcessor(RequestProcessor const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        RequestProcessor& operator=(RequestProcessor const&);
+        RequestProcessor();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

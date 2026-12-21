@@ -16,9 +16,21 @@ class SculkBlockBehavior {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual int updateDecayDelay(int const) const;
+#if !defined(LL_PLAT_A)
+    virtual int updateDecayDelay(int) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual int updateDecayDelay(int const) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual int updateFacingData(int, ::Block const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int updateFacingData(int const, ::Block const&) const;
+#endif
 
     virtual bool canChangeBlockOnSpread() const;
 
@@ -30,6 +42,21 @@ public:
         ::SculkSpreader&
     ) const;
 
+#if !defined(LL_PLAT_A)
+    virtual int attemptUseCharge(
+        ::IBlockWorldGenAPI& target,
+        ::BlockSource*       region,
+        ::BlockPos const&    originPos,
+        ::BlockPos const&    pos,
+        int                  charge,
+        int,
+        ::Random&        random,
+        ::SculkSpreader& spreader,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int attemptUseCharge(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
@@ -41,6 +68,7 @@ public:
         ::SculkSpreader& spreader,
         bool const
     ) const;
+#endif
 
     virtual void onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND
@@ -48,9 +76,21 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI int $updateDecayDelay(int const) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI int $updateDecayDelay(int) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI int $updateDecayDelay(int const) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI int $updateFacingData(int, ::Block const&) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $updateFacingData(int const, ::Block const&) const;
+#endif
 
     MCNAPI bool $canChangeBlockOnSpread() const;
 
@@ -62,8 +102,22 @@ public:
         ::SculkSpreader&
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    int $attemptUseCharge(
+#if !defined(LL_PLAT_A)
+    MCAPI int $attemptUseCharge(
+        ::IBlockWorldGenAPI& target,
+        ::BlockSource*       region,
+        ::BlockPos const&    originPos,
+        ::BlockPos const&    pos,
+        int                  charge,
+        int,
+        ::Random&        random,
+        ::SculkSpreader& spreader,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int $attemptUseCharge(
         ::IBlockWorldGenAPI& target,
         ::BlockSource*       region,
         ::BlockPos const&    originPos,
@@ -74,6 +128,7 @@ public:
         ::SculkSpreader& spreader,
         bool const
     ) const;
+#endif
 
     MCNAPI void $onDischarged(::IBlockWorldGenAPI&, ::BlockSource*, ::BlockPos const&) const;
     // NOLINTEND

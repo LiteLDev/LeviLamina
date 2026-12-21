@@ -143,11 +143,21 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void checkNeighborBlockIsAirOrSimpleBlock(
+        ::Block const&           block,
+        uint64                   blockBitsetIndex,
+        ::AirAndSimpleBlockBits& airAndSimpleBlocks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void checkNeighborBlockIsAirOrSimpleBlock(
         ::Block const&           block,
         uint64 const             blockBitsetIndex,
         ::AirAndSimpleBlockBits& airAndSimpleBlocks
     );
+#endif
     // NOLINTEND
 
 public:

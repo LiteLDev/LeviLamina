@@ -22,6 +22,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI explicit SoundEventName(::std::string name);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SoundEventName();
+#endif
     // NOLINTEND
 
 public:
@@ -49,6 +53,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

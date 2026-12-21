@@ -34,11 +34,20 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~PBRFallbackConfigSettings();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         PBRFallbackConfigSettings& operator=(PBRFallbackConfigSettings const&);
         PBRFallbackConfigSettings();
+        PBRFallbackConfigSettings(PBRFallbackConfigSettings const&);
 #endif
         // NOLINTEND
 
@@ -46,6 +55,14 @@ public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::SemVersionConstant const& VERSION();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

@@ -77,6 +77,10 @@ public:
         ::Scripting::WeakLifetimeScope                                            scope
     );
 
+    MCNAPI ScriptMessageBox(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
+
+    MCNAPI ~ScriptMessageBox();
+
     MCNAPI ::Scripting::Result<
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageBox>,
         ::ScriptModuleMinecraftServerUI::ScriptInvalidFormModificationError>
@@ -157,6 +161,9 @@ public:
         ::std::optional<::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions> options
     );
 
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptMessageBox&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
+
     MCNAPI ::Scripting::Result<
         ::Scripting::Promise<
             ::ScriptModuleMinecraftServerUI::ScriptMessageBoxResult,
@@ -171,30 +178,14 @@ public:
         ::Scripting::ScriptObjectFactory& factory,
         ::Scripting::WeakLifetimeScope&   scope
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptMessageBox(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
-
-    MCNAPI ~ScriptMessageBox();
-
-    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptMessageBox&
-    operator=(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptMessageBox& operator=(ScriptMessageBox const&);
-    ScriptMessageBox();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptMessageBox& operator=(ScriptMessageBox const&);
     ScriptMessageBox();
     ScriptMessageBox(ScriptMessageBox const&);
-#endif
     // NOLINTEND
 
 public:
@@ -229,17 +220,13 @@ public:
         ::Scripting::WeakLifetimeScope                                            scope
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageBox&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

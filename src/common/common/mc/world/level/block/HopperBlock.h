@@ -77,7 +77,13 @@ public:
 
     virtual ::ItemInstance asItemInstance(::Block const&, ::BlockActor const*) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual bool allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const
         /*override*/;
@@ -92,11 +98,13 @@ public:
     // NOLINTBEGIN
     MCNAPI HopperBlock(::std::string const& nameId, int id);
 
-    MCNAPI ::AABB _getSpoutAABB(::Block const& block) const;
-
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::AABB _getSpoutAABB(::Block const& block) const;
+#endif
     // NOLINTEND
 
 public:
@@ -108,6 +116,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::AABB _getSpoutAABB(::Block const& block);
+#endif
+
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
 
 #if defined(LL_PLAT_A)
@@ -180,7 +192,13 @@ public:
 
     MCNAPI ::ItemInstance $asItemInstance(::Block const&, ::BlockActor const*) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI bool $allowStateMismatchOnPlacement(::Block const& clientTarget, ::Block const& serverTarget) const;
 

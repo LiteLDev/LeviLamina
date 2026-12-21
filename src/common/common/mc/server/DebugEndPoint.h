@@ -23,7 +23,7 @@ public:
     // virtual functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    virtual void log(::LogArea const area, ::LogLevel const level, char const* message) /*override*/;
+    virtual void log(::LogArea area, ::LogLevel level, char const* message) /*override*/;
 
     virtual void flush() /*override*/;
 
@@ -65,7 +65,7 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI void $log(::LogArea const area, ::LogLevel const level, char const* message);
+    MCNAPI void $log(::LogArea area, ::LogLevel level, char const* message);
 
     MCNAPI void $flush();
 

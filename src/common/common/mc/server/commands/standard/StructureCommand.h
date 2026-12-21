@@ -82,7 +82,9 @@ public:
 
     MCNAPI ::std::string _getFullName() const;
 
+#if defined(LL_PLAT_A)
     MCNAPI ::ActorUniqueID _getPlayerId(::CommandOrigin const& origin) const;
+#endif
     // NOLINTEND
 
 public:
@@ -104,6 +106,8 @@ public:
         ::BlockPos                 to,
         ::StructureSettings const& settings
     );
+
+    MCNAPI static ::ActorUniqueID _getPlayerId(::CommandOrigin const& origin);
 #endif
 
     MCNAPI static void setup(::CommandRegistry& registry, bool isEditorWorld);

@@ -18,7 +18,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI AutomaticFeatureRuleConditions(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+#endif
+
     MCNAPI ~AutomaticFeatureRuleConditions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&
+    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&
+    operator=(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions&&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_21_20::AutomaticFeatureRuleConditions const&);
+#endif
     // NOLINTEND
 
 public:

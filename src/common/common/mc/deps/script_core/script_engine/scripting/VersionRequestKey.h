@@ -18,6 +18,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~VersionRequestKey();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     VersionRequestKey(::mce::UUID, ::std::string const&);
@@ -26,8 +34,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     VersionRequestKey& operator=(VersionRequestKey const&);
     VersionRequestKey();
+    VersionRequestKey(VersionRequestKey const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    VersionRequestKey& operator=(VersionRequestKey const&);
+    VersionRequestKey();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -52,6 +52,8 @@ public:
     // NOLINTBEGIN
     MCNAPI PackManifestDocument(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument const&);
 
+    MCNAPI PackManifestDocument(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&&);
+
     MCNAPI ~PackManifestDocument();
 
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&
@@ -59,10 +61,6 @@ public:
 
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI PackManifestDocument(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&&);
-#endif
     // NOLINTEND
 
 public:
@@ -82,9 +80,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v3_0_0::PackManifestDefinition::PackManifestDocument&&);
-#endif
     // NOLINTEND
 
 public:

@@ -23,9 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~ContainerValidationSlotInfo();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~ContainerValidationSlotInfo();
     // NOLINTEND
 
 public:
@@ -43,8 +41,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
-#endif
     // NOLINTEND
 };

@@ -54,13 +54,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[26]> NAME();
-#endif
     // NOLINTEND
 
 public:

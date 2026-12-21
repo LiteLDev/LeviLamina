@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/eas/attributes/NoiseAlignment.h"
 #include "mc/world/eas/attributes/NoiseAlignmentType.h"

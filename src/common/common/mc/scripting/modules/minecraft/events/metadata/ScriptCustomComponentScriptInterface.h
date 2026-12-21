@@ -35,12 +35,14 @@ public:
     MCNAPI
     ScriptCustomComponentScriptInterface(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16> const&);
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&
-    operator=(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&&);
+    MCNAPI ScriptCustomComponentScriptInterface(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptCustomComponentScriptInterface();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&
+    operator=(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&&);
 #endif
     // NOLINTEND
 
@@ -57,15 +59,15 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16> const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<16>&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 
@@ -86,10 +88,10 @@ public:
     MCNAPI
     ScriptCustomComponentScriptInterface(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<7> const&);
 
+    MCNAPI ~ScriptCustomComponentScriptInterface();
+
 #if defined(LL_PLAT_A)
     MCNAPI ScriptCustomComponentScriptInterface(::ScriptModuleMinecraft::ScriptCustomComponentScriptInterface<7>&&);
-
-    MCNAPI ~ScriptCustomComponentScriptInterface();
 #endif
     // NOLINTEND
 
@@ -112,9 +114,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

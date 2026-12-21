@@ -130,7 +130,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~EduCloudImportInfo();
 
         MCNAPI ::FileArchiver::EduCloudImportInfo& operator=(::FileArchiver::EduCloudImportInfo const&);
@@ -140,7 +140,7 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         EduCloudImportInfo();
         EduCloudImportInfo(EduCloudImportInfo const&);
 #endif
@@ -149,7 +149,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -175,7 +175,7 @@ public:
             ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter>            progress,
             ::Bedrock::Threading::Async<void>&                                         prevTaskHandle,
             ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers,
-            ::std::optional<::FileArchiver::WorldConverterExportSettings> const        exportSetting
+            ::std::optional<::FileArchiver::WorldConverterExportSettings>              exportSetting
         ) = 0;
 
         virtual bool prepareEditorProjectForSaveSnapshot(
@@ -436,6 +436,22 @@ public:
     MCNAPI void
     _copyPackToTemp(::PackInstance const& packInstance, ::Core::Path const& tempPath, ::FileArchiver::Result& result);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Bedrock::Threading::Async<::FileArchiver::Result> _enqueueExportWorldTasks(
+        ::Core::Path const&                                                        outputFilePath,
+        ::std::string const&                                                       worldId,
+        bool                                                                       isBundle,
+        ::FileArchiver::ExportType                                                 exportType,
+        ::FileArchiver::ShowToast                                                  showToast,
+        ::Bedrock::Threading::Async<void>                                          preTaskHandle,
+        ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers,
+        ::std::function<void(::FileArchiver::Result&)>                             cleanupTask,
+        ::std::optional<::FileArchiver::WorldConverterExportSettings>              exportSetting,
+        ::Core::Path const&                                                        targetFolder
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::Threading::Async<::FileArchiver::Result> _enqueueExportWorldTasks(
         ::Core::Path const&                                                        outputFilePath,
         ::std::string const&                                                       worldId,
@@ -448,6 +464,7 @@ public:
         ::std::optional<::FileArchiver::WorldConverterExportSettings> const        exportSetting,
         ::Core::Path const&                                                        targetFolder
     );
+#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI bool _importWorld(
@@ -465,11 +482,21 @@ public:
 
     MCNAPI void _printMessage(::std::string const& message);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::FileArchiver::Result _tryBeginExportLevel(
+        ::std::string const&      levelId,
+        ::Core::Path const&       exportFilePath,
+        ::FileArchiver::ShowToast showToast
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::FileArchiver::Result _tryBeginExportLevel(
         ::std::string const&            levelId,
         ::Core::Path const&             exportFilePath,
         ::FileArchiver::ShowToast const showToast
     );
+#endif
 
     MCNAPI bool _validatePremiumUpgradePacks(::Core::Path const& filePath);
 

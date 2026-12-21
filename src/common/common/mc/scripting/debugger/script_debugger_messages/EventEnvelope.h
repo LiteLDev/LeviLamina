@@ -77,13 +77,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~EventEnvelope() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~EventEnvelope() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

@@ -23,15 +23,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ProfileEntryPromptManager();
+
 #if defined(LL_PLAT_A)
     MCNAPI void add(::std::unique_ptr<::IProfileEntryPromptData> data);
 #endif
 
     MCNAPI void closeCurrentModal(bool openNextModal);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ProfileEntryPromptManager();
-#endif
     // NOLINTEND
 
 public:
@@ -45,8 +43,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

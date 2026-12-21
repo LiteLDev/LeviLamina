@@ -17,6 +17,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI DropdownOption(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption const&);
+
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownOption&&);
 #endif
 
 #if defined(LL_PLAT_A)

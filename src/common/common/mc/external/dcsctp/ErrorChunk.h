@@ -36,7 +36,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI explicit ErrorChunk(::dcsctp::Parameters error_causes);
+    MCNAPI explicit ErrorChunk(::dcsctp::Parameters);
 #endif
     // NOLINTEND
 
@@ -46,7 +46,7 @@ public:
     ErrorChunk(::dcsctp::ErrorChunk&&) = default;
 
 #if defined(LL_PLAT_A)
-    explicit ErrorChunk(::dcsctp::Parameters error_causes);
+    explicit ErrorChunk(::dcsctp::Parameters);
 #endif
 
     ::dcsctp::ErrorChunk& operator=(::dcsctp::ErrorChunk&&) = default;
@@ -70,7 +70,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::dcsctp::Parameters error_causes);
+    MCNAPI void* $constructor(::dcsctp::Parameters);
 #endif
     // NOLINTEND
 

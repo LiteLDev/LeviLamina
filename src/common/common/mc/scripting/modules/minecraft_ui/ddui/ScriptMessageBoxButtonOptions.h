@@ -21,15 +21,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions const& other) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ScriptMessageBoxButtonOptions(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions const&);
 
     MCNAPI ScriptMessageBoxButtonOptions(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions&&);
 
     MCNAPI ~ScriptMessageBoxButtonOptions();
-#endif
+
+    MCNAPI bool operator==(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions const& other) const;
     // NOLINTEND
 
 public:
@@ -48,19 +46,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageBoxButtonOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

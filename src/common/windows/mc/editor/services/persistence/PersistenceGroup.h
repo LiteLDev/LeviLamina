@@ -40,8 +40,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ~PersistenceGroup();
 
-    MCNAPI ::std::string _getValidKeyName(::std::string const& key) const;
-
     MCNAPI bool _hasItem(::std::string const& itemName) const;
 
     MCNAPI void _notifyItemChanged(::Editor::Services::PersistenceItem const& item);
@@ -83,6 +81,12 @@ public:
     // NOLINTBEGIN
     PersistenceGroup& operator=(PersistenceGroup const&);
     PersistenceGroup();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _getValidKeyName(::std::string const& key);
     // NOLINTEND
 
 public:

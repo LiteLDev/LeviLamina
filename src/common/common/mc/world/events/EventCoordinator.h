@@ -10,9 +10,6 @@
 class ActorEventListener;
 class BlockEventListener;
 class ClientInstanceEventListener;
-#if !defined(LL_PLAT_S)
-class ClientScriptEventListener;
-#endif
 class ItemEventListener;
 class LevelEventListener;
 class NpcEventListener;
@@ -63,11 +60,6 @@ class EventCoordinator<::ServerInstanceEventListener> : public ::EventCoordinato
 
 template <>
 class EventCoordinator<::ServerNetworkEventListener> : public ::EventCoordinatorPimpl<::ServerNetworkEventListener> {};
-
-#if !defined(LL_PLAT_S)
-template <>
-class EventCoordinator<::ClientScriptEventListener> : public ::EventCoordinatorPimpl<::ClientScriptEventListener> {};
-#endif
 
 #if !defined(LL_PLAT_S)
 template <>

@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterParamOption.h"
+#endif
 #include "mc/world/filters/FilterParamRequirement.h"
 #include "mc/world/filters/FilterParamType.h"
 
@@ -28,6 +30,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI FilterParamDefinition(
+        ::FilterParamRequirement requirement,
+        ::std::string            description,
+        ::FilterInput            def,
+        ::FilterStringMap        stringMap
+    );
+#endif
+
     MCNAPI FilterParamDefinition(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
@@ -36,6 +47,9 @@ public:
         ::FilterStringMap        stringMap
     );
 
+    MCNAPI ~FilterParamDefinition();
+
+#if defined(LL_PLAT_A)
     MCNAPI FilterParamDefinition(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
@@ -44,30 +58,29 @@ public:
         ::FilterInput            def,
         ::FilterStringMap        stringMap
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~FilterParamDefinition();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    FilterParamDefinition& operator=(FilterParamDefinition const&);
-    FilterParamDefinition();
-#endif
-
-#if defined(LL_PLAT_A)
     FilterParamDefinition& operator=(FilterParamDefinition const&);
     FilterParamDefinition();
     FilterParamDefinition(FilterParamDefinition const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::FilterParamRequirement requirement,
+        ::std::string            description,
+        ::FilterInput            def,
+        ::FilterStringMap        stringMap
+    );
+#endif
+
     MCNAPI void* $constructor(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
@@ -76,6 +89,7 @@ public:
         ::FilterStringMap        stringMap
     );
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::FilterParamType        type,
         ::FilterParamRequirement requirement,
@@ -84,13 +98,12 @@ public:
         ::FilterInput            def,
         ::FilterStringMap        stringMap
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

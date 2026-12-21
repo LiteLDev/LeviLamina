@@ -47,15 +47,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&) const;
-
-#if defined(LL_PLAT_A)
-        MCNAPI AllowListEntry(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
-
         MCNAPI ~AllowListEntry();
 
         MCNAPI ::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry&
         operator=(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
+
+        MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI AllowListEntry(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntry const&);
 #endif
         // NOLINTEND
 
@@ -63,8 +63,8 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        AllowListEntry& operator=(AllowListEntry const&);
         AllowListEntry();
+        AllowListEntry(AllowListEntry const&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -83,9 +83,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -100,15 +98,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&) const;
-
-#if defined(LL_PLAT_A)
-        MCNAPI AllowListEntryNameInfo(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
-
         MCNAPI ~AllowListEntryNameInfo();
 
         MCNAPI ::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo&
         operator=(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
+
+        MCNAPI bool operator==(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&) const;
+
+#if defined(LL_PLAT_A)
+        MCNAPI AllowListEntryNameInfo(::ScriptModuleServerAdmin::ScriptAllowList::AllowListEntryNameInfo const&);
 #endif
         // NOLINTEND
 
@@ -116,8 +114,8 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        AllowListEntryNameInfo& operator=(AllowListEntryNameInfo const&);
         AllowListEntryNameInfo();
+        AllowListEntryNameInfo(AllowListEntryNameInfo const&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -136,9 +134,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

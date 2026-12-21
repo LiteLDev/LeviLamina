@@ -37,7 +37,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     ScriptWorldClockRestartBeforeEvent(
-        ::gsl::not_null<::WorldClock*> const  clock,
+        ::gsl::not_null<::WorldClock*>        clock,
         int                                   newTime,
         ::Scripting::WeakLifetimeScope const& scope
     );

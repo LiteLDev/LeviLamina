@@ -28,23 +28,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI TintingComponentColor(::SharedTypes::v1_20_80::TintingComponentColor const&);
-#endif
+
+    MCNAPI ~TintingComponentColor();
 
 #if defined(LL_PLAT_A)
     MCNAPI TintingComponentColor(::SharedTypes::v1_20_80::TintingComponentColor&&);
-
-    MCNAPI ~TintingComponentColor();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     TintingComponentColor& operator=(TintingComponentColor const&);
-#endif
     // NOLINTEND
 
 public:
@@ -58,9 +54,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::TintingComponentColor const&);
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::TintingComponentColor&&);
@@ -70,9 +64,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

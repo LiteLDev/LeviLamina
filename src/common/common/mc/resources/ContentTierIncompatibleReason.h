@@ -46,7 +46,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit ContentTierIncompatibleReason(uint const errorValue);
+    explicit ContentTierIncompatibleReason(uint errorValue);
 #endif
     // NOLINTEND
 

@@ -177,11 +177,21 @@ public:
 
     virtual bool isSelectedSkinPlatformLocked() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void sendNewPlayerSkinPacket(
+        ::persona::ProfileType profileType,
+        ::std::string const&   oldSkinName,
+        bool                   isClassicSkin
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void sendNewPlayerSkinPacket(
         ::persona::ProfileType const profileType,
         ::std::string const&         oldSkinName,
         bool                         isClassicSkin
     ) /*override*/;
+#endif
 
     virtual ::IPersonaRepository const& getPersonaRepository() const /*override*/;
 
@@ -243,10 +253,15 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI bool _canSendPlatformLockedSkinToCurrentConnection() const;
-#endif
 
     MCNAPI ::std::function<void(::std::string const&)>
+    _constructCreatePersonaCallback(::persona::ProfileType profileType, ::std::function<void()>&& callback);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::function<void(::std::string const&)>
     _constructCreatePersonaCallback(::persona::ProfileType const profileType, ::std::function<void()>&& callback);
+#endif
 
     MCNAPI void _createDefaultPersonaInSlot(::persona::ProfileType profileToPlace, int defaultIndexOverride);
 
@@ -635,11 +650,18 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isSelectedSkinPlatformLocked() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    $sendNewPlayerSkinPacket(::persona::ProfileType profileType, ::std::string const& oldSkinName, bool isClassicSkin);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $sendNewPlayerSkinPacket(
         ::persona::ProfileType const profileType,
         ::std::string const&         oldSkinName,
         bool                         isClassicSkin
     );
+#endif
 
     MCNAPI ::IPersonaRepository const& $getPersonaRepository() const;
 

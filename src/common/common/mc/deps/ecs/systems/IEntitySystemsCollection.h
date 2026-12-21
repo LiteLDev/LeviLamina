@@ -62,7 +62,13 @@ public:
 
     virtual void foreachComponentInfo(::std::function<void(uint, ::ComponentInfo const&)> const& callback) const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual bool hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const = 0;
+#endif
 
     virtual ::std::vector<::SystemTiming> gatherSystemTimings() const = 0;
 

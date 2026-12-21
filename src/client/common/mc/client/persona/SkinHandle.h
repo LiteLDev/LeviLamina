@@ -94,7 +94,7 @@ public:
 #if defined(LL_PLAT_C)
     SkinHandle(::mce::UUID const& packId, int skinIndex);
 
-    SkinHandle(::std::string const& serializedSkinName, bool const reportFailure);
+    SkinHandle(::std::string const& serializedSkinName, bool reportFailure);
 #endif
     // NOLINTEND
 

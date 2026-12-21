@@ -26,6 +26,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI KeyFrameTransform(::KeyFrameTransform const&);
+
+    MCNAPI KeyFrameTransform(::KeyFrameTransform&&);
+#endif
+
+    MCNAPI ~KeyFrameTransform();
+
     MCNAPI void animate(
         ::RenderParams&     renderParams,
         ::BoneOrientation&  destBoneOrientation,
@@ -33,8 +41,8 @@ public:
         ::BoneTransformType boneTransformType
     ) const;
 
-#if defined(LL_PLAT_A)
-    MCNAPI ~KeyFrameTransform();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::KeyFrameTransform& operator=(::KeyFrameTransform&&);
 #endif
     // NOLINTEND
 
@@ -51,7 +59,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    KeyFrameTransform& operator=(KeyFrameTransform const&);
     KeyFrameTransform();
+#endif
+
+#if defined(LL_PLAT_A)
+    KeyFrameTransform();
+#endif
     // NOLINTEND
 
 public:
@@ -66,10 +81,18 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::KeyFrameTransform const&);
+
+    MCNAPI void* $constructor(::KeyFrameTransform&&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

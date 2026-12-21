@@ -13,10 +13,14 @@
 #if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/IPlayerContainerSetter.h"
 #include "mc/world/inventory/network/ISparseContainerSetListener.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
 #endif
 #include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
 #endif
 
 // auto generated forward declare list
@@ -27,9 +31,7 @@ class ContainerScreenContext;
 class IPlayerContainerSetter;
 class ISparseContainerSetListener;
 class ItemStack;
-#endif
 class ItemStackBase;
-#if !defined(LL_PLAT_S)
 struct FullContainerName;
 #endif
 // clang-format on

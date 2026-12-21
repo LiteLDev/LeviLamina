@@ -24,11 +24,9 @@ public:
     virtual ~PayloadTypeSuggester() = default;
 #endif
 
-    virtual ::webrtc::RTCErrorOr<::webrtc::PayloadType>
-    SuggestPayloadType(::std::string const& mid, ::webrtc::Codec codec) = 0;
+    virtual ::webrtc::RTCErrorOr<::webrtc::PayloadType> SuggestPayloadType(::std::string const&, ::webrtc::Codec) = 0;
 
-    virtual ::webrtc::RTCError
-    AddLocalMapping(::std::string const& mid, ::webrtc::PayloadType payload_type, ::webrtc::Codec const& codec) = 0;
+    virtual ::webrtc::RTCError AddLocalMapping(::std::string const&, ::webrtc::PayloadType, ::webrtc::Codec const&) = 0;
     // NOLINTEND
 
 public:

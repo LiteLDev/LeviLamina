@@ -48,6 +48,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FilePathManager(::Core::FilePathManager const&);
+
     MCNAPI explicit FilePathManager(::Core::FilePathManagerPaths&& paths);
 
 #if defined(LL_PLAT_A)
@@ -77,23 +79,13 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI void setRootPath(::Core::PathView path);
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI FilePathManager(::Core::FilePathManager const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    FilePathManager();
-#endif
-
-#if defined(LL_PLAT_A)
     FilePathManager& operator=(FilePathManager const&);
     FilePathManager();
-#endif
     // NOLINTEND
 
 public:
@@ -125,11 +117,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::Core::FilePathManagerPaths&& paths);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Core::FilePathManager const&);
-#endif
+
+    MCNAPI void* $constructor(::Core::FilePathManagerPaths&& paths);
     // NOLINTEND
 
 public:

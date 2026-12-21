@@ -35,7 +35,7 @@ public:
     // NOLINTBEGIN
     DataTransferServiceDataRequestResponsePayload() = default;
 
-    DataTransferServiceDataRequestResponsePayload(::mce::UUID const, ::std::string const&, bool);
+    DataTransferServiceDataRequestResponsePayload(::mce::UUID, ::std::string const&, bool);
     // NOLINTEND
 
 public:
@@ -49,6 +49,14 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 
 public:

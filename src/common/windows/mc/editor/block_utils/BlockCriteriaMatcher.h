@@ -31,6 +31,8 @@ public:
         ::std::vector<::std::string> const&                        customBlockList
     );
 
+    MCNAPI ~BlockCriteriaMatcher();
+
     MCNAPI bool operator()(::Block const& block) const;
     // NOLINTEND
 
@@ -39,6 +41,7 @@ public:
     // NOLINTBEGIN
     BlockCriteriaMatcher& operator=(BlockCriteriaMatcher const&);
     BlockCriteriaMatcher();
+    BlockCriteriaMatcher(BlockCriteriaMatcher const&);
     // NOLINTEND
 
 public:
@@ -49,6 +52,12 @@ public:
         ::Editor::BlockUtils::Task::BlockUtilityFloodMatchCriteria criteria,
         ::std::vector<::std::string> const&                        customBlockList
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -60,7 +60,13 @@ public:
     virtual ::ContentSource*
     loadContentForLevel(::std::string const& levelId, ::mce::UUID const& premiumTemplateId) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::ContentSource* loadContentForRealm(int64 realmId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContentSource* loadContentForRealm(int64 const realmId) = 0;
+#endif
 
     virtual ::std::unique_ptr<::ContentSource>
     loadContentForRealmsWorld(::Realms::RealmId realmId, ::std::vector<::Realms::Content> const& servicePackData) = 0;
@@ -148,7 +154,13 @@ public:
 
     virtual ::Bedrock::PubSub::Subscription refreshContentCatalogPackSource(::std::function<void()>&& callback) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void onRealmsReset(::Realms::RealmId realmsId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onRealmsReset(::Realms::RealmId const realmsId) = 0;
+#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager> getFilePathManager() = 0;
 

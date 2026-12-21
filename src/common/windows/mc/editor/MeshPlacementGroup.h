@@ -13,10 +13,34 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~MeshPlacementGroup();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     MeshPlacementGroup& operator=(MeshPlacementGroup const&);
     MeshPlacementGroup();
+#endif
+
+#if defined(LL_PLAT_C)
+    MeshPlacementGroup& operator=(MeshPlacementGroup const&);
+    MeshPlacementGroup();
+    MeshPlacementGroup(MeshPlacementGroup const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -39,6 +39,8 @@ public:
         bool                                                mergeNeighbors
     ) const;
 
+    MCNAPI ::VoxelShapes::Cells& operator=(::VoxelShapes::Cells&&);
+
     MCNAPI ::VoxelShapes::Cells reverseAxes(bool reverseX, bool reverseY, bool reverseZ) const;
 #endif
 
@@ -61,7 +63,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Cells& operator=(Cells const&);
     Cells();
+    Cells(Cells const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Cells();
+#endif
     // NOLINTEND
 };
 

@@ -35,7 +35,7 @@ public:
     // NOLINTBEGIN
     DataTransferServiceRequestBiomeConfigPayload() = default;
 
-    DataTransferServiceRequestBiomeConfigPayload(::mce::UUID const, ::HashedString const);
+    DataTransferServiceRequestBiomeConfigPayload(::mce::UUID, ::HashedString);
     // NOLINTEND
 
 public:
@@ -49,6 +49,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

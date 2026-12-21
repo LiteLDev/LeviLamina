@@ -65,7 +65,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    CrystalClusterBlock(::std::string const& nameId, int const id, int const height, int const aabbOffset);
+    CrystalClusterBlock(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
     // NOLINTEND
 

@@ -32,11 +32,11 @@ public:
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Module&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Module const&);
 
-#if defined(LL_PLAT_A)
-    MCNAPI Module(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
-
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Module&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI Module(::SharedTypes::v3_0_0::PackManifestDefinition::Module&&);
 #endif
     // NOLINTEND
 

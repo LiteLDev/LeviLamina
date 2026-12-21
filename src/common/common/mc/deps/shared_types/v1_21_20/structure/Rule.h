@@ -53,15 +53,15 @@ public:
     // NOLINTBEGIN
     MCNAPI Rule(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
 
+    MCNAPI Rule(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
+
     MCNAPI ::SharedTypes::v1_21_20::JigsawStructure::Rule&
     operator=(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
 
-#if defined(LL_PLAT_A)
-    MCNAPI Rule(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
-
-    MCNAPI ~Rule();
-
     MCNAPI ::SharedTypes::v1_21_20::JigsawStructure::Rule& operator=(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~Rule();
 #endif
     // NOLINTEND
 
@@ -70,9 +70,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructure::Rule const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_21_20::JigsawStructure::Rule&&);
-#endif
     // NOLINTEND
 
 public:

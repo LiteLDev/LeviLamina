@@ -13,18 +13,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PackStorage();
+
 #if defined(LL_PLAT_A)
     MCNAPI PackStorage(::PackStorage const&);
-
-    MCNAPI ~PackStorage();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PackStorage& operator=(PackStorage const&);
     PackStorage();
+    PackStorage(PackStorage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PackStorage& operator=(PackStorage const&);
+    PackStorage();
+#endif
     // NOLINTEND
 
 public:
@@ -38,8 +46,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

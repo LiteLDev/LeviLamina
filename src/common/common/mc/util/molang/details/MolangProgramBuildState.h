@@ -24,6 +24,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~MolangProgramBuildState();
+
     MCNAPI uint64 allocateInstruction();
 
 #if defined(LL_PLAT_A)
@@ -55,33 +57,20 @@ public:
     MCNAPI void pushValue(float value, ::brstd::source_location source);
 
     MCNAPI void setReturnValue(float value, ::brstd::source_location source);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~MolangProgramBuildState();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MolangProgramBuildState& operator=(MolangProgramBuildState const&);
-    MolangProgramBuildState();
-#endif
-
-#if defined(LL_PLAT_A)
     MolangProgramBuildState& operator=(MolangProgramBuildState const&);
     MolangProgramBuildState();
     MolangProgramBuildState(MolangProgramBuildState const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

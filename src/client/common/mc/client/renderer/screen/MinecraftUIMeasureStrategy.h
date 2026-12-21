@@ -51,8 +51,15 @@ public:
         ::CaretMeasureData const&                                caretData
     ) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::string filterProfanityFromText(::std::string const& text, bool allowFilterOverride) const
+        /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string filterProfanityFromText(::std::string const& text, bool const allowFilterOverride) const
         /*override*/;
+#endif
 
     virtual bool isProfanityFilterActive() const /*override*/;
 
@@ -140,7 +147,13 @@ public:
         ::CaretMeasureData const&                                caretData
     ) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::string $filterProfanityFromText(::std::string const& text, bool allowFilterOverride) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string $filterProfanityFromText(::std::string const& text, bool const allowFilterOverride) const;
+#endif
 
     MCNAPI bool $isProfanityFilterActive() const;
 

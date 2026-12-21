@@ -54,13 +54,9 @@ public:
 
     MCNAPI void FreeMemory();
 
-#if !defined(LL_PLAT_A)
-    MCNAPI void GenerateFromFrequencyTable(uint* const frequencyTable);
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI void GenerateFromFrequencyTable(uint* frequencyTable);
 
+#if defined(LL_PLAT_A)
     MCNAPI void InsertNodeIntoSortedList(
         ::HuffmanEncodingTreeNode*                                node,
         ::DataStructures::LinkedList<::HuffmanEncodingTreeNode*>* huffmanEncodingTreeNodeList

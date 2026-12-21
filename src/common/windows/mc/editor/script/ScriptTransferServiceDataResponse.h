@@ -20,6 +20,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptTransferServiceDataResponse(::Editor::ScriptModule::ScriptTransferServiceDataResponse const&);
+
+    MCNAPI ~ScriptTransferServiceDataResponse();
+
+    MCNAPI ::Editor::ScriptModule::ScriptTransferServiceDataResponse&
+    operator=(::Editor::ScriptModule::ScriptTransferServiceDataResponse&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptTransferServiceDataResponse& operator=(ScriptTransferServiceDataResponse const&);
@@ -30,6 +41,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptTransferServiceDataResponse const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

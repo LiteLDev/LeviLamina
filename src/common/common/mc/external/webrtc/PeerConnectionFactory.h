@@ -84,7 +84,7 @@ public:
     CreateAudioTrack(::std::string const& id, ::webrtc::AudioSourceInterface* source) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool StartAecDump(::_iobuf* file, int64 max_size_bytes) /*override*/;
+    virtual bool StartAecDump(::_iobuf*, int64) /*override*/;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -179,7 +179,7 @@ public:
     $CreateAudioTrack(::std::string const& id, ::webrtc::AudioSourceInterface* source);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $StartAecDump(::_iobuf* file, int64 max_size_bytes);
+    MCNAPI bool $StartAecDump(::_iobuf*, int64);
 #endif
 
 #if defined(LL_PLAT_A)

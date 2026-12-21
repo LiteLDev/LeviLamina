@@ -60,14 +60,6 @@ public:
 
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
-    MCNAPI void _setOpen(
-        ::BlockSource&                  region,
-        ::gsl::not_null<::Block const*> block,
-        ::BlockPos const&               pos,
-        ::Player*                       player,
-        bool                            shouldBeOpen
-    ) const;
-
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void resolveIsInWall(::BlockSource& region, ::BlockPos const& pos) const;
@@ -75,6 +67,16 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _setOpen(
+        ::BlockSource&                  region,
+        ::gsl::not_null<::Block const*> block,
+        ::BlockPos const&               pos,
+        ::Player*                       player,
+        bool                            shouldBeOpen
+    ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -90,6 +92,16 @@ public:
     _getShape(::BlockPos const& pos, ::Block const& block, ::AABB& bufferValue, bool isCollisionShape);
 
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _setOpen(
+        ::BlockSource&                  region,
+        ::gsl::not_null<::Block const*> block,
+        ::BlockPos const&               pos,
+        ::Player*                       player,
+        bool                            shouldBeOpen
+    );
+#endif
     // NOLINTEND
 
 public:

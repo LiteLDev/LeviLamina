@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/external/webrtc/IPAddress.h"
-#endif
 #include "mc/external/webrtc/SocketAddress.h"
 #include "mc/external/webrtc/StunAddressAttribute.h"
 #include "mc/external/webrtc/StunAttribute.h"
@@ -15,9 +13,6 @@
 // clang-format off
 namespace webrtc { class ByteBufferReader; }
 namespace webrtc { class ByteBufferWriter; }
-#if !defined(LL_PLAT_A)
-namespace webrtc { class IPAddress; }
-#endif
 namespace webrtc { class StunMessage; }
 // clang-format on
 

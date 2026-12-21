@@ -46,43 +46,99 @@ template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ContainerFixedGridLayout,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)9,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerFixedGridLayoutName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerFixedGridLayoutName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ContainerLayout,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)11,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerLayoutName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerLayoutName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ContainerSlot,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)10,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerSlotName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerSlotName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ContainerTextField,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)12,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerTextFieldName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContainerTextFieldName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::Context,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)6,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContextName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContextName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ContextList,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)7,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ContextListName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ContextListName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<
     ::SharedTypes::v1_21_130::DataDrivenUI::ExtensionPoint,
     (::SharedTypes::v1_21_130::DataDrivenUI::ComponentType)0,
-    &::SharedTypes::v1_21_130::DataDrivenUI::ExtensionPointName> {};
+    &::SharedTypes::v1_21_130::DataDrivenUI::ExtensionPointName> {
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& COMPONENT();
+#endif
+    // NOLINTEND
+};
 
 template <>
 struct ComponentNamed<

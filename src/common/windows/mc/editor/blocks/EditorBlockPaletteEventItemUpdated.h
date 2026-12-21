@@ -14,10 +14,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EditorBlockPaletteEventItemUpdated();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     EditorBlockPaletteEventItemUpdated& operator=(EditorBlockPaletteEventItemUpdated const&);
     EditorBlockPaletteEventItemUpdated();
+    EditorBlockPaletteEventItemUpdated(EditorBlockPaletteEventItemUpdated const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

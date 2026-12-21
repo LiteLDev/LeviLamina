@@ -24,8 +24,11 @@ public:
     MCNAPI SentryEnvelopePayloadDebugMetadataSourcemapImage(::SentryEnvelopePayloadDebugMetadataSourcemapImage const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~SentryEnvelopePayloadDebugMetadataSourcemapImage();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SentryEnvelopePayloadDebugMetadataSourcemapImage&
+    operator=(::SentryEnvelopePayloadDebugMetadataSourcemapImage&&);
 #endif
     // NOLINTEND
 
@@ -57,9 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

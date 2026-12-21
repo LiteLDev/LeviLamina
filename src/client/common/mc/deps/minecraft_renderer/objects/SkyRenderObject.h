@@ -48,36 +48,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI SkyRenderObject(::SkyRenderObject&&);
 
     MCNAPI ~SkyRenderObject();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     SkyRenderObject& operator=(SkyRenderObject const&);
     SkyRenderObject();
     SkyRenderObject(SkyRenderObject const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SkyRenderObject&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

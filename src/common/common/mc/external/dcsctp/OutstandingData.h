@@ -120,12 +120,12 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         MCNAPI Item(
-            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id,
-            ::dcsctp::Data                                              data,
-            ::webrtc::Timestamp                                         time_sent,
-            ::dcsctp::MaxRetransmits                                    max_retransmissions,
-            ::webrtc::Timestamp                                         expires_at,
-            ::dcsctp::LifecycleId                                       lifecycle_id
+            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>,
+            ::dcsctp::Data,
+            ::webrtc::Timestamp,
+            ::dcsctp::MaxRetransmits,
+            ::webrtc::Timestamp,
+            ::dcsctp::LifecycleId
         );
 #endif
 
@@ -149,12 +149,12 @@ public:
 
 #if defined(LL_PLAT_A)
         Item(
-            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id,
-            ::dcsctp::Data                                              data,
-            ::webrtc::Timestamp                                         time_sent,
-            ::dcsctp::MaxRetransmits                                    max_retransmissions,
-            ::webrtc::Timestamp                                         expires_at,
-            ::dcsctp::LifecycleId                                       lifecycle_id
+            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>,
+            ::dcsctp::Data,
+            ::webrtc::Timestamp,
+            ::dcsctp::MaxRetransmits,
+            ::webrtc::Timestamp,
+            ::dcsctp::LifecycleId
         );
 #endif
 
@@ -172,12 +172,12 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(
-            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id,
-            ::dcsctp::Data                                              data,
-            ::webrtc::Timestamp                                         time_sent,
-            ::dcsctp::MaxRetransmits                                    max_retransmissions,
-            ::webrtc::Timestamp                                         expires_at,
-            ::dcsctp::LifecycleId                                       lifecycle_id
+            ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>,
+            ::dcsctp::Data,
+            ::webrtc::Timestamp,
+            ::dcsctp::MaxRetransmits,
+            ::webrtc::Timestamp,
+            ::dcsctp::LifecycleId
         );
 #endif
         // NOLINTEND
@@ -203,12 +203,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI OutstandingData(
-        uint64                                                                           data_chunk_header_size,
-        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> last_cumulative_tsn_ack,
+        uint64,
+        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
         ::std::function<bool(
             ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
             ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>
-        )>                                                                               discard_from_send_queue
+        )>
     );
 
     MCNAPI ~OutstandingData();
@@ -326,12 +326,12 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     OutstandingData(
-        uint64                                                                           data_chunk_header_size,
-        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> last_cumulative_tsn_ack,
+        uint64,
+        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
         ::std::function<bool(
             ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
             ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>
-        )>                                                                               discard_from_send_queue
+        )>
     );
 #endif
     // NOLINTEND
@@ -356,12 +356,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        uint64                                                                           data_chunk_header_size,
-        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> last_cumulative_tsn_ack,
+        uint64,
+        ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>,
         ::std::function<bool(
             ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
             ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>
-        )>                                                                               discard_from_send_queue
+        )>
     );
 #endif
     // NOLINTEND

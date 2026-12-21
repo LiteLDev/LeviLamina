@@ -39,9 +39,9 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI void _addTestResult(
-        ::std::string const&                             testName,
-        ::std::string const&                             result,
-        ::std::optional<::gametest::GameTestError> const error
+        ::std::string const&                       testName,
+        ::std::string const&                       result,
+        ::std::optional<::gametest::GameTestError> error
     );
     // NOLINTEND
 

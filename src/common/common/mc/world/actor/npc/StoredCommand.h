@@ -27,6 +27,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI StoredCommand(::CurrentCmdVersion cmdVersion, ::std::string_view rawCmd);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~StoredCommand();
+#endif
     // NOLINTEND
 
 public:
@@ -50,6 +54,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::CurrentCmdVersion cmdVersion, ::std::string_view rawCmd);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

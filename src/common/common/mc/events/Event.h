@@ -127,7 +127,9 @@ public:
     MCNAPI void removeEventTags(int tags);
 
     MCNAPI ::std::optional<::std::string> serialize(::cereal::ReflectionCtx const& ctx) const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::Social::Events::Event& operator=(::Social::Events::Event const&);
 #endif
     // NOLINTEND
@@ -147,12 +149,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     Event& operator=(Event const&);
     Event();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     Event();
 #endif
     // NOLINTEND

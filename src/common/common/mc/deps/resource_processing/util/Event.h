@@ -17,11 +17,28 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~Event();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     Event& operator=(Event const&);
     Event();
+    Event(Event const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

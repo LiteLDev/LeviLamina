@@ -33,7 +33,13 @@ public:
 
     virtual bool hasCommandsEnabled() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::string getFormattedHoverText(::ItemStackBase const& item, bool showCategory) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string getFormattedHoverText(::ItemStackBase const& item, bool const showCategory) /*override*/;
+#endif
 
     virtual ::std::string getFilteredItemName(::ItemStackBase const& item) /*override*/;
 
@@ -115,10 +121,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $hasCommandsEnabled() const;
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string $getFormattedHoverText(
-        ::ItemStackBase const& item,
-        bool const             showCategory
-    );
+#if defined(LL_PLAT_C)
+    MCAPI ::std::string $getFormattedHoverText(::ItemStackBase const& item, bool showCategory);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string $getFormattedHoverText(::ItemStackBase const& item, bool const showCategory);
+#endif
 
     MCNAPI ::std::string $getFilteredItemName(::ItemStackBase const& item);
 

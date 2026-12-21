@@ -65,7 +65,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
-    MCNAPI static int GetBitCountForRange(int num_vals, int range);
+    MCNAPI static int GetBitCountForRange(int, int);
 #endif
 
 #if !defined(LL_PLAT_S)

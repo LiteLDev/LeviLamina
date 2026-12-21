@@ -19,6 +19,22 @@ public:
     ::glm::vec3                                mRotation;
     ::std::vector<::BlockGeometry::ElementBox> mBoxes;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~Element();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace BlockGeometry

@@ -89,7 +89,7 @@ public:
     MCNAPI ::std::optional<::webrtc::RtcpFeedbackType> preferred_rtcp_cc_ack_type() const;
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_extmap_allow_mixed_enum(::webrtc::MediaContentDescription::ExtmapAllowMixed new_extmap_allow_mixed);
+    MCNAPI void set_extmap_allow_mixed_enum(::webrtc::MediaContentDescription::ExtmapAllowMixed);
 #endif
     // NOLINTEND
 

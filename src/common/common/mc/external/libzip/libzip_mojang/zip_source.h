@@ -7,7 +7,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 8>  mUnk423f3e;
-    ::ll::UntypedStorage<8, 8>  LL_PLATVAL_CA(mUnke3063d, mUnkf263ac);
+    ::ll::UntypedStorage<8, 8>  LL_PLATVAL_CA(mUnk4c353f, mUnkf263ac);
     ::ll::UntypedStorage<8, 8>  mUnk869415;
     ::ll::UntypedStorage<8, 16> mUnk21c7ca;
     ::ll::UntypedStorage<8, 8>  mUnk3c7c2d;

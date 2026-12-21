@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BlockUtilityChunkBatch();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     BlockUtilityChunkBatch& operator=(BlockUtilityChunkBatch const&);
     BlockUtilityChunkBatch();
+    BlockUtilityChunkBatch(BlockUtilityChunkBatch const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -24,7 +24,13 @@ public:
 
     IdType(::OreUI::Detail::IdType&&) = default;
 
+#if defined(LL_PLAT_C)
+    explicit IdType(uint64);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit IdType(uint64 const);
+#endif
 
     ~IdType() = default;
 

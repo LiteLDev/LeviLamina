@@ -463,11 +463,25 @@ public:
     virtual void navigateToPurchaseOfferScreen(::StoreCatalogItem&, ::StoreNavigationOrigin) = 0;
 
     virtual void navigateToDressingRoomOfferScreen(::std::string const& offerId) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool navigateToProfileScreen(::std::string const&, bool) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool navigateToProfileScreen(::std::string const&, bool const) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void navigateToServersScreen(bool calledFromHyperlink) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void navigateToServersScreen(bool const calledFromHyperlink) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void navigateToHowToPlayScreen(::std::string const& startTopic) = 0;
 
     virtual void navigateToMarketplacePassPDPScreen(::MarketplacePassTabIndex tabIndex) = 0;
@@ -658,9 +672,17 @@ public:
     virtual ::PixelCalc const& getDpadScale() const = 0;
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::DateManager const> getDateManager() const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void addOverrideHoursToDateTime(uint hoursToAdd) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void addOverrideHoursToDateTime(uint const hoursToAdd) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::ToastManager& getToastManager() = 0;
 
     virtual ::ClipboardProxy<::ApplicationSignal::ClipboardCopy, ::ApplicationSignal::ClipboardPasteRequest>&
@@ -701,12 +723,23 @@ public:
     virtual ::OreUI::Router const& getCurrentUIRouter() const = 0;
 
     virtual ::OreUI::ITelemetry& getOreUITelemetry() = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> prepareSceneFor(
+        ::ui::SceneType                                       sceneTypeToFind,
+        ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> prepareSceneFor(
         ::ui::SceneType const                                 sceneTypeToFind,
         ::std::function<::std::shared_ptr<::AbstractScene>()> createScreenCallback
     ) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::CachedScenes& getCachedScenes() = 0;
 
     virtual ::std::string getScreenName() const = 0;
@@ -1030,13 +1063,25 @@ public:
     virtual ::LatencyGraphDisplay* getLatencyGraphDisplay() const = 0;
 
     virtual ::PlayerCapabilities::IClientController const& getClientCapabilities() const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::cg::math::Rect<float> calculateViewPortModifiers(
+        ::SubClientId          clientId,
+        uint64                 clientCount,
+        ::SplitScreenDirection splitScreenConfiguration
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::cg::math::Rect<float> calculateViewPortModifiers(
         ::SubClientId const          clientId,
         uint64 const                 clientCount,
         ::SplitScreenDirection const splitScreenConfiguration
     ) const = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::std::weak_ptr<::IClientInstance> getWeakPtrToThis() = 0;
 
     virtual ::ClientRequirementVerifier const& getClientRequirementVerifier() const = 0;

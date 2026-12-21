@@ -59,19 +59,18 @@ public:
     MCNAPI ChiseledBookshelfBlock(::std::string const& nameId, int id);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void _setBook(
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot) const;
+
+    MCNAPI void _setBook(
         ::Player&                      player,
         ::ItemStack                    heldItem,
         ::ChiseledBookshelfBlockActor& bookshelfActor,
         int                            hitSlot,
         ::HandSlot                     handSlot
     ) const;
-
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot) const;
 #endif
     // NOLINTEND
 
@@ -93,7 +92,15 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCAPI static bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int const hitSlot);
+    MCAPI static bool _retrieveBook(::Player& player, ::ChiseledBookshelfBlockActor& bookshelfActor, int hitSlot);
+
+    MCAPI static void _setBook(
+        ::Player&                      player,
+        ::ItemStack                    heldItem,
+        ::ChiseledBookshelfBlockActor& bookshelfActor,
+        int                            hitSlot,
+        ::HandSlot                     handSlot
+    );
 #endif
 
 #if defined(LL_PLAT_C)

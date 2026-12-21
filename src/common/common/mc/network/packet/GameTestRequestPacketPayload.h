@@ -16,11 +16,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~GameTestRequestPacketPayload();
-
-#if defined(LL_PLAT_A)
     MCNAPI GameTestRequestPacketPayload(::GameTestRequestPacketPayload const&);
-#endif
+
+    MCNAPI ~GameTestRequestPacketPayload();
     // NOLINTEND
 
 public:
@@ -34,17 +32,13 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     GameTestRequestPacketPayload& operator=(GameTestRequestPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::GameTestRequestPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

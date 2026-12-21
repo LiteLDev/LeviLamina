@@ -109,6 +109,10 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ServerData(::NetherNetServerLocator::ServerData const&);
+
+        MCNAPI ~ServerData();
+
 #if defined(LL_PLAT_A)
         MCNAPI bool getAcceptsOnlineAuth() const;
 
@@ -117,10 +121,12 @@ public:
         MCNAPI int getConnectionTypeValue() const;
 
         MCNAPI int getGameTypeValue() const;
+#endif
 
-        MCNAPI ServerData(::NetherNetServerLocator::ServerData const&);
+#if !defined(LL_PLAT_A)
+        MCNAPI ::NetherNetServerLocator::ServerData& operator=(::NetherNetServerLocator::ServerData const&);
 
-        MCNAPI ~ServerData();
+        MCNAPI ::NetherNetServerLocator::ServerData& operator=(::NetherNetServerLocator::ServerData&&);
 #endif
         // NOLINTEND
 
@@ -141,17 +147,13 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::NetherNetServerLocator::ServerData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

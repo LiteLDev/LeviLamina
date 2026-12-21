@@ -6,7 +6,7 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
 #include "mc/deps/shared_types/v1_20_80/particle/DirectionSettings.h"
-#if defined(LL_PLAT_S)
+#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/v1_20_80/particle/FlipBook.h"
 #endif
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleEffectComponent.h"
@@ -34,13 +34,7 @@ public:
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~ParticleAppearanceBillboardComponent() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~ParticleAppearanceBillboardComponent() /*override*/;
-#endif
     // NOLINTEND
 
 public:

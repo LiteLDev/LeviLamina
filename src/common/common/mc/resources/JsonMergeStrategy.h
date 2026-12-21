@@ -28,7 +28,13 @@ public:
 
     virtual void _preMergeTransform(::Json::Value& root, ::LoadedResourceData const& context);
 
+#if !defined(LL_PLAT_A)
+    virtual void _preMergePacketTransform(int);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _preMergePacketTransform(int const);
+#endif
 
     virtual bool _preMergeObjectTransform(::Json::Value& root, ::Json::Value const& object);
 
@@ -82,9 +88,17 @@ public:
     MCNAPI bool $_parseJson(::Json::Reader& reader, ::std::string const& fileContent, ::Json::Value& root) const;
 
     MCNAPI void $_preMergeTransform(::Json::Value& root, ::LoadedResourceData const& context);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $_preMergePacketTransform(int);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_preMergePacketTransform(int const);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI bool $_preMergeObjectTransform(::Json::Value& root, ::Json::Value const& object);
 #endif
     // NOLINTEND

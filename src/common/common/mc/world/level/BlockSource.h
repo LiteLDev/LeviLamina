@@ -171,7 +171,13 @@ public:
 
     virtual short getMinHeight() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool hasBorderBlock(::BlockPos pos) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool hasBorderBlock(::BlockPos const pos) const /*override*/;
+#endif
 
     virtual float getBrightness(::BlockPos const& pos) const /*override*/;
 
@@ -937,7 +943,13 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) short $getMinHeight() const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $hasBorderBlock(::BlockPos const pos) const;
+#if !defined(LL_PLAT_A)
+    MCAPI bool $hasBorderBlock(::BlockPos pos) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $hasBorderBlock(::BlockPos const pos) const;
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) float $getBrightness(::BlockPos const& pos) const;
 

@@ -21,6 +21,8 @@ public:
 
     MCNAPI ~MeshColorEntry();
 
+    MCNAPI ::Editor::Mesh::MeshColorEntry& operator=(::Editor::Mesh::MeshColorEntry&&);
+
     MCNAPI bool operator==(::Editor::Mesh::MeshColorEntry const& rhs) const;
     // NOLINTEND
 

@@ -21,7 +21,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI CustomFormButtonData(::ScriptModuleMinecraftServerUI::CustomFormButtonData const&);
 
     MCNAPI CustomFormButtonData(::ScriptModuleMinecraftServerUI::CustomFormButtonData&&);
@@ -30,7 +29,6 @@ public:
 
     MCNAPI ::ScriptModuleMinecraftServerUI::CustomFormButtonData&
     operator=(::ScriptModuleMinecraftServerUI::CustomFormButtonData&&);
-#endif
     // NOLINTEND
 
 public:
@@ -43,19 +41,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::CustomFormButtonData const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::CustomFormButtonData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

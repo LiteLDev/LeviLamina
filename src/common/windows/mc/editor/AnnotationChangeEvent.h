@@ -15,10 +15,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~AnnotationChangeEvent();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     AnnotationChangeEvent& operator=(AnnotationChangeEvent const&);
     AnnotationChangeEvent();
+    AnnotationChangeEvent(AnnotationChangeEvent const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

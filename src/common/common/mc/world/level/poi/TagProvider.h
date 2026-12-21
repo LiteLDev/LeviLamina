@@ -72,36 +72,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TagProvider();
+
     MCNAPI ::Poi::TagProvider::Tag tag(::std::string_view name) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Poi::TagProvider::Tag tag(::Poi::TagId id) const;
-
-    MCNAPI ~TagProvider();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TagProvider& operator=(TagProvider const&);
-    TagProvider();
-#endif
-
-#if defined(LL_PLAT_A)
     TagProvider& operator=(TagProvider const&);
     TagProvider();
     TagProvider(TagProvider const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

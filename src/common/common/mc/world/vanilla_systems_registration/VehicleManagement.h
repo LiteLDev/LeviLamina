@@ -13,11 +13,21 @@ namespace VanillaSystemsRegistration::VehicleManagement {
 
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI void registerRemovePassengerSystems(
+    ::EntitySystems&                                         systemRegistry,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options,
+    ::EntitySystemTickingMode                                tickingMode
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void registerRemovePassengerSystems(
     ::EntitySystems&                                         systemRegistry,
     ::VanillaSystemsRegistration::RegistrationOptions const& options,
     ::EntitySystemTickingMode const                          tickingMode
 );
+#endif
 // NOLINTEND
 
 } // namespace VanillaSystemsRegistration::VehicleManagement

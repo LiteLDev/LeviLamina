@@ -4,7 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/block/tessellation_pipeline/client_block_pipeline/ISchematicsMapper.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/BlockLookupId.h"
+#endif
 #include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/CustomGeometryBlock.h"
+#if defined(LL_PLAT_C)
+#include "mc/client/renderer/block/tessellation_pipeline/helper/client_block_pipeline/PackedPosition.h"
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/world/Flip.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,7 +23,9 @@ class Matrix;
 namespace ClientBlockPipeline { class ITintResolver; }
 namespace ClientBlockPipeline { struct BitsetCache; }
 namespace ClientBlockPipeline { struct BlockLookupData; }
+#if defined(LL_PLAT_A)
 namespace ClientBlockPipeline { struct BlockLookupId; }
+#endif
 namespace ClientBlockPipeline { struct BlockVolumeArea; }
 namespace ClientBlockPipeline { struct CustomGeometryBox; }
 namespace ClientBlockPipeline { struct CustomGeometryFace; }

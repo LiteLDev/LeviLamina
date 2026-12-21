@@ -8,22 +8,9 @@ class AudioTrackSinkInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void OnData(
-        void const* audio_data,
-        int         bits_per_sample,
-        int         sample_rate,
-        uint64      number_of_channels,
-        uint64      number_of_frames
-    );
+    virtual void OnData(void const*, int, int, uint64, uint64);
 
-    virtual void OnData(
-        void const*            audio_data,
-        int                    bits_per_sample,
-        int                    sample_rate,
-        uint64                 number_of_channels,
-        uint64                 number_of_frames,
-        ::std::optional<int64> absolute_capture_timestamp_ms
-    );
+    virtual void OnData(void const*, int, int, uint64, uint64, ::std::optional<int64>);
 
     virtual int NumPreferredChannels() const;
 
@@ -40,22 +27,9 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void $OnData(
-        void const* audio_data,
-        int         bits_per_sample,
-        int         sample_rate,
-        uint64      number_of_channels,
-        uint64      number_of_frames
-    );
+    MCNAPI void $OnData(void const*, int, int, uint64, uint64);
 
-    MCNAPI void $OnData(
-        void const*            audio_data,
-        int                    bits_per_sample,
-        int                    sample_rate,
-        uint64                 number_of_channels,
-        uint64                 number_of_frames,
-        ::std::optional<int64> absolute_capture_timestamp_ms
-    );
+    MCNAPI void $OnData(void const*, int, int, uint64, uint64, ::std::optional<int64>);
 
     MCNAPI int $NumPreferredChannels() const;
 #endif

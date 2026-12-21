@@ -23,6 +23,10 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI bool isPocketEdition() const;
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~GameEditionProperties();
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +40,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     GameEditionProperties& operator=(GameEditionProperties const&);
     GameEditionProperties();
+#endif
+
+#if defined(LL_PLAT_C)
+    GameEditionProperties& operator=(GameEditionProperties const&);
+    GameEditionProperties();
+    GameEditionProperties(GameEditionProperties const&);
+#endif
     // NOLINTEND
 
 public:
@@ -45,6 +57,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string_view edition);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -33,6 +33,8 @@ public:
     MCNAPI ~EditorStructureMetadataEditParams();
 
     MCNAPI ::Editor::EditorStructureMetadataEditParams& operator=(::Editor::EditorStructureMetadataEditParams const&);
+
+    MCNAPI ::Editor::EditorStructureMetadataEditParams& operator=(::Editor::EditorStructureMetadataEditParams&&);
     // NOLINTEND
 
 public:

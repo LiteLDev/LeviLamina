@@ -14,9 +14,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~MinecraftServiceKeysMetadata();
+#if !defined(LL_PLAT_A)
+    MCNAPI MinecraftServiceKeysMetadata(::MinecraftServiceKeysMetadata const&);
 #endif
+
+    MCNAPI ~MinecraftServiceKeysMetadata();
     // NOLINTEND
 
 public:
@@ -35,10 +37,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::MinecraftServiceKeysMetadata const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

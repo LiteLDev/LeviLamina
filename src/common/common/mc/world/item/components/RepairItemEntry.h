@@ -21,8 +21,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~RepairItemEntry();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::RepairItemEntry& operator=(::RepairItemEntry&&);
 #endif
     // NOLINTEND
 
@@ -33,10 +35,17 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    RepairItemEntry& operator=(RepairItemEntry const&);
+    RepairItemEntry(RepairItemEntry const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

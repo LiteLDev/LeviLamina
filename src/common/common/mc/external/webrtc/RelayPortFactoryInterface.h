@@ -24,10 +24,9 @@ public:
 #endif
 
     virtual ::std::unique_ptr<::webrtc::Port>
-    Create(::webrtc::CreateRelayPortArgs const& args, ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket) = 0;
+    Create(::webrtc::CreateRelayPortArgs const&, ::std::shared_ptr<::webrtc::AsyncPacketSocket>) = 0;
 
-    virtual ::std::unique_ptr<::webrtc::Port>
-    Create(::webrtc::CreateRelayPortArgs const& args, int min_port, int max_port) = 0;
+    virtual ::std::unique_ptr<::webrtc::Port> Create(::webrtc::CreateRelayPortArgs const&, int, int) = 0;
     // NOLINTEND
 
 public:

@@ -93,7 +93,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void TPCallback(::_TP_CALLBACK_INSTANCE* instance, void* context, ::_TP_WORK*);
+    MCNAPI static void TPCallback(::_TP_CALLBACK_INSTANCE*, void*, ::_TP_WORK*);
     // NOLINTEND
 };
 

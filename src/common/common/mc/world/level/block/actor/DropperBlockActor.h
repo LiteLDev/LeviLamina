@@ -3,15 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ItemStack.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemStackBase.h"
-#endif
 #include "mc/world/level/block/actor/BlockActorType.h"
 #include "mc/world/level/block/actor/DispenserBlockActor.h"
 #include "mc/world/level/block/actor/RandomizableBlockActorContainer.h"
@@ -68,6 +64,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static bool _tryMoveInItemsAndDepleteStack(
         ::Container& container,
@@ -76,8 +73,13 @@ public:
         int          slot,
         int          face
     );
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Container* getContainerAt(::BlockSource& region, ::Vec3 const& pos);
+
+#if defined(LL_PLAT_C)
+    MCAPI static bool _tryMoveInItemsAndDepleteStack(::Container& container, ::ItemStack& item, int slot, int face);
+#endif
     // NOLINTEND
 
 public:

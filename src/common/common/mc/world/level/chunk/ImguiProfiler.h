@@ -55,6 +55,22 @@ public:
             ::TimeAccumulator mTimeAccumulator;
             ::AverageTracker  mAverageTracker;
             // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI ~Record();
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
+            // NOLINTEND
         };
 
         struct FullStackRecord {
@@ -70,35 +86,32 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI FullStackRecord(::ImguiProfiler::RecordGroup::FullStackRecord const&);
 
             MCNAPI ~FullStackRecord();
+
+#if !defined(LL_PLAT_A)
+            MCNAPI ::ImguiProfiler::RecordGroup::FullStackRecord&
+            operator=(::ImguiProfiler::RecordGroup::FullStackRecord&&);
 #endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             FullStackRecord& operator=(FullStackRecord const&);
-#endif
             // NOLINTEND
 
         public:
             // constructor thunks
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void* $constructor(::ImguiProfiler::RecordGroup::FullStackRecord const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 

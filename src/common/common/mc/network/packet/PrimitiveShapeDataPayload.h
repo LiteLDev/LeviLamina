@@ -57,6 +57,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PrimitiveShapeDataPayload();
+
 #if defined(LL_PLAT_A)
     MCNAPI void applyUpdatedData(::ScriptModuleMinecraft::ScriptPrimitiveShape& existing) const;
 #endif
@@ -64,17 +66,11 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ::std::unique_ptr<::ScriptModuleMinecraft::ScriptPrimitiveShape> constructShape() const;
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~PrimitiveShapeDataPayload();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

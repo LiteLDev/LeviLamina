@@ -38,9 +38,7 @@ public:
 
     MCNAPI ~TouchInputMapping();
 
-#if defined(LL_PLAT_A)
     MCNAPI ::TouchInputMapping& operator=(::TouchInputMapping const&);
-#endif
     // NOLINTEND
 
 public:
@@ -48,14 +46,6 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     TouchInputMapping() = default;
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    TouchInputMapping& operator=(TouchInputMapping const&);
 #endif
     // NOLINTEND
 

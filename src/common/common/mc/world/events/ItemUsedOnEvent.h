@@ -16,19 +16,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ItemUsedOnEvent();
-
-#if defined(LL_PLAT_A)
     MCNAPI ItemUsedOnEvent();
-#endif
+
+    MCNAPI ~ItemUsedOnEvent();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
-#endif
     // NOLINTEND
 
 public:

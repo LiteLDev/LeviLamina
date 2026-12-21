@@ -76,14 +76,18 @@ public:
 
     virtual void update(double time) /*override*/;
 
-    virtual void onLowDiskSpace(bool, uint64);
+    virtual void onLowDiskSpace(bool, uint64) /*override*/;
 
-    virtual void onOutOfDiskSpace(bool, uint64);
+    virtual void onOutOfDiskSpace(bool, uint64) /*override*/;
 
-    virtual void
-    onExtendDiskSpace(bool, ::std::weak_ptr<::Core::FileStorageArea> const&, uint64, ::std::function<void()>);
+    virtual void onExtendDiskSpace(
+        bool,
+        ::std::weak_ptr<::Core::FileStorageArea> const&,
+        uint64,
+        ::std::function<void()>
+    ) /*override*/;
 
-    virtual void onCriticalDiskError(bool, ::Core::LevelStorageState const&);
+    virtual void onCriticalDiskError(bool, ::Core::LevelStorageState const&) /*override*/;
     // NOLINTEND
 
 public:

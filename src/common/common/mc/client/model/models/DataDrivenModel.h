@@ -58,19 +58,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI explicit DataDrivenModel(::std::weak_ptr<::ActorResourceDefinition> definitionWeakPtr);
-#endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI bool _setArmorTrim(
-        ::ItemStack const&                   itemInstance,
-        ::std::shared_ptr<::DataDrivenModel> model,
-        ::Actor&                             actor,
-        ::RenderParams&                      renderParams,
-        ::RenderParams&                      childRenderParams
-    );
-#endif
-
-#if !defined(LL_PLAT_S)
     MCNAPI ::AABB calculateDefaultPoseAABB() const;
 #endif
 
@@ -148,6 +136,16 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool _setArmorTrim(
+        ::ItemStack const&                   itemInstance,
+        ::std::shared_ptr<::DataDrivenModel> model,
+        ::Actor&                             actor,
+        ::RenderParams&                      renderParams,
+        ::RenderParams&                      childRenderParams
+    );
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI static void
     resolveHeldItemScaleForRender(::ExpressionNode const& heldItemScaleExpression, ::RenderParams& renderParams);

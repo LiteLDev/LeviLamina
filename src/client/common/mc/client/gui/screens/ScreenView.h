@@ -202,8 +202,15 @@ public:
 
     MCNAPI void _bindData(bool doAllBinds);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    _changeInputControlCollection(::UIControl& control, ::ControlCollectionChange change, bool isRemoveCallback);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     _changeInputControlCollection(::UIControl& control, ::ControlCollectionChange change, bool const isRemoveCallback);
+#endif
 
     MCNAPI void _debugRenderControl(::UIRenderContext& context, ::UIControl const& control) const;
 
@@ -273,19 +280,37 @@ public:
 
     MCNAPI void _resetFocusedControl();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void
+    _resetInputControl(::UIControl& control, ::InputComponent* const inputComponent, bool handleModalChange);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     _resetInputControl(::UIControl& control, ::InputComponent* const inputComponent, bool const handleModalChange);
+#endif
 
     MCNAPI void _scrollToGridItem(::UIControl* gridControl, int itemIndex, int numItems);
 
     MCNAPI void _selectControl(::UIControl& control, bool isHandlingTextChar);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _selectNextFocusObject(
+        ::ui::CardinalDirection direction,
+        bool                    overrideOrigin,
+        ::glm::vec2             overridePos,
+        bool                    isRightStickScrolling
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _selectNextFocusObject(
         ::ui::CardinalDirection direction,
         bool                    overrideOrigin,
         ::glm::vec2 const       overridePos,
         bool                    isRightStickScrolling
     );
+#endif
 
     MCNAPI void _sendScrollEvent(::UIControl& parent, float delta) const;
 

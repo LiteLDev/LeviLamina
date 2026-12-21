@@ -50,7 +50,7 @@ public:
     UpdateBlockSyncedPacketPayload(
         ::BlockPos const&              pos,
         uint                           layer,
-        uint const                     runtimeId,
+        uint                           runtimeId,
         uchar                          updateFlags,
         ::ActorBlockSyncMessage const& syncMsg
     );

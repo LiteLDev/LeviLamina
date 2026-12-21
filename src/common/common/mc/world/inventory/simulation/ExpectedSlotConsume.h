@@ -36,9 +36,9 @@ public:
 #if !defined(LL_PLAT_A)
     ExpectedSlotConsume(
         ::FullContainerName const& openContainerNetId,
-        uchar const                slot,
+        uchar                      slot,
         ::ItemStack const&         item,
-        uchar const                amountOverride
+        uchar                      amountOverride
     );
 #endif
     // NOLINTEND

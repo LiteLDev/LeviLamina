@@ -148,7 +148,7 @@ public:
     _setBindPositionToBlockCursor(bool bindToBlockCursor);
 
     MCNAPI ::Scripting::Result<void, ::Editor::ScriptModule::ScriptWidgetErrorInvalidObject>
-    _setCollisionRadiusVisible(bool const visible);
+    _setCollisionRadiusVisible(bool visible);
 
     MCNAPI ::Scripting::Result<void, ::Editor::ScriptModule::ScriptWidgetErrorInvalidObject>
     _setIgnoreEditorModeVisibilityOverride(bool ignore);

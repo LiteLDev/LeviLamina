@@ -37,6 +37,8 @@ public:
         ::std::unique_ptr<::IDeregisterTagsFromActorProxy> deregisterTagsFromActorProxy
     );
 
+    MCNAPI ~TagCacheManager();
+
     MCNAPI void _deregisterTagsFromActor(::Actor& actor);
 
     MCNAPI void decrementTagCache(::std::string const& tag);
@@ -44,10 +46,6 @@ public:
     MCNAPI void incrementTagCache(::std::string const& tag);
 
     MCNAPI void initialize(::IActorManagerConnector& actorManagerConnector);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TagCacheManager();
-#endif
     // NOLINTEND
 
 public:
@@ -68,8 +66,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

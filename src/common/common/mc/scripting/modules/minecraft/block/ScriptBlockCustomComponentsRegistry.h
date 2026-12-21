@@ -82,14 +82,12 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ScriptBlockCustomComponentData();
+
         MCNAPI void setClosureData(
             ::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface&& closures,
             ::Scripting::WeakLifetimeScope const&                          scope
         );
-
-#if defined(LL_PLAT_A)
-        MCNAPI ~ScriptBlockCustomComponentData();
-#endif
         // NOLINTEND
 
     public:
@@ -101,9 +99,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

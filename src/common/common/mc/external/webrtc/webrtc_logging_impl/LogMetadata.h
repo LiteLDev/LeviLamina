@@ -19,7 +19,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI LogMetadata(char const* file, int line, ::webrtc::LoggingSeverity severity);
+    MCNAPI LogMetadata(char const*, int, ::webrtc::LoggingSeverity);
 #endif
     // NOLINTEND
 
@@ -29,7 +29,7 @@ public:
     LogMetadata() = default;
 
 #if defined(LL_PLAT_A)
-    LogMetadata(char const* file, int line, ::webrtc::LoggingSeverity severity);
+    LogMetadata(char const*, int, ::webrtc::LoggingSeverity);
 #endif
     // NOLINTEND
 
@@ -43,7 +43,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(char const* file, int line, ::webrtc::LoggingSeverity severity);
+    MCNAPI void* $constructor(char const*, int, ::webrtc::LoggingSeverity);
 #endif
     // NOLINTEND
 };

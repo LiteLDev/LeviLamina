@@ -29,13 +29,6 @@ public:
     MCNAPI explicit EditorServerPrivateBindingsModuleFactory(::Editor::ServiceProviderCollection& managerServices);
 
     MCNAPI void _addVersions(::Editor::ServiceProviderCollection& managerServices);
-
-    MCNAPI ::Scripting::ModuleBinding _generateBindings(
-        ::Editor::ServiceProviderCollection& managerServices,
-        ::Scripting::ModuleBindingBuilder&   builder,
-        bool                                 allowUntagged,
-        ::std::vector<::std::string> const&  additionalTags
-    );
     // NOLINTEND
 
 public:
@@ -47,6 +40,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::ModuleBinding _generateBindings(
+        ::Editor::ServiceProviderCollection& managerServices,
+        ::Scripting::ModuleBindingBuilder&   builder,
+        ::std::vector<::std::string> const&  additionalTags
+    );
+
     MCNAPI static ::Scripting::ModuleDescriptor makeModuleDescriptorFor(::Scripting::Version version);
     // NOLINTEND
 

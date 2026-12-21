@@ -18,6 +18,10 @@ public:
     MCNAPI EditorRegistryFile(::std::string const& fileName, ::std::string const& fileJson);
 
     MCNAPI EditorRegistryFile(::Editor::Services::EditorRegistryFile const&);
+
+    MCNAPI ~EditorRegistryFile();
+
+    MCNAPI ::Editor::Services::EditorRegistryFile& operator=(::Editor::Services::EditorRegistryFile&&);
     // NOLINTEND
 
 public:
@@ -38,6 +42,12 @@ public:
     MCNAPI void* $constructor(::std::string const& fileName, ::std::string const& fileJson);
 
     MCNAPI void* $constructor(::Editor::Services::EditorRegistryFile const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

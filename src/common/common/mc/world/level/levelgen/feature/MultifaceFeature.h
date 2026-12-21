@@ -4,6 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/container/small_vector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
@@ -49,10 +54,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::BlockPos> _placeBlockIfPossible(
-        ::BlockSource&                 region,
-        ::BlockPos const&              pos,
-        ::Random&                      random,
-        ::gsl::span<uchar const> const placementDirections
+        ::BlockSource&           region,
+        ::BlockPos const&        pos,
+        ::Random&                random,
+        ::gsl::span<uchar const> placementDirections
     ) const;
 #endif
 

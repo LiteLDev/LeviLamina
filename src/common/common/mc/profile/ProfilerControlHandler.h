@@ -60,9 +60,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ECS::Profiling::EntitySystemProfiler> entitySystemProfiler,
         bool                                                                  isServerboundDiagnosticsEnabled
     );
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ProfilerControlHandler();
 #endif
     // NOLINTEND
@@ -78,12 +76,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ProfilerControlHandler& operator=(ProfilerControlHandler const&);
     ProfilerControlHandler();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ProfilerControlHandler& operator=(ProfilerControlHandler const&);
     ProfilerControlHandler();
     ProfilerControlHandler(ProfilerControlHandler const&);
@@ -101,7 +99,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

@@ -17,10 +17,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SmithingTrimRecipePayload(::SmithingTrimRecipePayload const&);
+
     MCNAPI ~SmithingTrimRecipePayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI SmithingTrimRecipePayload(::SmithingTrimRecipePayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SmithingTrimRecipePayload& operator=(::SmithingTrimRecipePayload const&);
+
+    MCNAPI ::SmithingTrimRecipePayload& operator=(::SmithingTrimRecipePayload&&);
 #endif
     // NOLINTEND
 
@@ -35,9 +39,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SmithingTrimRecipePayload const&);
-#endif
     // NOLINTEND
 
 public:

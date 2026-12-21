@@ -52,11 +52,6 @@ public:
     // NOLINTBEGIN
     MCNAPI SlabBlockItem(::std::string const& name, int id, ::HashedString const& doubleSlabId);
 
-#if !defined(LL_PLAT_A)
-    MCNAPI bool
-    _canConvertToDoubleBlock(::ItemStackBase const& instance, ::Actor const&, uchar& face, ::Block const& block) const;
-#endif
-
 #if defined(LL_PLAT_A)
     MCNAPI void setDoubleSlabId(::HashedString const& doubleSlabId);
 #endif
@@ -66,6 +61,14 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     SlabBlockItem();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _canConvertToDoubleBlock(::ItemStackBase const& instance, uchar& face, ::Block const& block);
+#endif
     // NOLINTEND
 
 public:

@@ -28,7 +28,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    explicit TextureWrappingDescription(::mce::TextureWrapping const textureWrapping);
+    explicit TextureWrappingDescription(::mce::TextureWrapping textureWrapping);
 #endif
     // NOLINTEND
 

@@ -15,11 +15,28 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SystemDiagnosticTimingInfo();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     SystemDiagnosticTimingInfo& operator=(SystemDiagnosticTimingInfo const&);
     SystemDiagnosticTimingInfo();
+    SystemDiagnosticTimingInfo(SystemDiagnosticTimingInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -16,7 +16,9 @@ namespace msdfgen { struct FloatRGBA; }
 namespace msdfgen { struct Vector2; }
 namespace msdfgen { template <typename T0> class Bitmap; }
 struct FT_FaceRec_;
+#if defined(LL_PLAT_A)
 struct FT_Vector_;
+#endif
 // clang-format on
 
 namespace msdfgen {
@@ -28,6 +30,19 @@ MCNAPI double crossProduct(::msdfgen::Vector2 const& a, ::msdfgen::Vector2 const
 MCNAPI double dotProduct(::msdfgen::Vector2 const& a, ::msdfgen::Vector2 const& b);
 
 MCNAPI void edgeColoringSimple(::msdfgen::Shape& shape, double angleThreshold, uint64 seed);
+
+MCNAPI void generateMSDFAndSDF(
+    ::msdfgen::Bitmap<::msdfgen::FloatRGBA>& output,
+    ::msdfgen::Shape const&                  shape,
+    double                                   range,
+    ::msdfgen::Vector2 const&                scale,
+    ::msdfgen::Vector2 const&                translate,
+    double                                   edgeThreshold
+);
+
+MCNAPI bool loadGlyph(::msdfgen::Shape& output, ::FT_FaceRec_* fontFace, int unicode, double* advance);
+
+MCNAPI void msdfErrorCorrection(::msdfgen::Bitmap<::msdfgen::FloatRGBA>& output, ::msdfgen::Vector2 const& threshold);
 
 #if defined(LL_PLAT_C)
 MCNAPI int solveCubic(double* const x, double a, double b, double c, double d);
@@ -43,32 +58,7 @@ MCNAPI int solveQuadratic(double* const x, double a, double b, double c);
 
 #if defined(LL_PLAT_A)
 MCNAPI int solveQuadratic(double* x, double a, double b, double c);
-#endif
 
-MCNAPI void generateMSDFAndSDF(
-    ::msdfgen::Bitmap<::msdfgen::FloatRGBA>& output,
-    ::msdfgen::Shape const&                  shape,
-    double                                   range,
-    ::msdfgen::Vector2 const&                scale,
-    ::msdfgen::Vector2 const&                translate,
-    double                                   edgeThreshold
-);
-
-MCNAPI void msdfErrorCorrection(::msdfgen::Bitmap<::msdfgen::FloatRGBA>& output, ::msdfgen::Vector2 const& threshold);
-
-#if defined(LL_PLAT_C)
-MCNAPI int ftConicTo(::FT_Vector_ const* control, ::FT_Vector_ const* to, void* user);
-
-MCNAPI int ftCubicTo(::FT_Vector_ const* control1, ::FT_Vector_ const* control2, ::FT_Vector_ const* to, void* user);
-
-MCNAPI int ftLineTo(::FT_Vector_ const* to, void* user);
-
-MCNAPI int ftMoveTo(::FT_Vector_ const* to, void* user);
-#endif
-
-MCNAPI bool loadGlyph(::msdfgen::Shape& output, ::FT_FaceRec_* fontFace, int unicode, double* advance);
-
-#if defined(LL_PLAT_A)
 MCNAPI int solveCubicNormed(double* x, double a, double b, double c);
 
 MCNAPI void generateMSDF(

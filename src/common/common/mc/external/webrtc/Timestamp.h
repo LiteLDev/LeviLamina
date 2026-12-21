@@ -19,7 +19,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::TimeDelta operator-(::webrtc::Timestamp other) const;
+    MCNAPI ::webrtc::TimeDelta operator-(::webrtc::Timestamp) const;
 #endif
     // NOLINTEND
 

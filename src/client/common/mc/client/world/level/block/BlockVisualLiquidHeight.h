@@ -19,12 +19,23 @@ namespace BlockVisualLiquidHeight {
 
 // functions
 // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+MCNAPI float _getLiquidHeight(
+    ::IConstBlockSource const&            region,
+    ::BlockPos const&                     pos,
+    ::SharedTypes::v1_26_20::MaterialType mat,
+    bool                                  blockedFromAbove
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI float _getLiquidHeight(
     ::IConstBlockSource const&                  region,
     ::BlockPos const&                           pos,
     ::SharedTypes::v1_26_20::MaterialType const mat,
     bool                                        blockedFromAbove
 );
+#endif
 
 MCNAPI float getVisualLiquidHeight(::IConstBlockSource const& region, ::Vec3 const& pos);
 

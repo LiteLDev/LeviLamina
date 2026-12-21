@@ -55,7 +55,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    WeightedPressurePlateBlock(::std::string const& nameId, int id, ::Material const& material, int const maxWeight);
+    WeightedPressurePlateBlock(::std::string const& nameId, int id, ::Material const& material, int maxWeight);
 #endif
     // NOLINTEND
 

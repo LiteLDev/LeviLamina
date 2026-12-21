@@ -55,13 +55,7 @@ public:
 
     virtual bool _shouldStopRandomWalk(::BlockSource& region, ::BlockPos& pos) const = 0;
 
-#if !defined(LL_PLAT_A)
-    virtual ~GrassBlockBase() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~GrassBlockBase() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

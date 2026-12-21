@@ -34,15 +34,34 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI EnumValue(::Scripting::EnumBinding::EnumValue const&);
+#endif
+
         MCNAPI ~EnumValue();
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        EnumValue& operator=(EnumValue const&);
+        EnumValue();
+#endif
+
+#if defined(LL_PLAT_A)
         EnumValue& operator=(EnumValue const&);
         EnumValue();
         EnumValue(EnumValue const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::Scripting::EnumBinding::EnumValue const&);
+#endif
         // NOLINTEND
 
     public:

@@ -20,11 +20,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptMultiButtonRowOptions(::ScriptModuleMinecraftServerUI::ScriptMultiButtonRowOptions const&);
 
     MCNAPI ~ScriptMultiButtonRowOptions();
-#endif
     // NOLINTEND
 
 public:
@@ -43,17 +41,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMultiButtonRowOptions const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

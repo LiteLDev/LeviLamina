@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/resources/PackError.h"
+#if !defined(LL_PLAT_S)
 #include "mc/resources/PackParseErrorType.h"
+#endif
 
 class PackDiscoveryError : public ::PackError {
 public:
@@ -20,7 +22,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI explicit PackDiscoveryError(::std::vector<::std::string> const& errorParam);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI PackDiscoveryError(::PackParseErrorType errorType, ::std::vector<::std::string> const& errorParam);
+#endif
     // NOLINTEND
 
 public:
@@ -32,7 +40,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::std::vector<::std::string> const& errorParam);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::PackParseErrorType errorType, ::std::vector<::std::string> const& errorParam);
+#endif
     // NOLINTEND
 
 public:

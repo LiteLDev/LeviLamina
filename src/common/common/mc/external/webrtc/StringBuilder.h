@@ -23,7 +23,7 @@ public:
     MCNAPI ::webrtc::StringBuilder& operator<<(int i);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::StringBuilder& operator<<(uint i);
+    MCNAPI ::webrtc::StringBuilder& operator<<(uint);
 #endif
 
     MCNAPI ::webrtc::StringBuilder& operator<<(uint64 i);

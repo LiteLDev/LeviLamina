@@ -19,24 +19,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~SentryEnvelope();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    SentryEnvelope& operator=(SentryEnvelope const&);
-    SentryEnvelope();
-#endif
-
-#if defined(LL_PLAT_A)
     SentryEnvelope& operator=(SentryEnvelope const&);
     SentryEnvelope();
     SentryEnvelope(SentryEnvelope const&);
-#endif
     // NOLINTEND
 
 public:
@@ -48,8 +39,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

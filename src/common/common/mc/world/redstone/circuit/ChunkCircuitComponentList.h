@@ -35,4 +35,20 @@ public:
     bool                                             bShouldEvaluate;
     ::std::vector<::ChunkCircuitComponentList::Item> mComponents;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChunkCircuitComponentList();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

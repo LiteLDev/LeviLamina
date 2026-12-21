@@ -10,9 +10,6 @@
 class ActorEventListener;
 class BlockEventListener;
 class ClientInstanceEventListener;
-#if !defined(LL_PLAT_S)
-class ClientScriptEventListener;
-#endif
 class ItemEventListener;
 class LevelEventListener;
 class NpcEventListener;
@@ -574,43 +571,6 @@ public:
 #endif
     // NOLINTEND
 };
-
-#if !defined(LL_PLAT_S)
-template <>
-class EventCoordinatorPimpl<::ClientScriptEventListener> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::std::vector<::ClientScriptEventListener*>                                 mListeners;
-    ::std::vector<::std::function<::EventResult(::ClientScriptEventListener&)>> mEventsToProcess;
-    ::std::vector<::ClientScriptEventListener*>                                 mPendingRegistrations;
-    bool                                                                        mHasPendingRegistrations;
-    LL_PLATVAL_SC(::std::__thread_id, ::std::thread::id) mThreadId;
-    bool mThreadIdInitialized;
-    uint mThreadCheckIndex;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~EventCoordinatorPimpl();
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-#endif
 
 #if !defined(LL_PLAT_S)
 template <>

@@ -8,7 +8,7 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<4, 4> mUnkf91f46;
     ::ll::UntypedStorage<4, 4> mUnkdd1745;
-    ::ll::UntypedStorage<8, 8> LL_PLATVAL_CA(mUnk914038, mUnk1473c0);
+    ::ll::UntypedStorage<8, 8> LL_PLATVAL_CA(mUnk2afa23, mUnk1473c0);
     // NOLINTEND
 
 public:

@@ -35,12 +35,23 @@ public:
     // NOLINTBEGIN
     RenderMetadata() = default;
 
+#if defined(LL_PLAT_C)
+    RenderMetadata(
+        int64,
+        ::mce::framebuilder::CustomSurfaceShaderMetadata const&,
+        bool,
+        ::OffscreenCaptureDescription const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     RenderMetadata(
         int64 const,
         ::mce::framebuilder::CustomSurfaceShaderMetadata const&,
         bool const,
         ::OffscreenCaptureDescription const&
     );
+#endif
     // NOLINTEND
 
 public:

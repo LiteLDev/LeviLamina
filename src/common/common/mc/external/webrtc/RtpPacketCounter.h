@@ -36,7 +36,7 @@ public:
     MCNAPI explicit RtpPacketCounter(::webrtc::RtpPacketToSend const& packet_to_send);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void Add(::webrtc::RtpPacketCounter const& other);
+    MCNAPI void Add(::webrtc::RtpPacketCounter const&);
 #endif
 
 #if defined(LL_PLAT_A)

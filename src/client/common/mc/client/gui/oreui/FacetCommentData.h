@@ -35,6 +35,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FacetCommentData();
+
     MCNAPI ::std::string const& getAuthorXuid() const;
 
     MCNAPI ::Realms::Stories::PostStatus getDeleteStatus() const;
@@ -56,10 +58,6 @@ public:
     MCNAPI ::Realms::Stories::PostStatus getToggleLikeStatus() const;
 
     MCNAPI int const getTotalLikes() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~FacetCommentData();
-#endif
     // NOLINTEND
 
 public:
@@ -76,16 +74,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    FacetCommentData& operator=(FacetCommentData const&);
-    FacetCommentData();
-#endif
-
-#if defined(LL_PLAT_A)
     FacetCommentData& operator=(FacetCommentData const&);
     FacetCommentData();
     FacetCommentData(FacetCommentData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -97,9 +88,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

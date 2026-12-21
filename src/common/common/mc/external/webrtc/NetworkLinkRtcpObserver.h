@@ -23,20 +23,15 @@ public:
     // NOLINTBEGIN
     virtual ~NetworkLinkRtcpObserver() = default;
 
-    virtual void
-    OnTransportFeedback(::webrtc::Timestamp receive_time, ::webrtc::rtcp::TransportFeedback const& feedback);
+    virtual void OnTransportFeedback(::webrtc::Timestamp, ::webrtc::rtcp::TransportFeedback const&);
 
-    virtual void OnCongestionControlFeedback(
-        ::webrtc::Timestamp                              receive_time,
-        ::webrtc::rtcp::CongestionControlFeedback const& feedback
-    );
+    virtual void OnCongestionControlFeedback(::webrtc::Timestamp, ::webrtc::rtcp::CongestionControlFeedback const&);
 
-    virtual void OnReceiverEstimatedMaxBitrate(::webrtc::Timestamp receive_time, ::webrtc::DataRate bitrate);
+    virtual void OnReceiverEstimatedMaxBitrate(::webrtc::Timestamp, ::webrtc::DataRate);
 
-    virtual void
-    OnReport(::webrtc::Timestamp receive_time, ::webrtc::ArrayView<::webrtc::ReportBlockData const> report_blocks);
+    virtual void OnReport(::webrtc::Timestamp, ::webrtc::ArrayView<::webrtc::ReportBlockData const>);
 
-    virtual void OnRttUpdate(::webrtc::Timestamp receive_time, ::webrtc::TimeDelta rtt);
+    virtual void OnRttUpdate(::webrtc::Timestamp, ::webrtc::TimeDelta);
     // NOLINTEND
 };
 

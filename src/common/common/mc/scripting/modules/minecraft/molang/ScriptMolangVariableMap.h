@@ -26,8 +26,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Scripting::Result_deprecated<::std::string> _prependVariable(::std::string const& variableName);
-
 #if defined(LL_PLAT_A)
     MCNAPI ::MolangVariableMap& getVariableMap();
 #endif
@@ -42,6 +40,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::Result_deprecated<::std::string> _prependVariable(::std::string const& variableName);
+
     MCNAPI static ::Scripting::ClassBinding bind();
     // NOLINTEND
 };

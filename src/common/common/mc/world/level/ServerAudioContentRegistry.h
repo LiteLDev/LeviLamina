@@ -77,6 +77,8 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::ServerSoundDefinitionRegistry> const& serverSoundDefinitionRegistry
     );
 
+    MCNAPI ~ServerAudioContentRegistry();
+
     MCNAPI bool
     _removeAudioContentOwner(::ServerSoundDefinitionPlayer const& owner, ::std::string const& audioContentId);
 
@@ -88,25 +90,14 @@ public:
     );
 
     MCNAPI void removeDefinitionsForOwner(::ServerSoundDefinitionPlayer const& owner);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ServerAudioContentRegistry();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServerAudioContentRegistry& operator=(ServerAudioContentRegistry const&);
-    ServerAudioContentRegistry();
-#endif
-
-#if defined(LL_PLAT_A)
     ServerAudioContentRegistry& operator=(ServerAudioContentRegistry const&);
     ServerAudioContentRegistry();
     ServerAudioContentRegistry(ServerAudioContentRegistry const&);
-#endif
     // NOLINTEND
 
 public:
@@ -119,8 +110,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -27,7 +27,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    RateLimiter(uint64 const limit, ::std::chrono::seconds const timeIntervalSeconds);
+    RateLimiter(uint64 limit, ::std::chrono::seconds timeIntervalSeconds);
 #endif
     // NOLINTEND
 

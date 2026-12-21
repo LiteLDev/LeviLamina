@@ -153,6 +153,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ActorDefinition(::std::string const& id);
 
+    MCNAPI ~ActorDefinition();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::DefinitionInstanceGroup const& getDefinitionGroup() const;
 #endif
@@ -170,10 +172,6 @@ public:
         ::SemVersion const&           formatVersion,
         ::PackLoadContext const&      packLoadContext
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -204,8 +202,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

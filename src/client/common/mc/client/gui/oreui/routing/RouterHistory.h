@@ -44,6 +44,8 @@ public:
     );
 #endif
 
+    MCNAPI ~RouterHistory();
+
     MCNAPI ::std::string const& getAction() const;
 
 #if defined(LL_PLAT_A)
@@ -90,10 +92,6 @@ public:
         ::OreUI::RouteMode                      mode,
         ::OreUI::RouteType                      routeType
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~RouterHistory();
-#endif
     // NOLINTEND
 
 public:
@@ -119,13 +117,13 @@ public:
     // static variables
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACTION_POP();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[4]> ACTION_POP();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACTION_PUSH();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[5]> ACTION_PUSH();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACTION_REPLACE();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[8]> ACTION_REPLACE();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACTION_UNKNOWN();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[8]> ACTION_UNKNOWN();
 #endif
     // NOLINTEND
 
@@ -145,9 +143,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

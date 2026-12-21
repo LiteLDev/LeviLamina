@@ -20,13 +20,7 @@ MCNAPI float toSeconds(::ServerSoundRuntime::DurationInfo const& durationInfo);
 
 // static variables
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> DEFAULT_LOCALE();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> DEFAULT_LOCALE();
-#endif
 // NOLINTEND
 
 } // namespace ServerSoundRuntime

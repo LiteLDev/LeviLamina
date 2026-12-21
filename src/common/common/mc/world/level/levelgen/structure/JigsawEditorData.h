@@ -66,9 +66,7 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::JigsawEditorData& operator=(::JigsawEditorData const&);
-#endif
 
-#if defined(LL_PLAT_S)
     MCNAPI ::JigsawEditorData& operator=(::JigsawEditorData&&);
 #endif
 

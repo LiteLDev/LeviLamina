@@ -25,7 +25,13 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit AnimationStateData(::AnimationEventType);
+#endif
+
+#if defined(LL_PLAT_A)
         explicit AnimationStateData(::AnimationEventType const);
+#endif
         // NOLINTEND
 
     public:

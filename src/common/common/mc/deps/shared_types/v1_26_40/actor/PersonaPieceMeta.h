@@ -50,6 +50,8 @@ public:
 
     MCNAPI PersonaPieceMeta(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
 
+    MCNAPI PersonaPieceMeta(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
+
     MCNAPI ~PersonaPieceMeta();
 
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&
@@ -57,10 +59,6 @@ public:
 
     MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&
     operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI PersonaPieceMeta(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
 #endif
     // NOLINTEND
 
@@ -89,9 +87,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta const&);
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_40::PersonaPieceMetaDef::PersonaPieceMeta&&);
 #endif
     // NOLINTEND

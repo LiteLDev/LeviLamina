@@ -38,16 +38,26 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~TraitMetadata();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::BlockTraitFactory::TraitMetadata& operator=(::BlockTraitFactory::TraitMetadata&&);
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI TraitMetadata(::BlockTraitFactory::TraitMetadata const&);
-
-        MCNAPI ~TraitMetadata();
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        TraitMetadata& operator=(TraitMetadata const&);
+        TraitMetadata();
+        TraitMetadata(TraitMetadata const&);
+#endif
+
 #if defined(LL_PLAT_A)
         TraitMetadata& operator=(TraitMetadata const&);
 #endif
@@ -64,9 +74,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

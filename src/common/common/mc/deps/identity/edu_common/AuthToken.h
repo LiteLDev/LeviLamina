@@ -22,6 +22,10 @@ public:
 #endif
 
     MCNAPI ~AuthToken();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Identity::AuthToken& operator=(::Identity::AuthToken&&);
+#endif
     // NOLINTEND
 
 public:

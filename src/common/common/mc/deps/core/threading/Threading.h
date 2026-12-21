@@ -43,6 +43,10 @@ MCNAPI bool IS_RUNNING_STATICS();
 
 // static variables
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::function<void()>& gBlockingCallback();
+#endif
+
 MCNAPI uint64& sMainProcToken();
 // NOLINTEND
 

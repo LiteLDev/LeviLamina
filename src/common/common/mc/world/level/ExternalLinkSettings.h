@@ -15,12 +15,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ExternalLinkSettings(::ExternalLinkSettings const&);
-
-    MCNAPI ::ExternalLinkSettings& operator=(::ExternalLinkSettings&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ExternalLinkSettings();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ExternalLinkSettings& operator=(::ExternalLinkSettings&&);
 #endif
     // NOLINTEND
 
@@ -43,8 +43,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -48,13 +48,13 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~PackInfoData();
 
-    MCNAPI bool operator==(::PackInfoData const& info) const;
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI ::PackInfoData& operator=(::PackInfoData const&);
 
     MCNAPI ::PackInfoData& operator=(::PackInfoData&&);
 #endif
+
+    MCNAPI bool operator==(::PackInfoData const& info) const;
     // NOLINTEND
 
 public:
@@ -66,7 +66,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
+#if defined(LL_PLAT_A)
     PackInfoData& operator=(PackInfoData const&);
 #endif
     // NOLINTEND

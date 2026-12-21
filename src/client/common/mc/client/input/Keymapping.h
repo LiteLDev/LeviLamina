@@ -19,8 +19,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI Keymapping(::std::string_view const action, ::std::vector<int> const& defaultKeys);
-
-    MCNAPI Keymapping(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -38,6 +36,8 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI Keymapping(::std::string_view const action, int defaultKey);
+
+    MCNAPI Keymapping(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
 
     MCAPI ~Keymapping();
@@ -65,9 +65,9 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    Keymapping(::std::string_view const action, ::std::vector<int> const& defaultKeys);
+    Keymapping(::std::string_view action, ::std::vector<int> const& defaultKeys);
 
-    Keymapping(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
+    Keymapping(::std::string_view action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -88,8 +88,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string_view const action, ::std::vector<int> const& defaultKeys);
-
-    MCNAPI void* $constructor(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -112,6 +110,8 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string_view const action, int defaultKey);
+
+    MCNAPI void* $constructor(::std::string_view const action, int defaultKey, bool allowRemap, bool sharedKey);
 #endif
     // NOLINTEND
 

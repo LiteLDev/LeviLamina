@@ -103,9 +103,9 @@ public:
     ClientPBRTextureData(
         ::mce::ClientTexture const* color,
         ::mce::ClientTexture const* mers,
-        ::MERSTextureMode const     mersMode,
+        ::MERSTextureMode           mersMode,
         ::mce::ClientTexture const* normal,
-        ::NormalTextureMode const   normalMode,
+        ::NormalTextureMode         normalMode,
         ::mce::ClientTexture const* extra1,
         ::mce::ClientTexture const* extra2
     );

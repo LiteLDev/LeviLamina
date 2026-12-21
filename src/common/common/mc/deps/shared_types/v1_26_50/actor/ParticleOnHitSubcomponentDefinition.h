@@ -5,7 +5,10 @@
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
 #if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterCollectionGroup.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupDataMap.h"
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterTestData.h"
 #endif
 #include "mc/deps/shared_types/v1_26_50/actor/ProjectileOnHitSubcomponent.h"
 
@@ -46,9 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

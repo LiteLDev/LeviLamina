@@ -58,12 +58,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI static void _tickClientParticleComponent(
-        ::EntityContext& entity,
-        ::ActorComponent const&,
+        ::EntityContext&                         entity,
         ::ClientParticleInitializationComponent& clientParticleComponent,
         ::ParticleSystemEngine&                  particleSystemEngine
     );
+#endif
 
     MCNAPI static void tickClientParticleTrackingComponent(
         ::EntityContext& entity,
@@ -72,6 +73,15 @@ public:
         ::ClientParticleTerminationComponent& clientParticleTerminationComponent,
         ::ParticleSystemEngine&               particleSystemEngine
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _tickClientParticleComponent(
+        ::EntityContext& entity,
+        ::ActorComponent const&,
+        ::ClientParticleInitializationComponent& clientParticleComponent,
+        ::ParticleSystemEngine&                  particleSystemEngine
+    );
+#endif
     // NOLINTEND
 
 public:

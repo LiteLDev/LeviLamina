@@ -63,10 +63,19 @@ public:
 
     virtual void configureNewPlayer(::Player&) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void configureDocumentation(
+        ::IGameModuleDocumentation& moduleDocumentation,
+        ::ItemRegistryRef           docItemRegistry
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void configureDocumentation(
         ::IGameModuleDocumentation& moduleDocumentation,
         ::ItemRegistryRef const     docItemRegistry
     ) /*override*/;
+#endif
 
     virtual void tick() /*override*/;
 
@@ -144,8 +153,15 @@ public:
 
     MCNAPI void $configureNewPlayer(::Player&);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void
+    $configureDocumentation(::IGameModuleDocumentation& moduleDocumentation, ::ItemRegistryRef docItemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     $configureDocumentation(::IGameModuleDocumentation& moduleDocumentation, ::ItemRegistryRef const docItemRegistry);
+#endif
 
     MCNAPI void $tick();
 

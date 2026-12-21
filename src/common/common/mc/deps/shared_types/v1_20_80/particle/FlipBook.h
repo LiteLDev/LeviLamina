@@ -23,9 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~FlipBook();
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI FlipBook(::SharedTypes::v1_20_80::FlipBook const&);
@@ -51,9 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

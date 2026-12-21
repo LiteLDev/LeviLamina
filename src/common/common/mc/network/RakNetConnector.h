@@ -80,7 +80,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~PingCallbackData();
 #endif
         // NOLINTEND
@@ -88,7 +88,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -108,6 +108,22 @@ public:
             // NOLINTBEGIN
             ::std::chrono::steady_clock::time_point mTimepoint;
             ::std::string                           mReadBuffer;
+            // NOLINTEND
+
+        public:
+            // member functions
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI ~ReadBufferData();
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
+#endif
             // NOLINTEND
         };
 

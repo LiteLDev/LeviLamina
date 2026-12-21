@@ -68,13 +68,7 @@ public:
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~ClientCameraAimAssistPacket() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~ClientCameraAimAssistPacket() /*override*/;
-#endif
     // NOLINTEND
 
 public:

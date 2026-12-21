@@ -34,11 +34,21 @@ public:
 
     virtual void handleExpiration(::ParticleSystem::ComponentAccessParticleEmitter& emitter);
 
+#if defined(LL_PLAT_C)
+    virtual void handleTimelineEvents(
+        ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
+        ::std::chrono::nanoseconds                        lastAge,
+        ::std::chrono::nanoseconds                        age
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void handleTimelineEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     );
+#endif
 
     virtual void handleTravelDistanceEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
@@ -71,11 +81,21 @@ public:
 
     MCNAPI void $handleExpiration(::ParticleSystem::ComponentAccessParticleEmitter& emitter);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $handleTimelineEvents(
+        ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
+        ::std::chrono::nanoseconds                        lastAge,
+        ::std::chrono::nanoseconds                        age
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $handleTimelineEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,
         ::std::chrono::nanoseconds const                  lastAge,
         ::std::chrono::nanoseconds                        age
     );
+#endif
 
     MCNAPI void $handleTravelDistanceEvents(
         ::ParticleSystem::ComponentAccessParticleEmitter& emitter,

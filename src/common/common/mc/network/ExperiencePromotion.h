@@ -27,6 +27,8 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
+    MCNAPI ::ExperiencePromotion& operator=(::ExperiencePromotion const&);
+
     MCNAPI ::ExperiencePromotion& operator=(::ExperiencePromotion&&);
 #endif
     // NOLINTEND
@@ -34,8 +36,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     ExperiencePromotion& operator=(ExperiencePromotion const&);
     ExperiencePromotion();
+#endif
+
+#if defined(LL_PLAT_C)
+    ExperiencePromotion();
+#endif
     // NOLINTEND
 
 public:

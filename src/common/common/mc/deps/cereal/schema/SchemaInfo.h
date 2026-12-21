@@ -38,7 +38,13 @@ public:
     // NOLINTBEGIN
     SchemaInfo() = default;
 
+#if !defined(LL_PLAT_A)
+    explicit SchemaInfo(uint);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit SchemaInfo(uint const);
+#endif
     // NOLINTEND
 
 public:

@@ -10,6 +10,7 @@
 #if !defined(LL_PLAT_A)
 #include "mc/config/ILevelDataOverride.h"
 #include "mc/config/LevelDataOverrideValues.h"
+#include "mc/deps/cereal/schema/dynamic/NullType.h"
 #endif
 #include "mc/deps/core/resource/PackIdVersion.h"
 #include "mc/deps/core/resource/PackType.h"
@@ -19,6 +20,9 @@
 #include "mc/deps/core/string/HashedString.h"
 #endif
 #include "mc/deps/core/string/StaticOptimizedString.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/nbt/CompoundTag.h"
+#endif
 #include "mc/network/ConnectionDefinition.h"
 #include "mc/options/AppConfigs.h"
 #include "mc/options/DataBackedAppConfigs.h"
@@ -27,6 +31,11 @@
 #if !defined(LL_PLAT_A)
 #include "mc/world/actor/player/AbilitiesIndex.h"
 #include "mc/world/actor/player/Ability.h"
+#include "mc/world/level/BlockPos.h"
+#include "mc/world/level/DaylightCycle.h"
+#include "mc/world/level/GameType.h"
+#include "mc/world/level/GeneratorType.h"
+#include "mc/world/level/LevelSeed64.h"
 #include "mc/world/level/storage/GameRule.h"
 #include "mc/world/level/storage/LevelDataValue.h"
 #endif

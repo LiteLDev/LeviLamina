@@ -21,6 +21,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI BufferView();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~BufferView();
+#endif
     // NOLINTEND
 
 public:
@@ -34,7 +38,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     BufferView& operator=(BufferView const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    BufferView& operator=(BufferView const&);
+    BufferView(BufferView const&);
+#endif
     // NOLINTEND
 
 public:
@@ -42,6 +53,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -29,16 +29,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+    MCNAPI ExtractedRenderController(::ExtractedRenderController const&);
+#endif
+
     MCNAPI ExtractedRenderController(::ExtractedRenderController&&);
 
     MCNAPI ~ExtractedRenderController();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ExtractedRenderController& operator=(ExtractedRenderController const&);
+#endif
+
 #if defined(LL_PLAT_A)
     ExtractedRenderController& operator=(ExtractedRenderController const&);
     ExtractedRenderController();
@@ -49,16 +55,16 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ExtractedRenderController&&);
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ExtractedRenderController const&);
 #endif
+
+    MCNAPI void* $constructor(::ExtractedRenderController&&);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

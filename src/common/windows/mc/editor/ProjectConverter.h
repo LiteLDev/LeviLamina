@@ -57,7 +57,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter>            progress,
         ::Bedrock::Threading::Async<void>&                                         prevTaskHandle,
         ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers,
-        ::std::optional<::FileArchiver::WorldConverterExportSettings> const        exportSetting
+        ::std::optional<::FileArchiver::WorldConverterExportSettings>              exportSetting
     ) /*override*/;
 
     virtual bool prepareEditorProjectForSaveSnapshot(
@@ -120,7 +120,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::FileArchiver::ProgressReporter>            progress,
         ::Bedrock::Threading::Async<void>&                                         prevTaskHandle,
         ::gsl::not_null<::std::shared_ptr<::FileArchiver::InterventionPublishers>> interventionPublishers,
-        ::std::optional<::FileArchiver::WorldConverterExportSettings> const        exportSetting
+        ::std::optional<::FileArchiver::WorldConverterExportSettings>              exportSetting
     );
 
     MCNAPI bool

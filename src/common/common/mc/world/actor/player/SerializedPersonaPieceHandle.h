@@ -26,11 +26,13 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) SerializedPersonaPieceHandle(::std::string const& pieceId, ::SharedTypes::persona::PieceType pieceType, ::mce::UUID packId, bool isDefaultPiece, ::std::string const& productId);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool operator==(::SerializedPersonaPieceHandle const& rhs) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~SerializedPersonaPieceHandle();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SerializedPersonaPieceHandle& operator=(::SerializedPersonaPieceHandle&&);
 #endif
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool operator==(::SerializedPersonaPieceHandle const& rhs) const;
     // NOLINTEND
 
 public:
@@ -67,8 +69,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -18,6 +18,12 @@ public:
     MCNAPI ::std::optional<float> getDeltaTimeOverride() const;
 #endif
     // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    CameraTimeOverrideComponent();
+    // NOLINTEND
 };
 
 } // namespace MinecraftCamera

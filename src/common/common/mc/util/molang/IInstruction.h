@@ -25,9 +25,9 @@ public:
     virtual ~IInstruction();
 #endif
 
-    virtual ::Molang::details::IInstruction* cloneAt(void* location) const = 0;
+    virtual ::Molang::details::IInstruction* cloneAt(void*) const = 0;
 
-    virtual ::Molang::details::IInstruction* moveTo(void* location) = 0;
+    virtual ::Molang::details::IInstruction* moveTo(void*) = 0;
 
     virtual uint64 getSize() const = 0;
 

@@ -91,7 +91,7 @@ public:
     Start(::webrtc::SocketAddress const& addr, int family, ::absl::AnyInvocable<void()> callback) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual void Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback) /*override*/;
+    virtual void Start(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>) /*override*/;
 #endif
 
     virtual ::webrtc::AsyncDnsResolverResult const& result() const /*override*/;
@@ -134,7 +134,7 @@ public:
     MCNAPI void $Start(::webrtc::SocketAddress const& addr, int family, ::absl::AnyInvocable<void()> callback);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void $Start(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback);
+    MCNAPI void $Start(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>);
 #endif
 
     MCNAPI ::webrtc::AsyncDnsResolverResult const& $result() const;

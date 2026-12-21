@@ -93,7 +93,7 @@ MCNAPI ::std::add_lvalue_reference_t<::DXGI_FORMAT const[7][4][2]> s_attribType(
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d12::HeapProperty const[7]> s_defaultHeapProperties();
 
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d12::HeapProperty[]> s_heapProperties();
+MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d12::HeapProperty[7]> s_heapProperties();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[2]> s_indirectCommandSize();
 
@@ -103,7 +103,7 @@ MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d12::PrimInfo const[6]> s_primInf
 
 MCNAPI ::bgfx::d3d12::RendererContextD3D12*& s_renderD3D12();
 
-MCNAPI ::std::add_lvalue_reference_t<uchar const[][3]> s_textureFilter();
+MCNAPI ::std::add_lvalue_reference_t<uchar const[3][3]> s_textureFilter();
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::d3d12::TextureFormatInfo const[93]> s_textureFormat();
 

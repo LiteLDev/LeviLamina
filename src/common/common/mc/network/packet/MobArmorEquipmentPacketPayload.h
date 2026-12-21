@@ -30,6 +30,8 @@ public:
 
     MCNAPI explicit MobArmorEquipmentPacketPayload(::Actor const& e);
 
+    MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload const&);
+
     MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload&&);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~MobArmorEquipmentPacketPayload();
@@ -38,22 +40,9 @@ public:
     MCNAPI void fillIn(::Actor& e) const;
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI MobArmorEquipmentPacketPayload(::MobArmorEquipmentPacketPayload const&);
-
     MCNAPI ::MobArmorEquipmentPacketPayload& operator=(::MobArmorEquipmentPacketPayload const&);
 
     MCNAPI ::MobArmorEquipmentPacketPayload& operator=(::MobArmorEquipmentPacketPayload&&);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MobArmorEquipmentPacketPayload& operator=(MobArmorEquipmentPacketPayload const&);
-    MobArmorEquipmentPacketPayload(MobArmorEquipmentPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
@@ -63,11 +52,9 @@ public:
 
     MCNAPI void* $constructor(::Actor const& e);
 
-    MCNAPI void* $constructor(::MobArmorEquipmentPacketPayload&&);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::MobArmorEquipmentPacketPayload const&);
-#endif
+
+    MCNAPI void* $constructor(::MobArmorEquipmentPacketPayload&&);
     // NOLINTEND
 
 public:

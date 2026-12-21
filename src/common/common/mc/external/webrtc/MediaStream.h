@@ -42,7 +42,7 @@ public:
     virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> track) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> track) /*override*/;
+    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>) /*override*/;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -52,7 +52,7 @@ public:
     virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> track) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> track) /*override*/;
+    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>) /*override*/;
 #endif
 
     virtual ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>
@@ -126,7 +126,7 @@ public:
     MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> track);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> track);
+    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -136,7 +136,7 @@ public:
     MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> track);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> track);
+    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 #endif
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> $FindAudioTrack(::std::string const& track_id);

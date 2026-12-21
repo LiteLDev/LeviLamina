@@ -47,7 +47,7 @@ public:
     // NOLINTBEGIN
     MCNAPI PacketResult();
 
-    MCNAPI PacketResult(::webrtc::PacketResult const&);
+    MCNAPI PacketResult(::webrtc::PacketResult const& other);
 
     MCNAPI ~PacketResult();
     // NOLINTEND
@@ -63,7 +63,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::PacketResult const&);
+    MCNAPI void* $constructor(::webrtc::PacketResult const& other);
     // NOLINTEND
 
 public:

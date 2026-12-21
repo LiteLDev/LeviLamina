@@ -50,7 +50,13 @@ public:
 
     virtual ::PlatformOfferModel* findOfferModelByMinCoins(::std::string const& coinsNeeded);
 
+#if defined(LL_PLAT_C)
+    virtual ::PlatformOfferModel* findOfferModelByMinCoins(int coinsNeeded);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PlatformOfferModel* findOfferModelByMinCoins(int const coinsNeeded);
+#endif
 
     virtual ::PlatformOfferModel* _findActiveOfferModelByProductId(::std::string const& productId);
 
@@ -80,7 +86,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const& flightingService,
         ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const& offerRepository,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
-        ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>
     );
 #endif
     // NOLINTEND
@@ -125,7 +131,13 @@ public:
 
     MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(::std::string const& coinsNeeded);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(int coinsNeeded);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::PlatformOfferModel* $findOfferModelByMinCoins(int const coinsNeeded);
+#endif
 
     MCNAPI ::PlatformOfferModel* $_findActiveOfferModelByProductId(::std::string const& productId);
 

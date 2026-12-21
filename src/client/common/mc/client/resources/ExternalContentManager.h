@@ -62,14 +62,24 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ImportRequestData();
-#endif
         // NOLINTEND
 
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ImportRequestData(
+            ::std::shared_ptr<::ImportContext>,
+            ::Core::Path,
+            bool,
+            ::LoadImportedLevelData,
+            bool,
+            ::std::string const&
+        );
+#endif
+
+#if defined(LL_PLAT_A)
         ImportRequestData(
             ::std::shared_ptr<::ImportContext>,
             ::Core::Path const,
@@ -78,6 +88,7 @@ public:
             bool,
             ::std::string const&
         );
+#endif
         // NOLINTEND
 
     public:
@@ -89,9 +100,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -101,6 +110,22 @@ public:
         // NOLINTBEGIN
         ::PackType         packType;
         ::ResourceLocation packLocation;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~LoadingContentData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

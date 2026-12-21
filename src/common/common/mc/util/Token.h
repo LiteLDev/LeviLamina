@@ -30,6 +30,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit Token(::std::string const& str);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~Token();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& getText(::std::string const& defaultValue) const;
 #endif
@@ -38,8 +42,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     Token& operator=(Token const&);
     Token();
+    Token(Token const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    Token& operator=(Token const&);
+    Token();
+#endif
     // NOLINTEND
 
 public:
@@ -52,5 +64,13 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::std::string const& str);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

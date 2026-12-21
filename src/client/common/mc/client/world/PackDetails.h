@@ -31,11 +31,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~PackDetails();
-
-#if defined(LL_PLAT_A)
     MCNAPI PackDetails(::World::PackDetails const&);
 
+    MCNAPI ~PackDetails();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::PackDetails& operator=(::World::PackDetails const&);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI PackDetails(::World::PackDetails&&);
 #endif
     // NOLINTEND
@@ -51,9 +55,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::World::PackDetails const&);
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::World::PackDetails&&);
 #endif
     // NOLINTEND

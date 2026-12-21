@@ -34,6 +34,8 @@ public:
 
     MCNAPI MeleeAttackGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
 
+    MCNAPI MeleeAttackGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
+
     MCNAPI ~MeleeAttackGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&
@@ -41,10 +43,6 @@ public:
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI MeleeAttackGoalDefinition(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
-#endif
     // NOLINTEND
 
 public:
@@ -70,9 +68,7 @@ public:
 
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemoryGoals::MeleeAttackGoalDefinition&&);
-#endif
     // NOLINTEND
 
 public:

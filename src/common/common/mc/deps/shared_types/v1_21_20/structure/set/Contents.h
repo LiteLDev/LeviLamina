@@ -27,9 +27,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI ~Contents();
-#endif
     // NOLINTEND
 
 public:
@@ -47,9 +45,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

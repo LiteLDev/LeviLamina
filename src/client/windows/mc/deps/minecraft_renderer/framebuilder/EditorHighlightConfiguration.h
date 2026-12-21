@@ -38,6 +38,18 @@ public:
     ::mce::framebuilder::gamecomponents::HighlightDrawMode                   mDrawMode;
     ::mce::framebuilder::gamecomponents::EditorHighlightConfiguration::Style mStyle;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EditorHighlightConfiguration();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace mce::framebuilder::gamecomponents

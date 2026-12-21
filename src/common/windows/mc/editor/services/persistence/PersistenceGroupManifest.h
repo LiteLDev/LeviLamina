@@ -17,16 +17,29 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PersistenceGroupManifest();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     PersistenceGroupManifest& operator=(PersistenceGroupManifest const&);
     PersistenceGroupManifest();
+    PersistenceGroupManifest(PersistenceGroupManifest const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindTypes(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -51,10 +51,10 @@ public:
     MCNAPI explicit BannerAddPatternRecipe(::std::string const& recipeId);
 
     MCNAPI BannerAddPatternRecipe(::std::string const& recipeId, ::mce::UUID const& uuid);
-#endif
 
     MCNAPI ::Bedrock::NonOwnerPointer<::BannerPattern const> const
     matchPatterns(::CraftingContainer const& craftSlots) const;
+#endif
     // NOLINTEND
 
 public:
@@ -71,6 +71,15 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     BannerAddPatternRecipe();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::NonOwnerPointer<::BannerPattern const> const
+    matchPatterns(::CraftingContainer const& craftSlots);
+#endif
     // NOLINTEND
 
 public:

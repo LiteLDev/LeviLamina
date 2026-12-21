@@ -63,10 +63,17 @@ public:
 
     virtual void configureNewPlayer(::Player&) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    configureDocumentation(::IGameModuleDocumentation& moduleDocumentation, ::ItemRegistryRef docItemRegistry) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void configureDocumentation(
         ::IGameModuleDocumentation& moduleDocumentation,
         ::ItemRegistryRef const     docItemRegistry
     ) = 0;
+#endif
 
     virtual void tick() = 0;
 

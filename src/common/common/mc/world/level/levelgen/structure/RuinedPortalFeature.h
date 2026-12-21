@@ -73,7 +73,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    RuinedPortalFeature(uint const seed, bool const nether);
+    RuinedPortalFeature(uint seed, bool nether);
 #endif
     // NOLINTEND
 

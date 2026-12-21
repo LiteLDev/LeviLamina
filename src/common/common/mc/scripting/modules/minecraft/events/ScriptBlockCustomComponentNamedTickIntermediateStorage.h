@@ -31,9 +31,7 @@ public:
         ::BlockEvents::NamedTickEvent const& eventData
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptBlockCustomComponentNamedTickIntermediateStorage();
-#endif
     // NOLINTEND
 
 public:
@@ -63,9 +61,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

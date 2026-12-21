@@ -323,14 +323,6 @@ public:
     // NOLINTEND
 
 public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI void $ReceivePacket(::webrtc::ArrayView<uchar const> data);
@@ -347,18 +339,21 @@ public:
 
     MCNAPI void $Shutdown();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $Close();
 
     MCNAPI ::dcsctp::SendStatus $Send(::dcsctp::DcSctpMessage message, ::dcsctp::SendOptions const& send_options);
 
     MCNAPI ::std::vector<::dcsctp::SendStatus>
     $SendMany(::webrtc::ArrayView<::dcsctp::DcSctpMessage> messages, ::dcsctp::SendOptions const& send_options);
+#endif
 
     MCNAPI ::dcsctp::ResetStreamsStatus
     $ResetStreams(::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> outgoing_streams);
 
     MCNAPI ::dcsctp::SocketState $state() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::dcsctp::DcSctpOptions const& $options() const;
 
     MCNAPI void $SetMaxMessageSize(uint64 max_message_size);
@@ -367,24 +362,29 @@ public:
         ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>       stream_id,
         ::webrtc::StrongAlias<::dcsctp::StreamPriorityTag, ushort> priority
     );
+#endif
 
     MCNAPI ::webrtc::StrongAlias<::dcsctp::StreamPriorityTag, ushort>
     $GetStreamPriority(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const;
 
     MCNAPI uint64 $buffered_amount(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI uint64 $buffered_amount_low_threshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const;
 
     MCNAPI void
     $SetBufferedAmountLowThreshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id, uint64 bytes);
 
     MCNAPI ::std::optional<::dcsctp::Metrics> $GetMetrics() const;
+#endif
 
     MCNAPI ::dcsctp::HandoverReadinessStatus $GetHandoverReadiness() const;
 
     MCNAPI ::std::optional<::dcsctp::DcSctpSocketHandoverState> $GetHandoverStateAndClose();
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::dcsctp::SctpImplementation $peer_implementation() const;
+#endif
     // NOLINTEND
 
 public:

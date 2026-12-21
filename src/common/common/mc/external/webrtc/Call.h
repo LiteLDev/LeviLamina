@@ -91,8 +91,7 @@ public:
 
     virtual void DestroyVideoReceiveStream(::webrtc::VideoReceiveStreamInterface*) = 0;
 
-    virtual ::webrtc::FlexfecReceiveStream*
-    CreateFlexfecReceiveStream(::webrtc::FlexfecReceiveStream::Config const) = 0;
+    virtual ::webrtc::FlexfecReceiveStream* CreateFlexfecReceiveStream(::webrtc::FlexfecReceiveStream::Config) = 0;
 
     virtual void DestroyFlexfecReceiveStream(::webrtc::FlexfecReceiveStream*) = 0;
 

@@ -118,7 +118,13 @@ public:
         ::HashedString                                                             renderControllerName
     );
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) static void fireEventToPlayers(::HashedString const identifier, ::ClientLevel* level);
+#if defined(LL_PLAT_C)
+    MCAPI static void fireEventToPlayers(::HashedString identifier, ::ClientLevel* level);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void fireEventToPlayers(::HashedString const identifier, ::ClientLevel* level);
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     static void frameUpdate(::FrameUpdateContext& frameUpdateContext, ::IClientInstance& client);

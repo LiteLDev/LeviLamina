@@ -53,7 +53,7 @@ public:
         bool                 limitInput,
         bool                 numbersOnly,
         bool                 isMultiline,
-        int const            controllerId,
+        int                  controllerId,
         ::glm::vec2 const&   position,
         float                controlHeight,
         ::InputMode          inputMode
@@ -64,7 +64,7 @@ public:
     virtual void updateTextEditBoxPosition(
         ::RectangleArea const&,
         ::RectangleArea const& selectionPosition,
-        float const            guiScale
+        float                  guiScale
     ) /*override*/;
 
     virtual float getKeyboardHeight() const /*override*/;
@@ -220,7 +220,7 @@ public:
         bool                 limitInput,
         bool                 numbersOnly,
         bool                 isMultiline,
-        int const            controllerId,
+        int                  controllerId,
         ::glm::vec2 const&   position,
         float                controlHeight,
         ::InputMode          inputMode
@@ -229,7 +229,7 @@ public:
     MCNAPI void $hideKeyboard();
 
     MCNAPI void
-    $updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const& selectionPosition, float const guiScale);
+    $updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const& selectionPosition, float guiScale);
 
     MCNAPI float $getKeyboardHeight() const;
 

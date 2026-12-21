@@ -72,13 +72,28 @@ public:
 
     virtual void chooseLanguage(::std::string const& code) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::string
+    get(::std::string const&                    id,
+        ::std::vector<::std::string> const&     params,
+        ::std::shared_ptr<::Localization const> locale) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const&                          id,
         ::std::vector<::std::string> const&           params,
         ::std::shared_ptr<::Localization const> const locale) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::string get(::std::string const& langString, ::std::shared_ptr<::Localization const> locale) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale) = 0;
+#endif
 
     virtual ::std::string getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key) = 0;
 

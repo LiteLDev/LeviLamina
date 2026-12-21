@@ -63,7 +63,7 @@ public:
     MCNAPI ::webrtc::RelayServerConfig& operator=(::webrtc::RelayServerConfig const&);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool operator==(::webrtc::RelayServerConfig const& o) const;
+    MCNAPI bool operator==(::webrtc::RelayServerConfig const&) const;
 #endif
     // NOLINTEND
 

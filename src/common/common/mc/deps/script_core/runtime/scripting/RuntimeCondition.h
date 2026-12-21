@@ -16,24 +16,15 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit RuntimeCondition(::std::string const& id);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~RuntimeCondition();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RuntimeCondition& operator=(RuntimeCondition const&);
-    RuntimeCondition();
-#endif
-
-#if defined(LL_PLAT_A)
     RuntimeCondition& operator=(RuntimeCondition const&);
     RuntimeCondition();
     RuntimeCondition(RuntimeCondition const&);
-#endif
     // NOLINTEND
 
 public:
@@ -45,9 +36,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

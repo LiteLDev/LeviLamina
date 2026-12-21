@@ -35,7 +35,13 @@ public:
 
     virtual void endRequestBatch();
 
+#if !defined(LL_PLAT_A)
+    virtual void postRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void postRequest(bool const wasSuccess);
+#endif
     // NOLINTEND
 
 public:
@@ -67,6 +73,12 @@ public:
 
     MCNAPI void $endRequestBatch();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $postRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $postRequest(bool const wasSuccess);
+#endif
     // NOLINTEND
 };

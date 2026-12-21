@@ -30,6 +30,22 @@ public:
         uint64        startStringIndex;
         ::std::string matchedText;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~WorldSeedFilteredLookup();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:

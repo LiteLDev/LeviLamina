@@ -14,6 +14,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI PDFOptions(::PDFOptions const&);
+#endif
+
 #if !defined(LL_PLAT_S)
     MCNAPI ~PDFOptions();
 #endif
@@ -22,15 +26,23 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
+#if !defined(LL_PLAT_A)
     PDFOptions& operator=(PDFOptions const&);
     PDFOptions();
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
     PDFOptions& operator=(PDFOptions const&);
     PDFOptions();
     PDFOptions(PDFOptions const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::PDFOptions const&);
 #endif
     // NOLINTEND
 

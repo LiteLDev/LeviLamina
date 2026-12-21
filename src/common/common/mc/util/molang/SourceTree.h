@@ -43,6 +43,8 @@ public:
 
     MCNAPI SourceTree(::Molang::details::ExpressionNode node, ::MolangParseConfig const& parseConfig);
 
+    MCNAPI ~SourceTree();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::Bedrock::StaticOptimizedString const& getExpressionString() const;
 
@@ -53,8 +55,6 @@ public:
     MCNAPI void replaceArrayVariables(::std::unordered_map<::HashedString, ::Molang::details::ExpressionNode>& dataMap);
 
     MCNAPI void validateArrayVariables() const;
-
-    MCNAPI ~SourceTree();
 #endif
     // NOLINTEND
 
@@ -71,14 +71,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    SourceTree& operator=(SourceTree const&);
-#endif
-
-#if defined(LL_PLAT_A)
     SourceTree& operator=(SourceTree const&);
     SourceTree(SourceTree const&);
-#endif
     // NOLINTEND
 
 public:
@@ -100,9 +94,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

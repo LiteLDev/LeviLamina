@@ -19,12 +19,23 @@ public:
     // NOLINTBEGIN
     virtual bool isCraftingImplemented() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerValidationCraftResult getCraftResult(
+        ::ContainerScreenContext const&                     screenContext,
+        ::ContainerScreenValidation&                        screenValidation,
+        ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
+        uchar                                               numCrafts
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerValidationCraftResult getCraftResult(
         ::ContainerScreenContext const&                     screenContext,
         ::ContainerScreenValidation&                        screenValidation,
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     ) /*override*/;
+#endif
 
     virtual ~StoneCutterContainerScreenValidator() /*override*/ = default;
     // NOLINTEND
@@ -58,12 +69,23 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isCraftingImplemented();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ContainerValidationCraftResult $getCraftResult(
+        ::ContainerScreenContext const&                     screenContext,
+        ::ContainerScreenValidation&                        screenValidation,
+        ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
+        uchar                                               numCrafts
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationCraftResult $getCraftResult(
         ::ContainerScreenContext const&                     screenContext,
         ::ContainerScreenValidation&                        screenValidation,
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     );
+#endif
     // NOLINTEND
 
 public:

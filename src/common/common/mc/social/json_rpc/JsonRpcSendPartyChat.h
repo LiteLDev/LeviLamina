@@ -26,8 +26,16 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+        MCNAPI Params(::JsonRpc::JsonRpcSendPartyChat::Params const&);
+#endif
+
+#if !defined(LL_PLAT_S)
         MCNAPI ~Params();
+#endif
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::JsonRpc::JsonRpcSendPartyChat::Params& operator=(::JsonRpc::JsonRpcSendPartyChat::Params&&);
 #endif
         // NOLINTEND
 
@@ -47,9 +55,17 @@ public:
         // NOLINTEND
 
     public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::JsonRpc::JsonRpcSendPartyChat::Params const&);
+#endif
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -64,7 +80,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~JsonRpcSendPartyChat();
 #endif
     // NOLINTEND
@@ -78,12 +94,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     JsonRpcSendPartyChat& operator=(JsonRpcSendPartyChat const&);
     JsonRpcSendPartyChat();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     JsonRpcSendPartyChat& operator=(JsonRpcSendPartyChat const&);
     JsonRpcSendPartyChat();
     JsonRpcSendPartyChat(JsonRpcSendPartyChat const&);
@@ -93,7 +109,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

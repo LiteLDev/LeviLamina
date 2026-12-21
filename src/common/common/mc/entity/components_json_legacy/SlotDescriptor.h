@@ -21,22 +21,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SlotDescriptor(::SlotDescriptor const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI SlotDescriptor(::SlotDescriptor&&);
+#endif
+
     MCNAPI ~SlotDescriptor();
 
     MCNAPI void addAcceptedItem(::ItemDescriptor const& itemDescriptor);
 
-#if defined(LL_PLAT_A)
-    MCNAPI SlotDescriptor(::SlotDescriptor const&);
-
     MCNAPI ::SlotDescriptor& operator=(::SlotDescriptor const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SlotDescriptor const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SlotDescriptor&&);
 #endif
     // NOLINTEND
 

@@ -49,6 +49,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~LevelChunkBiomes();
+
     MCNAPI void fetchBiomes(::Bedrock::small_vector_base<::gsl::not_null<::Biome const*>>& output) const;
 
     MCNAPI void makeUniformBiomes(::Biome const& biome);
@@ -107,8 +109,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~LevelChunkBiomes();
-
     MCNAPI void setBiomeInSubChunk3D(
         ::Biome const&                                                     biome,
         ushort                                                             subChunkIndex,
@@ -144,8 +144,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

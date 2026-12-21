@@ -67,7 +67,7 @@ public:
     virtual ::EventResult
     onPlayerPortalUsed(::Player& player, ::DimensionType fromDimension, ::DimensionType toDimension) /*override*/;
 
-    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level);
+    virtual ::EventResult onPlayerPoweredBeacon(::Player const& player, int level) /*override*/;
 
     virtual ::EventResult onPlayerCraftedItem(
         ::Player&                   player,
@@ -123,9 +123,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

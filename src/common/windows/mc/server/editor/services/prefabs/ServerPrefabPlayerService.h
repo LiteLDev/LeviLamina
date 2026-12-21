@@ -45,10 +45,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~InstancePositionValidation();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         InstancePositionValidation& operator=(InstancePositionValidation const&);
         InstancePositionValidation();
+        InstancePositionValidation(InstancePositionValidation const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -82,7 +95,7 @@ public:
 
     virtual ::std::string_view getServiceName() const /*override*/;
 
-    virtual void shouldCaptureMouseClicks(bool const active) /*override*/;
+    virtual void shouldCaptureMouseClicks(bool active) /*override*/;
 
     virtual ::Bedrock::PubSub::Subscription subscribeToPlayerInstanceInteractions(
         ::std::function<void(::Editor::Prefabs::PrefabDBInstanceInteractionEvent const&)> callback
@@ -152,7 +165,7 @@ public:
 
     MCNAPI ::std::string_view $getServiceName() const;
 
-    MCNAPI void $shouldCaptureMouseClicks(bool const active);
+    MCNAPI void $shouldCaptureMouseClicks(bool active);
 
     MCNAPI ::Bedrock::PubSub::Subscription $subscribeToPlayerInstanceInteractions(
         ::std::function<void(::Editor::Prefabs::PrefabDBInstanceInteractionEvent const&)> callback

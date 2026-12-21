@@ -62,7 +62,13 @@ public:
     // NOLINTBEGIN
     FileStdStreamBuf(::Core::FileStdStreamBuf const&) = default;
 
+#if !defined(LL_PLAT_A)
+    explicit FileStdStreamBuf(uint64);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit FileStdStreamBuf(uint64 const);
+#endif
 
     ::Core::FileStdStreamBuf& operator=(::Core::FileStdStreamBuf const&) = default;
     // NOLINTEND

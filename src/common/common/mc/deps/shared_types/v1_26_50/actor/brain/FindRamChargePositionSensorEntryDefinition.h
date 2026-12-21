@@ -33,15 +33,15 @@ public:
         ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&
     );
 
+    MCNAPI FindRamChargePositionSensorEntryDefinition(
+        ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&
+    );
+
     MCNAPI ~FindRamChargePositionSensorEntryDefinition();
 
 #if defined(LL_PLAT_A)
     MCNAPI bool
     operator==(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&) const;
-
-    MCNAPI FindRamChargePositionSensorEntryDefinition(
-        ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&
-    );
 
     MCNAPI ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&);
@@ -74,10 +74,8 @@ public:
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

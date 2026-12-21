@@ -18,6 +18,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ComposedAssertMessage();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ComposedAssertMessage(::AssertHandlerContext const&, bool);
@@ -26,8 +34,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ComposedAssertMessage& operator=(ComposedAssertMessage const&);
     ComposedAssertMessage();
+    ComposedAssertMessage(ComposedAssertMessage const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ComposedAssertMessage& operator=(ComposedAssertMessage const&);
+    ComposedAssertMessage();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

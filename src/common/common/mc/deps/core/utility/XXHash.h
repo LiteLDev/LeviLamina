@@ -24,7 +24,13 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit State(uint64);
+#endif
+
+#if defined(LL_PLAT_A)
         explicit State(uint64 const);
+#endif
         // NOLINTEND
 
     public:

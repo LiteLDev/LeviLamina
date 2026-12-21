@@ -83,6 +83,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptObservable();
+
     MCNAPI ::ScriptModuleMinecraftServerUI::ScriptObservable<::ScriptModuleMinecraftServerUI::ScriptUIRawMessage>&
     operator=(::ScriptModuleMinecraftServerUI::ScriptObservable<::ScriptModuleMinecraftServerUI::ScriptUIRawMessage>&&);
 #endif
@@ -111,6 +113,14 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptObservable();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

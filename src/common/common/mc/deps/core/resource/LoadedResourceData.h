@@ -17,33 +17,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~LoadedResourceData();
-
-#if defined(LL_PLAT_A)
     MCNAPI LoadedResourceData(::LoadedResourceData const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI LoadedResourceData(::LoadedResourceData&&);
 #endif
+
+    MCNAPI ~LoadedResourceData();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     LoadedResourceData& operator=(LoadedResourceData const&);
     LoadedResourceData();
-    LoadedResourceData(LoadedResourceData const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    LoadedResourceData& operator=(LoadedResourceData const&);
-    LoadedResourceData();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::LoadedResourceData const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::LoadedResourceData&&);
 #endif
     // NOLINTEND
 

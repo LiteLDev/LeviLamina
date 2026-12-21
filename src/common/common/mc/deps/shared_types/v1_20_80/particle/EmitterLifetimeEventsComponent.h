@@ -43,6 +43,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI EmitterLifetimeEventsComponent(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#endif
+
 #if !defined(LL_PLAT_S)
     MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&) const;
 
@@ -50,8 +54,6 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
-    MCNAPI EmitterLifetimeEventsComponent(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
-
     MCNAPI ::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&
     operator=(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
 #endif
@@ -65,6 +67,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    EmitterLifetimeEventsComponent& operator=(EmitterLifetimeEventsComponent const&);
+    EmitterLifetimeEventsComponent();
+    EmitterLifetimeEventsComponent(EmitterLifetimeEventsComponent const&);
+#endif
+
 #if defined(LL_PLAT_A)
     EmitterLifetimeEventsComponent& operator=(EmitterLifetimeEventsComponent const&);
 #endif
@@ -87,12 +95,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
-    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent&&);
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterLifetimeEventsComponent const&);
 #endif
     // NOLINTEND
 

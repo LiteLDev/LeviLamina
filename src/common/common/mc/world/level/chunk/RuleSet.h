@@ -30,7 +30,11 @@ public:
     // NOLINTBEGIN
     MCNAPI RuleSet(::br::worldgen::processors::RuleSet const&);
 
+    MCNAPI RuleSet(::br::worldgen::processors::RuleSet&&);
+
     MCNAPI ~RuleSet();
+
+    MCNAPI ::br::worldgen::processors::RuleSet& operator=(::br::worldgen::processors::RuleSet&&);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::br::worldgen::processors::RuleSet withLoc(::br::worldgen::processors::BlockRules::Test loc);
@@ -39,12 +43,6 @@ public:
     MCNAPI ::br::worldgen::processors::RuleSet withModifier(::br::worldgen::processors::BlockEntity::Modifier modifier);
 
     MCNAPI ::br::worldgen::processors::RuleSet withPos(::br::worldgen::processors::PosRules::Test pos);
-
-#if defined(LL_PLAT_A)
-    MCNAPI RuleSet(::br::worldgen::processors::RuleSet&&);
-
-    MCNAPI ::br::worldgen::processors::RuleSet& operator=(::br::worldgen::processors::RuleSet&&);
-#endif
     // NOLINTEND
 
 public:
@@ -67,9 +65,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::br::worldgen::processors::RuleSet const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::br::worldgen::processors::RuleSet&&);
-#endif
     // NOLINTEND
 
 public:

@@ -30,31 +30,22 @@ public:
         ::entt::meta_type    baseClassType_
     );
 
+    MCNAPI ~TypeMapBuilder();
+
     MCNAPI void mapping(
         ::std::string const&                       keyName,
         ::std::string const&                       className,
         ::std::vector<::Scripting::Release> const& classReleases,
         ::std::vector<::Scripting::Release> const& keyReleases
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TypeMapBuilder();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TypeMapBuilder& operator=(TypeMapBuilder const&);
-    TypeMapBuilder();
-#endif
-
-#if defined(LL_PLAT_A)
     TypeMapBuilder& operator=(TypeMapBuilder const&);
     TypeMapBuilder();
     TypeMapBuilder(TypeMapBuilder const&);
-#endif
     // NOLINTEND
 
 public:
@@ -70,9 +61,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -609,13 +609,9 @@ MCNAPI ::std::add_lvalue_reference_t<uint[93]> s_imageFormat();
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<char const* [5]> s_intepolationQualifier();
-
-MCNAPI ::std::add_lvalue_reference_t<char[]> s_platformExtensions();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char[16384]> s_platformExtensions();
-#endif
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::gl::PrimInfo const[6]> s_primInfo();
 

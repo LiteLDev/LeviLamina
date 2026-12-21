@@ -20,32 +20,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~PlatformBuildInfo();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    PlatformBuildInfo& operator=(PlatformBuildInfo const&);
-    PlatformBuildInfo();
-#endif
-
-#if !defined(LL_PLAT_S)
     PlatformBuildInfo& operator=(PlatformBuildInfo const&);
     PlatformBuildInfo();
     PlatformBuildInfo(PlatformBuildInfo const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

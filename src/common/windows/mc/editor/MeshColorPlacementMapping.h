@@ -16,6 +16,10 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI MeshColorPlacementMapping(::Editor::Network::MeshColorPlacementMapping const&);
+
+    MCNAPI ~MeshColorPlacementMapping();
+
+    MCNAPI ::Editor::Network::MeshColorPlacementMapping& operator=(::Editor::Network::MeshColorPlacementMapping&&);
     // NOLINTEND
 
 public:
@@ -29,6 +33,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::Network::MeshColorPlacementMapping const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

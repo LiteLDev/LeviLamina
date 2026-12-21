@@ -78,6 +78,22 @@ public:
         bool          mShouldLeave;
         ::std::string mExpectedScreenName;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~LeaveScreenInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -259,9 +275,6 @@ public:
 
     MCNAPI bool _resolveSafeZoneVisibility(::SafeZoneBuffer buffer) const;
 
-    MCNAPI ::std::string const
-    _retrieveBindingValueFromPropertyBag(::std::string const& bindingName, ::UIPropertyBag& propertyBag) const;
-
 #if defined(LL_PLAT_A)
     MCNAPI void _setExitBehavior(::ScreenExitBehavior exitBehavior);
 #endif
@@ -428,6 +441,11 @@ public:
     MCNAPI void showRemoteStorageErrorModal(::Core::Path const& storageDirectory);
 
     MCNAPI ::ui::ViewRequest showSignIn();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string const
+    _retrieveBindingValueFromPropertyBag(::std::string const& bindingName, ::UIPropertyBag& propertyBag) const;
+#endif
     // NOLINTEND
 
 public:
@@ -439,6 +457,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string const
+    _retrieveBindingValueFromPropertyBag(::std::string const& bindingName, ::UIPropertyBag& propertyBag);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::string const& getControllerSliderOptionTitle();
 #endif

@@ -33,21 +33,21 @@ public:
     MCNAPI void _parseToken(::std::string_view str);
 
     MCNAPI ::std::string_view asString() const;
-
-    MCNAPI ~ExprToken();
+#endif
 
     MCNAPI ::ExprToken& operator=(::ExprToken&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ~ExprToken();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ExprToken& operator=(ExprToken const&);
     ExprToken();
     ExprToken(ExprToken const&);
-#endif
     // NOLINTEND
 
 public:

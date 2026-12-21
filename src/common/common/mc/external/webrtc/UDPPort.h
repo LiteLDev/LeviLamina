@@ -154,7 +154,7 @@ public:
 
     virtual ::webrtc::DiffServCodePoint StunDscpValue() const /*override*/;
 
-    virtual void PostAddAddress(bool is_final) /*override*/;
+    virtual void PostAddAddress(bool) /*override*/;
 
     virtual void OnSentPacket(::webrtc::AsyncPacketSocket*, ::webrtc::SentPacketInfo const& sent_packet) /*override*/;
     // NOLINTEND
@@ -302,7 +302,7 @@ public:
 
     MCNAPI ::webrtc::DiffServCodePoint $StunDscpValue() const;
 
-    MCNAPI void $PostAddAddress(bool is_final);
+    MCNAPI void $PostAddAddress(bool);
 
     MCNAPI void $OnSentPacket(::webrtc::AsyncPacketSocket*, ::webrtc::SentPacketInfo const& sent_packet);
     // NOLINTEND

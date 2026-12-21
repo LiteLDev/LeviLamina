@@ -28,6 +28,19 @@ public:
 
     virtual void update() = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void initRealmsFileDownloader(
+        ::std::string const&                      downloadId,
+        int                                       slotIndex,
+        ::std::string const&                      downloadUrl,
+        ::FileInfo const&                         file,
+        uint64                                    fromByteOffset,
+        ::std::string const&                      downloadVersion,
+        ::std::function<void(::DownloaderResult)> callback
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void initRealmsFileDownloader(
         ::std::string const&                      downloadId,
         int const                                 slotIndex,
@@ -37,6 +50,7 @@ public:
         ::std::string const&                      downloadVersion,
         ::std::function<void(::DownloaderResult)> callback
     ) = 0;
+#endif
 
     virtual void initFileDownloader(
         ::std::string const&,

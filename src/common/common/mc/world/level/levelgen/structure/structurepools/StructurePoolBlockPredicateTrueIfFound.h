@@ -49,7 +49,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    StructurePoolBlockPredicateTrueIfFound(::std::set<::Block const*> const& replacable, float const probability);
+    StructurePoolBlockPredicateTrueIfFound(::std::set<::Block const*> const& replacable, float probability);
 #endif
     // NOLINTEND
 

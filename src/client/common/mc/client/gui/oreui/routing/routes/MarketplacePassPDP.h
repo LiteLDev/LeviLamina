@@ -50,13 +50,9 @@ public:
     MCNAPI static ::std::add_lvalue_reference_t<char const[15]> BASE_SCREEN_ID();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[9]> ROUTE();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[4]> TAB();
 #endif
     // NOLINTEND

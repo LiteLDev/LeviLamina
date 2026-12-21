@@ -25,20 +25,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AdmireItemComponent();
+
     MCNAPI void onAdmireItemPickedUp(::Actor const& owner, ::ItemStack const& item, ::Actor* itemOwner);
 
     MCNAPI void stopAdmiring();
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~AdmireItemComponent();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

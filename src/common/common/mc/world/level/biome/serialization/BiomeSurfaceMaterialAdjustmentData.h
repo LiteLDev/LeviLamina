@@ -22,6 +22,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~BiomeSurfaceMaterialAdjustmentData();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::BiomeSurfaceMaterialAdjustmentData const& other) const;
 
@@ -40,6 +44,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static ::Bedrock::Result<::BiomeSurfaceMaterialAdjustmentData> read(::ReadOnlyBinaryStream& stream);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

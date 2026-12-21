@@ -25,7 +25,7 @@ public:
     // NOLINTBEGIN
     MCNAPI TransportPacketsFeedback();
 
-    MCNAPI TransportPacketsFeedback(::webrtc::TransportPacketsFeedback const&);
+    MCNAPI TransportPacketsFeedback(::webrtc::TransportPacketsFeedback const& other);
 
     MCNAPI ~TransportPacketsFeedback();
 
@@ -51,7 +51,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::TransportPacketsFeedback const&);
+    MCNAPI void* $constructor(::webrtc::TransportPacketsFeedback const& other);
     // NOLINTEND
 
 public:

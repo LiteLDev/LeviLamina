@@ -300,7 +300,13 @@ public:
 
     virtual bool getDisablePlayerInteractions() const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void setDisablePlayerInteractions(bool disable) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDisablePlayerInteractions(bool const disable) = 0;
+#endif
 
     virtual ::AutomationBehaviorTreeGroup& getAutomationBehaviorTreeGroup() const = 0;
 
@@ -640,12 +646,19 @@ public:
         bool                                   isGlobal
     ) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         float const                            volume,
         float const                            pitch
     ) = 0;
+#endif
 
     virtual void playSound(::PlaySoundOptions const& options) = 0;
 
@@ -909,17 +922,41 @@ public:
 
     virtual ::SavedDataStorage& getSavedData() = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) = 0;
+#endif
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const& instance) = 0;
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ActorUniqueID expandMapByID(::ActorUniqueID uuid, bool wasInit) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ActorUniqueID expandMapByID(::ActorUniqueID const uuid, bool wasInit) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid) = 0;
+#endif
 
     virtual ::MapItemSavedData& createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -990,12 +1027,23 @@ public:
 
     virtual ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> tryGetVolumeEntityManagerServer() const = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     ) = 0;
+#endif
 
     virtual void runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem) = 0;
 

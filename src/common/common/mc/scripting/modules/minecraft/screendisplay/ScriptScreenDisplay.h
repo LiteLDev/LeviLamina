@@ -34,18 +34,7 @@ public:
     MCNAPI explicit ScriptScreenDisplay(::Player const& player);
 
     MCNAPI explicit ScriptScreenDisplay(::WeakEntityRef const& playerRef);
-#endif
 
-    MCNAPI ::Scripting::Result<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageError> _getJsonString(
-        ::Player& player,
-        ::std::variant<
-            ::std::string,
-            ::ScriptModuleMinecraft::ScriptRawMessageInterface,
-            ::std::vector<::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>> const&
-            text
-    ) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI bool _isValid() const;
 #endif
 
@@ -98,6 +87,17 @@ public:
             ::std::vector<::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>> const&
             subtitle
     ) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::Scripting::Result<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageError> _getJsonString(
+        ::Player& player,
+        ::std::variant<
+            ::std::string,
+            ::ScriptModuleMinecraft::ScriptRawMessageInterface,
+            ::std::vector<::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>> const&
+            text
+    ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -119,6 +119,17 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::Result<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageError> _getJsonString(
+        ::Player& player,
+        ::std::variant<
+            ::std::string,
+            ::ScriptModuleMinecraft::ScriptRawMessageInterface,
+            ::std::vector<::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface>>> const&
+            text
+    );
+#endif
+
     MCNAPI static ::Scripting::ClassBinding bind();
     // NOLINTEND
 

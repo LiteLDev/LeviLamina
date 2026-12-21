@@ -19,9 +19,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI ~BiomeComponentStorage();
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI bool _addingComponentsIsAllowed() const;
@@ -37,8 +35,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

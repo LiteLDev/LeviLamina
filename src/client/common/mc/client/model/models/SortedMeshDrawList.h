@@ -22,6 +22,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~SortedMeshDrawList();
+
 #if defined(LL_PLAT_A)
     MCNAPI void clear();
 #endif
@@ -32,17 +34,11 @@ public:
         ::mce::Mesh*                  mesh,
         ::ClientPBRTextureData const& textures
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~SortedMeshDrawList();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

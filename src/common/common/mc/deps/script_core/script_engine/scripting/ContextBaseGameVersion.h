@@ -12,6 +12,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ContextBaseGameVersion();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     explicit ContextBaseGameVersion(::std::string);
@@ -20,8 +28,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ContextBaseGameVersion& operator=(ContextBaseGameVersion const&);
     ContextBaseGameVersion();
+    ContextBaseGameVersion(ContextBaseGameVersion const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ContextBaseGameVersion& operator=(ContextBaseGameVersion const&);
+    ContextBaseGameVersion();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

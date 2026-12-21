@@ -22,6 +22,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ActorGarbageCollector();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void clearPendingEntities();
 #endif
@@ -33,5 +37,13 @@ public:
     MCNAPI void teardown();
 
     MCNAPI void update();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

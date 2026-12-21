@@ -18,16 +18,29 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptBlockUtilityManifestEntry();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptBlockUtilityManifestEntry& operator=(ScriptBlockUtilityManifestEntry const&);
     ScriptBlockUtilityManifestEntry();
+    ScriptBlockUtilityManifestEntry(ScriptBlockUtilityManifestEntry const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

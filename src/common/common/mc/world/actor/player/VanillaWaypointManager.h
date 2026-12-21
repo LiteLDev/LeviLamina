@@ -21,19 +21,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~VanillaWaypointManager();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void update(::Player& self, ::ServerLocatorBar& serverLocatorBar, bool isLocatorBarEnabled);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~VanillaWaypointManager();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

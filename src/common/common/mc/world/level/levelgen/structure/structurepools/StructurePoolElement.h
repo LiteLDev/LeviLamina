@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/world/level/levelgen/structure/JigsawJointType.h"
-#endif
 #include "mc/platform/brstd/once_flag.h"
 #include "mc/util/Rotation.h"
 #include "mc/world/level/BlockPos.h"

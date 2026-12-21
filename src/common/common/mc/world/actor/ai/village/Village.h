@@ -127,6 +127,17 @@ public:
     MCNAPI bool _findAvailablePOI(uint64 index, ::Level& level, ::Random& random, ::ActorUniqueID id);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _findSpawnPointForRaid(
+        ::Vec3& outSpawnPoint,
+        float   distanceTolerance,
+        float   boundsScaling,
+        bool    snapToSurface,
+        bool    outsideOfVillage
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _findSpawnPointForRaid(
         ::Vec3&     outSpawnPoint,
         float const distanceTolerance,
@@ -134,6 +145,7 @@ public:
         bool        snapToSurface,
         bool        outsideOfVillage
     ) const;
+#endif
 
     MCNAPI ::BlockSource*
     _findSpawnableRegion(::Vec3 spawnPosition, int xzSpreadDistance, bool& outHasSpawnAreaLoaded) const;

@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/math/Vec3.h"
-#endif
 #include "mc/server/commands/Command.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandFlag.h"
@@ -15,18 +13,14 @@
 #include "mc/server/commands/CommandMessageParams.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #endif
-#if defined(LL_PLAT_A)
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/server/commands/CommandSelectionOrder.h"
 #include "mc/server/commands/CommandSelectionType.h"
-#endif
 #include "mc/server/commands/CommandSelector.h"
 #include "mc/server/commands/CommandSelectorBase.h"
 #include "mc/server/commands/ServerCommand.h"
 #include "mc/server/commands/standard/MessagingCommand.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/selectors/InvertableFilter.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -72,6 +66,18 @@ public:
         ::std::optional<::std::string> const& filteredMessage
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _sendMessageToPlayer(
+        ::Player&                      player,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           sender,
+        ::CommandOriginIdentity const& identity,
+        ::Level&                       level
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _sendMessageToPlayer(
         ::Player&                            player,
         ::std::string const&                 message,
@@ -80,6 +86,7 @@ public:
         ::CommandOriginIdentity const&       identity,
         ::Level&                             level
     );
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry);
     // NOLINTEND

@@ -81,6 +81,10 @@ public:
 
     MCNAPI ::std::string getUnredactedName() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::CommandBlockUpdatePacketPayload& operator=(::CommandBlockUpdatePacketPayload&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ::CommandBlockUpdatePacketPayload::BlockCommandData const* tryGetBlockData() const;
 

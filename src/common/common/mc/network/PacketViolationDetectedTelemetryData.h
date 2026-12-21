@@ -36,6 +36,10 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PacketViolationDetectedTelemetryData();
+#endif
+
     MCNAPI void WriteEventData(::Social::Events::Event& event) const;
     // NOLINTEND
 
@@ -58,7 +62,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PacketViolationDetectedTelemetryData& operator=(PacketViolationDetectedTelemetryData const&);
+    PacketViolationDetectedTelemetryData(PacketViolationDetectedTelemetryData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PacketViolationDetectedTelemetryData& operator=(PacketViolationDetectedTelemetryData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -78,6 +89,14 @@ public:
         ::MinecraftPacketIds       violatingPacketId,
         ::NetworkIdentifier const& netId
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

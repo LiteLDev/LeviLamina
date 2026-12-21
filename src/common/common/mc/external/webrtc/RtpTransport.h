@@ -138,7 +138,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    RtpTransport(bool rtcp_mux_enabled, ::webrtc::FieldTrialsView const& field_trials);
+    RtpTransport(bool, ::webrtc::FieldTrialsView const&);
 
     RtpTransport(::webrtc::RtpTransport const&) = default;
 

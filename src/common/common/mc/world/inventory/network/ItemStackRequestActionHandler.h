@@ -155,17 +155,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ScreenData();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -242,14 +238,23 @@ public:
         ::ItemStackRequestActionHandler::RemoveType removeType
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult _handleTransfer(
+#if !defined(LL_PLAT_A)
+    MCAPI ::ItemStackNetResult _handleTransfer(
+        ::ItemStackRequestActionTransferBase const& requestAction,
+        bool                                        isSrcHintSlot,
+        bool                                        isDstHintSlot,
+        bool                                        isSwap
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStackNetResult _handleTransfer(
         ::ItemStackRequestActionTransferBase const& requestAction,
         bool const                                  isSrcHintSlot,
         bool const                                  isDstHintSlot,
         bool const                                  isSwap
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void _initScreen(::ItemStackNetManagerScreen& screen);
 #endif
 

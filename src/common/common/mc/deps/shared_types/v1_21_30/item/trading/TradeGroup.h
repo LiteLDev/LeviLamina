@@ -23,10 +23,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TradeGroup();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_21_30::TradeGroup const&) const;
-
-    MCNAPI ~TradeGroup();
 #endif
     // NOLINTEND
 
@@ -41,9 +41,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -65,6 +65,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AnnotationInstanceStore();
+
     MCNAPI void addInstance(
         ::ChunkKey const&                                     chunkKey,
         ::OwnerPtr<::Editor::Annotations::AnnotationInstance> instance,
@@ -83,6 +85,13 @@ public:
     // NOLINTBEGIN
     AnnotationInstanceStore& operator=(AnnotationInstanceStore const&);
     AnnotationInstanceStore();
+    AnnotationInstanceStore(AnnotationInstanceStore const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

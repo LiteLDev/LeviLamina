@@ -51,7 +51,7 @@ public:
     // NOLINTBEGIN
     virtual ~DevicePlatformQuery() /*override*/;
 
-    virtual void onOperationModeChanged(::OperationMode operationMode);
+    virtual void onOperationModeChanged(::OperationMode operationMode) /*override*/;
     // NOLINTEND
 
 public:

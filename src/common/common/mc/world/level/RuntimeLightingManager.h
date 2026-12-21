@@ -64,7 +64,13 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        explicit RuntimeLightingSubchunkList(ushort);
+#endif
+
+#if defined(LL_PLAT_A)
         explicit RuntimeLightingSubchunkList(ushort const);
+#endif
         // NOLINTEND
 
     public:

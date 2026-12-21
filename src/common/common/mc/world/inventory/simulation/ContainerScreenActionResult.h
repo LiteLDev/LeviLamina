@@ -45,11 +45,9 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ~ContainerScreenActionResult();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI ContainerScreenActionResult(::ContainerScreenActionResult const&);
+
+    MCNAPI ~ContainerScreenActionResult();
 #endif
     // NOLINTEND
 
@@ -70,7 +68,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ContainerScreenActionResult& operator=(ContainerScreenActionResult const&);
 #endif
     // NOLINTEND
@@ -84,9 +82,7 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::ContainerValidationResult const& validationResult);
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ContainerScreenActionResult const&);
 #endif
     // NOLINTEND

@@ -20,7 +20,7 @@ public:
     // NOLINTBEGIN
     virtual ~VideoSinkInterface() = default;
 
-    virtual void OnFrame(::webrtc::VideoFrame const& frame) = 0;
+    virtual void OnFrame(::webrtc::VideoFrame const&) = 0;
 
     virtual void OnDiscardedFrame();
 

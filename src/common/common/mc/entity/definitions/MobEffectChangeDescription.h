@@ -6,6 +6,8 @@
 #if !defined(LL_PLAT_A)
 #include "mc/world/actor/AttributeDescription.h"
 #include "mc/world/actor/Description.h"
+#include "mc/world/effect/EffectDuration.h"
+#include "mc/world/effect/MobEffect.h"
 #endif
 #include "mc/world/effect/MobEffectInstance.h"
 
@@ -40,9 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

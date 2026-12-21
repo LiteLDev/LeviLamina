@@ -19,7 +19,13 @@ public:
     // NOLINTBEGIN
     virtual int nextInt() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual int nextInt(int bound) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int nextInt(int const bound);
+#endif
 
     virtual int64 nextLong() /*override*/;
 
@@ -53,7 +59,13 @@ public:
     // NOLINTBEGIN
     MCNAPI int $nextInt();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI int $nextInt(int bound);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI int $nextInt(int const bound);
+#endif
 
     MCNAPI int64 $nextLong();
 

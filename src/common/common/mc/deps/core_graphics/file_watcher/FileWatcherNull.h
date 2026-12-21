@@ -32,7 +32,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit FileWatcherNull(::std::chrono::milliseconds const);
+    explicit FileWatcherNull(::std::chrono::milliseconds);
 #endif
     // NOLINTEND
 

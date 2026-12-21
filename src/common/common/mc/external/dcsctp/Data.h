@@ -43,15 +43,15 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI Data(
-        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>  stream_id,
-        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>       ssn,
-        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>         mid,
-        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>         fsn,
-        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>        ppid,
-        ::std::vector<uchar>                                  payload,
-        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool> is_beginning,
-        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>       is_end,
-        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool> is_unordered
+        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>,
+        ::std::vector<uchar>,
+        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool>
     );
 
     MCNAPI Data(::dcsctp::Data&&);
@@ -67,15 +67,15 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     Data(
-        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>  stream_id,
-        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>       ssn,
-        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>         mid,
-        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>         fsn,
-        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>        ppid,
-        ::std::vector<uchar>                                  payload,
-        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool> is_beginning,
-        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>       is_end,
-        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool> is_unordered
+        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>,
+        ::std::vector<uchar>,
+        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool>
     );
 
     Data(::dcsctp::Data&&) = default;
@@ -104,15 +104,15 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>  stream_id,
-        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>       ssn,
-        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>         mid,
-        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>         fsn,
-        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>        ppid,
-        ::std::vector<uchar>                                  payload,
-        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool> is_beginning,
-        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>       is_end,
-        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool> is_unordered
+        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::MIDTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::FSNTag, uint>,
+        ::webrtc::StrongAlias<::dcsctp::PPIDTag, uint>,
+        ::std::vector<uchar>,
+        ::webrtc::StrongAlias<::dcsctp::IsBeginningTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsEndTag, bool>,
+        ::webrtc::StrongAlias<::dcsctp::IsUnorderedTag, bool>
     );
 
     MCNAPI void* $constructor(::dcsctp::Data&&);

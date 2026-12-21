@@ -24,11 +24,9 @@ public:
     // NOLINTBEGIN
     MCNAPI Member(::cereal::internal::Member const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI Member(::cereal::internal::Member&&);
 
     MCNAPI ~Member();
-#endif
     // NOLINTEND
 
 public:
@@ -42,17 +40,13 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::cereal::internal::Member const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::cereal::internal::Member&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

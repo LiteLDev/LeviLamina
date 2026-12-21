@@ -19,31 +19,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ContentCatalogPackSourceOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    ContentCatalogPackSourceOptions& operator=(ContentCatalogPackSourceOptions const&);
-    ContentCatalogPackSourceOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ContentCatalogPackSourceOptions& operator=(ContentCatalogPackSourceOptions const&);
     ContentCatalogPackSourceOptions();
     ContentCatalogPackSourceOptions(ContentCatalogPackSourceOptions const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

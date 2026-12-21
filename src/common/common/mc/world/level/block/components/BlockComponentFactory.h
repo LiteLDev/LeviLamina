@@ -108,6 +108,10 @@ public:
         ::JsonUtil::JsonSchemaObjectNode<::JsonUtil::EmptyClass, ::BlockComponentGroupDescription>> const&
     getSchema() const;
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BlockComponentFactory& operator=(::BlockComponentFactory const&);
+#endif
     // NOLINTEND
 
 public:
@@ -121,7 +125,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     BlockComponentFactory();
+    BlockComponentFactory(BlockComponentFactory const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockComponentFactory();
+#endif
     // NOLINTEND
 
 public:

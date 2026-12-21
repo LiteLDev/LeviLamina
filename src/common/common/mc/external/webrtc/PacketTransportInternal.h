@@ -40,12 +40,11 @@ public:
 
     virtual bool receiving() const = 0;
 
-    virtual int
-    SendPacket(char const* data, uint64 len, ::webrtc::AsyncSocketPacketOptions const& options, int flags) = 0;
+    virtual int SendPacket(char const*, uint64, ::webrtc::AsyncSocketPacketOptions const&, int) = 0;
 
-    virtual int SetOption(::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::Socket::Option, int) = 0;
 
-    virtual bool GetOption(::webrtc::Socket::Option opt, int* value);
+    virtual bool GetOption(::webrtc::Socket::Option, int*);
 
     virtual int GetError() = 0;
 
@@ -95,7 +94,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $GetOption(::webrtc::Socket::Option opt, int* value);
+    MCNAPI bool $GetOption(::webrtc::Socket::Option, int*);
 
     MCNAPI ::std::optional<::webrtc::NetworkRoute> $network_route() const;
     // NOLINTEND

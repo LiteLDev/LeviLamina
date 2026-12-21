@@ -21,32 +21,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~AllRefreshTaskData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    AllRefreshTaskData& operator=(AllRefreshTaskData const&);
-    AllRefreshTaskData();
-#endif
-
-#if defined(LL_PLAT_A)
     AllRefreshTaskData& operator=(AllRefreshTaskData const&);
     AllRefreshTaskData();
     AllRefreshTaskData(AllRefreshTaskData const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -36,7 +36,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    AmethystClusterBlock(::std::string const& nameId, int id, int const height, int const aabbOffset);
+    AmethystClusterBlock(::std::string const& nameId, int id, int height, int aabbOffset);
 #endif
     // NOLINTEND
 

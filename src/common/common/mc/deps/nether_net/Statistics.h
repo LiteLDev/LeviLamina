@@ -46,6 +46,13 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI ~CandidateInfo();
+
+            MCNAPI ::NetherNet::Statistics::Snapshot::CandidateInfo&
+            operator=(::NetherNet::Statistics::Snapshot::CandidateInfo&&);
+#endif
+
             MCNAPI ::Json::Value toJson() const;
             // NOLINTEND
 
@@ -55,6 +62,15 @@ public:
 #if !defined(LL_PLAT_A)
             CandidateInfo& operator=(CandidateInfo const&);
             CandidateInfo();
+            CandidateInfo(CandidateInfo const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
 #endif
             // NOLINTEND
         };
@@ -87,11 +103,31 @@ public:
             // NOLINTEND
 
         public:
+            // member functions
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI ~CandidatePairInfo();
+
+            MCNAPI ::NetherNet::Statistics::Snapshot::CandidatePairInfo&
+            operator=(::NetherNet::Statistics::Snapshot::CandidatePairInfo&&);
+#endif
+            // NOLINTEND
+
+        public:
             // prevent constructor by default
             // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
             CandidatePairInfo& operator=(CandidatePairInfo const&);
             CandidatePairInfo();
+            CandidatePairInfo(CandidatePairInfo const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+            MCNAPI void $destructor();
 #endif
             // NOLINTEND
         };
@@ -111,32 +147,21 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~Error();
-#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-            Error& operator=(Error const&);
-            Error();
-#endif
-
-#if defined(LL_PLAT_A)
             Error& operator=(Error const&);
             Error();
             Error(Error const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 

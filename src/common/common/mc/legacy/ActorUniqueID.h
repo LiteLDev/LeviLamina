@@ -29,7 +29,13 @@ public:
     // NOLINTBEGIN
     ActorUniqueID() = default;
 
+#if !defined(LL_PLAT_A)
+    explicit ActorUniqueID(int64);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit ActorUniqueID(int64 const);
+#endif
     // NOLINTEND
 
 public:

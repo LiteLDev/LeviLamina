@@ -32,7 +32,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time) /*override*/;
+#endif
 
     virtual ~InputQuery() /*override*/ = default;
     // NOLINTEND
@@ -66,7 +72,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
     // NOLINTEND
 
 public:

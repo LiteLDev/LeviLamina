@@ -41,11 +41,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PendingConnection();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         PendingConnection& operator=(PendingConnection const&);
         PendingConnection();
+        PendingConnection(PendingConnection const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

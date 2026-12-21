@@ -64,13 +64,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ACCESSIBILITY_SETTINGS_ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[34]> ACCESSIBILITY_SETTINGS_ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[21]> AUTO_SAVE_WARNING_ROUTE();
 
@@ -78,13 +72,7 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[23]> MSA_PROFILE_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[11]> ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[23]> SAFE_AREA_WARNING_ROUTE();
     // NOLINTEND

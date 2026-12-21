@@ -16,32 +16,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~HeaderData();
+#if !defined(LL_PLAT_A)
+    MCNAPI HeaderData(::ScriptModuleMinecraftServerUI::HeaderData&&);
 #endif
+
+    MCNAPI ~HeaderData();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    HeaderData& operator=(HeaderData const&);
-    HeaderData();
-#endif
-
-#if defined(LL_PLAT_A)
     HeaderData& operator=(HeaderData const&);
     HeaderData();
     HeaderData(HeaderData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::HeaderData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

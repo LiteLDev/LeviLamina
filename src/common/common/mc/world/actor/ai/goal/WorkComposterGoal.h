@@ -4,22 +4,16 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
-#endif
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorFilterGroup.h"
-#endif
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToGoal.h"
 #include "mc/world/actor/ai/goal/MoveToPOIGoal.h"
 #include "mc/world/actor/ai/goal/WorkGoal.h"
 #include "mc/world/actor/ai/village/POIType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
-#endif
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/pathfinder/Path.h"
 #include "mc/world/phys/AABB.h"

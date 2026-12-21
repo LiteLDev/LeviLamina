@@ -70,6 +70,8 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~SetTitlePacketPayload();
 
 #if !defined(LL_PLAT_A)
+    MCNAPI ::SetTitlePacketPayload& operator=(::SetTitlePacketPayload const&);
+
     MCNAPI ::SetTitlePacketPayload& operator=(::SetTitlePacketPayload&&);
 #endif
     // NOLINTEND
@@ -91,7 +93,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     SetTitlePacketPayload& operator=(SetTitlePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:

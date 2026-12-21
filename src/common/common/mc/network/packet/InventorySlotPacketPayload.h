@@ -36,6 +36,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventorySlotPacketPayload();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::InventorySlotPacketPayload& operator=(::InventorySlotPacketPayload&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI InventorySlotPacketPayload(::InventorySlotPacketPayload const&);
 #endif

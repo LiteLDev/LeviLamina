@@ -28,8 +28,8 @@ public:
     virtual ::Editor::BlockUtils::CommonBlockUtilityServiceProvider& getCommonInterface() /*override*/;
 
     virtual void fillVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const volume,
-        ::std::optional<::Block const*> const                                                          optBlock
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> volume,
+        ::std::optional<::Block const*>                                                          optBlock
     ) /*override*/;
 
     virtual ::Scripting::Result_deprecated<void> _implInit() /*override*/;
@@ -57,8 +57,8 @@ public:
     MCNAPI ::Editor::BlockUtils::CommonBlockUtilityServiceProvider& $getCommonInterface();
 
     MCNAPI void $fillVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const volume,
-        ::std::optional<::Block const*> const                                                          optBlock
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> volume,
+        ::std::optional<::Block const*>                                                          optBlock
     );
 
     MCNAPI ::Scripting::Result_deprecated<void> $_implInit();

@@ -27,69 +27,49 @@ namespace bx {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void packR16I(void* _dst, float const* _src);
+MCNAPI float cos(float _a);
 
-MCNAPI void packR16U(void* _dst, float const* _src);
+MCNAPI void debugBreak();
 
-MCNAPI void packR32F(void* _dst, float const* _src);
+MCNAPI void debugOutput(char const* _out);
 
-MCNAPI void packR32I(void* _dst, float const* _src);
+#if defined(LL_PLAT_C)
+MCNAPI void debugPrintfVargs(char const*, char*);
+#endif
 
-MCNAPI void packR32U(void* _dst, float const* _src);
+MCNAPI void dlclose(void* _handle);
 
-MCNAPI void packR8I(void* _dst, float const* _src);
+MCNAPI void* dlopen(char const* _filePath);
 
-MCNAPI void packR8U(void* _dst, float const* _src);
+MCNAPI void* dlsym(void* _handle, char const* _symbol);
 
-MCNAPI void packRg16I(void* _dst, float const* _src);
+MCNAPI float exp(float _a);
 
-MCNAPI void packRg16U(void* _dst, float const* _src);
+MCNAPI char const* findIdentifierMatch(char const* _str, char const* _word);
 
-MCNAPI void packRg32F(void* _dst, float const* _src);
+#if defined(LL_PLAT_C)
+MCNAPI char const* findIdentifierMatch(char const* _str, char const** const _words);
+#endif
 
-MCNAPI void packRg32I(void* _dst, float const* _src);
+#if defined(LL_PLAT_A)
+MCNAPI char const* findIdentifierMatch(char const* _str, char const** _words);
+#endif
 
-MCNAPI void packRg32U(void* _dst, float const* _src);
+MCNAPI float floor(float _a);
 
-MCNAPI void packRg8I(void* _dst, float const* _src);
+MCNAPI int64 getHPCounter();
 
-MCNAPI void packRg8U(void* _dst, float const* _src);
+MCNAPI int64 getHPFrequency();
 
-MCNAPI void packRgb8I(void* _dst, float const* _src);
+MCNAPI uint64 getProcessMemoryUsed();
 
-MCNAPI void packRgb8U(void* _dst, float const* _src);
+#if defined(LL_PLAT_C)
+MCNAPI ushort halfFromFloat(float);
 
-MCNAPI void packRgba16I(void* _dst, float const* _src);
+MCNAPI float halfToFloat(ushort);
+#endif
 
-MCNAPI void packRgba16U(void* _dst, float const* _src);
-
-MCNAPI void packRgba32F(void* _dst, float const* _src);
-
-MCNAPI void packRgba32I(void* _dst, float const* _src);
-
-MCNAPI void packRgba32U(void* _dst, float const* _src);
-
-MCNAPI void packRgba8I(void* _dst, float const* _src);
-
-MCNAPI void packRgba8U(void* _dst, float const* _src);
-
-MCNAPI void unpackR32F(float* _dst, void const* _src);
-
-MCNAPI void unpackR32I(float* _dst, void const* _src);
-
-MCNAPI void unpackR32U(float* _dst, void const* _src);
-
-MCNAPI void unpackRg32F(float* _dst, void const* _src);
-
-MCNAPI void unpackRg32I(float* _dst, void const* _src);
-
-MCNAPI void unpackRg32U(float* _dst, void const* _src);
-
-MCNAPI void unpackRgba32F(float* _dst, void const* _src);
-
-MCNAPI void unpackRgba32I(float* _dst, void const* _src);
-
-MCNAPI void unpackRgba32U(float* _dst, void const* _src);
+MCNAPI float log(float _a);
 
 MCNAPI int memCmp(void const* _lhs, void const* _rhs, uint64 _numBytes);
 
@@ -100,26 +80,6 @@ MCNAPI void memCopy(void* _dst, void const* _src, uint64 _numBytes);
 MCNAPI void memMove(void* _dst, void const* _src, uint64 _numBytes);
 
 MCNAPI void memSet(void* _dst, uchar _ch, uint64 _numBytes);
-
-MCNAPI void xchg(void* _a, void* _b, uint64 _numBytes);
-
-MCNAPI void debugBreak();
-
-MCNAPI void debugOutput(char const* _out);
-
-#if defined(LL_PLAT_C)
-MCNAPI void debugPrintfVargs(char const* _format, char* _argList);
-
-MCNAPI int normalizeFilePath(char* _dst, int _dstSize, char const* _src, int _num);
-#endif
-
-MCNAPI float cos(float _a);
-
-MCNAPI float exp(float _a);
-
-MCNAPI float floor(float _a);
-
-MCNAPI float log(float _a);
 
 MCNAPI void mtxInverse(float* _result, float const* _a);
 
@@ -149,38 +109,110 @@ MCNAPI void mtxOrthoRh(
 
 MCNAPI void mtxProjRh(float* _result, float _fovy, float _aspect, float _near, float _far, bool _oglNdc);
 
-MCNAPI void dlclose(void* _handle);
+MCNAPI void packBgra8(void* _dst, float const* _src);
 
-MCNAPI void* dlopen(char const* _filePath);
+MCNAPI void packR16(void* _dst, float const* _src);
 
-MCNAPI void* dlsym(void* _handle, char const* _symbol);
+MCNAPI void packR16F(void* _dst, float const* _src);
 
-MCNAPI uint64 getProcessMemoryUsed();
+MCNAPI void packR16I(void* _dst, float const* _src);
+
+MCNAPI void packR16S(void* _dst, float const* _src);
+
+MCNAPI void packR16U(void* _dst, float const* _src);
+
+MCNAPI void packR24(void* _dst, float const* _src);
+
+MCNAPI void packR24G8(void* _dst, float const* _src);
+
+MCNAPI void packR32F(void* _dst, float const* _src);
+
+MCNAPI void packR32I(void* _dst, float const* _src);
+
+MCNAPI void packR32U(void* _dst, float const* _src);
+
+MCNAPI void packR5G6B5(void* _dst, float const* _src);
+
+MCNAPI void packR8(void* _dst, float const* _src);
+
+MCNAPI void packR8I(void* _dst, float const* _src);
+
+MCNAPI void packR8S(void* _dst, float const* _src);
+
+MCNAPI void packR8U(void* _dst, float const* _src);
+
+MCNAPI void packRG11B10F(void* _dst, float const* _src);
+
+MCNAPI void packRg16(void* _dst, float const* _src);
+
+MCNAPI void packRg16F(void* _dst, float const* _src);
+
+MCNAPI void packRg16I(void* _dst, float const* _src);
+
+MCNAPI void packRg16S(void* _dst, float const* _src);
+
+MCNAPI void packRg16U(void* _dst, float const* _src);
+
+MCNAPI void packRg32F(void* _dst, float const* _src);
+
+MCNAPI void packRg32I(void* _dst, float const* _src);
+
+MCNAPI void packRg32U(void* _dst, float const* _src);
+
+MCNAPI void packRg8(void* _dst, float const* _src);
+
+MCNAPI void packRg8I(void* _dst, float const* _src);
+
+MCNAPI void packRg8S(void* _dst, float const* _src);
+
+MCNAPI void packRg8U(void* _dst, float const* _src);
+
+MCNAPI void packRgb10A2(void* _dst, float const* _src);
+
+MCNAPI void packRgb5a1(void* _dst, float const* _src);
+
+MCNAPI void packRgb8(void* _dst, float const* _src);
+
+MCNAPI void packRgb8I(void* _dst, float const* _src);
+
+MCNAPI void packRgb8S(void* _dst, float const* _src);
+
+MCNAPI void packRgb8U(void* _dst, float const* _src);
+
+MCNAPI void packRgb9E5F(void* _dst, float const* _src);
+
+MCNAPI void packRgba16(void* _dst, float const* _src);
+
+MCNAPI void packRgba16F(void* _dst, float const* _src);
+
+MCNAPI void packRgba16I(void* _dst, float const* _src);
+
+MCNAPI void packRgba16S(void* _dst, float const* _src);
+
+MCNAPI void packRgba16U(void* _dst, float const* _src);
+
+MCNAPI void packRgba32F(void* _dst, float const* _src);
+
+MCNAPI void packRgba32I(void* _dst, float const* _src);
+
+MCNAPI void packRgba32U(void* _dst, float const* _src);
+
+MCNAPI void packRgba4(void* _dst, float const* _src);
+
+MCNAPI void packRgba8(void* _dst, float const* _src);
+
+MCNAPI void packRgba8I(void* _dst, float const* _src);
+
+MCNAPI void packRgba8S(void* _dst, float const* _src);
+
+MCNAPI void packRgba8U(void* _dst, float const* _src);
+
+#if defined(LL_PLAT_A)
+MCNAPI int prettify(char* _out, int _count, uint64 _value, ::bx::Units::Enum _units);
+#endif
 
 MCNAPI void
 quickSort(void* _data, uint _num, uint _stride, ::std::type_identity_t<int (*const)(void const*, void const*)> _fn);
-
-#if defined(LL_PLAT_C)
-MCNAPI void quickSortR(
-    void*                                                          _pivot,
-    void*                                                          _data,
-    uint                                                           _num,
-    uint                                                           _stride,
-    ::std::type_identity_t<int (*const)(void const*, void const*)> _fn
-);
-#endif
-
-MCNAPI char const* findIdentifierMatch(char const* _str, char const* _word);
-
-#if defined(LL_PLAT_C)
-MCNAPI char const* findIdentifierMatch(char const* _str, char const** const _words);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI char const* findIdentifierMatch(char const* _str, char const** _words);
-
-MCNAPI int prettify(char* _out, int _count, uint64 _value, ::bx::Units::Enum _units);
-#endif
 
 MCNAPI int snprintf(char* _out, int max, char const* _format, ...);
 
@@ -204,70 +236,6 @@ MCNAPI char const* strnl(char const* _str);
 
 MCNAPI char toUpper(char _ch);
 
-#if defined(LL_PLAT_C)
-MCNAPI int vsnprintf(char* _out, int max, char const* _format, char* _argList);
-#endif
-
-MCNAPI int64 getHPCounter();
-
-MCNAPI int64 getHPFrequency();
-
-#if defined(LL_PLAT_C)
-MCNAPI void mtxMul(float* _result, float const* _a, float const* _b);
-#endif
-
-MCNAPI void packBgra8(void* _dst, float const* _src);
-
-MCNAPI void packR16(void* _dst, float const* _src);
-
-MCNAPI void packR16F(void* _dst, float const* _src);
-
-MCNAPI void packR16S(void* _dst, float const* _src);
-
-MCNAPI void packR24(void* _dst, float const* _src);
-
-MCNAPI void packR24G8(void* _dst, float const* _src);
-
-MCNAPI void packR5G6B5(void* _dst, float const* _src);
-
-MCNAPI void packR8(void* _dst, float const* _src);
-
-MCNAPI void packR8S(void* _dst, float const* _src);
-
-MCNAPI void packRG11B10F(void* _dst, float const* _src);
-
-MCNAPI void packRg16(void* _dst, float const* _src);
-
-MCNAPI void packRg16F(void* _dst, float const* _src);
-
-MCNAPI void packRg16S(void* _dst, float const* _src);
-
-MCNAPI void packRg8(void* _dst, float const* _src);
-
-MCNAPI void packRg8S(void* _dst, float const* _src);
-
-MCNAPI void packRgb10A2(void* _dst, float const* _src);
-
-MCNAPI void packRgb5a1(void* _dst, float const* _src);
-
-MCNAPI void packRgb8(void* _dst, float const* _src);
-
-MCNAPI void packRgb8S(void* _dst, float const* _src);
-
-MCNAPI void packRgb9E5F(void* _dst, float const* _src);
-
-MCNAPI void packRgba16(void* _dst, float const* _src);
-
-MCNAPI void packRgba16F(void* _dst, float const* _src);
-
-MCNAPI void packRgba16S(void* _dst, float const* _src);
-
-MCNAPI void packRgba4(void* _dst, float const* _src);
-
-MCNAPI void packRgba8(void* _dst, float const* _src);
-
-MCNAPI void packRgba8S(void* _dst, float const* _src);
-
 MCNAPI void unpackBgra8(float* _dst, void const* _src);
 
 MCNAPI void unpackR16(float* _dst, void const* _src);
@@ -283,6 +251,12 @@ MCNAPI void unpackR16U(float* _dst, void const* _src);
 MCNAPI void unpackR24(float* _dst, void const* _src);
 
 MCNAPI void unpackR24G8(float* _dst, void const* _src);
+
+MCNAPI void unpackR32F(float* _dst, void const* _src);
+
+MCNAPI void unpackR32I(float* _dst, void const* _src);
+
+MCNAPI void unpackR32U(float* _dst, void const* _src);
 
 MCNAPI void unpackR5G6B5(float* _dst, void const* _src);
 
@@ -305,6 +279,12 @@ MCNAPI void unpackRg16I(float* _dst, void const* _src);
 MCNAPI void unpackRg16S(float* _dst, void const* _src);
 
 MCNAPI void unpackRg16U(float* _dst, void const* _src);
+
+MCNAPI void unpackRg32F(float* _dst, void const* _src);
+
+MCNAPI void unpackRg32I(float* _dst, void const* _src);
+
+MCNAPI void unpackRg32U(float* _dst, void const* _src);
 
 MCNAPI void unpackRg8(float* _dst, void const* _src);
 
@@ -338,6 +318,12 @@ MCNAPI void unpackRgba16S(float* _dst, void const* _src);
 
 MCNAPI void unpackRgba16U(float* _dst, void const* _src);
 
+MCNAPI void unpackRgba32F(float* _dst, void const* _src);
+
+MCNAPI void unpackRgba32I(float* _dst, void const* _src);
+
+MCNAPI void unpackRgba32U(float* _dst, void const* _src);
+
 MCNAPI void unpackRgba4(float* _dst, void const* _src);
 
 MCNAPI void unpackRgba8(float* _dst, void const* _src);
@@ -348,13 +334,17 @@ MCNAPI void unpackRgba8S(float* _dst, void const* _src);
 
 MCNAPI void unpackRgba8U(float* _dst, void const* _src);
 
-MCNAPI void radixSort(uint* _keys, uint* _tempKeys, uint _size);
+#if defined(LL_PLAT_C)
+MCNAPI int vsnprintf(char*, int, char const*, char*);
+#endif
+
+MCNAPI void xchg(void* _a, void* _b, uint64 _numBytes);
 
 #if defined(LL_PLAT_C)
-MCNAPI ushort halfFromFloat(float _a);
-
-MCNAPI float halfToFloat(ushort _a);
+MCNAPI void mtxMul(float* _result, float const* _a, float const* _b);
 #endif
+
+MCNAPI void radixSort(uint* _keys, uint* _tempKeys, uint _size);
 
 #if defined(LL_PLAT_A)
 MCNAPI float pow(float _a, float _b);

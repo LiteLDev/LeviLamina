@@ -37,7 +37,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI AbortChunk(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+    MCNAPI AbortChunk(bool, ::dcsctp::Parameters);
 #endif
     // NOLINTEND
 
@@ -45,7 +45,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    AbortChunk(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+    AbortChunk(bool, ::dcsctp::Parameters);
 #endif
 
     AbortChunk(::dcsctp::AbortChunk&&) = default;
@@ -71,7 +71,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(bool filled_in_verification_tag, ::dcsctp::Parameters error_causes);
+    MCNAPI void* $constructor(bool, ::dcsctp::Parameters);
 #endif
     // NOLINTEND
 

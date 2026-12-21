@@ -41,7 +41,7 @@ public:
 
     using VolumeChangeEventSignature = void(
         ::Editor::RelativeVolumeListBlockVolume const&,
-        ::Editor::RelativeVolumeListBlockVolumeAction const,
+        ::Editor::RelativeVolumeListBlockVolumeAction,
         ::std::variant<
             ::Vec3 const,
             ::std::vector<::Vec3> const,

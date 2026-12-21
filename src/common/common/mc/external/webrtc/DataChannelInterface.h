@@ -29,7 +29,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void RegisterObserver(::webrtc::DataChannelObserver* observer) = 0;
+    virtual void RegisterObserver(::webrtc::DataChannelObserver*) = 0;
 
     virtual void UnregisterObserver() = 0;
 
@@ -69,9 +69,9 @@ public:
 
     virtual void Close() = 0;
 
-    virtual bool Send(::webrtc::DataBuffer const& buffer);
+    virtual bool Send(::webrtc::DataBuffer const&);
 
-    virtual void SendAsync(::webrtc::DataBuffer buffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&> on_complete);
+    virtual void SendAsync(::webrtc::DataBuffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&>);
 
     virtual ~DataChannelInterface() /*override*/;
     // NOLINTEND
@@ -108,9 +108,9 @@ public:
 
     MCNAPI ::webrtc::RTCError $error() const;
 
-    MCNAPI bool $Send(::webrtc::DataBuffer const& buffer);
+    MCNAPI bool $Send(::webrtc::DataBuffer const&);
 
-    MCNAPI void $SendAsync(::webrtc::DataBuffer buffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&> on_complete);
+    MCNAPI void $SendAsync(::webrtc::DataBuffer, ::absl::AnyInvocable<void(::webrtc::RTCError) &&>);
 #endif
     // NOLINTEND
 

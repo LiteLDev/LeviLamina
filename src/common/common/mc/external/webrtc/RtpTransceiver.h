@@ -202,7 +202,7 @@ public:
     MCNAPI void set_fired_direction(::std::optional<::webrtc::RtpTransceiverDirection> direction);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_mid(::std::optional<::std::string> const& mid);
+    MCNAPI void set_mid(::std::optional<::std::string> const&);
 #endif
     // NOLINTEND
 

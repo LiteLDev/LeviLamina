@@ -34,6 +34,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ObjectFactory(::Scripting::ObjectFactory const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ~ObjectFactory();
 #endif
@@ -57,6 +61,14 @@ public:
 #if defined(LL_PLAT_A)
     ObjectFactory& operator=(ObjectFactory const&);
     ObjectFactory(ObjectFactory const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Scripting::ObjectFactory const&);
 #endif
     // NOLINTEND
 

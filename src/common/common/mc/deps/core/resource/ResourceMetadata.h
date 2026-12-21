@@ -16,32 +16,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ResourceMetadata();
 
     MCNAPI ::ResourceMetadata& operator=(::ResourceMetadata const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ResourceMetadata& operator=(ResourceMetadata const&);
-    ResourceMetadata();
-#endif
-
-#if defined(LL_PLAT_A)
     ResourceMetadata();
     ResourceMetadata(ResourceMetadata const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

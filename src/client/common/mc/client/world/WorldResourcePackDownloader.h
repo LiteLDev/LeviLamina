@@ -67,9 +67,16 @@ public:
         ::std::function<void(uint64)>       onCompleteCallback
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::World::PackCheckResult
+    checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::World::PackCheckResult
     checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) const
         /*override*/;
+#endif
 
     virtual ~WorldResourcePackDownloader() /*override*/ = default;
     // NOLINTEND
@@ -130,8 +137,15 @@ public:
     MCNAPI void
     $getPackSizes(::std::vector<::std::string> const& productIds, ::std::function<void(uint64)> onCompleteCallback);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::PackCheckResult
+    $checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::World::PackCheckResult
     $checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) const;
+#endif
     // NOLINTEND
 
 public:

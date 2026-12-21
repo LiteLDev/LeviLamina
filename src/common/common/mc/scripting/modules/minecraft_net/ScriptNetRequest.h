@@ -26,6 +26,18 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptNetRequest(::ScriptModuleMinecraftNet::ScriptNetRequest const&);
+
+    MCNAPI ~ScriptNetRequest();
+
+    MCNAPI ::ScriptModuleMinecraftNet::ScriptNetRequest& operator=(::ScriptModuleMinecraftNet::ScriptNetRequest&&);
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     explicit ScriptNetRequest(::std::string const&);
@@ -43,6 +55,22 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ClassBinding bind();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftNet::ScriptNetRequest const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

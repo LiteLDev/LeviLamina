@@ -47,17 +47,6 @@ MCNAPI bool ASTCDecompressToRGBA(
     uint64                      out_buffer_size,
     uint64                      out_buffer_stride
 );
-
-MCNAPI bool DecompressToImage(
-    uchar const*            astc_data,
-    uint64                  astc_data_size,
-    uint64                  width,
-    uint64                  height,
-    ::astc_codec::Footprint footprint,
-    uchar*                  out_buffer,
-    uint64                  out_buffer_size,
-    uint64                  out_buffer_stride
-);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -81,26 +70,37 @@ MCNAPI void DecodeColorsForMode(
 #endif
 
 #if !defined(LL_PLAT_S)
+MCNAPI bool DecompressToImage(
+    uchar const*            astc_data,
+    uint64                  astc_data_size,
+    uint64                  width,
+    uint64                  height,
+    ::astc_codec::Footprint footprint,
+    uchar*                  out_buffer,
+    uint64                  out_buffer_size,
+    uint64                  out_buffer_stride
+);
+
 MCNAPI int EndpointRangeForBlock(::astc_codec::IntermediateBlockData const& data);
-
-MCNAPI ::astc_codec::base::Optional<::astc_codec::IntermediateBlockData>
-UnpackIntermediateBlock(::astc_codec::PhysicalASTCBlock const& pb);
-
-MCNAPI ::astc_codec::base::Optional<::astc_codec::VoidExtentData>
-UnpackVoidExtent(::astc_codec::PhysicalASTCBlock const& pb);
-
-MCNAPI ::astc_codec::base::Optional<::astc_codec::LogicalASTCBlock>
-UnpackLogicalBlock(::astc_codec::Footprint const& footprint, ::astc_codec::PhysicalASTCBlock const& pb);
 
 MCNAPI ::astc_codec::Partition
 GetASTCPartition(::astc_codec::Footprint const& footprint, int num_parts, int partition_id);
 
+MCNAPI ::std::vector<int>
+InfillWeights(::std::vector<int> const& weights, ::astc_codec::Footprint footprint, int dim_x, int dim_y);
+
+MCNAPI ::astc_codec::base::Optional<::astc_codec::IntermediateBlockData>
+UnpackIntermediateBlock(::astc_codec::PhysicalASTCBlock const& pb);
+
+MCNAPI ::astc_codec::base::Optional<::astc_codec::LogicalASTCBlock>
+UnpackLogicalBlock(::astc_codec::Footprint const& footprint, ::astc_codec::PhysicalASTCBlock const& pb);
+
+MCNAPI ::astc_codec::base::Optional<::astc_codec::VoidExtentData>
+UnpackVoidExtent(::astc_codec::PhysicalASTCBlock const& pb);
+
 MCNAPI int UnquantizeCEValueFromRange(int value, int range_max_value);
 
 MCNAPI int UnquantizeWeightFromRange(int weight, int range_max_value);
-
-MCNAPI ::std::vector<int>
-InfillWeights(::std::vector<int> const& weights, ::astc_codec::Footprint footprint, int dim_x, int dim_y);
 #endif
 
 #if defined(LL_PLAT_A)

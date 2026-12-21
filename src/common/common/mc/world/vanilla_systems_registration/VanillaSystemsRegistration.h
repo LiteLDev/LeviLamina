@@ -49,11 +49,21 @@ MCNAPI void registerMovementInputSystems(
     ::VanillaSystemsRegistration::RegistrationOptions const& options
 );
 
+#if !defined(LL_PLAT_A)
+MCNAPI void registerVanillaServerTickingSystems(
+    ::EntitySystems& systemRegistry,
+    ::Bedrock::NotNullNonOwnerPtr<::ILevel const>,
+    ::VanillaSystemsRegistration::RegistrationOptions const& options
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void registerVanillaServerTickingSystems(
     ::EntitySystems& systemRegistry,
     ::Bedrock::NotNullNonOwnerPtr<::ILevel const> const,
     ::VanillaSystemsRegistration::RegistrationOptions const& options
 );
+#endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::VanillaSystemsRegistration::RegistrationOptions getDefault(

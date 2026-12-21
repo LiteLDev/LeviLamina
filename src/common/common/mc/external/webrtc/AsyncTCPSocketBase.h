@@ -31,9 +31,9 @@ public:
     // NOLINTBEGIN
     virtual ~AsyncTCPSocketBase() /*override*/;
 
-    virtual int Send(void const* pv, uint64 cb, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual int Send(void const*, uint64, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual uint64 ProcessInput(::webrtc::ArrayView<uchar const> data) = 0;
+    virtual uint64 ProcessInput(::webrtc::ArrayView<uchar const>) = 0;
 
     virtual ::webrtc::SocketAddress GetLocalAddress() const /*override*/;
 

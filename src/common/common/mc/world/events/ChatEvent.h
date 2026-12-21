@@ -30,24 +30,16 @@ public:
     // NOLINTBEGIN
     MCNAPI ChatEvent(::WeakRef<::EntityContext> sender, ::TextPacket const& packet);
 
-    MCNAPI ~ChatEvent();
-
-#if defined(LL_PLAT_A)
     MCNAPI ChatEvent(::ChatEvent const&);
-#endif
+
+    MCNAPI ~ChatEvent();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ChatEvent();
-#endif
-
-#if defined(LL_PLAT_A)
     ChatEvent& operator=(ChatEvent const&);
     ChatEvent();
-#endif
     // NOLINTEND
 
 public:
@@ -55,9 +47,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::WeakRef<::EntityContext> sender, ::TextPacket const& packet);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ChatEvent const&);
-#endif
     // NOLINTEND
 
 public:

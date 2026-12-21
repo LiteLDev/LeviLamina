@@ -30,8 +30,10 @@ public:
     MCNAPI BlockSchematicPart(::ClientBlockPipeline::BlockSchematicPart const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~BlockSchematicPart();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ClientBlockPipeline::BlockSchematicPart& operator=(::ClientBlockPipeline::BlockSchematicPart&&);
 #endif
     // NOLINTEND
 
@@ -54,9 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

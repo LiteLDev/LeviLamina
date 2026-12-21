@@ -204,24 +204,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~WaterConfigSettingsV0();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        WaterConfigSettingsV0& operator=(WaterConfigSettingsV0 const&);
-        WaterConfigSettingsV0();
-#endif
-
-#if defined(LL_PLAT_A)
         WaterConfigSettingsV0& operator=(WaterConfigSettingsV0 const&);
         WaterConfigSettingsV0();
         WaterConfigSettingsV0(WaterConfigSettingsV0 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -233,9 +224,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -319,11 +308,28 @@ public:
                 // NOLINTEND
 
             public:
+                // member functions
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI ~CausticsParameters();
+#endif
+                // NOLINTEND
+
+            public:
                 // prevent constructor by default
                 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
                 CausticsParameters& operator=(CausticsParameters const&);
                 CausticsParameters();
+                CausticsParameters(CausticsParameters const&);
+#endif
+                // NOLINTEND
+
+            public:
+                // destructor thunk
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI void $destructor();
 #endif
                 // NOLINTEND
             };
@@ -340,6 +346,13 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            MCNAPI ~WaterSettings();
+
+            MCNAPI ::WaterConfig::WaterConfigSettingsV1::WaterSettings&
+            operator=(::WaterConfig::WaterConfigSettingsV1::WaterSettings const&);
+#endif
+
 #if defined(LL_PLAT_A)
             MCNAPI WaterSettings(::WaterConfig::WaterConfigSettingsV1::WaterSettings const&);
 #endif
@@ -354,7 +367,13 @@ public:
         public:
             // prevent constructor by default
             // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            WaterSettings(WaterSettings const&);
+#endif
+
+#if defined(LL_PLAT_A)
             WaterSettings& operator=(WaterSettings const&);
+#endif
             // NOLINTEND
 
         public:
@@ -362,6 +381,14 @@ public:
             // NOLINTBEGIN
 #if defined(LL_PLAT_A)
             MCNAPI void* $constructor(::WaterConfig::WaterConfigSettingsV1::WaterSettings const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            MCNAPI void $destructor();
 #endif
             // NOLINTEND
         };
@@ -376,24 +403,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~WaterConfigSettingsV1();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        WaterConfigSettingsV1& operator=(WaterConfigSettingsV1 const&);
-        WaterConfigSettingsV1();
-#endif
-
-#if defined(LL_PLAT_A)
         WaterConfigSettingsV1& operator=(WaterConfigSettingsV1 const&);
         WaterConfigSettingsV1();
         WaterConfigSettingsV1(WaterConfigSettingsV1 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -405,9 +423,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -443,6 +459,13 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            MCNAPI ~WaterSettings();
+
+            MCNAPI ::WaterConfig::WaterConfigSettingsV2::WaterSettings&
+            operator=(::WaterConfig::WaterConfigSettingsV2::WaterSettings const&);
+#endif
+
 #if defined(LL_PLAT_A)
             MCNAPI WaterSettings(::WaterConfig::WaterConfigSettingsV2::WaterSettings const&);
 #endif
@@ -457,7 +480,13 @@ public:
         public:
             // prevent constructor by default
             // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            WaterSettings(WaterSettings const&);
+#endif
+
+#if defined(LL_PLAT_A)
             WaterSettings& operator=(WaterSettings const&);
+#endif
             // NOLINTEND
 
         public:
@@ -465,6 +494,14 @@ public:
             // NOLINTBEGIN
 #if defined(LL_PLAT_A)
             MCNAPI void* $constructor(::WaterConfig::WaterConfigSettingsV2::WaterSettings const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // destructor thunk
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            MCNAPI void $destructor();
 #endif
             // NOLINTEND
         };
@@ -479,24 +516,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~WaterConfigSettingsV2();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        WaterConfigSettingsV2& operator=(WaterConfigSettingsV2 const&);
-        WaterConfigSettingsV2();
-#endif
-
-#if defined(LL_PLAT_A)
         WaterConfigSettingsV2& operator=(WaterConfigSettingsV2 const&);
         WaterConfigSettingsV2();
         WaterConfigSettingsV2(WaterConfigSettingsV2 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -508,9 +536,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -558,24 +584,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~WaterConfigSettingsV3();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        WaterConfigSettingsV3& operator=(WaterConfigSettingsV3 const&);
-        WaterConfigSettingsV3();
-#endif
-
-#if defined(LL_PLAT_A)
         WaterConfigSettingsV3& operator=(WaterConfigSettingsV3 const&);
         WaterConfigSettingsV3();
         WaterConfigSettingsV3(WaterConfigSettingsV3 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -587,9 +604,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -631,6 +646,9 @@ public:
 
 #if defined(LL_PLAT_C)
             MCNAPI ~WaterSettings();
+
+            MCNAPI ::WaterConfig::WaterConfigSettingsV4::WaterSettings&
+            operator=(::WaterConfig::WaterConfigSettingsV4::WaterSettings const&);
 #endif
             // NOLINTEND
 
@@ -643,7 +661,9 @@ public:
         public:
             // prevent constructor by default
             // NOLINTBEGIN
+#if defined(LL_PLAT_A)
             WaterSettings& operator=(WaterSettings const&);
+#endif
             // NOLINTEND
 
         public:
@@ -672,6 +692,10 @@ public:
         // member functions
         // NOLINTBEGIN
         MCNAPI ~WaterConfigSettingsV4();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::WaterConfig::WaterConfigSettingsV4& operator=(::WaterConfig::WaterConfigSettingsV4&&);
+#endif
         // NOLINTEND
 
     public:

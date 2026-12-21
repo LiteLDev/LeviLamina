@@ -177,6 +177,18 @@ public:
     virtual bool
     onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void onConnectionClosed(
+        ::NetworkIdentifier const&         id,
+        ::Connection::DisconnectFailReason discoReason,
+        ::std::string const&               messageFromServer,
+        ::std::string const&               messageBodyOverride,
+        bool                               skipDisconnectMessage,
+        ::Json::Value const&               sessionSummary
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onConnectionClosed(
         ::NetworkIdentifier const&               id,
         ::Connection::DisconnectFailReason const discoReason,
@@ -185,6 +197,7 @@ public:
         bool                                     skipDisconnectMessage,
         ::Json::Value const&                     sessionSummary
     ) /*override*/;
+#endif
 
     virtual void
     onAllConnectionsClosed(::Connection::DisconnectFailReason discoReason, bool skipDisconnectMessage) /*override*/;
@@ -360,8 +373,19 @@ public:
 
     MCNAPI bool $onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $onConnectionClosed(
+#if !defined(LL_PLAT_A)
+    MCAPI void $onConnectionClosed(
+        ::NetworkIdentifier const&         id,
+        ::Connection::DisconnectFailReason discoReason,
+        ::std::string const&               messageFromServer,
+        ::std::string const&               messageBodyOverride,
+        bool                               skipDisconnectMessage,
+        ::Json::Value const&               sessionSummary
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $onConnectionClosed(
         ::NetworkIdentifier const&               id,
         ::Connection::DisconnectFailReason const discoReason,
         ::std::string const&                     messageFromServer,
@@ -369,6 +393,7 @@ public:
         bool                                     skipDisconnectMessage,
         ::Json::Value const&                     sessionSummary
     );
+#endif
 
     MCNAPI void $onAllConnectionsClosed(::Connection::DisconnectFailReason discoReason, bool skipDisconnectMessage);
 

@@ -64,7 +64,7 @@ public:
 
     virtual ::std::unique_ptr<::BaseBlockLocationIterator> getIterator() const /*override*/;
 
-    virtual ~RelativeVolumeListBlockVolume() /*override*/;
+    virtual ~RelativeVolumeListBlockVolume() /*override*/ = default;
     // NOLINTEND
 
 public:
@@ -99,9 +99,6 @@ public:
     MCNAPI void add(::Vec3 const& pos);
 
     MCNAPI void add(::std::vector<::SimpleBlockVolume> const& volumes);
-
-    MCNAPI ::std::vector<::SimpleBlockVolume>
-    calculateVolumetricDifference(::SimpleBlockVolume const& volA, ::SimpleBlockVolume const& volB);
 
 #if defined(LL_PLAT_C)
     MCNAPI void clear();
@@ -165,6 +162,9 @@ public:
     _greedyBoxCoverFromGrid(::Editor::BlockAdjacencyMap& remaining, ::std::vector<::BlockPos>& voxels);
 
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+
+    MCNAPI static ::std::vector<::SimpleBlockVolume>
+    calculateVolumetricDifference(::SimpleBlockVolume const& volA, ::SimpleBlockVolume const& volB);
 
     MCNAPI static ::Editor::RelativeVolumeListBlockVolume fromValidatedDisjointVolumes(
         ::std::vector<::SimpleBlockVolume> volumes,

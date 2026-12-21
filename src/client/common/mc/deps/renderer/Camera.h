@@ -30,6 +30,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI Camera(::mce::Camera const&);
+
     MCNAPI ~Camera();
 
 #if defined(LL_PLAT_A)
@@ -52,26 +54,22 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI Camera();
-
-    MCNAPI Camera(::mce::Camera const&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     Camera& operator=(Camera const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::mce::Camera const&);
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
-
-    MCNAPI void* $constructor(::mce::Camera const&);
 #endif
     // NOLINTEND
 

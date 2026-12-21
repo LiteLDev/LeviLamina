@@ -61,31 +61,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~LevelArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    LevelArguments& operator=(LevelArguments const&);
-    LevelArguments();
-#endif
-
-#if !defined(LL_PLAT_S)
     LevelArguments& operator=(LevelArguments const&);
     LevelArguments();
     LevelArguments(LevelArguments const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

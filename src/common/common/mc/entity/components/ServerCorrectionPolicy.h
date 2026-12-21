@@ -30,6 +30,17 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::MovementCorrection shouldCorrectMovement(
+        ::EntityContext&               entity,
+        ::PlayerAuthInputPacket const& packet,
+        uint64                         frame,
+        uchar                          currentCounter,
+        bool                           isStrictMovement
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MovementCorrection shouldCorrectMovement(
         ::EntityContext&               entity,
         ::PlayerAuthInputPacket const& packet,
@@ -37,6 +48,7 @@ public:
         uchar const                    currentCounter,
         bool                           isStrictMovement
     );
+#endif
 
     virtual bool isReplayNeeded(::AdvanceFrameResult) const /*override*/;
 
@@ -60,13 +72,25 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::MovementCorrection $shouldCorrectMovement(
+#if !defined(LL_PLAT_A)
+    MCAPI ::MovementCorrection $shouldCorrectMovement(
+        ::EntityContext&               entity,
+        ::PlayerAuthInputPacket const& packet,
+        uint64                         frame,
+        uchar                          currentCounter,
+        bool                           isStrictMovement
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::MovementCorrection $shouldCorrectMovement(
         ::EntityContext&               entity,
         ::PlayerAuthInputPacket const& packet,
         uint64                         frame,
         uchar const                    currentCounter,
         bool                           isStrictMovement
     );
+#endif
 
     MCNAPI bool $isReplayNeeded(::AdvanceFrameResult) const;
 

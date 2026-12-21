@@ -60,17 +60,22 @@ public:
 #if !defined(LL_PLAT_A)
     explicit BedrockLoadContext(::MolangVersion molangVersion);
 
+    BedrockLoadContext(::MolangVersion molangVersion, ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
+
     BedrockLoadContext(
-        ::MolangVersion                                          molangVersion,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
+        ::MolangVersion,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>,
+        ::std::unordered_map<::HashedString, uchar>*
     );
 #endif
 
+#if defined(LL_PLAT_A)
     BedrockLoadContext(
         ::MolangVersion,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const,
         ::std::unordered_map<::HashedString, uchar>*
     );
+#endif
 
     BedrockLoadContext(::MolangVersion, ::std::unordered_map<::HashedString, uchar>*);
     // NOLINTEND

@@ -36,6 +36,8 @@ public:
         ::BiomeRegistry const&     biomeRegistry
     );
 
+    MCNAPI ~BlendedMultiNoiseBiomeProvider();
+
     MCNAPI ::Biome const* tryGetBiome(::GetBiomeOptions const& getBiomeOptions) const;
 
     MCNAPI ::Biome const* tryGetBiome(
@@ -43,25 +45,14 @@ public:
         ::ChunkLocalNoiseCache::CacheEntry const& xzCacheEntry,
         ::RTree::Hint*                            hint
     ) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~BlendedMultiNoiseBiomeProvider();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    BlendedMultiNoiseBiomeProvider& operator=(BlendedMultiNoiseBiomeProvider const&);
-    BlendedMultiNoiseBiomeProvider();
-#endif
-
-#if defined(LL_PLAT_A)
     BlendedMultiNoiseBiomeProvider& operator=(BlendedMultiNoiseBiomeProvider const&);
     BlendedMultiNoiseBiomeProvider();
     BlendedMultiNoiseBiomeProvider(BlendedMultiNoiseBiomeProvider const&);
-#endif
     // NOLINTEND
 
 public:
@@ -78,8 +69,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

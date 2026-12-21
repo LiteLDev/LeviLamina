@@ -47,23 +47,11 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[33]> REPORT_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[26]> ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[25]> SETTINGS_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> SHARELINK_ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[37]> SHARELINK_ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[16]> STORIES_ROUTE();
 

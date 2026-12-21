@@ -19,4 +19,20 @@ public:
     float                            mGrow;
     bool                             mHasChunks;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~InsideGenericBlockComponent();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

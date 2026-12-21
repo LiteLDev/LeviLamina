@@ -22,20 +22,20 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual bool SendVideo(
-        int                                       payload_type,
-        ::std::optional<::webrtc::VideoCodecType> codec_type,
-        uint                                      rtp_timestamp,
-        ::webrtc::Timestamp                       capture_time,
-        ::webrtc::ArrayView<uchar const>          payload,
-        uint64                                    encoder_output_size,
-        ::webrtc::RTPVideoHeader                  video_header,
-        ::webrtc::TimeDelta                       expected_retransmission_time,
-        ::std::vector<uint>                       csrcs
+        int,
+        ::std::optional<::webrtc::VideoCodecType>,
+        uint,
+        ::webrtc::Timestamp,
+        ::webrtc::ArrayView<uchar const>,
+        uint64,
+        ::webrtc::RTPVideoHeader,
+        ::webrtc::TimeDelta,
+        ::std::vector<uint>
     ) = 0;
 
-    virtual void SetVideoStructureAfterTransformation(::webrtc::FrameDependencyStructure const* video_structure) = 0;
+    virtual void SetVideoStructureAfterTransformation(::webrtc::FrameDependencyStructure const*) = 0;
 
-    virtual void SetVideoLayersAllocationAfterTransformation(::webrtc::VideoLayersAllocation allocation) = 0;
+    virtual void SetVideoLayersAllocationAfterTransformation(::webrtc::VideoLayersAllocation) = 0;
 
     virtual ~RTPVideoFrameSenderInterface() = default;
     // NOLINTEND

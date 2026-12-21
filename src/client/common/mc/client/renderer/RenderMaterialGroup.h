@@ -4,15 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/AppPlatformListener.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/file/PathBuffer.h"
-#endif
 #include "mc/deps/core/renderer/RenderMaterialGroupBase.h"
 #include "mc/deps/core/resource/PackIdVersion.h"
 #include "mc/deps/core/resource/PackType.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/resource/ResourceFileSystem.h"
-#endif
 #include "mc/deps/core/resource/ResourceLocation.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/sem_ver/SemVersionBase.h"
@@ -129,9 +125,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

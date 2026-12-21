@@ -20,45 +20,32 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI MessageBoxButtonData(::ScriptModuleMinecraftServerUI::MessageBoxButtonData&&);
 
     MCNAPI ~MessageBoxButtonData();
 
     MCNAPI ::ScriptModuleMinecraftServerUI::MessageBoxButtonData&
     operator=(::ScriptModuleMinecraftServerUI::MessageBoxButtonData&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MessageBoxButtonData& operator=(MessageBoxButtonData const&);
-    MessageBoxButtonData();
-#endif
-
-#if defined(LL_PLAT_A)
     MessageBoxButtonData& operator=(MessageBoxButtonData const&);
     MessageBoxButtonData();
     MessageBoxButtonData(MessageBoxButtonData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::MessageBoxButtonData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

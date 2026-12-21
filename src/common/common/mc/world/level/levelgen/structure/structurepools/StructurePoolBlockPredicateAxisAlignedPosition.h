@@ -58,11 +58,11 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     StructurePoolBlockPredicateAxisAlignedPosition(
-        float const minChance,
-        float const maxChance,
-        int const   mMinDistance,
-        int const   mMaxDistance,
-        uchar const axis
+        float minChance,
+        float maxChance,
+        int   mMinDistance,
+        int   mMaxDistance,
+        uchar axis
     );
 #endif
     // NOLINTEND

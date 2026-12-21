@@ -59,13 +59,13 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> const& contentTierManager,
         ::std::function<::IContentManager&()>                             getContentManager
     );
-#endif
 
     MCNAPI ::std::shared_ptr<::PackContentItem> _findPackFromId(
         ::std::string_view                                     contentId,
         ::std::string_view                                     levelId,
         ::std::vector<::std::shared_ptr<::ContentItem>> const& contentItems
     ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -90,19 +90,25 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::shared_ptr<::PackContentItem> _findPackFromId(
+        ::std::string_view                                     contentId,
+        ::std::string_view                                     levelId,
+        ::std::vector<::std::shared_ptr<::ContentItem>> const& contentItems
+    );
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[14]> BASE_SCREEN_ID();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[15]> ROUTE();
-#endif
     // NOLINTEND
 
 public:

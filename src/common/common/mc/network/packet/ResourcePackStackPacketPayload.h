@@ -25,6 +25,10 @@ public:
 
     MCNAPI ~ResourcePackStackPacketPayload();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ResourcePackStackPacketPayload& operator=(::ResourcePackStackPacketPayload const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ResourcePackStackPacketPayload(::ResourcePackStackPacketPayload const&);
 
@@ -41,6 +45,10 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourcePackStackPacketPayload(ResourcePackStackPacketPayload const&);
+#endif
+
 #if defined(LL_PLAT_A)
     ResourcePackStackPacketPayload& operator=(ResourcePackStackPacketPayload const&);
 #endif

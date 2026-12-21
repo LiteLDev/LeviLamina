@@ -133,7 +133,7 @@ MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string> parseComparis
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::variant<::CommandRationalRange, bool, ::std::string>
-parseValueParams(::ScriptModuleMinecraft::ValueParams const& params, bool const isExclude);
+parseValueParams(::ScriptModuleMinecraft::ValueParams const& params, bool isExclude);
 #endif
 
 #if defined(LL_PLAT_A)

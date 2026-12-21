@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core/resource/ResourceInformation.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #if !defined(LL_PLAT_S)
@@ -52,6 +54,22 @@ public:
         // NOLINTBEGIN
         ::std::string                  name;
         ::Scripting::WeakLifetimeScope scope;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PackNameAndWeakScope();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -117,19 +135,20 @@ public:
     MCNAPI ::ScriptPluginManagerResult createContextsForGroup(::PluginExecutionGroup group);
 #endif
 
+#if defined(LL_PLAT_S)
     MCNAPI ::ScriptPluginManagerResult discoverPlugins(
-        ::ResourceInformation::ResourceType moduleType,
-        ::IScriptPluginSourceEnumerator&    pluginEnumerator,
+        ::IScriptPluginSourceEnumerator& pluginEnumerator,
         ::std::vector<::std::function<::ScriptModuleFilters::FilterResult(
             ::PackManifest const&,
             ::Scripting::ModuleDescriptor const&,
             ::Scripting::ModuleDescriptor const&,
             ::ScriptPluginResult&
-        )>> const&                          moduleFilters,
-        ::std::vector<::mce::UUID>          excludeModuleIDs,
+        )>> const&                       moduleFilters,
+        ::std::vector<::mce::UUID>       excludeModuleIDs,
         ::std::function<::PluginExecutionGroup(::std::vector<::Scripting::ModuleDescriptor> const&)>&&
             pluginExecutionGroupSelector
     );
+#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void forEachPlugin(::std::function<void(::ScriptPlugin&)> func);
@@ -155,6 +174,20 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::ScriptPluginManagerResult runGroup(::PluginExecutionGroup group);
+
+    MCNAPI ::ScriptPluginManagerResult discoverPlugins(
+        ::ResourceInformation::ResourceType moduleType,
+        ::IScriptPluginSourceEnumerator&    pluginEnumerator,
+        ::std::vector<::std::function<::ScriptModuleFilters::FilterResult(
+            ::PackManifest const&,
+            ::Scripting::ModuleDescriptor const&,
+            ::Scripting::ModuleDescriptor const&,
+            ::ScriptPluginResult&
+        )>> const&                          moduleFilters,
+        ::std::vector<::mce::UUID>          excludeModuleIDs,
+        ::std::function<::PluginExecutionGroup(::std::vector<::Scripting::ModuleDescriptor> const&)>&&
+            pluginExecutionGroupSelector
+    );
 #endif
     // NOLINTEND
 

@@ -25,6 +25,8 @@ public:
     MCNAPI explicit RealmsStoriesData(::LevelStorage& levelStorage);
 
 #if defined(LL_PLAT_S)
+    MCNAPI ~RealmsStoriesData();
+
     MCNAPI void clearAllRealmEventsInLevelData();
 #endif
 
@@ -42,8 +44,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     RealmsStoriesData& operator=(RealmsStoriesData const&);
     RealmsStoriesData();
+    RealmsStoriesData(RealmsStoriesData const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    RealmsStoriesData& operator=(RealmsStoriesData const&);
+    RealmsStoriesData();
+#endif
     // NOLINTEND
 
 public:
@@ -70,5 +80,13 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::LevelStorage& levelStorage);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

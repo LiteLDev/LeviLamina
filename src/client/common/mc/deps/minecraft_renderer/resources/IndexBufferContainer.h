@@ -60,9 +60,13 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     IndexBufferContainer() = default;
+
+    IndexBufferContainer(uint, uchar);
 #endif
 
+#if defined(LL_PLAT_A)
     IndexBufferContainer(uint const, uchar const);
+#endif
 
     ::mce::IndexBufferContainer& operator=(::mce::IndexBufferContainer&&) = default;
     // NOLINTEND

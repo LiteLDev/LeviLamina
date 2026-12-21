@@ -67,13 +67,13 @@ public:
         operator=(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&);
 #endif
 
+        MCNAPI ::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&
+        operator=(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&&);
+
         MCNAPI bool operator==(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&) const;
 
 #if defined(LL_PLAT_A)
         MCNAPI FeedItem(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem const&);
-
-        MCNAPI ::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&
-        operator=(::SharedTypes::v1_26_60::HealableComponentDefinition::FeedItem&&);
 #endif
         // NOLINTEND
 

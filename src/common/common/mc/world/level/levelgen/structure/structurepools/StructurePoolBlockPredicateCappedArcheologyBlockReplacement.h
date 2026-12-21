@@ -55,16 +55,26 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructurePoolBlockPredicateCappedArcheologyBlockReplacement(
+        ::std::map<::HashedString, ::HashedString> const&,
+        uint,
+        ::std::string const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     StructurePoolBlockPredicateCappedArcheologyBlockReplacement(
         ::std::map<::HashedString, ::HashedString> const&,
         uint const,
         ::std::string const&
     );
+#endif
 
 #if !defined(LL_PLAT_A)
     StructurePoolBlockPredicateCappedArcheologyBlockReplacement(
         ::std::map<::HashedString, ::HashedString> const& blockMappings,
-        uint const                                        maximumAmount,
+        uint                                              maximumAmount,
         ::BrushableBlockActor::Placement                  placement
     );
 #endif

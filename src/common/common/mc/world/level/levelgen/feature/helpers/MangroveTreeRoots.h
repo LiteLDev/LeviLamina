@@ -52,6 +52,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _simulateRoots(
+        ::IBlockWorldGenAPI&            target,
+        ::Random&                       random,
+        ::BlockPos const&               rootPos,
+        ::BlockPos const&               newOrigin,
+        uchar                           dir,
+        ::std::vector<::BlockPos>*      rootPositions,
+        int                             layer,
+        ::TreeHelper::TreeParams const& treeParams
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _simulateRoots(
         ::IBlockWorldGenAPI&            target,
         ::Random&                       random,
@@ -62,6 +76,7 @@ public:
         int                             layer,
         ::TreeHelper::TreeParams const& treeParams
     ) const;
+#endif
     // NOLINTEND
 
 public:

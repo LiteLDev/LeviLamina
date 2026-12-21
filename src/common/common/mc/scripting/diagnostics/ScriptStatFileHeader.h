@@ -13,31 +13,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptStatFileHeader();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptStatFileHeader& operator=(ScriptStatFileHeader const&);
-    ScriptStatFileHeader();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptStatFileHeader& operator=(ScriptStatFileHeader const&);
     ScriptStatFileHeader();
     ScriptStatFileHeader(ScriptStatFileHeader const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -22,32 +22,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~FrameBuilderInitDependencies();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    FrameBuilderInitDependencies& operator=(FrameBuilderInitDependencies const&);
-    FrameBuilderInitDependencies();
-#endif
-
-#if defined(LL_PLAT_A)
     FrameBuilderInitDependencies& operator=(FrameBuilderInitDependencies const&);
     FrameBuilderInitDependencies();
     FrameBuilderInitDependencies(FrameBuilderInitDependencies const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

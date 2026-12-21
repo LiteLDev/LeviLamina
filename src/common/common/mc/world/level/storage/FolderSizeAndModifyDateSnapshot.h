@@ -38,7 +38,13 @@ public:
 
         FileSnapshot(::FolderSizeAndModifyDateSnapshot::FileSnapshot&&) = default;
 
+#if !defined(LL_PLAT_A)
+        FileSnapshot(uint64, int64);
+#endif
+
+#if defined(LL_PLAT_A)
         FileSnapshot(uint64 const, int64 const);
+#endif
 
         ~FileSnapshot() = default;
 

@@ -30,6 +30,8 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ~OnlineAudioInitializationData();
+
+    MCNAPI ::Audio::OnlineAudioInitializationData& operator=(::Audio::OnlineAudioInitializationData&&);
 #endif
     // NOLINTEND
 

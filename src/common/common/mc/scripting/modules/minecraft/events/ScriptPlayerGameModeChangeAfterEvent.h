@@ -53,8 +53,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     ScriptPlayerGameModeChangeAfterEvent(
-        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> const evtData,
-        ::Scripting::WeakLifetimeScope const&                                                        scope
+        ::std::shared_ptr<::ScriptModuleMinecraft::ScriptPlayerGameModeChangeIntermediateData> evtData,
+        ::Scripting::WeakLifetimeScope const&                                                  scope
     );
 #endif
     // NOLINTEND

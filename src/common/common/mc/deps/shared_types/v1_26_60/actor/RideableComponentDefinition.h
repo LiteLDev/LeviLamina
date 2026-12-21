@@ -45,11 +45,9 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SharedTypes::v1_26_60::RideableComponentDefinition::SeatDescription const& seat) const;
-
-#if defined(LL_PLAT_A)
         MCNAPI ~SeatDescription();
-#endif
+
+        MCNAPI bool operator==(::SharedTypes::v1_26_60::RideableComponentDefinition::SeatDescription const& seat) const;
         // NOLINTEND
 
     public:
@@ -63,9 +61,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

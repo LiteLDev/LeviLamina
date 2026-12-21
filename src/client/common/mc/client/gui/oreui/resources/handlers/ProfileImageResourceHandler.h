@@ -47,13 +47,11 @@ public:
             ::Gameface::ResourceResponse         response,
             ::std::string const&                 requestUrl,
             ::Social::ProfileImageOptions const& imageOptions,
-            bool const                           succeeded
+            bool                                 succeeded
         );
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~FinishedRequest();
-#endif
         // NOLINTEND
 
     public:
@@ -83,7 +81,7 @@ public:
             ::Gameface::ResourceResponse         response,
             ::std::string const&                 requestUrl,
             ::Social::ProfileImageOptions const& imageOptions,
-            bool const                           succeeded
+            bool                                 succeeded
         );
 #endif
         // NOLINTEND
@@ -91,9 +89,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

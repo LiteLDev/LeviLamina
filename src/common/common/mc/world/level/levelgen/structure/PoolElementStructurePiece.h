@@ -64,13 +64,7 @@ public:
 
     virtual bool _needsPostProcessing(::BlockSource& region);
 
-#if !defined(LL_PLAT_A)
-    virtual ~PoolElementStructurePiece() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~PoolElementStructurePiece() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

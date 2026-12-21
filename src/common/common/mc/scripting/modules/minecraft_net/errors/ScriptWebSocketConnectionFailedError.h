@@ -28,6 +28,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ScriptWebSocketConnectionFailedError(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+
+    MCNAPI ~ScriptWebSocketConnectionFailedError();
 #endif
     // NOLINTEND
 
@@ -42,8 +44,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptWebSocketConnectionFailedError& operator=(ScriptWebSocketConnectionFailedError const&);
     ScriptWebSocketConnectionFailedError();
+    ScriptWebSocketConnectionFailedError(ScriptWebSocketConnectionFailedError const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptWebSocketConnectionFailedError& operator=(ScriptWebSocketConnectionFailedError const&);
+    ScriptWebSocketConnectionFailedError();
+#endif
     // NOLINTEND
 
 public:
@@ -59,6 +69,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string uri, ::Bedrock::Http::StatusCode errorCode);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -3,9 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/StaticOptimizedString.h"
+#endif
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/world/level/block/actor/BlockActorVersion.h"
 #include "mc/world/level/block/actor/component/IBlockActorComponent.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/persistence/lean_dynamic_property/String.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -15,8 +22,10 @@ class BlockType;
 class CompoundTag;
 class ILevel;
 class SaveContext;
+#if defined(LL_PLAT_A)
 class Vec3;
 namespace LeanDynamicProperty { struct String; }
+#endif
 // clang-format on
 
 class DynamicPropertiesBlockActorComponent : public ::IBlockActorComponent {
@@ -66,13 +75,7 @@ public:
 
     virtual void load(::CompoundTag const& parentTag, ::ILevel&, ::BlockActorVersion version) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~DynamicPropertiesBlockActorComponent() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~DynamicPropertiesBlockActorComponent() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -80,6 +83,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI DynamicPropertiesBlockActorComponent();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI DynamicPropertiesBlockActorComponent(::DynamicPropertiesBlockActorComponent const&);
 #endif
 
     MCNAPI void _loadInception(::CompoundTag const& parentTag);
@@ -129,6 +136,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DynamicPropertiesBlockActorComponent& operator=(DynamicPropertiesBlockActorComponent const&);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_C)
@@ -139,13 +154,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> DYNAMIC_PROPERTIES_TAG();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[29]> DYNAMIC_PROPERTIES_TAG();
-#endif
 
     MCNAPI static ::brstd::
         flat_map<uint, ::std::string, ::std::less<uint>, ::std::vector<uint>, ::std::vector<::std::string>>&
@@ -163,6 +172,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DynamicPropertiesBlockActorComponent const&);
 #endif
     // NOLINTEND
 

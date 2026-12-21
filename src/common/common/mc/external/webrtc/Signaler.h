@@ -37,7 +37,7 @@ public:
 
     virtual uint GetRequestedEvents() /*override*/;
 
-    virtual void OnEvent(uint ff, int err) /*override*/;
+    virtual void OnEvent(uint, int) /*override*/;
 
 #if !defined(LL_PLAT_A)
     virtual void* GetWSAEvent() /*override*/;
@@ -101,7 +101,7 @@ public:
 
     MCNAPI uint $GetRequestedEvents();
 
-    MCNAPI void $OnEvent(uint ff, int err);
+    MCNAPI void $OnEvent(uint, int);
 
 #if !defined(LL_PLAT_A)
     MCNAPI void* $GetWSAEvent();

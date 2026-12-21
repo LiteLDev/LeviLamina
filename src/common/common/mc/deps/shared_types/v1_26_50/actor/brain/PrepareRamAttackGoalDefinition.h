@@ -28,15 +28,13 @@ public:
     MCNAPI
     PrepareRamAttackGoalDefinition(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition const&);
 
+    MCNAPI
+    PrepareRamAttackGoalDefinition(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition&&);
+
     MCNAPI ~PrepareRamAttackGoalDefinition();
 
     MCNAPI ::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition&
     operator=(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI
-    PrepareRamAttackGoalDefinition(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition&&);
-#endif
     // NOLINTEND
 
 public:
@@ -64,9 +62,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_50::Brain::MemoryGoals::PrepareRamAttackGoalDefinition&&);
-#endif
     // NOLINTEND
 
 public:

@@ -87,7 +87,13 @@ public:
     // NOLINTBEGIN
     ClientSkinInfoData(::ClientSkinInfoData const&) = default;
 
+#if defined(LL_PLAT_C)
+    explicit ClientSkinInfoData(::SubClientId);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit ClientSkinInfoData(::SubClientId const);
+#endif
     // NOLINTEND
 
 public:

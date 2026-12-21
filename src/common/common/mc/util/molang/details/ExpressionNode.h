@@ -14,7 +14,9 @@
 // auto generated forward declare list
 // clang-format off
 class HashedString;
+#if defined(LL_PLAT_A)
 class RenderParams;
+#endif
 namespace Json { class Value; }
 namespace Molang::details { class Program; }
 namespace Molang::details { struct MolangProgramBuildState; }
@@ -57,15 +59,29 @@ public:
 
     MCNAPI bool _checkAllOperationsAreValid() const;
 
-    MCNAPI bool _optimize(::MolangVersion const version, ::RenderParams& outRenderParams, int recursionDepth);
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _optimize(::MolangVersion version, int recursionDepth);
+#endif
 
     MCNAPI bool _processBinaryExpressions(::brstd::function_ref<bool(::ExpressionOp)> predicate);
 
     MCNAPI bool _processTernaryAndConditionalExpressions();
 
-    MCNAPI bool _validate(::MolangVersion const version, bool inLoop, int inAssignmentLHSDepth) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _validate(::MolangVersion version, bool inLoop, int inAssignmentLHSDepth) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool _validate(::MolangVersion const version, bool inLoop, int inAssignmentLHSDepth) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _validateChildrenAreNumerical(::MolangVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _validateChildrenAreNumerical(::MolangVersion const version) const;
+#endif
 
     MCNAPI bool areAllChildrenEqual() const;
 
@@ -128,6 +144,10 @@ public:
 #endif
 
     MCNAPI void validateArrayVariables() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _optimize(::MolangVersion const version, ::RenderParams& outRenderParams, int recursionDepth);
+#endif
     // NOLINTEND
 
 public:

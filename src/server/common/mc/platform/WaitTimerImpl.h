@@ -36,7 +36,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void WaitCallback(::_TP_CALLBACK_INSTANCE*, void* context, ::_TP_TIMER*);
+    MCNAPI static void WaitCallback(::_TP_CALLBACK_INSTANCE*, void*, ::_TP_TIMER*);
     // NOLINTEND
 };
 

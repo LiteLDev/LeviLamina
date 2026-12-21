@@ -52,6 +52,8 @@ public:
     MCNAPI LevelChunkVolumeData(::BlockPos min, ::BlockPos max, ::StructureSpawnRegistry const& structureSpawnRegistry);
 #endif
 
+    MCNAPI ~LevelChunkVolumeData();
+
     MCNAPI void addStructure(::StructureStart const& start);
 
     MCNAPI void addStructure(::std::shared_ptr<::br::worldgen::StructureInstance const> instance);
@@ -81,10 +83,6 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::BlockPos> structureSpawnPos() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~LevelChunkVolumeData();
-#endif
     // NOLINTEND
 
 public:
@@ -98,16 +96,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    LevelChunkVolumeData& operator=(LevelChunkVolumeData const&);
-    LevelChunkVolumeData();
-#endif
-
-#if defined(LL_PLAT_A)
     LevelChunkVolumeData& operator=(LevelChunkVolumeData const&);
     LevelChunkVolumeData();
     LevelChunkVolumeData(LevelChunkVolumeData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -121,8 +112,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

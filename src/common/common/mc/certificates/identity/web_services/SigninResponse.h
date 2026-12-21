@@ -20,7 +20,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI SigninResponse(::WebServices::EduSignin::SigninResponse const&);
 
     MCNAPI SigninResponse(::WebServices::EduSignin::SigninResponse&&);
@@ -39,7 +39,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::WebServices::EduSignin::SigninResponse const&);
 
     MCNAPI void* $constructor(::WebServices::EduSignin::SigninResponse&&);
@@ -49,7 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

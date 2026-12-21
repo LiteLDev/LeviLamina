@@ -15,32 +15,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ~FloodEntryBatch();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    FloodEntryBatch& operator=(FloodEntryBatch const&);
-    FloodEntryBatch();
-#endif
-
-#if defined(LL_PLAT_C)
     FloodEntryBatch& operator=(FloodEntryBatch const&);
     FloodEntryBatch();
     FloodEntryBatch(FloodEntryBatch const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

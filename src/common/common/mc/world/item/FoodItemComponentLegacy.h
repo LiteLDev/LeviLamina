@@ -58,17 +58,33 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+        MCNAPI Effect(::FoodItemComponentLegacy::Effect const&);
+#endif
+
         MCNAPI ~Effect();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        Effect& operator=(Effect const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::FoodItemComponentLegacy::Effect const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -116,12 +132,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _applyEatEffects(::ItemStack const&, ::Actor& actor, ::Level& level);
-
 #if !defined(LL_PLAT_A)
+    MCNAPI void _applyEatEffects(::Actor& actor, ::Level& level);
+
     MCNAPI ::std::unique_ptr<::CompoundTag> buildNetworkTag() const;
 
     MCNAPI bool init(::Json::Value const& data, ::MolangVersion);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _applyEatEffects(::ItemStack const&, ::Actor& actor, ::Level& level);
 #endif
     // NOLINTEND
 

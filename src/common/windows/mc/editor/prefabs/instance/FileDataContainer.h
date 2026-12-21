@@ -17,6 +17,8 @@ public:
     // NOLINTBEGIN
     MCNAPI FileDataContainer(::Editor::Prefabs::PrefabDBInstanceLoader::CurrentVersion::FileDataContainer const&);
 
+    MCNAPI ~FileDataContainer();
+
     MCNAPI ::Editor::Prefabs::PrefabDBInstanceLoader::CurrentVersion::FileDataContainer&
     operator=(::Editor::Prefabs::PrefabDBInstanceLoader::CurrentVersion::FileDataContainer&&);
     // NOLINTEND
@@ -32,6 +34,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::Prefabs::PrefabDBInstanceLoader::CurrentVersion::FileDataContainer const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

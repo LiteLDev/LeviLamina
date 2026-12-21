@@ -74,12 +74,12 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos const pos);
+    MCNAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
 #endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos const pos);
 
-#if defined(LL_PLAT_A)
     MCNAPI void
     _maybeReplaceIronBars(::BlockSource& region, ::BlockPos const pos, ::PortalEnvironmentModifiers const& modifiers);
 
@@ -118,6 +118,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos pos);
+#endif
+
     MCNAPI static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
 
 #if defined(LL_PLAT_A)

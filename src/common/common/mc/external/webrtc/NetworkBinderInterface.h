@@ -16,7 +16,7 @@ class NetworkBinderInterface {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ::webrtc::NetworkBindingResult BindSocketToNetwork(int socket_fd, ::webrtc::IPAddress const& address) = 0;
+    virtual ::webrtc::NetworkBindingResult BindSocketToNetwork(int, ::webrtc::IPAddress const&) = 0;
 
 #if !defined(LL_PLAT_A)
     virtual ~NetworkBinderInterface();

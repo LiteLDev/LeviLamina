@@ -36,13 +36,7 @@ public:
 
     virtual void initializeFromNetwork(::CompoundTag const& tag, ::cereal::ReflectionCtx const& ctx) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~BlockDestructibleByMiningDescription() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~BlockDestructibleByMiningDescription() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

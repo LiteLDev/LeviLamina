@@ -17,9 +17,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~MessageReceived();
+#if !defined(LL_PLAT_A)
+    MCNAPI MessageReceived(::NetherNet::LanEvents::MessageReceived const&);
 #endif
+
+    MCNAPI ~MessageReceived();
     // NOLINTEND
 
 public:
@@ -38,11 +40,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::NetherNet::LanEvents::MessageReceived const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

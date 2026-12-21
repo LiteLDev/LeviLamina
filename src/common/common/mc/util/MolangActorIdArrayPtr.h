@@ -15,6 +15,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MolangActorIdArrayPtr();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     explicit MolangActorIdArrayPtr(::std::vector<::ActorUniqueID>);
@@ -24,5 +32,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     MolangActorIdArrayPtr();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

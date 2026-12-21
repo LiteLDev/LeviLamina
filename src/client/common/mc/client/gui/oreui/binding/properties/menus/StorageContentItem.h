@@ -40,43 +40,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit StorageContentItem(::OreUI::StorageContentItemData data);
-
-#if defined(LL_PLAT_A)
     MCNAPI StorageContentItem(::OreUI::StorageContentItem&&);
-#endif
+
+    MCNAPI explicit StorageContentItem(::OreUI::StorageContentItemData data);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    StorageContentItem();
-#endif
-
-#if defined(LL_PLAT_A)
     StorageContentItem& operator=(StorageContentItem const&);
     StorageContentItem();
     StorageContentItem(StorageContentItem const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::OreUI::StorageContentItemData data);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::StorageContentItem&&);
-#endif
+
+    MCNAPI void* $constructor(::OreUI::StorageContentItemData data);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

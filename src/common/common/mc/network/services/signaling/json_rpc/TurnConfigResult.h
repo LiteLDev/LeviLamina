@@ -24,24 +24,32 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI TurnAuthServer(::JsonRpc::TurnConfigResult::TurnAuthServer const&);
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ~TurnAuthServer();
+
+        MCNAPI ::JsonRpc::TurnConfigResult::TurnAuthServer& operator=(::JsonRpc::TurnConfigResult::TurnAuthServer&&);
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         TurnAuthServer& operator=(TurnAuthServer const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::JsonRpc::TurnConfigResult::TurnAuthServer const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -56,17 +64,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~TurnConfigResult();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

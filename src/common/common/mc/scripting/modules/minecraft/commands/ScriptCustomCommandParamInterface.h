@@ -22,9 +22,37 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptCustomCommandParamInterface();
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandParamInterface&
+    operator=(::ScriptModuleMinecraft::ScriptCustomCommandParamInterface const&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCustomCommandParamInterface();
+    ScriptCustomCommandParamInterface(ScriptCustomCommandParamInterface const&);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

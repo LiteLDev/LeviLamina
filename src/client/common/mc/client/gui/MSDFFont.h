@@ -77,8 +77,15 @@ public:
         bool                              unicode
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::Core::PathBuffer<::std::string>
+    getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     virtual int _getReplacementCharacter() /*override*/;
 
@@ -101,7 +108,13 @@ public:
         bool                                   uploadOnConstruction
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _loadMsdfFontInformation(::Core::Path const& fontName, uchar page);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _loadMsdfFontInformation(::Core::Path const& fontName, uchar const page);
+#endif
     // NOLINTEND
 
 public:
@@ -177,8 +190,15 @@ public:
         bool                              unicode
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string>
+    $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string>
     $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     MCNAPI int $_getReplacementCharacter();
 

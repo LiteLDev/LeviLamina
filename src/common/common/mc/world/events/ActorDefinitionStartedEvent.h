@@ -18,11 +18,28 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ActorDefinitionStartedEvent();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     ActorDefinitionStartedEvent& operator=(ActorDefinitionStartedEvent const&);
     ActorDefinitionStartedEvent();
+    ActorDefinitionStartedEvent(ActorDefinitionStartedEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -50,6 +50,22 @@ public:
         ::ContainerEnumName                 container;
         ::std::string                       tabName;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~CategoryTabInfo();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct ScrollItemData {
@@ -61,9 +77,25 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~ScrollItemData();
+#endif
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         ScrollItemData() = default;
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -244,6 +276,15 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void _setLeftSideInventoryTab(int tabIndex, bool saveOptions);
 
+#if defined(LL_PLAT_C)
+    MCNAPI int _tryAutoPlaceItemIntoContainer(
+        ::SlotData const&                 srcSlot,
+        ::ItemTakeType                    type,
+        ::std::vector<::AutoPlaceResult>& autoPlaceResults
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string _tabIndexToCollectionName(::InventoryLeftTabIndex index) const;
 
     MCNAPI int _tryAutoPlaceItemIntoContainer(
@@ -252,6 +293,7 @@ public:
         ::ContainerEnumName               containerName,
         ::std::vector<::AutoPlaceResult>& autoPlaceResults
     );
+#endif
     // NOLINTEND
 
 public:
@@ -263,6 +305,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _tabIndexToCollectionName(::InventoryLeftTabIndex index);
+#endif
+
     MCNAPI static void addStaticScreenVars(::Json::Value& globalVars, bool pocket);
     // NOLINTEND
 

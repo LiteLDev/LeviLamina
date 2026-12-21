@@ -27,7 +27,7 @@ public:
 
     MCNAPI RtcpFeedback(::webrtc::RtcpFeedbackType type, ::webrtc::RtcpFeedbackMessageType message_type);
 
-    MCNAPI RtcpFeedback(::webrtc::RtcpFeedback const&);
+    MCNAPI RtcpFeedback(::webrtc::RtcpFeedback const& rhs);
 
     MCNAPI ~RtcpFeedback();
     // NOLINTEND
@@ -57,7 +57,7 @@ public:
 
     MCNAPI void* $constructor(::webrtc::RtcpFeedbackType type, ::webrtc::RtcpFeedbackMessageType message_type);
 
-    MCNAPI void* $constructor(::webrtc::RtcpFeedback const&);
+    MCNAPI void* $constructor(::webrtc::RtcpFeedback const& rhs);
     // NOLINTEND
 
 public:

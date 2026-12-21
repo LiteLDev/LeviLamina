@@ -30,6 +30,8 @@ public:
     MCNAPI PlayerSkinPacketPayload(::PlayerSkinPacketPayload const&);
 
     MCAPI ~PlayerSkinPacketPayload();
+
+    MCNAPI ::PlayerSkinPacketPayload& operator=(::PlayerSkinPacketPayload&&);
 #endif
     // NOLINTEND
 

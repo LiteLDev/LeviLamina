@@ -116,7 +116,7 @@ public:
     ::ll::UntypedStorage<4, 4>    mUnk536acb;
     ::ll::UntypedStorage<8, 24>   mUnkdd3edc;
     ::ll::UntypedStorage<8, 32>   mUnk5500c6;
-    ::ll::UntypedStorage<8, 16>   LL_PLATVAL_CA(mUnk34cf97, mUnkee43a0);
+    ::ll::UntypedStorage<8, 16>   mUnk34cf97;
     ::ll::UntypedStorage<4, 4>    mUnk677713;
     ::ll::UntypedStorage<4, 4>    mUnk9aabc5;
     ::ll::UntypedStorage<1, 1>    mUnkd2c69a;
@@ -191,7 +191,9 @@ public:
 
     MCNAPI ::RakNet::InternalPacket* CreateInternalPacketFromBitStream(::RakNet::BitStream* bitStream, uint64 time);
 
-    MCNAPI void FreeInternalPacketData(::RakNet::InternalPacket* internalPacket, char const* file, uint line);
+#if !defined(LL_PLAT_A)
+    MCNAPI void FreeInternalPacketData(::RakNet::InternalPacket* internalPacket, uint line);
+#endif
 
     MCNAPI void FreeThreadSafeMemory();
 
@@ -223,7 +225,9 @@ public:
 
     MCNAPI void PushDatagram();
 
-    MCNAPI void PushPacket(uint64 time, ::RakNet::InternalPacket* internalPacket, bool isReliable);
+#if !defined(LL_PLAT_A)
+    MCNAPI void PushPacket(::RakNet::InternalPacket* internalPacket, bool isReliable);
+#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI uint Receive(uchar** data);
@@ -269,6 +273,12 @@ public:
         ::RakNet::RakNetRandom*                              rnr,
         ::RakNet::BitStream&                                 updateBitStream
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void FreeInternalPacketData(::RakNet::InternalPacket* internalPacket, char const* file, uint line);
+
+    MCNAPI void PushPacket(uint64 time, ::RakNet::InternalPacket* internalPacket, bool isReliable);
+#endif
     // NOLINTEND
 
 public:

@@ -20,15 +20,13 @@ public:
     // NOLINTBEGIN
     MCNAPI LegacyPackIdVersion(::std::string const& id, ::std::string const& version);
 
-    MCNAPI ::PackIdVersion getUpgradedPackId() const;
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI LegacyPackIdVersion(::LegacyPackIdVersion const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~LegacyPackIdVersion();
-#endif
+
+    MCNAPI ::PackIdVersion getUpgradedPackId() const;
     // NOLINTEND
 
 public:
@@ -51,7 +49,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::std::string const& id, ::std::string const& version);
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::LegacyPackIdVersion const&);
 #endif
     // NOLINTEND
@@ -59,8 +57,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

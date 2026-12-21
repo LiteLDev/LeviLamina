@@ -29,15 +29,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::UV const&) const;
-
-#if !defined(LL_PLAT_S)
     MCNAPI UV(::SharedTypes::v1_20_80::UV const&);
 
     MCNAPI UV(::SharedTypes::v1_20_80::UV&&);
 
     MCNAPI ~UV();
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::UV const&) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_80::UV& operator=(::SharedTypes::v1_20_80::UV const&);
@@ -49,7 +47,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     UV& operator=(UV const&);
 #endif
     // NOLINTEND
@@ -65,19 +63,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::UV const&);
 
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::UV&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

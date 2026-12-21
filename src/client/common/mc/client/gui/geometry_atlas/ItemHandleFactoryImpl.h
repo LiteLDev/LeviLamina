@@ -37,7 +37,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<int> _resolveBlockIDAux(::BlockType const& blockType) const;
+#endif
     // NOLINTEND
 
 public:
@@ -62,6 +64,14 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     ItemHandleFactoryImpl();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::optional<int> _resolveBlockIDAux(::BlockType const& blockType);
+#endif
     // NOLINTEND
 
 public:

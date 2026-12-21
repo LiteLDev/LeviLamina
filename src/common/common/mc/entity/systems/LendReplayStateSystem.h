@@ -8,9 +8,7 @@ class EntitySystems;
 class ReplayStateComponent;
 class StrictEntityContext;
 #if !defined(LL_PLAT_A)
-struct ActorMovementTickNeededComponent;
 struct PassengerComponent;
-struct PlayerComponent;
 #endif
 struct ReplayStateLenderFlagComponent;
 #if !defined(LL_PLAT_A)
@@ -22,10 +20,6 @@ template <typename T0, typename... T1> class ViewT;
 template <typename T0> class Optional;
 #endif
 template <typename... T0> class EntityModifier;
-#if !defined(LL_PLAT_A)
-template <typename... T0> struct Exclude;
-template <typename... T0> struct Include;
-#endif
 // clang-format on
 
 namespace LendReplayStateSystem {
@@ -42,8 +36,6 @@ MCNAPI void _addReplayStateIfNoLongerRidingClientPredictedVehicle(
 );
 
 MCNAPI void _cleanupLingeringReplayStateComponentsSystem(
-    ::entt::
-        type_list<::Include<::ActorMovementTickNeededComponent, ::ReplayStateComponent>, ::Exclude<::PlayerComponent>>,
     ::StrictEntityContext const&                                                      entity,
     ::Optional<::VehicleInputIntentComponent const>                                   vehicleInputIntent,
     ::ViewT<::StrictEntityContext, ::ReplayStateComponent> const&                     passengerView,

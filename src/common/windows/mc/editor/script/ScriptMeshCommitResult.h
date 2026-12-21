@@ -19,16 +19,29 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptMeshCommitResult();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptMeshCommitResult& operator=(ScriptMeshCommitResult const&);
     ScriptMeshCommitResult();
+    ScriptMeshCommitResult(ScriptMeshCommitResult const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

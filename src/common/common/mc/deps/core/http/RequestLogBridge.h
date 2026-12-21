@@ -87,11 +87,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~InFlight();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         InFlight& operator=(InFlight const&);
         InFlight();
+        InFlight(InFlight const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

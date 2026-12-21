@@ -22,10 +22,10 @@ public:
     MCNAPI ItemEnchantOption(::ItemEnchantOption const&);
 #endif
 
+    MCNAPI ~ItemEnchantOption();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::ItemEnchantOption const& rhs) const;
-
-    MCNAPI ~ItemEnchantOption();
 
     MCNAPI ::ItemEnchantOption& operator=(::ItemEnchantOption&&);
 #endif
@@ -61,8 +61,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

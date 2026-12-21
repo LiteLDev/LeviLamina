@@ -53,13 +53,13 @@ public:
     );
 #endif
 
-    MCNAPI ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent) const;
-
     MCNAPI void _registerBindings();
 
     MCNAPI void _registerEventHandlers();
 
 #if defined(LL_PLAT_A)
+    MCNAPI ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent) const;
+
     MCNAPI int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent) const;
 #endif
     // NOLINTEND
@@ -74,6 +74,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent);
+
     MCNAPI static int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent);
 #endif
     // NOLINTEND

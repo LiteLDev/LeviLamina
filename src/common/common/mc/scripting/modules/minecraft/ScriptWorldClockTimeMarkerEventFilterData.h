@@ -29,6 +29,10 @@ public:
         ::HashedString const&          timeMarkerName
     );
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptWorldClockTimeMarkerEventFilterData();
+#endif
     // NOLINTEND
 
 public:
@@ -53,6 +57,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::gsl::not_null<::WorldClock*> clock, ::HashedString const& timeMarkerName);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

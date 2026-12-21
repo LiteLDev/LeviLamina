@@ -14,14 +14,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~MoveReplacePack();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MoveReplacePack& operator=(MoveReplacePack const&);
+    MoveReplacePack();
+#endif
+
 #if defined(LL_PLAT_A)
     MoveReplacePack& operator=(MoveReplacePack const&);
     MoveReplacePack();
@@ -32,9 +35,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

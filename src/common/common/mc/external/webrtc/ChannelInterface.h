@@ -51,31 +51,23 @@ public:
 
     virtual ::std::string const& mid() const = 0;
 
-    virtual void Enable(bool enable) = 0;
+    virtual void Enable(bool) = 0;
 
-    virtual void SetFirstPacketReceivedCallback(::std::function<void()> callback) = 0;
+    virtual void SetFirstPacketReceivedCallback(::std::function<void()>) = 0;
 
-    virtual void SetFirstPacketSentCallback(::std::function<void()> callback) = 0;
+    virtual void SetFirstPacketSentCallback(::std::function<void()>) = 0;
 
-    virtual bool SetLocalContent(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetLocalContent(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
 
-    virtual bool SetRemoteContent(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetRemoteContent(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
 
-    virtual bool SetPayloadTypeDemuxingEnabled(bool enabled) = 0;
+    virtual bool SetPayloadTypeDemuxingEnabled(bool) = 0;
 
     virtual ::std::vector<::webrtc::StreamParams> const& local_streams() const = 0;
 
     virtual ::std::vector<::webrtc::StreamParams> const& remote_streams() const = 0;
 
-    virtual bool SetRtpTransport(::webrtc::RtpTransportInternal* rtp_transport) = 0;
+    virtual bool SetRtpTransport(::webrtc::RtpTransportInternal*) = 0;
     // NOLINTEND
 };
 

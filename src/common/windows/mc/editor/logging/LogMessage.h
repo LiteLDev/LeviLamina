@@ -29,6 +29,8 @@ public:
 
     MCNAPI LogMessage(::Editor::LogMessage&&);
 
+    MCNAPI ~LogMessage();
+
 #if defined(LL_PLAT_C)
     MCNAPI ::std::string getAreaTagsString() const;
 #endif
@@ -36,10 +38,6 @@ public:
     MCNAPI ::Editor::LogMessage& operator=(::Editor::LogMessage const&);
 
     MCNAPI ::Editor::LogMessage& operator=(::Editor::LogMessage&&);
-
-#if defined(LL_PLAT_C)
-    MCNAPI ~LogMessage();
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +63,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

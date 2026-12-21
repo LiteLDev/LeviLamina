@@ -31,9 +31,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI DolphinMoveControl();
-#endif
 
     MCNAPI bool _clearOfObstacles(::Mob const& mob, float x, float z, int distance) const;
+#endif
     // NOLINTEND
 
 public:
@@ -41,6 +41,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     DolphinMoveControl() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _clearOfObstacles(::Mob const& mob, float x, float z, int distance);
 #endif
     // NOLINTEND
 

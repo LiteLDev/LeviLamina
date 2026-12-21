@@ -22,9 +22,31 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI GiveableTrigger(::GiveableTrigger&&);
+#endif
+
     MCNAPI ~GiveableTrigger();
 
     MCNAPI void addItem(::ItemDescriptor const& itemDescriptor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GiveableTrigger& operator=(GiveableTrigger const&);
+    GiveableTrigger();
+    GiveableTrigger(GiveableTrigger const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GiveableTrigger&&);
+#endif
     // NOLINTEND
 
 public:

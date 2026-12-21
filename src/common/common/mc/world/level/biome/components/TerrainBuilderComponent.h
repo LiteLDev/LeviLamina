@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
 #include "mc/deps/core/utility/typeid_t.h"
 #endif
 #include "mc/world/level/biome/components/BiomeComponentBase.h"

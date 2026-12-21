@@ -28,9 +28,15 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ::Editor::ScriptModule::ScriptWidgetComponentEntityOptions&
+    operator=(::Editor::ScriptModule::ScriptWidgetComponentEntityOptions const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ScriptWidgetComponentEntityOptions& operator=(ScriptWidgetComponentEntityOptions const&);
     ScriptWidgetComponentEntityOptions();
     ScriptWidgetComponentEntityOptions(ScriptWidgetComponentEntityOptions const&);
     // NOLINTEND
@@ -39,6 +45,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

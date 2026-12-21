@@ -26,14 +26,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BiomeStringList();
+
 #if defined(LL_PLAT_A)
     MCNAPI ushort addStringAndGetIndex(::std::string const& value);
 
     MCNAPI ::std::string const& getStringOrEmpty(ushort index) const;
 
     MCNAPI void write(::BinaryStream& stream) const;
-
-    MCNAPI ~BiomeStringList();
 #endif
     // NOLINTEND
 
@@ -52,8 +52,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

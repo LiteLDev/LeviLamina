@@ -21,10 +21,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DefinitionPropertyNames();
+
 #if defined(LL_PLAT_A)
     MCNAPI DefinitionPropertyNames(::UI::Resources::DefinitionPropertyNames const&);
-
-    MCNAPI ~DefinitionPropertyNames();
 #endif
     // NOLINTEND
 
@@ -47,9 +47,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

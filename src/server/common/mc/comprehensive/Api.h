@@ -28,9 +28,9 @@ public:
 
     virtual uint Release() /*override*/;
 
-    virtual HRESULT QueryApi(::ApiId id, void** ptr) /*override*/;
+    virtual HRESULT QueryApi(::ApiId, void**) /*override*/;
 
-    virtual void* QueryApiImpl(::ApiId id);
+    virtual void* QueryApiImpl(::ApiId);
 
     virtual void RundownObject();
     // NOLINTEND
@@ -50,9 +50,9 @@ public:
 
     MCNAPI uint $Release();
 
-    MCNAPI HRESULT $QueryApi(::ApiId id, void** ptr);
+    MCNAPI HRESULT $QueryApi(::ApiId, void**);
 
-    MCNAPI void* $QueryApiImpl(::ApiId id);
+    MCNAPI void* $QueryApiImpl(::ApiId);
 
     MCNAPI void $RundownObject();
     // NOLINTEND
@@ -82,9 +82,9 @@ public:
 
     virtual uint Release() /*override*/;
 
-    virtual HRESULT QueryApi(::ApiId id, void** ptr) /*override*/;
+    virtual HRESULT QueryApi(::ApiId, void**) /*override*/;
 
-    virtual void* QueryApiImpl(::ApiId id);
+    virtual void* QueryApiImpl(::ApiId);
 
     virtual void RundownObject();
     // NOLINTEND
@@ -104,9 +104,9 @@ public:
 
     MCNAPI uint $Release();
 
-    MCNAPI HRESULT $QueryApi(::ApiId id, void** ptr);
+    MCNAPI HRESULT $QueryApi(::ApiId, void**);
 
-    MCNAPI void* $QueryApiImpl(::ApiId id);
+    MCNAPI void* $QueryApiImpl(::ApiId);
 
     MCNAPI void $RundownObject();
     // NOLINTEND

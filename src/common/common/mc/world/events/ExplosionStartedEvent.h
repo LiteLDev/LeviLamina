@@ -25,31 +25,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ExplosionStartedEvent();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ExplosionStartedEvent& operator=(ExplosionStartedEvent const&);
-    ExplosionStartedEvent();
-#endif
-
-#if defined(LL_PLAT_A)
     ExplosionStartedEvent& operator=(ExplosionStartedEvent const&);
     ExplosionStartedEvent();
     ExplosionStartedEvent(ExplosionStartedEvent const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

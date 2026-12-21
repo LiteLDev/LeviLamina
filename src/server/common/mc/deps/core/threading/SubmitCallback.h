@@ -51,13 +51,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI int Register(
-        void* context,
-        void (*callback)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
-        ::XTaskQueueRegistrationToken* token
-    );
+    MCNAPI HRESULT
+    Register(void*, void (*)(void*, ::XTaskQueueObject*, ::XTaskQueuePort), ::XTaskQueueRegistrationToken*);
 
-    MCNAPI void Unregister(::XTaskQueueRegistrationToken token);
+    MCNAPI void Unregister(::XTaskQueueRegistrationToken);
     // NOLINTEND
 
 public:

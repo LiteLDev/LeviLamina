@@ -37,17 +37,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~FacetEntry();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::OreUI::FacetRegistry::FacetEntry& operator=(::OreUI::FacetRegistry::FacetEntry&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        FacetEntry& operator=(FacetEntry const&);
+        FacetEntry();
+        FacetEntry(FacetEntry const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -62,17 +72,35 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+        MCNAPI FacetPrototype(::OreUI::FacetRegistry::FacetPrototype&&);
+#endif
+
         MCNAPI ~FacetPrototype();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        FacetPrototype& operator=(FacetPrototype const&);
+        FacetPrototype();
+        FacetPrototype(FacetPrototype const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::OreUI::FacetRegistry::FacetPrototype&&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

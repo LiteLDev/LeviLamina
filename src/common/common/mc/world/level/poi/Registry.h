@@ -32,6 +32,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Registry();
+
     MCNAPI ::Poi::TypeId find(::std::string_view name) const;
 
 #if defined(LL_PLAT_A)
@@ -52,32 +54,21 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Poi::TypeId typeOf(::Block const& block) const;
-
-    MCNAPI ~Registry();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    Registry& operator=(Registry const&);
-    Registry();
-#endif
-
-#if defined(LL_PLAT_A)
     Registry& operator=(Registry const&);
     Registry();
     Registry(Registry const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

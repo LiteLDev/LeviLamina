@@ -31,6 +31,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptDiagnosticsTab(::ScriptModuleDebugUtilities::ScriptDiagnosticsTab const&);
+
+    MCNAPI ~ScriptDiagnosticsTab();
+#endif
+
     MCNAPI void addView(::Scripting::StrongTypedObjectHandle<::ScriptModuleDebugUtilities::ScriptDiagnosticsView> view);
 
 #if !defined(LL_PLAT_A)
@@ -58,6 +64,22 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleDebugUtilities::ScriptDiagnosticsTab const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

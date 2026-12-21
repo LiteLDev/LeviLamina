@@ -44,7 +44,13 @@ public:
 
     virtual bool write(double value) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual bool write(::std::string_view value) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool write(::std::string_view const value) = 0;
+#endif
 
 #if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) = 0;
@@ -58,9 +64,21 @@ public:
 
     virtual void writeAdditionalData(uint value) = 0;
 
-    virtual void writeAdditionalData(::std::string_view const value) = 0;
+#if !defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view value) = 0;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view const value) = 0;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view value) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const value) = 0;
+#endif
 
     virtual void popMember() = 0;
 

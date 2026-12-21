@@ -124,9 +124,7 @@ public:
     MCNAPI ::std::string getMultiplayerCorrelationId() const;
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ::StartGamePacketPayload& operator=(::StartGamePacketPayload&&);
-#endif
     // NOLINTEND
 
 public:

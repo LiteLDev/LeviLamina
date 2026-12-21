@@ -20,9 +20,20 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI
+    ScriptPrefabServiceCreateTemplateOptions(::Editor::ScriptModule::ScriptPrefabServiceCreateTemplateOptions const&);
+
+    MCNAPI ~ScriptPrefabServiceCreateTemplateOptions();
+
+    MCNAPI ::Editor::ScriptModule::ScriptPrefabServiceCreateTemplateOptions&
+    operator=(::Editor::ScriptModule::ScriptPrefabServiceCreateTemplateOptions const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ScriptPrefabServiceCreateTemplateOptions& operator=(ScriptPrefabServiceCreateTemplateOptions const&);
     ScriptPrefabServiceCreateTemplateOptions();
     // NOLINTEND
 
@@ -30,6 +41,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptPrefabServiceCreateTemplateOptions const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

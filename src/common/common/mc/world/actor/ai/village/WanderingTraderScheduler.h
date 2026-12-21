@@ -26,8 +26,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region) const;
-
 #if defined(LL_PLAT_A)
     MCNAPI void readSaveData();
 #endif
@@ -35,6 +33,10 @@ public:
     MCNAPI void tick();
 
     MCNAPI void writeSaveData() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region) const;
+#endif
     // NOLINTEND
 
 public:
@@ -50,6 +52,14 @@ public:
     // NOLINTBEGIN
     WanderingTraderScheduler& operator=(WanderingTraderScheduler const&);
     WanderingTraderScheduler();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::BlockPos> _findValidSpawnPosUnder(::BlockPos const& pos, ::BlockSource& region);
+#endif
     // NOLINTEND
 
 public:

@@ -86,12 +86,23 @@ public:
 
     virtual void dataTutorial(::std::string const& requestId, ::std::string const& tutorialPath) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void dataFile(
+        ::std::string const& requestId,
+        bool                 isRead,
+        ::std::string const& filePath,
+        ::std::string const& fileContents
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void dataFile(
         ::std::string const& requestId,
         bool const           isRead,
         ::std::string const& filePath,
         ::std::string const& fileContents
     ) /*override*/;
+#endif
 
     virtual void dataFilePath(::std::string const& requestId, ::std::string const& filePath) /*override*/;
 
@@ -219,12 +230,23 @@ public:
 
     MCNAPI void $dataTutorial(::std::string const& requestId, ::std::string const& tutorialPath);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $dataFile(
+        ::std::string const& requestId,
+        bool                 isRead,
+        ::std::string const& filePath,
+        ::std::string const& fileContents
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $dataFile(
         ::std::string const& requestId,
         bool const           isRead,
         ::std::string const& filePath,
         ::std::string const& fileContents
     );
+#endif
 
     MCNAPI void $dataFilePath(::std::string const& requestId, ::std::string const& filePath);
 

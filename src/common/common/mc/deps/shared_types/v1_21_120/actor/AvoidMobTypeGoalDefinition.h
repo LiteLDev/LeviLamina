@@ -46,12 +46,10 @@ public:
     MCNAPI AvoidMobTypeGoalDefinition(::SharedTypes::v1_21_120::AvoidMobTypeGoalDefinition&&);
 #endif
 
+    MCNAPI ~AvoidMobTypeGoalDefinition();
+
     MCNAPI ::SharedTypes::v1_21_120::AvoidMobTypeGoalDefinition&
     operator=(::SharedTypes::v1_21_120::AvoidMobTypeGoalDefinition&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~AvoidMobTypeGoalDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -89,9 +87,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

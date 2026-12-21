@@ -79,11 +79,6 @@ public:
 
     MCNAPI void _onContentBadgeRegistered(::HashedString id, int iteration);
 
-    MCNAPI ::Scripting::Result_deprecated<void> _saveBadgesToItem(
-        ::WeakRef<::Editor::Services::PersistenceItem> const& itemRef,
-        ::std::unordered_map<::HashedString, int> const&      badges
-    );
-
     MCNAPI ::Scripting::Result_deprecated<void> handleDataEvent(
         ::Editor::DataStore::EventType                 eventType,
         ::Json::Value const&                           payload,
@@ -110,13 +105,18 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::Result_deprecated<void> _saveBadgesToItem(
+        ::WeakRef<::Editor::Services::PersistenceItem> const& itemRef,
+        ::std::unordered_map<::HashedString, int> const&      badges
+    );
+
     MCNAPI static void bindTypes(::cereal::ReflectionCtx& ctx);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_DATA();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[12]> TAG_DATA();
     // NOLINTEND
 
 public:

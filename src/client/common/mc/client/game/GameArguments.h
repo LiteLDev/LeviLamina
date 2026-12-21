@@ -60,13 +60,6 @@ public:
 
     MCNAPI void _deeplinkToServer(::std::string const& connectionUrl, int connectionPort, bool askForConfirmation);
 
-#if defined(LL_PLAT_C)
-    MCNAPI ::std::string _getStringForArgument(
-        ::std::unordered_map<::std::string, ::std::string> const& arguments,
-        ::std::string const&                                      argument
-    ) const;
-#endif
-
     MCNAPI void _goBackPushOrReplaceRoute(::std::string const& route);
 
     MCNAPI void _import(
@@ -104,6 +97,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _getStringForArgument(
+        ::std::unordered_map<::std::string, ::std::string> const& arguments,
+        ::std::string const&                                      argument
+    );
+#endif
+
     MCNAPI static bool _validateJsonMember(
         ::Json::Value const&     jsonBody,
         ::std::string const&     memberName,

@@ -48,21 +48,21 @@ public:
     MCNAPI ::std::shared_ptr<::ActorAnimationControllerInfo>
     getActorAnimationControllerInfo(::HashedString const& name);
 
-#if !defined(LL_PLAT_C)
-    MCNAPI void loadActorAnimationController(
-        ::std::string const&      fileData,
-        ::Core::Path const&       filenameWithExtension,
-        ::MinEngineVersion const& minEngineVersion,
-        ::CurrentCmdVersion const packCommandVersion
-    );
-#endif
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI void loadActorAnimationController(
         ::std::string const&      fileData,
         ::Core::Path const&       filenameWithExtension,
         ::MinEngineVersion const& minEngineVersion,
         ::CurrentCmdVersion       packCommandVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void loadActorAnimationController(
+        ::std::string const&      fileData,
+        ::Core::Path const&       filenameWithExtension,
+        ::MinEngineVersion const& minEngineVersion,
+        ::CurrentCmdVersion const packCommandVersion
     );
 #endif
 

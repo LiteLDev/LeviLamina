@@ -34,6 +34,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptBlockRecipeCraftingComponent(::ScriptModuleMinecraft::ScriptBlockRecipeCraftingComponent const&);
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptBlockRecipeCraftingComponent(
@@ -48,7 +56,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockRecipeCraftingComponent& operator=(ScriptBlockRecipeCraftingComponent const&);
     ScriptBlockRecipeCraftingComponent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBlockRecipeCraftingComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -68,6 +83,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static char const*& ComponentId();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockRecipeCraftingComponent const&);
 #endif
     // NOLINTEND
 

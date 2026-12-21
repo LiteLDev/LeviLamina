@@ -29,6 +29,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RouterLocation(::OreUI::RouterLocation const&);
+
 #if defined(LL_PLAT_C)
     MCNAPI RouterLocation(
         ::std::weak_ptr<::AbstractScene> scene,
@@ -81,12 +83,12 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ::OreUI::RouterLocation& operator=(::OreUI::RouterLocation const&);
+
+    MCNAPI ::OreUI::RouterLocation& operator=(::OreUI::RouterLocation&&);
 #endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void setMode(::OreUI::RouteMode mode);
-
-    MCNAPI RouterLocation(::OreUI::RouterLocation const&);
 
     MCNAPI bool _isRealmsStoriesScreen(::std::string const& routeName) const;
 #endif
@@ -97,7 +99,6 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     RouterLocation();
-    RouterLocation(RouterLocation const&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -117,6 +118,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::RouterLocation const&);
+
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::weak_ptr<::AbstractScene> scene,
@@ -133,8 +136,6 @@ public:
         ::OreUI::RouteMode                     mode,
         ::OreUI::RouteType                     routeType
     );
-
-    MCNAPI void* $constructor(::OreUI::RouterLocation const&);
 #endif
     // NOLINTEND
 

@@ -38,17 +38,17 @@ public:
 
     virtual bool IsDtlsActive() const = 0;
 
-    virtual bool GetDtlsRole(::webrtc::SSLRole* role) const = 0;
+    virtual bool GetDtlsRole(::webrtc::SSLRole*) const = 0;
 
-    virtual bool SetDtlsRole(::webrtc::SSLRole role) = 0;
+    virtual bool SetDtlsRole(::webrtc::SSLRole) = 0;
 
-    virtual bool GetSslVersionBytes(int* version) const = 0;
+    virtual bool GetSslVersionBytes(int*) const = 0;
 
     virtual ushort GetSslGroupId() const = 0;
 
-    virtual bool GetSrtpCryptoSuite(int* cipher) const = 0;
+    virtual bool GetSrtpCryptoSuite(int*) const = 0;
 
-    virtual bool GetSslCipherSuite(int* cipher) const = 0;
+    virtual bool GetSslCipherSuite(int*) const = 0;
 
     virtual ::std::optional<::std::string_view> GetTlsCipherSuiteName() const = 0;
 
@@ -56,20 +56,16 @@ public:
 
     virtual ::webrtc::scoped_refptr<::webrtc::RTCCertificate> GetLocalCertificate() const = 0;
 
-    virtual bool SetLocalCertificate(::webrtc::scoped_refptr<::webrtc::RTCCertificate> const& certificate) = 0;
+    virtual bool SetLocalCertificate(::webrtc::scoped_refptr<::webrtc::RTCCertificate> const&) = 0;
 
     virtual ::std::unique_ptr<::webrtc::SSLCertChain> GetRemoteSSLCertChain() const = 0;
 
-    virtual bool ExportSrtpKeyingMaterial(::webrtc::BufferT<uchar, 1>& keying_material) = 0;
+    virtual bool ExportSrtpKeyingMaterial(::webrtc::BufferT<uchar, 1>&) = 0;
 
-    virtual bool SetRemoteFingerprint(::std::string_view digest_alg, uchar const* digest, uint64 digest_len) = 0;
+    virtual bool SetRemoteFingerprint(::std::string_view, uchar const*, uint64) = 0;
 
-    virtual ::webrtc::RTCError SetRemoteParameters(
-        ::std::string_view                 digest_alg,
-        uchar const*                       digest,
-        uint64                             digest_len,
-        ::std::optional<::webrtc::SSLRole> role
-    ) = 0;
+    virtual ::webrtc::RTCError
+    SetRemoteParameters(::std::string_view, uchar const*, uint64, ::std::optional<::webrtc::SSLRole>) = 0;
 
     virtual ::webrtc::IceTransportInternal* ice_transport() = 0;
     // NOLINTEND

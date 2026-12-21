@@ -59,13 +59,9 @@ public:
     ItemStackRequestActionCraftGrindstone() = default;
 
 #if !defined(LL_PLAT_A)
-    ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, int const repairCost);
+    ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, int repairCost);
 
-    ItemStackRequestActionCraftGrindstone(
-        ::ItemStackNetIdVariant const& netId,
-        uchar const                    numCrafts,
-        int const                      repairCost
-    );
+    ItemStackRequestActionCraftGrindstone(::ItemStackNetIdVariant const& netId, uchar numCrafts, int repairCost);
 #endif
     // NOLINTEND
 

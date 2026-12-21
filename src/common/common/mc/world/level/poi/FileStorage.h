@@ -23,32 +23,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~FileStorage();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    FileStorage& operator=(FileStorage const&);
-    FileStorage();
-#endif
-
-#if defined(LL_PLAT_A)
     FileStorage& operator=(FileStorage const&);
     FileStorage();
     FileStorage(FileStorage const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -19,6 +19,18 @@ namespace CameraPortalDistortionSystem {
 
 // functions
 // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+MCNAPI void _applyPortalDistortion(
+    ::MinecraftCamera::CameraBlendStateComponent const& cameraBlendStateComponent,
+    ::MinecraftCamera::CameraComponent&                 toCamera,
+    ::ViewT<::StrictEntityContext, ::Include<::VanillaCamera::CameraPortalDistortionComponent>> const& distortionView,
+    float                                                                                              rotation,
+    float                                                                                              skew,
+    float                                                                                              intensity
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void _applyPortalDistortion(
     ::MinecraftCamera::CameraBlendStateComponent const& cameraBlendStateComponent,
     ::MinecraftCamera::CameraComponent&                 toCamera,
@@ -28,7 +40,6 @@ MCNAPI void _applyPortalDistortion(
     float const                                                                                        intensity
 );
 
-#if defined(LL_PLAT_A)
 MCNAPI ::TickingSystemWithInfo createSystem();
 #endif
 // NOLINTEND

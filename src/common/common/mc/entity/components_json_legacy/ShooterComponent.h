@@ -27,6 +27,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ShooterComponent();
+
     MCNAPI void _shootProjectile(::Actor& owner, ::ActorDefinitionIdentifier const& actorDef, int auxVal);
 
 #if defined(LL_PLAT_A)
@@ -36,8 +38,6 @@ public:
     MCNAPI void onShoot(::Actor& owner);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~ShooterComponent();
-
     MCNAPI ::ShooterComponent& operator=(::ShooterComponent&&);
 #endif
     // NOLINTEND
@@ -55,8 +55,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

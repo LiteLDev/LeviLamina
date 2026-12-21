@@ -19,7 +19,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit ScriptWorldClockPausedAfterEventIntermediateData(::gsl::not_null<::WorldClock*>);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit ScriptWorldClockPausedAfterEventIntermediateData(::gsl::not_null<::WorldClock*> const);
+#endif
     // NOLINTEND
 
 public:

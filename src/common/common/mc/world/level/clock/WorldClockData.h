@@ -25,11 +25,9 @@ public:
     MCNAPI WorldClockData(::WorldClockData const&);
 #endif
 
-    MCNAPI bool operator==(::WorldClockData const& rhs) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~WorldClockData();
-#endif
+
+    MCNAPI bool operator==(::WorldClockData const& rhs) const;
     // NOLINTEND
 
 public:
@@ -51,8 +49,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

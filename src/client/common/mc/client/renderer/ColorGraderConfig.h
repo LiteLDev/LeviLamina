@@ -220,24 +220,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ColorGradingParametersSrcV0();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        ColorGradingParametersSrcV0& operator=(ColorGradingParametersSrcV0 const&);
-        ColorGradingParametersSrcV0();
-#endif
-
-#if defined(LL_PLAT_A)
         ColorGradingParametersSrcV0& operator=(ColorGradingParametersSrcV0 const&);
         ColorGradingParametersSrcV0();
         ColorGradingParametersSrcV0(ColorGradingParametersSrcV0 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -249,9 +240,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -356,8 +345,11 @@ public:
         MCNAPI ColorGradingParametersSrcV1(::ColorGraderConfig::ColorGradingParametersSrcV1 const&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~ColorGradingParametersSrcV1();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::ColorGraderConfig::ColorGradingParametersSrcV1&
+        operator=(::ColorGraderConfig::ColorGradingParametersSrcV1&&);
 #endif
         // NOLINTEND
 
@@ -393,9 +385,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

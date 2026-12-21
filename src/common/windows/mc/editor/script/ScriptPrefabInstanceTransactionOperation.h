@@ -32,9 +32,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Scripting::Result_deprecated<::std::string>
-    _serializeInstanceSnapshot(::Editor::ScriptModule::ScriptPrefabTemplateInstance const& instance) const;
-
     MCNAPI ::Scripting::Result_deprecated<void> addCreateOperation(
         ::Editor::ScriptModule::ScriptPrefabInstanceTransactionOperationHandler const& operationHandler,
         ::Editor::ScriptModule::ScriptPrefabTemplateInstance const&                    instance
@@ -68,6 +65,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::Result_deprecated<::std::string>
+    _serializeInstanceSnapshot(::Editor::ScriptModule::ScriptPrefabTemplateInstance const& instance);
+
     MCNAPI static ::Scripting::ClassBinding bindScript();
     // NOLINTEND
 };

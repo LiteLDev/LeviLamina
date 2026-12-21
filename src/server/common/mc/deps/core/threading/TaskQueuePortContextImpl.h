@@ -35,7 +35,7 @@ public:
 
     virtual uint Release() /*override*/;
 
-    virtual HRESULT QueryApi(::ApiId id, void** ptr) /*override*/;
+    virtual HRESULT QueryApi(::ApiId, void**) /*override*/;
 
     virtual ::XTaskQueuePort GetType() /*override*/;
 
@@ -45,9 +45,9 @@ public:
 
     virtual ::ITaskQueuePort* GetPort() /*override*/;
 
-    virtual bool TrySetStatus(::TaskQueuePortStatus expectedStatus, ::TaskQueuePortStatus status) /*override*/;
+    virtual bool TrySetStatus(::TaskQueuePortStatus, ::TaskQueuePortStatus) /*override*/;
 
-    virtual void SetStatus(::TaskQueuePortStatus status) /*override*/;
+    virtual void SetStatus(::TaskQueuePortStatus) /*override*/;
 
     virtual void ItemQueued() /*override*/;
 
@@ -77,7 +77,7 @@ public:
 
     MCNAPI uint $Release();
 
-    MCNAPI HRESULT $QueryApi(::ApiId id, void** ptr);
+    MCNAPI HRESULT $QueryApi(::ApiId, void**);
 
     MCNAPI ::XTaskQueuePort $GetType();
 
@@ -87,9 +87,9 @@ public:
 
     MCNAPI ::ITaskQueuePort* $GetPort();
 
-    MCNAPI bool $TrySetStatus(::TaskQueuePortStatus expectedStatus, ::TaskQueuePortStatus status);
+    MCNAPI bool $TrySetStatus(::TaskQueuePortStatus, ::TaskQueuePortStatus);
 
-    MCNAPI void $SetStatus(::TaskQueuePortStatus status);
+    MCNAPI void $SetStatus(::TaskQueuePortStatus);
 
     MCNAPI void $ItemQueued();
 

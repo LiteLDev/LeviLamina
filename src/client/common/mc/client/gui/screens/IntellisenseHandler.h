@@ -32,17 +32,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~AutoCompleteMessage();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -67,14 +63,6 @@ public:
 #endif
 
     MCNAPI ~IntellisenseHandler();
-
-    MCNAPI ::std::unique_ptr<::AutoCompleteInformation> _getAutoCompleteOptions(
-        ::CommandOrigin const& origin,
-        ::std::string const&   _cmdLine,
-        uint                   cursorPositionUnsafe,
-        ::CommandRegistry&     registry,
-        bool                   isPlayerMention
-    ) const;
 
     MCNAPI ::std::unique_ptr<::CommandOrigin>
     _getCommandOrigin(::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel) const;
@@ -139,6 +127,16 @@ public:
         ::std::weak_ptr<::ClientInstanceScreenModel> minecraftScreenModel,
         ::std::string const&                         currentMessage
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::unique_ptr<::AutoCompleteInformation> _getAutoCompleteOptions(
+        ::CommandOrigin const& origin,
+        ::std::string const&   _cmdLine,
+        uint                   cursorPositionUnsafe,
+        ::CommandRegistry&     registry,
+        bool                   isPlayerMention
+    ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -153,6 +151,20 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     IntellisenseHandler();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::unique_ptr<::AutoCompleteInformation> _getAutoCompleteOptions(
+        ::CommandOrigin const& origin,
+        ::std::string const&   _cmdLine,
+        uint                   cursorPositionUnsafe,
+        ::CommandRegistry&     registry,
+        bool                   isPlayerMention
+    );
+#endif
     // NOLINTEND
 
 public:

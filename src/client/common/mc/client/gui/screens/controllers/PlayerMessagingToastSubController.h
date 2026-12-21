@@ -31,8 +31,14 @@ public:
 
     virtual ::ui::DirtyFlag tick() /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg) /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -76,7 +82,13 @@ public:
     // NOLINTBEGIN
     MCNAPI ::ui::DirtyFlag $tick();
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType eventType, ::ToastMessage msg);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $handleToastEvent(::IToastEventListener::ToastEventType const eventType, ::ToastMessage const msg);
+#endif
     // NOLINTEND
 
 public:

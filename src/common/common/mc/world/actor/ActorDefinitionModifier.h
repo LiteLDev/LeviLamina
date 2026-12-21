@@ -23,11 +23,9 @@ public:
     // NOLINTBEGIN
     MCNAPI ActorDefinitionModifier(::ActorDefinitionModifier const&);
 
-    MCNAPI ::ActorDefinitionModifier& operator=(::ActorDefinitionModifier&&);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ActorDefinitionModifier();
-#endif
+
+    MCNAPI ::ActorDefinitionModifier& operator=(::ActorDefinitionModifier&&);
     // NOLINTEND
 
 public:
@@ -45,8 +43,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

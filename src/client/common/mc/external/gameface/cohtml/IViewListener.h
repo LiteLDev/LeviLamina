@@ -64,21 +64,21 @@ public:
         ::cohtml::INodeProxy const*,
         ::cohtml::TouchEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual ::cohtml::EventAction::Actions OnNodeMouseEvent(
         ::cohtml::INodeProxy const*,
         ::cohtml::MouseEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual ::cohtml::EventAction::Actions OnNodeKeyEvent(
         ::cohtml::INodeProxy const*,
         ::cohtml::KeyEventData const*,
         void*,
-        ::cohtml::InputEventPhase::PhaseType const
+        ::cohtml::InputEventPhase::PhaseType
     );
 
     virtual void OnAudioStreamCreated(int id, int bitDepth, int channels, float samplingRate);

@@ -25,9 +25,7 @@ public:
     // NOLINTBEGIN
     MCNAPI AbstractSceneProxyCallbacks(::AbstractSceneProxyCallbacks const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~AbstractSceneProxyCallbacks();
-#endif
     // NOLINTEND
 
 public:
@@ -45,8 +43,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -69,6 +69,8 @@ public:
             ::ui::NameResolutionScope                                           aScope,
             ::std::function<void(::UIControl&, ::std::shared_ptr<::UIControl>)> aSetter
         );
+
+        MCNAPI ControlResolutionInfo(::UIControl::ControlResolutionInfo const&);
 #endif
         // NOLINTEND
 
@@ -87,6 +89,14 @@ public:
         // NOLINTEND
 
     public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ControlResolutionInfo& operator=(ControlResolutionInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
         // constructor thunks
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
@@ -95,6 +105,8 @@ public:
             ::ui::NameResolutionScope                                           aScope,
             ::std::function<void(::UIControl&, ::std::shared_ptr<::UIControl>)> aSetter
         );
+
+        MCNAPI void* $constructor(::UIControl::ControlResolutionInfo const&);
 #endif
         // NOLINTEND
     };

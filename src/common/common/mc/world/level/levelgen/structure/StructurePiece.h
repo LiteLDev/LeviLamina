@@ -62,8 +62,14 @@ public:
     virtual void
     placeBlock(::BlockSource& region, ::Block const& block, int x, int y, int z, ::BoundingBox const& chunkBB);
 
+#if !defined(LL_PLAT_A)
+    virtual bool canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool
     canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
+#endif
 
     virtual void generateBox(
         ::BlockSource&       region,
@@ -236,8 +242,14 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $placeBlock(::BlockSource& region, ::Block const& block, int x, int y, int z, ::BoundingBox const& chunkBB);
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    bool $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
+#if !defined(LL_PLAT_A)
+    MCFOLD bool $canBeReplaced(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    $canBeReplaced(::BlockSource& region, int const x, int const y, int const z, ::BoundingBox const& chunkBB);
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $generateBox(

@@ -16,10 +16,32 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ProjectRegionPlayerMetrics(::Editor::ProjectRegionPlayerMetrics const&);
+
+    MCNAPI ~ProjectRegionPlayerMetrics();
+
+    MCNAPI ::Editor::ProjectRegionPlayerMetrics& operator=(::Editor::ProjectRegionPlayerMetrics&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ProjectRegionPlayerMetrics& operator=(ProjectRegionPlayerMetrics const&);
     ProjectRegionPlayerMetrics();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ProjectRegionPlayerMetrics const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -44,12 +44,12 @@ public:
         ::std::optional<::std::string> const& playerId
     );
 
+    MCNAPI GraphicsOverrideParameterPacketPayload(::GraphicsOverrideParameterPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~GraphicsOverrideParameterPacketPayload();
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI GraphicsOverrideParameterPacketPayload(::GraphicsOverrideParameterPacketPayload const&);
+    MCNAPI ::GraphicsOverrideParameterPacketPayload& operator=(::GraphicsOverrideParameterPacketPayload const&);
 #endif
     // NOLINTEND
 
@@ -108,9 +108,7 @@ public:
         ::std::optional<::std::string> const& playerId
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::GraphicsOverrideParameterPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

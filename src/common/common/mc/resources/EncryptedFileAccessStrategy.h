@@ -132,15 +132,10 @@ public:
         uint64&                 bytesWritten,
         ::AssetEncryptionMode   mode
     );
-#endif
 
-    MCNAPI static bool _transformStream(
-        ::std::string&           stream,
-        ::std::string const&     key,
-        ::ContentIdentity const& contentIdentity,
-        ::AssetEncryptionMode    mode,
-        uint64                   offset
-    );
+    MCNAPI static bool
+    _transformStream(::std::string& stream, ::std::string const& key, ::AssetEncryptionMode mode, uint64 offset);
+#endif
 
 #if !defined(LL_PLAT_S)
     MCNAPI static bool contentFileExists(::Core::Path const& pathToPack);
@@ -155,6 +150,14 @@ public:
         ::std::string const&    key,
         uint64&                 bytesWritten,
         ::AssetEncryptionMode   mode
+    );
+
+    MCNAPI static bool _transformStream(
+        ::std::string&           stream,
+        ::std::string const&     key,
+        ::ContentIdentity const& contentIdentity,
+        ::AssetEncryptionMode    mode,
+        uint64                   offset
     );
 #endif
     // NOLINTEND
@@ -175,9 +178,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -32,10 +32,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI EmitterShapeCustomComponent(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI EmitterShapeCustomComponent(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
-
-    MCNAPI EmitterShapeCustomComponent(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -47,6 +47,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    EmitterShapeCustomComponent& operator=(EmitterShapeCustomComponent const&);
+    EmitterShapeCustomComponent();
+    EmitterShapeCustomComponent(EmitterShapeCustomComponent const&);
+#endif
+
 #if defined(LL_PLAT_C)
     EmitterShapeCustomComponent& operator=(EmitterShapeCustomComponent const&);
 #endif
@@ -61,10 +67,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent const&);
-
-    MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeCustomComponent&&);
 #endif
     // NOLINTEND
 

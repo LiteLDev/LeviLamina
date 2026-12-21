@@ -49,7 +49,7 @@ public:
     MCNAPI ::webrtc::IceParameters GetIceParameters() const;
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool HasOption(::std::string_view option) const;
+    MCNAPI bool HasOption(::std::string_view) const;
 #endif
 
 #if defined(LL_PLAT_A)

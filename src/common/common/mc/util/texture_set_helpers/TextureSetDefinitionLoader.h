@@ -96,6 +96,17 @@ public:
 
         virtual bool loadResource(::ResourceLocation const& resourceLocation, ::std::string& resourceStream) const;
 
+#if !defined(LL_PLAT_A)
+        virtual bool loadImageResourceFromMemory(
+            ::std::shared_ptr<::cg::ImageResource>& out,
+            ::std::string const&                    buffer,
+            ::ResourceLocationPair const&           resourceLocationPair,
+            ::mce::AlphaUsage                       alphaUsage,
+            ::mce::ImageFormat const&               desiredImageFormat
+        ) const;
+#endif
+
+#if defined(LL_PLAT_A)
         virtual bool loadImageResourceFromMemory(
             ::std::shared_ptr<::cg::ImageResource>& out,
             ::std::string const&                    buffer,
@@ -103,6 +114,7 @@ public:
             ::mce::AlphaUsage const                 alphaUsage,
             ::mce::ImageFormat const&               desiredImageFormat
         ) const;
+#endif
 
         virtual bool loadCompressedImageFromMemory(::cg::CompressedImageBuffer& out, ::std::string const& buffer) const;
         // NOLINTEND
@@ -153,7 +165,19 @@ public:
 
 #if !defined(LL_PLAT_S)
         MCNAPI bool $loadResource(::ResourceLocation const& resourceLocation, ::std::string& resourceStream) const;
+#endif
 
+#if defined(LL_PLAT_C)
+        MCNAPI bool $loadImageResourceFromMemory(
+            ::std::shared_ptr<::cg::ImageResource>& out,
+            ::std::string const&                    buffer,
+            ::ResourceLocationPair const&           resourceLocationPair,
+            ::mce::AlphaUsage                       alphaUsage,
+            ::mce::ImageFormat const&               desiredImageFormat
+        ) const;
+#endif
+
+#if defined(LL_PLAT_A)
         MCNAPI bool $loadImageResourceFromMemory(
             ::std::shared_ptr<::cg::ImageResource>& out,
             ::std::string const&                    buffer,
@@ -161,7 +185,9 @@ public:
             ::mce::AlphaUsage const                 alphaUsage,
             ::mce::ImageFormat const&               desiredImageFormat
         ) const;
+#endif
 
+#if !defined(LL_PLAT_S)
         MCNAPI bool $loadCompressedImageFromMemory(::cg::CompressedImageBuffer& out, ::std::string const& buffer) const;
 #endif
         // NOLINTEND
@@ -184,7 +210,9 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::cg::TextureSetLayerDefinition const>   layer,
         ::TextureSetHelpers::TextureSetDefinitionLoader::ResourceHelper const& resourceHelper
     );
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI static bool _loadImageLayers(
         ::ResourceLocation const&                                        resourceLocation,
         ::std::shared_ptr<::cg::TextureSetDefinition>                    textureSetDefinition,
@@ -192,7 +220,9 @@ public:
         ::TextureSetHelpers::TextureSetDefinitionLoader::ColorPipeline const&,
         ::TextureSetHelpers::TextureSetDefinitionLoader::ResourceHelper const& resourceHelper
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI static ::std::shared_ptr<::cg::TextureSetDefinition> loadOrCreateTextureSetDefinition(
         ::ResourceLocation const&                                              resourceLocation,
         ::TextureSetHelpers::TextureSetDefinitionLoader::LoadMode const&       loadMode,
@@ -216,6 +246,14 @@ public:
         ::cg::ImageBuffer const*      optionalImageBuffer,
         bool                          isMissingTexture,
         bool                          needsDecompression
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI static bool _loadImageLayers(
+        ::std::shared_ptr<::cg::TextureSetDefinition>                          textureSetDefinition,
+        ::TextureSetHelpers::TextureSetDefinitionLoader::LoadMode const&       loadMode,
+        ::TextureSetHelpers::TextureSetDefinitionLoader::ResourceHelper const& resourceHelper
     );
 #endif
     // NOLINTEND

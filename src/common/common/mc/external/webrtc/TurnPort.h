@@ -296,7 +296,7 @@ public:
     MCNAPI bool UpdateNonce(::webrtc::StunMessage* response);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_nonce(::std::string_view nonce);
+    MCNAPI void set_nonce(::std::string_view);
 #endif
 
     MCNAPI void set_realm(::std::string_view realm);

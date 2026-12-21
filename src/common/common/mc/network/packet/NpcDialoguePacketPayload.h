@@ -44,10 +44,14 @@ public:
         ::std::string const&                              actionJSON
     );
 
+    MCNAPI NpcDialoguePacketPayload(::NpcDialoguePacketPayload const&);
+
     MCNAPI ~NpcDialoguePacketPayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI NpcDialoguePacketPayload(::NpcDialoguePacketPayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::NpcDialoguePacketPayload& operator=(::NpcDialoguePacketPayload const&);
+
+    MCNAPI ::NpcDialoguePacketPayload& operator=(::NpcDialoguePacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -89,9 +93,7 @@ public:
         ::std::string const&                              actionJSON
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::NpcDialoguePacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

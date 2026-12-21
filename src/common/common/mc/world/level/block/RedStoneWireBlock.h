@@ -100,9 +100,6 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
-    MCNAPI void
-    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved) const;
-
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
@@ -111,6 +108,9 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI bool _shouldUpdateConnectionShapes(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI void
+    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved) const;
 #endif
     // NOLINTEND
 
@@ -125,6 +125,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static bool _shouldUpdateConnectionShapes(::BlockSource& region, ::BlockPos const& pos);
+
+    MCNAPI static void
+    _updateIndirectConnectionShapes(::BlockSource& region, ::BlockPos const& pos, bool isBeingRemoved);
 #endif
 
     MCNAPI static ::RedstoneSide

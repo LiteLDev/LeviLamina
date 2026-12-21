@@ -30,32 +30,21 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~ResolvedComponent();
-#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-            ResolvedComponent& operator=(ResolvedComponent const&);
-            ResolvedComponent();
-#endif
-
-#if defined(LL_PLAT_A)
             ResolvedComponent& operator=(ResolvedComponent const&);
             ResolvedComponent();
             ResolvedComponent(ResolvedComponent const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 
@@ -71,32 +60,21 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~ResolvedEnvironmentAttribute();
-#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-            ResolvedEnvironmentAttribute& operator=(ResolvedEnvironmentAttribute const&);
-            ResolvedEnvironmentAttribute();
-#endif
-
-#if defined(LL_PLAT_A)
             ResolvedEnvironmentAttribute& operator=(ResolvedEnvironmentAttribute const&);
             ResolvedEnvironmentAttribute();
             ResolvedEnvironmentAttribute(ResolvedEnvironmentAttribute const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 
@@ -110,32 +88,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ResolvedClientBiomeData();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        ResolvedClientBiomeData& operator=(ResolvedClientBiomeData const&);
-        ResolvedClientBiomeData();
-#endif
-
-#if defined(LL_PLAT_A)
         ResolvedClientBiomeData& operator=(ResolvedClientBiomeData const&);
         ResolvedClientBiomeData();
         ResolvedClientBiomeData(ResolvedClientBiomeData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -149,31 +116,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ClientBiomeJsonDocumentGlue();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    ClientBiomeJsonDocumentGlue& operator=(ClientBiomeJsonDocumentGlue const&);
-    ClientBiomeJsonDocumentGlue();
-#endif
-
-#if defined(LL_PLAT_A)
     ClientBiomeJsonDocumentGlue& operator=(ClientBiomeJsonDocumentGlue const&);
     ClientBiomeJsonDocumentGlue();
     ClientBiomeJsonDocumentGlue(ClientBiomeJsonDocumentGlue const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -22,6 +22,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ToggleSetting(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting const&);
+
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::ToggleSetting&&);
 #endif
 
 #if defined(LL_PLAT_A)

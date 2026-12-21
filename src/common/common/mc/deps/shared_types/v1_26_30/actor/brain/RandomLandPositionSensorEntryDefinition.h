@@ -32,11 +32,11 @@ public:
     );
 #endif
 
+    MCNAPI ~RandomLandPositionSensorEntryDefinition();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool
     operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::RandomLandPositionSensorEntryDefinition const&) const;
-
-    MCNAPI ~RandomLandPositionSensorEntryDefinition();
 #endif
     // NOLINTEND
 
@@ -80,9 +80,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

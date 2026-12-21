@@ -7,17 +7,12 @@
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorCategory.h"
 #include "mc/world/actor/ActorDamageByActorSource.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorDamageSource.h"
-#endif
 #include "mc/world/actor/ActorType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-#if !defined(LL_PLAT_A)
-class ActorDamageSource;
-#endif
 class BlockSource;
 // clang-format on
 

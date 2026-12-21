@@ -40,6 +40,8 @@ public:
     MCNAPI ParticleEffectGroup(::cereal::ReflectionCtx& ctx, ::IMinecraftEventing& eventing);
 #endif
 
+    MCNAPI ~ParticleEffectGroup();
+
     LL_PLATVAL_SC(MCNAPI, MCAPI)::std::shared_ptr<::ParticleEffectInfo> getParticleEffectInfo(
         ::HashedString const& name
     );
@@ -53,10 +55,6 @@ public:
     );
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void unloadParticleEffects();
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ParticleEffectGroup();
-#endif
     // NOLINTEND
 
 public:
@@ -70,16 +68,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    ParticleEffectGroup& operator=(ParticleEffectGroup const&);
-    ParticleEffectGroup();
-#endif
-
-#if defined(LL_PLAT_A)
     ParticleEffectGroup& operator=(ParticleEffectGroup const&);
     ParticleEffectGroup();
     ParticleEffectGroup(ParticleEffectGroup const&);
-#endif
     // NOLINTEND
 
 public:
@@ -93,8 +84,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -47,11 +47,9 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI ~ClientBiomeJsonObject();
-#endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI ::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject&
         operator=(::SharedTypes::v1_21_70::ClientBiomeJsonDocument::ClientBiomeJsonObject const&);
 #endif
@@ -60,7 +58,7 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         ClientBiomeJsonObject();
         ClientBiomeJsonObject(ClientBiomeJsonObject const&);
 #endif
@@ -69,9 +67,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

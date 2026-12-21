@@ -17,10 +17,31 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI TransactionOperationEvent(::Editor::Transactions::TransactionOperationEvent&&);
+
+    MCNAPI ~TransactionOperationEvent();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     TransactionOperationEvent& operator=(TransactionOperationEvent const&);
     TransactionOperationEvent();
+    TransactionOperationEvent(TransactionOperationEvent const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::Transactions::TransactionOperationEvent&&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -120,47 +120,37 @@ public:
 
     virtual ::XTaskQueuePortObject* GetHandle() /*override*/;
 
-    virtual HRESULT QueueItem(
-        ::ITaskQueuePortContext* portContext,
-        uint                     waitMs,
-        void*                    callbackContext,
-        void (*callback)(void*, bool)
-    ) /*override*/;
+    virtual HRESULT QueueItem(::ITaskQueuePortContext*, uint, void*, void (*)(void*, bool)) /*override*/;
 
     virtual HRESULT RegisterWaitHandle(
-        ::ITaskQueuePortContext* portContext,
-        void*                    waitHandle,
-        void*                    callbackContext,
-        void (*callback)(void*, bool),
-        ::XTaskQueueRegistrationToken* token
+        ::ITaskQueuePortContext*,
+        void*,
+        void*,
+        void (*)(void*, bool),
+        ::XTaskQueueRegistrationToken*
     ) /*override*/;
 
-    virtual void UnregisterWaitHandle(::XTaskQueueRegistrationToken token) /*override*/;
+    virtual void UnregisterWaitHandle(::XTaskQueueRegistrationToken) /*override*/;
 
-    virtual HRESULT PrepareTerminate(
-        ::ITaskQueuePortContext* portContext,
-        void*                    callbackContext,
-        void (*callback)(void*),
-        void** token
-    ) /*override*/;
+    virtual HRESULT PrepareTerminate(::ITaskQueuePortContext*, void*, void (*)(void*), void**) /*override*/;
 
-    virtual void CancelTermination(void* token) /*override*/;
+    virtual void CancelTermination(void*) /*override*/;
 
-    virtual void Terminate(void* token) /*override*/;
+    virtual void Terminate(void*) /*override*/;
 
-    virtual HRESULT Attach(::ITaskQueuePortContext* portContext) /*override*/;
+    virtual HRESULT Attach(::ITaskQueuePortContext*) /*override*/;
 
-    virtual void Detach(::ITaskQueuePortContext* portContext) /*override*/;
+    virtual void Detach(::ITaskQueuePortContext*) /*override*/;
 
-    virtual bool Dispatch(::ITaskQueuePortContext* portContext, uint timeoutInMs) /*override*/;
+    virtual bool Dispatch(::ITaskQueuePortContext*, uint) /*override*/;
 
     virtual bool IsEmpty() /*override*/;
 
     virtual void WaitForUnwind() /*override*/;
 
-    virtual HRESULT SuspendTermination(::ITaskQueuePortContext* portContext) /*override*/;
+    virtual HRESULT SuspendTermination(::ITaskQueuePortContext*) /*override*/;
 
-    virtual void ResumeTermination(::ITaskQueuePortContext* portContext) /*override*/;
+    virtual void ResumeTermination(::ITaskQueuePortContext*) /*override*/;
 
     virtual void SuspendPort() /*override*/;
 
@@ -172,32 +162,31 @@ public:
     // NOLINTBEGIN
     MCNAPI TaskQueuePortImpl();
 
-    MCNAPI bool AppendEntry(::TaskQueuePortImpl::QueueEntry const& entry, uint64 node);
+    MCNAPI bool AppendEntry(::TaskQueuePortImpl::QueueEntry const&, uint64);
 
-    MCNAPI bool AppendWaitRegistrationEntry(::TaskQueuePortImpl::WaitRegistration* waitReg);
+    MCNAPI bool AppendWaitRegistrationEntry(::TaskQueuePortImpl::WaitRegistration*);
 
-    MCNAPI void CancelPendingEntries(::ITaskQueuePortContext* portContext, bool appendToQueue);
+    MCNAPI void CancelPendingEntries(::ITaskQueuePortContext*, bool);
 
-    MCNAPI bool DrainOneItem(::OS::ThreadPoolActionStatus& status);
+    MCNAPI bool DrainOneItem(::OS::ThreadPoolActionStatus&);
 
-    MCNAPI int Initialize(::XTaskQueueDispatchMode mode);
+    MCNAPI HRESULT Initialize(::XTaskQueueDispatchMode);
 
-    MCNAPI int InitializeWaitRegistration(::TaskQueuePortImpl::WaitRegistration* waitReg);
+    MCNAPI HRESULT InitializeWaitRegistration(::TaskQueuePortImpl::WaitRegistration*);
 
     MCNAPI void NotifyItemQueued();
 
-    MCNAPI void ProcessThreadPoolCallback(::OS::ThreadPoolActionStatus& status);
+    MCNAPI void ProcessThreadPoolCallback(::OS::ThreadPoolActionStatus&);
 
-    MCNAPI bool
-    ScheduleNextPendingCallback(uint64 dueTime, ::TaskQueuePortImpl::QueueEntry& dueEntry, uint64& dueEntryNode);
+    MCNAPI bool ScheduleNextPendingCallback(uint64, ::TaskQueuePortImpl::QueueEntry&, uint64&);
 
-    MCNAPI void ScheduleTermination(::TaskQueuePortImpl::TerminationEntry* term);
+    MCNAPI void ScheduleTermination(::TaskQueuePortImpl::TerminationEntry*);
 
     MCNAPI void SignalTerminations();
 
     MCNAPI void SubmitPendingCallback();
 
-    MCNAPI bool Wait(::ITaskQueuePortContext* portContext, uint timeout);
+    MCNAPI bool Wait(::ITaskQueuePortContext*, uint);
     // NOLINTEND
 
 public:
@@ -210,10 +199,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void EraseQueue(::LocklessQueue<::TaskQueuePortImpl::QueueEntry>* queue);
+    MCNAPI static void EraseQueue(::LocklessQueue<::TaskQueuePortImpl::QueueEntry>*);
 
-    MCNAPI static void
-    WaitCallback(::_TP_CALLBACK_INSTANCE* instance, void* context, ::_TP_WAIT* wait, uint waitResult);
+    MCNAPI static void WaitCallback(::_TP_CALLBACK_INSTANCE*, void*, ::_TP_WAIT*, uint);
     // NOLINTEND
 
 public:
@@ -233,43 +221,32 @@ public:
     // NOLINTBEGIN
     MCNAPI ::XTaskQueuePortObject* $GetHandle();
 
+    MCNAPI HRESULT $QueueItem(::ITaskQueuePortContext*, uint, void*, void (*)(void*, bool));
+
     MCNAPI HRESULT
-    $QueueItem(::ITaskQueuePortContext* portContext, uint waitMs, void* callbackContext, void (*callback)(void*, bool));
+    $RegisterWaitHandle(::ITaskQueuePortContext*, void*, void*, void (*)(void*, bool), ::XTaskQueueRegistrationToken*);
 
-    MCNAPI HRESULT $RegisterWaitHandle(
-        ::ITaskQueuePortContext* portContext,
-        void*                    waitHandle,
-        void*                    callbackContext,
-        void (*callback)(void*, bool),
-        ::XTaskQueueRegistrationToken* token
-    );
+    MCNAPI void $UnregisterWaitHandle(::XTaskQueueRegistrationToken);
 
-    MCNAPI void $UnregisterWaitHandle(::XTaskQueueRegistrationToken token);
+    MCNAPI HRESULT $PrepareTerminate(::ITaskQueuePortContext*, void*, void (*)(void*), void**);
 
-    MCNAPI HRESULT $PrepareTerminate(
-        ::ITaskQueuePortContext* portContext,
-        void*                    callbackContext,
-        void (*callback)(void*),
-        void** token
-    );
+    MCNAPI void $CancelTermination(void*);
 
-    MCNAPI void $CancelTermination(void* token);
+    MCNAPI void $Terminate(void*);
 
-    MCNAPI void $Terminate(void* token);
+    MCNAPI HRESULT $Attach(::ITaskQueuePortContext*);
 
-    MCNAPI HRESULT $Attach(::ITaskQueuePortContext* portContext);
+    MCNAPI void $Detach(::ITaskQueuePortContext*);
 
-    MCNAPI void $Detach(::ITaskQueuePortContext* portContext);
-
-    MCNAPI bool $Dispatch(::ITaskQueuePortContext* portContext, uint timeoutInMs);
+    MCNAPI bool $Dispatch(::ITaskQueuePortContext*, uint);
 
     MCNAPI bool $IsEmpty();
 
     MCNAPI void $WaitForUnwind();
 
-    MCNAPI HRESULT $SuspendTermination(::ITaskQueuePortContext* portContext);
+    MCNAPI HRESULT $SuspendTermination(::ITaskQueuePortContext*);
 
-    MCNAPI void $ResumeTermination(::ITaskQueuePortContext* portContext);
+    MCNAPI void $ResumeTermination(::ITaskQueuePortContext*);
 
     MCNAPI void $SuspendPort();
 

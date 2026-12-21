@@ -3,18 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/editor/network/NetworkPayload.h"
+#include "mc/editor/services/widgets/WidgetCommonBasePayload.h"
 #include "mc/editor/services/widgets/WidgetComponentBasePayload.h"
+#include "mc/platform/UUID.h"
 #include "mc/server/editor/selection/INetworkPayload.h"
 #include "mc/util/Mirror.h"
 #include "mc/util/Rotation.h"
 
 // auto generated forward declare list
 // clang-format off
-class Vec3;
 namespace cereal { struct ReflectionCtx; }
 namespace mce { class Color; }
-namespace mce { class UUID; }
 // clang-format on
 
 namespace Editor::Network {
@@ -71,7 +72,7 @@ public:
         ::Mirror,
         ::Vec3 const&,
         ::Vec3 const&,
-        bool const,
+        bool,
         ::mce::Color const&,
         ::mce::Color const&,
         ::mce::Color const&,
@@ -95,6 +96,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::Network::WidgetAddClipboardComponentPayload const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

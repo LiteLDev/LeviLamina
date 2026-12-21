@@ -45,6 +45,11 @@ public:
         // NOLINTBEGIN
         InvocationInformation() = default;
 
+#if defined(LL_PLAT_C)
+        InvocationInformation(::OreUI::InvocationState, ::OreUI::InvocationResult, uchar, ::std::optional<int>, uint);
+#endif
+
+#if defined(LL_PLAT_A)
         InvocationInformation(
             ::OreUI::InvocationState const,
             ::OreUI::InvocationResult const,
@@ -52,6 +57,7 @@ public:
             ::std::optional<int> const,
             uint const
         );
+#endif
 
         InvocationInformation(::OreUI::Detail::IInvocationStateTracker::InvocationInformation const&) = default;
 

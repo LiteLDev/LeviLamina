@@ -25,13 +25,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ShapedRecipePayload();
-
-#if defined(LL_PLAT_A)
     MCNAPI ShapedRecipePayload(::ShapedRecipePayload const&);
 
-    MCNAPI ::ShapedRecipePayload& operator=(::ShapedRecipePayload&&);
+    MCNAPI ~ShapedRecipePayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ShapedRecipePayload& operator=(::ShapedRecipePayload const&);
 #endif
+
+    MCNAPI ::ShapedRecipePayload& operator=(::ShapedRecipePayload&&);
     // NOLINTEND
 
 public:
@@ -45,9 +47,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ShapedRecipePayload const&);
-#endif
     // NOLINTEND
 
 public:

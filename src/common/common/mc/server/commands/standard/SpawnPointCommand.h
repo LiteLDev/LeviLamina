@@ -13,9 +13,14 @@
 #include "mc/server/commands/CommandPosition.h"
 #endif
 #include "mc/server/commands/CommandPositionFloat.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
 #endif
 
 // auto generated forward declare list

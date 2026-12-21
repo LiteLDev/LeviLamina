@@ -82,9 +82,11 @@ public:
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
-    MCNAPI void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement) const;
-
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement) const;
+#endif
     // NOLINTEND
 
 public:
@@ -94,17 +96,19 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void updateDelay(::BlockSource& region, ::BlockPos const& pos, bool doIncrement);
+#endif
+    // NOLINTEND
+
+public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<int const[4]> DELAYS();
 
-#if !defined(LL_PLAT_C)
     MCNAPI static ::std::add_lvalue_reference_t<float const[4]> DELAY_RENDER_OFFSETS();
-#endif
-
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<float const[]> DELAY_RENDER_OFFSETS();
-#endif
     // NOLINTEND
 
 public:

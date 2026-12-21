@@ -20,6 +20,16 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptMeshColorSource(::Editor::ScriptModule::ScriptMeshColorSource const&);
+
+    MCNAPI ~ScriptMeshColorSource();
+
+    MCNAPI ::Editor::ScriptModule::ScriptMeshColorSource& operator=(::Editor::ScriptModule::ScriptMeshColorSource&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptMeshColorSource& operator=(ScriptMeshColorSource const&);
@@ -30,6 +40,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptMeshColorSource const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

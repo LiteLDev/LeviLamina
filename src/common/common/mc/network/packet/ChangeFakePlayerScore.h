@@ -22,11 +22,13 @@ public:
     MCAPI ChangeFakePlayerScore(::ChangeFakePlayerScore const&);
 #endif
 
-    MCNAPI bool operator==(::ChangeFakePlayerScore const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ChangeFakePlayerScore();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ChangeFakePlayerScore& operator=(::ChangeFakePlayerScore&&);
 #endif
+
+    MCNAPI bool operator==(::ChangeFakePlayerScore const&) const;
     // NOLINTEND
 
 public:
@@ -48,8 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

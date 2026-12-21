@@ -11,11 +11,33 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI ~CertificateSNIType();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     CertificateSNIType& operator=(CertificateSNIType const&);
     CertificateSNIType();
+    CertificateSNIType(CertificateSNIType const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    CertificateSNIType& operator=(CertificateSNIType const&);
+    CertificateSNIType();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

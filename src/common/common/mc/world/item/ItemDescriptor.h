@@ -267,7 +267,7 @@ public:
 
     ItemDescriptor(::ItemDescriptor&& rhs) = default;
 
-    ItemDescriptor(::std::string const& tagExpression, ::MolangVersion const molangVersion);
+    ItemDescriptor(::std::string const& tagExpression, ::MolangVersion molangVersion);
 #endif
 
     ItemDescriptor(int, int);

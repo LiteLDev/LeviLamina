@@ -33,6 +33,8 @@ public:
     // NOLINTBEGIN
     MCNAPI GameCorePlayerInput(::GameInput::v2::IGameInputDevice* device, ::Social::XsapiHandle<::XUser*> mappedUser);
 
+    MCNAPI ~GameCorePlayerInput();
+
     MCNAPI bool tryAddHardwareDeviceMapping(::GameInput::v2::IGameInputDevice* device);
     // NOLINTEND
 
@@ -57,5 +59,11 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::GameInput::v2::IGameInputDevice* device, ::Social::XsapiHandle<::XUser*> mappedUser);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

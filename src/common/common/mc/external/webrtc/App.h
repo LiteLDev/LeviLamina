@@ -55,7 +55,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    App(::webrtc::rtcp::App&& app) = default;
+    App(::webrtc::rtcp::App&&) = default;
     // NOLINTEND
 
 public:

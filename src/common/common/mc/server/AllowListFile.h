@@ -27,6 +27,8 @@ public:
 #if defined(LL_PLAT_S)
     MCNAPI explicit AllowListFile(::Core::Path const& filePath);
 
+    MCNAPI ~AllowListFile();
+
     MCNAPI ::FileReadResult reload();
 #endif
     // NOLINTEND
@@ -42,8 +44,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     AllowListFile& operator=(AllowListFile const&);
     AllowListFile();
+    AllowListFile(AllowListFile const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    AllowListFile& operator=(AllowListFile const&);
+    AllowListFile();
+#endif
     // NOLINTEND
 
 public:
@@ -51,6 +61,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

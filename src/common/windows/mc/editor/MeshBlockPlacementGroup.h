@@ -17,9 +17,9 @@ public:
     // NOLINTBEGIN
     MCNAPI MeshBlockPlacementGroup(::Editor::Network::MeshBlockPlacementGroup const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI ~MeshBlockPlacementGroup();
-#endif
+
+    MCNAPI ::Editor::Network::MeshBlockPlacementGroup& operator=(::Editor::Network::MeshBlockPlacementGroup&&);
     // NOLINTEND
 
 public:
@@ -38,9 +38,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

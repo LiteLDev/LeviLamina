@@ -25,6 +25,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI BiomeCappedSurfaceData(::BiomeCappedSurfaceData const&);
+
+    MCNAPI ~BiomeCappedSurfaceData();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::BiomeCappedSurfaceData& operator=(::BiomeCappedSurfaceData&&);
 #endif
@@ -33,12 +37,6 @@ public:
 
 #if !defined(LL_PLAT_C)
     MCNAPI void write(::BinaryStream& stream) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI BiomeCappedSurfaceData(::BiomeCappedSurfaceData const&);
-
-    MCNAPI ~BiomeCappedSurfaceData();
 #endif
     // NOLINTEND
 
@@ -51,14 +49,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     BiomeCappedSurfaceData& operator=(BiomeCappedSurfaceData const&);
-    BiomeCappedSurfaceData(BiomeCappedSurfaceData const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    BiomeCappedSurfaceData& operator=(BiomeCappedSurfaceData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -72,16 +63,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::BiomeCappedSurfaceData const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

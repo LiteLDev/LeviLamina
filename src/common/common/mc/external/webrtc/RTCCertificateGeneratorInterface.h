@@ -29,9 +29,9 @@ public:
 #endif
 
     virtual void GenerateCertificateAsync(
-        ::webrtc::KeyParams const&                                                       key_params,
-        ::std::optional<uint64> const&                                                   expires_ms,
-        ::absl::AnyInvocable<void(::webrtc::scoped_refptr<::webrtc::RTCCertificate>) &&> callback
+        ::webrtc::KeyParams const&,
+        ::std::optional<uint64> const&,
+        ::absl::AnyInvocable<void(::webrtc::scoped_refptr<::webrtc::RTCCertificate>) &&>
     ) = 0;
     // NOLINTEND
 

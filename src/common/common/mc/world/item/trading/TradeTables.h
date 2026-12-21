@@ -31,6 +31,22 @@ public:
         ::std::string                       mPackName;
         ::PuvLoadData::LoadResultWithTiming mLoadTime;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~TradeTableLoadData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -42,6 +58,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::TradeTables::TradeTableLoadData _parseAndStoreTradeTable(
+        ::Level&                                           level,
+        ::ResourcePackManager*                             resourceLoader,
+        ::Core::Path const&                                tradeTablePath,
+        bool                                               usingUpcomingCreatorFeaturesExperiment,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::TradeTables::TradeTableLoadData _parseAndStoreTradeTable(
         ::Level&                                                 level,
         ::ResourcePackManager*                                   resourceLoader,
@@ -49,6 +76,7 @@ public:
         bool                                                     usingUpcomingCreatorFeaturesExperiment,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
     );
+#endif
 
     MCNAPI ::TradeTable* fetchTable(::std::string const& path);
 

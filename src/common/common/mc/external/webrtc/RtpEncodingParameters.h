@@ -31,7 +31,7 @@ public:
     // NOLINTBEGIN
     MCNAPI RtpEncodingParameters();
 
-    MCNAPI RtpEncodingParameters(::webrtc::RtpEncodingParameters const&);
+    MCNAPI RtpEncodingParameters(::webrtc::RtpEncodingParameters const& rhs);
 
     MCNAPI ~RtpEncodingParameters();
 
@@ -53,7 +53,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::RtpEncodingParameters const&);
+    MCNAPI void* $constructor(::webrtc::RtpEncodingParameters const& rhs);
     // NOLINTEND
 
 public:

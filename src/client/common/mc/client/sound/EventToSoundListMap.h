@@ -30,20 +30,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~EventToSoundListMap();
+
     MCNAPI ::Sound getSound(::SharedTypes::Legacy::LevelSoundEvent eventType, ::std::string const& blockType) const;
 
     MCNAPI void parse(::Json::Value const& root);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~EventToSoundListMap();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

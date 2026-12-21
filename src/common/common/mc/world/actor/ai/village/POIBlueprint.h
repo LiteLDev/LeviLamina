@@ -35,6 +35,10 @@ public:
         ::std::string initEvent,
         ::std::string endEvent
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~POIBlueprint();
+#endif
     // NOLINTEND
 
 public:
@@ -63,5 +67,13 @@ public:
         ::std::string initEvent,
         ::std::string endEvent
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

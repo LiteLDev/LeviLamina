@@ -19,7 +19,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~ReceiveChatResult();
 #endif
     // NOLINTEND
@@ -27,12 +27,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ReceiveChatResult& operator=(ReceiveChatResult const&);
     ReceiveChatResult();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ReceiveChatResult& operator=(ReceiveChatResult const&);
     ReceiveChatResult();
     ReceiveChatResult(ReceiveChatResult const&);
@@ -42,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

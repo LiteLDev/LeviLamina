@@ -453,6 +453,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit StatsReport(::webrtc::scoped_refptr<::webrtc::StatsReport::IdBase> const& id);
 
+#if defined(LL_PLAT_A)
+    MCNAPI ~StatsReport();
+#endif
+
     MCNAPI void AddBoolean(::webrtc::StatsReport::StatsValueName name, bool value);
 
     MCNAPI void AddFloat(::webrtc::StatsReport::StatsValueName name, float value);
@@ -474,8 +478,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI char const* TypeToString() const;
-
-    MCNAPI ~StatsReport();
 #endif
     // NOLINTEND
 
@@ -483,6 +485,10 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     StatsReport(::webrtc::StatsReport const&) = default;
+
+#if !defined(LL_PLAT_A)
+    ~StatsReport() = default;
+#endif
 
     ::webrtc::StatsReport& operator=(::webrtc::StatsReport const&) = default;
     // NOLINTEND

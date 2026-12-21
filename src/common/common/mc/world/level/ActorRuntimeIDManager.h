@@ -36,6 +36,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ActorRuntimeIDManager(::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager);
 
+    MCNAPI ~ActorRuntimeIDManager();
+
     MCNAPI void _addEntity(::EntityContext const& entity);
 
     MCNAPI void _onActorAdded(::Actor& actor);
@@ -55,10 +57,6 @@ public:
 #endif
 
     MCNAPI void initialize(::IActorManagerConnector& actorManagerConnector);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorRuntimeIDManager();
-#endif
     // NOLINTEND
 
 public:
@@ -76,8 +74,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

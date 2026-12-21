@@ -19,11 +19,9 @@ public:
     // NOLINTBEGIN
     MCNAPI GenericPassSet(::dragon::framerenderer::drawutils::GenericPassSet const&);
 
-    MCNAPI ~GenericPassSet();
-
-#if defined(LL_PLAT_A)
     MCNAPI GenericPassSet(::dragon::framerenderer::drawutils::GenericPassSet&&);
-#endif
+
+    MCNAPI ~GenericPassSet();
     // NOLINTEND
 
 public:
@@ -37,9 +35,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::dragon::framerenderer::drawutils::GenericPassSet const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::dragon::framerenderer::drawutils::GenericPassSet&&);
-#endif
     // NOLINTEND
 
 public:

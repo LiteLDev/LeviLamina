@@ -40,6 +40,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CoroutineTaskContext();
+
     MCNAPI void completeProgress(::std::string message);
 
     MCNAPI void setActivity(::std::string activity);
@@ -73,6 +75,12 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     CoroutineTaskContext();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

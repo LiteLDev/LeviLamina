@@ -27,21 +27,11 @@ public:
 
     MCNAPI ~ServiceError();
 
-    MCNAPI bool operator==(::JsonRpc::ServiceError const& rhs) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::JsonRpc::ServiceError& operator=(::JsonRpc::ServiceError const&);
 
     MCNAPI ::JsonRpc::ServiceError& operator=(::JsonRpc::ServiceError&&);
-#endif
-    // NOLINTEND
 
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServiceError& operator=(ServiceError const&);
-#endif
+    MCNAPI bool operator==(::JsonRpc::ServiceError const& rhs) const;
     // NOLINTEND
 
 public:

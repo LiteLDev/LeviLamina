@@ -13,8 +13,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+    MCNAPI JoinCodeIconData(::JoinCodeIconData const&);
+#endif
+
     MCNAPI ~JoinCodeIconData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    JoinCodeIconData& operator=(JoinCodeIconData const&);
 #endif
     // NOLINTEND
 
@@ -25,10 +35,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::JoinCodeIconData const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

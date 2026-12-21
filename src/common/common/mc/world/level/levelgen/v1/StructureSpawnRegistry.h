@@ -25,6 +25,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~StructureSpawnRegistry();
+
     MCNAPI ::std::unordered_map<::SpawnCategory::Type, ::br::worldgen::StructureSpawnOverride> const*
     get(::std::string const& key) const;
 
@@ -35,16 +37,12 @@ public:
     );
 
     MCNAPI void insert(::std::string_view key, ::std::weak_ptr<::br::worldgen::Structure>&& dynamicStructureMobs);
-
-    MCNAPI ~StructureSpawnRegistry();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

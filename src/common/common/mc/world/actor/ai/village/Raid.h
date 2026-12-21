@@ -99,6 +99,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Raid();
+
     MCNAPI void addPlayerToHeroList(::Actor const& actor);
 
 #if defined(LL_PLAT_A)
@@ -117,8 +119,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI bool isRaider(::ActorUniqueID const actor) const;
-
-    MCNAPI ~Raid();
 #endif
     // NOLINTEND
 
@@ -156,8 +156,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

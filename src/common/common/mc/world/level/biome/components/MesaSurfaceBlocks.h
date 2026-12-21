@@ -29,7 +29,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MesaSurfaceBlocks(::Block const&, ::Block const* const, bool, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     MesaSurfaceBlocks(::Block const&, ::Block const* const, bool const, bool const);
+#endif
 
 #if !defined(LL_PLAT_A)
     explicit MesaSurfaceBlocks(::MesaSurfaceAttributes const& attributes);

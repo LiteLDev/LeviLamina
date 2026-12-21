@@ -36,18 +36,20 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI
+        WeightedBlockDescriptor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
+
 #if !defined(LL_PLAT_A)
         MCNAPI WeightedBlockDescriptor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
+#endif
 
+        MCNAPI ~WeightedBlockDescriptor();
+
+#if !defined(LL_PLAT_A)
         MCNAPI bool operator==(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&) const;
 #endif
 
 #if defined(LL_PLAT_A)
-        MCNAPI
-        WeightedBlockDescriptor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
-
-        MCNAPI ~WeightedBlockDescriptor();
-
         MCNAPI ::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&
         operator=(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
 #endif
@@ -56,15 +58,7 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         WeightedBlockDescriptor& operator=(WeightedBlockDescriptor const&);
-        WeightedBlockDescriptor();
-        WeightedBlockDescriptor(WeightedBlockDescriptor const&);
-#endif
-
-#if defined(LL_PLAT_A)
-        WeightedBlockDescriptor& operator=(WeightedBlockDescriptor const&);
-#endif
         // NOLINTEND
 
     public:
@@ -78,21 +72,17 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
+        MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
+
 #if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor&&);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::SharedTypes::v1_26_30::PlaceBlockGoalDefinition::WeightedBlockDescriptor const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

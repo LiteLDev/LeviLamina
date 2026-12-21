@@ -20,6 +20,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~RepositoryPackTuple();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::ResourcePack* get();
 
@@ -31,8 +33,6 @@ public:
 
     MCNAPI ::ResourcePack const* operator->() const;
 
-    MCNAPI ~RepositoryPackTuple();
-
     MCNAPI operator ::std::shared_ptr<::ResourcePack>() const;
 #endif
     // NOLINTEND
@@ -40,23 +40,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RepositoryPackTuple& operator=(RepositoryPackTuple const&);
-    RepositoryPackTuple();
-#endif
-
-#if defined(LL_PLAT_A)
     RepositoryPackTuple& operator=(RepositoryPackTuple const&);
     RepositoryPackTuple();
     RepositoryPackTuple(RepositoryPackTuple const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

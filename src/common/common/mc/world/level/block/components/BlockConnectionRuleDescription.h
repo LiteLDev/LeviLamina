@@ -32,13 +32,7 @@ public:
 
     virtual void initializeComponentFromCode(::BlockComponentStorage& blockComponentStorage) const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~BlockConnectionRuleDescription() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~BlockConnectionRuleDescription() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

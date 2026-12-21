@@ -40,7 +40,7 @@ public:
 
     virtual void SetDirection(::webrtc::RtpTransceiverDirection new_direction);
 
-    virtual ::webrtc::RTCError SetDirectionWithError(::webrtc::RtpTransceiverDirection new_direction);
+    virtual ::webrtc::RTCError SetDirectionWithError(::webrtc::RtpTransceiverDirection);
 
     virtual ::std::optional<::webrtc::RtpTransceiverDirection> current_direction() const = 0;
 
@@ -52,8 +52,7 @@ public:
 
     virtual void Stop();
 
-    virtual ::webrtc::RTCError
-    SetCodecPreferences(::webrtc::ArrayView<::webrtc::RtpCodecCapability> codec_capabilities) = 0;
+    virtual ::webrtc::RTCError SetCodecPreferences(::webrtc::ArrayView<::webrtc::RtpCodecCapability>) = 0;
 
     virtual ::std::vector<::webrtc::RtpCodecCapability> codec_preferences() const = 0;
 
@@ -61,9 +60,8 @@ public:
 
     virtual ::std::vector<::webrtc::RtpHeaderExtensionCapability> GetNegotiatedHeaderExtensions() const = 0;
 
-    virtual ::webrtc::RTCError SetHeaderExtensionsToNegotiate(
-        ::webrtc::ArrayView<::webrtc::RtpHeaderExtensionCapability const> header_extensions
-    ) = 0;
+    virtual ::webrtc::RTCError
+        SetHeaderExtensionsToNegotiate(::webrtc::ArrayView<::webrtc::RtpHeaderExtensionCapability const>) = 0;
 
     virtual ~RtpTransceiverInterface() /*override*/;
     // NOLINTEND
@@ -82,7 +80,7 @@ public:
     MCNAPI void $SetDirection(::webrtc::RtpTransceiverDirection new_direction);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ::webrtc::RTCError $SetDirectionWithError(::webrtc::RtpTransceiverDirection new_direction);
+    MCNAPI ::webrtc::RTCError $SetDirectionWithError(::webrtc::RtpTransceiverDirection);
 
     MCNAPI ::std::optional<::webrtc::RtpTransceiverDirection> $fired_direction() const;
 

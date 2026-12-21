@@ -18,6 +18,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI TropicalFishInfo(int color, int color2, int variant, int markVariant, ::std::string name);
+
+    MCNAPI ~TropicalFishInfo();
 #endif
     // NOLINTEND
 
@@ -40,6 +42,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(int color, int color2, int variant, int markVariant, ::std::string name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

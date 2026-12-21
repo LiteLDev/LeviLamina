@@ -68,10 +68,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingBiomeConfigRequest();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingBiomeConfigRequest& operator=(PendingBiomeConfigRequest const&);
         PendingBiomeConfigRequest();
+        PendingBiomeConfigRequest(PendingBiomeConfigRequest const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -85,10 +98,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingCreateSettingRequest();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingCreateSettingRequest& operator=(PendingCreateSettingRequest const&);
         PendingCreateSettingRequest();
+        PendingCreateSettingRequest(PendingCreateSettingRequest const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -101,10 +127,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingDataRequest();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingDataRequest& operator=(PendingDataRequest const&);
         PendingDataRequest();
+        PendingDataRequest(PendingDataRequest const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -117,10 +156,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingExportConfigsRequest();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingExportConfigsRequest& operator=(PendingExportConfigsRequest const&);
         PendingExportConfigsRequest();
+        PendingExportConfigsRequest(PendingExportConfigsRequest const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -133,10 +185,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingIdentifiersRequest();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingIdentifiersRequest& operator=(PendingIdentifiersRequest const&);
         PendingIdentifiersRequest();
+        PendingIdentifiersRequest(PendingIdentifiersRequest const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -150,10 +215,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~RegisteredCollection();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         RegisteredCollection& operator=(RegisteredCollection const&);
         RegisteredCollection();
+        RegisteredCollection(RegisteredCollection const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 

@@ -36,7 +36,7 @@ public:
 
     MCNAPI RtpPacketReceived(::webrtc::RtpHeaderExtensionMap const* extensions, ::webrtc::Timestamp arrival_time);
 
-    MCNAPI RtpPacketReceived(::webrtc::RtpPacketReceived const&);
+    MCNAPI RtpPacketReceived(::webrtc::RtpPacketReceived const& packet);
 
 #if defined(LL_PLAT_A)
     MCNAPI RtpPacketReceived(::webrtc::RtpPacketReceived&& packet);
@@ -76,7 +76,7 @@ public:
 
     MCNAPI void* $constructor(::webrtc::RtpHeaderExtensionMap const* extensions, ::webrtc::Timestamp arrival_time);
 
-    MCNAPI void* $constructor(::webrtc::RtpPacketReceived const&);
+    MCNAPI void* $constructor(::webrtc::RtpPacketReceived const& packet);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::webrtc::RtpPacketReceived&& packet);

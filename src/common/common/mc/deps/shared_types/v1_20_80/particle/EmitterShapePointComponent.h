@@ -32,9 +32,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI EmitterShapePointComponent(::SharedTypes::v1_20_80::EmitterShapePointComponent&&);
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI EmitterShapePointComponent(::SharedTypes::v1_20_80::EmitterShapePointComponent const&);
@@ -47,7 +45,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     EmitterShapePointComponent& operator=(EmitterShapePointComponent const&);
     EmitterShapePointComponent();
     EmitterShapePointComponent(EmitterShapePointComponent const&);
@@ -63,9 +61,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapePointComponent&&);
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapePointComponent const&);
@@ -75,7 +71,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

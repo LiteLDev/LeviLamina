@@ -27,10 +27,14 @@ public:
     MCNAPI SendEventStage(::SharedTypes::v1_26_60::SendEventStage const&);
 #endif
 
+    MCNAPI ~SendEventStage();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_26_60::SendEventStage& operator=(::SharedTypes::v1_26_60::SendEventStage&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventStage const&) const;
-
-    MCNAPI ~SendEventStage();
 #endif
     // NOLINTEND
 
@@ -61,9 +65,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

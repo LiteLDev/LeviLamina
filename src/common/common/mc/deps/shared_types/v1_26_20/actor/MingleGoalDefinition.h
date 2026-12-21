@@ -26,6 +26,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MingleGoalDefinition();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_20::MingleGoalDefinition const&) const;
 #endif
@@ -42,6 +46,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

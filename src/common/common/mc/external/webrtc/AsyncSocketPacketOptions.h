@@ -27,7 +27,7 @@ public:
 
     MCNAPI explicit AsyncSocketPacketOptions(::webrtc::DiffServCodePoint dscp);
 
-    MCNAPI AsyncSocketPacketOptions(::webrtc::AsyncSocketPacketOptions const&);
+    MCNAPI AsyncSocketPacketOptions(::webrtc::AsyncSocketPacketOptions const& other);
 
     MCNAPI ~AsyncSocketPacketOptions();
     // NOLINTEND
@@ -45,7 +45,7 @@ public:
 
     MCNAPI void* $constructor(::webrtc::DiffServCodePoint dscp);
 
-    MCNAPI void* $constructor(::webrtc::AsyncSocketPacketOptions const&);
+    MCNAPI void* $constructor(::webrtc::AsyncSocketPacketOptions const& other);
     // NOLINTEND
 
 public:

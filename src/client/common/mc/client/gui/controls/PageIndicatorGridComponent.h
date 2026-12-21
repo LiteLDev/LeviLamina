@@ -43,8 +43,14 @@ public:
     MCNAPI void _adjustVisibilityOfCurrentPage(bool const isSelected);
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _findCorrespondingDescendant(::std::shared_ptr<::UIControl> child, bool isSelected, uint64& countFound);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     _findCorrespondingDescendant(::std::shared_ptr<::UIControl> child, bool const isSelected, uint64& countFound);
+#endif
 
     MCNAPI void _registerWithManager();
 

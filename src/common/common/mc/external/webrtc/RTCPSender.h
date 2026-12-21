@@ -156,8 +156,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI
-        PacketSender(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback, uint64 max_packet_size);
+        MCNAPI PacketSender(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)>, uint64);
 
         MCNAPI ~PacketSender();
 #endif
@@ -167,7 +166,7 @@ public:
         // special member functions without symbols
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        PacketSender(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback, uint64 max_packet_size);
+        PacketSender(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)>, uint64);
 
         ~PacketSender() = default;
 #endif
@@ -192,8 +191,7 @@ public:
         // constructor thunks
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void*
-        $constructor(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback, uint64 max_packet_size);
+        MCNAPI void* $constructor(::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)>, uint64);
 #endif
         // NOLINTEND
 

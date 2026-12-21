@@ -27,6 +27,10 @@ public:
 
     MCNAPI MapInfoRequestPacketPayload(::ActorUniqueID mapId, ::MapItemSavedData& map);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MapInfoRequestPacketPayload();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool replaceServerPixels(::MapItemSavedData& map) const;
 #endif
@@ -50,5 +54,13 @@ public:
 #endif
 
     MCNAPI void* $constructor(::ActorUniqueID mapId, ::MapItemSavedData& map);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

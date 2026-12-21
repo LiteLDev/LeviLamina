@@ -47,10 +47,10 @@ public:
     // NOLINTBEGIN
     SelectionVolumeUpdate() = default;
 
-    explicit SelectionVolumeUpdate(::Editor::Network::SelectionVolumeUpdate::Action const);
+    explicit SelectionVolumeUpdate(::Editor::Network::SelectionVolumeUpdate::Action);
 
     SelectionVolumeUpdate(
-        ::Editor::Network::SelectionVolumeUpdate::Action const,
+        ::Editor::Network::SelectionVolumeUpdate::Action,
         ::std::optional<::std::variant<
             ::Editor::RelativeVolumeListBlockVolume,
             ::BlockPos,
@@ -62,7 +62,7 @@ public:
     );
 
     SelectionVolumeUpdate(
-        ::Editor::Network::SelectionVolumeUpdate::Action const,
+        ::Editor::Network::SelectionVolumeUpdate::Action,
         ::std::optional<::std::variant<
             ::Editor::RelativeVolumeListBlockVolume,
             ::BlockPos,

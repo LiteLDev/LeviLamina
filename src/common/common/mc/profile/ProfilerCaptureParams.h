@@ -21,7 +21,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~ProfilerCaptureParams();
 #endif
     // NOLINTEND
@@ -29,12 +29,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ProfilerCaptureParams& operator=(ProfilerCaptureParams const&);
     ProfilerCaptureParams();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ProfilerCaptureParams& operator=(ProfilerCaptureParams const&);
     ProfilerCaptureParams();
     ProfilerCaptureParams(ProfilerCaptureParams const&);
@@ -44,7 +44,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

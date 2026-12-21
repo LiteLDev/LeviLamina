@@ -21,8 +21,8 @@ public:
     virtual ::Editor::BlockUtils::CommonBlockUtilityServiceProvider& getCommonInterface() = 0;
 
     virtual void fillVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const volume,
-        ::std::optional<::Block const*> const                                                          optBlock
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> volume,
+        ::std::optional<::Block const*>                                                          optBlock
     ) = 0;
     // NOLINTEND
 };

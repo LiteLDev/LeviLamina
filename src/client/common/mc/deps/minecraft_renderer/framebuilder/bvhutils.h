@@ -4,7 +4,9 @@
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 namespace dragon::frameobject::components { struct MaterialFilter; }
+#endif
 namespace dragon::framerenderer { class BgfxPrimitiveIndexBuffer; }
 namespace dragon::guarded { template <typename T0, typename T1> class Guarded; }
 namespace mce { class Mesh; }
@@ -33,6 +35,22 @@ MCNAPI ::mce::framebuilder::bgfxbridge::BVHMesh const* retrieveBVHMeshFromCache(
     ::dragon::framerenderer::BgfxPrimitiveIndexBuffer& quadIndexBuffer
 );
 
+#if defined(LL_PLAT_C)
+MCNAPI ::std::optional<::mce::framebuilder::bgfxbridge::BVHSkinnedMesh const*> tryRetrieveBVHSkinnedMeshFromCache(
+    ::mce::framebuilder::bgfxbridge::EntityCreationContext const& entityContext,
+    ::mce::framebuilder::RenderSkinnedMeshDescription const&      skinnedMeshDescription,
+    ::dragon::guarded::Guarded<
+        ::std::unordered_map<
+            ::mce::framebuilder::bgfxbridge::BVHMeshKey,
+            ::std::unique_ptr<::mce::framebuilder::bgfxbridge::BVHSkinnedMesh>,
+            ::mce::framebuilder::bgfxbridge::BVHMeshKeyHasher,
+            ::std::equal_to<::mce::framebuilder::bgfxbridge::BVHMeshKey>>,
+        ::std::mutex>&                                 meshCache,
+    ::dragon::framerenderer::BgfxPrimitiveIndexBuffer& quadIndexBuffer
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::std::optional<::mce::framebuilder::bgfxbridge::BVHSkinnedMesh const*> tryRetrieveBVHSkinnedMeshFromCache(
     ::mce::framebuilder::bgfxbridge::EntityCreationContext const& entityContext,
     ::mce::framebuilder::RenderSkinnedMeshDescription const&      skinnedMeshDescription,
@@ -46,6 +64,7 @@ MCNAPI ::std::optional<::mce::framebuilder::bgfxbridge::BVHSkinnedMesh const*> t
         ::std::mutex>&                                 meshCache,
     ::dragon::framerenderer::BgfxPrimitiveIndexBuffer& quadIndexBuffer
 );
+#endif
 // NOLINTEND
 
 } // namespace mce::framebuilder::bgfxbridge::bvhutils

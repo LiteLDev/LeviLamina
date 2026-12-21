@@ -5,9 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/deps/nbt/CompoundTag.h"
 #include "mc/safety/RedactableString.h"
 #include "mc/world/Direction.h"

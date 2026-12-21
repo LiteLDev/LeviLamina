@@ -17,7 +17,7 @@ public:
     // virtual functions
     // NOLINTBEGIN
     virtual ::std::optional<::std::vector<::Vec3>>
-    calculateInterpolatedPoints(::std::vector<::Vec3> const& controlPoints, int const maxStepsPerControlSegment) const
+    calculateInterpolatedPoints(::std::vector<::Vec3> const& controlPoints, int maxStepsPerControlSegment) const
         /*override*/;
 
     virtual ~SplineHelperLine() /*override*/ = default;
@@ -27,7 +27,7 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
     MCNAPI ::std::optional<::std::vector<::Vec3>>
-    $calculateInterpolatedPoints(::std::vector<::Vec3> const& controlPoints, int const maxStepsPerControlSegment) const;
+    $calculateInterpolatedPoints(::std::vector<::Vec3> const& controlPoints, int maxStepsPerControlSegment) const;
     // NOLINTEND
 
 public:

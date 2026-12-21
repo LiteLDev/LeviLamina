@@ -19,12 +19,12 @@ public:
     MCNAPI MobEvent(::std::string name, ::std::string localizableName, bool val);
 #endif
 
+    MCNAPI ~MobEvent();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& getLocalizableName() const;
 
     MCNAPI bool isEnabled() const;
-
-    MCNAPI ~MobEvent();
 #endif
     // NOLINTEND
 
@@ -43,9 +43,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MobEvent(MobEvent const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,8 +57,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

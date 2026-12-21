@@ -36,6 +36,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI AllowListEntry(::AllowListEntry const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI AllowListEntry(
         ::std::string name,
@@ -49,10 +51,6 @@ public:
 
 #if defined(LL_PLAT_S)
     MCNAPI ::AllowListEntry& operator=(::AllowListEntry&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI AllowListEntry(::AllowListEntry const&);
 #endif
     // NOLINTEND
 
@@ -78,25 +76,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
     AllowListEntry& operator=(AllowListEntry const&);
     AllowListEntry();
-    AllowListEntry(AllowListEntry const&);
-#endif
-
-#if defined(LL_PLAT_C)
-    AllowListEntry();
-#endif
-
-#if defined(LL_PLAT_A)
-    AllowListEntry& operator=(AllowListEntry const&);
-    AllowListEntry();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::AllowListEntry const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string name,
@@ -107,18 +95,12 @@ public:
         bool          ignorePLayerLimit
     );
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::AllowListEntry const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

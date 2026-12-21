@@ -35,6 +35,8 @@ public:
         ::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&
     );
 
+    MCNAPI ~ScriptPlayerCraftRecipeEventFilter();
+
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter const&);
 
@@ -43,8 +45,6 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI
     ScriptPlayerCraftRecipeEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptPlayerCraftRecipeEventFilter&&);
-
-    MCNAPI ~ScriptPlayerCraftRecipeEventFilter();
 #endif
     // NOLINTEND
 
@@ -67,9 +67,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -20,12 +20,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CraftingTableComponent();
+
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
     bool operator==(::SharedTypes::v1_26_20::BlockDefinition::CraftingTableComponent const&) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~CraftingTableComponent();
-#endif
     // NOLINTEND
 
 public:
@@ -51,9 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

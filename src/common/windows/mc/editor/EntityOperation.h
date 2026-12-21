@@ -62,7 +62,7 @@ public:
     // NOLINTBEGIN
     EntityOperation(
         ::Editor::Transactions::EntityOperationData&&,
-        ::Editor::Transactions::EntityOperation::OperationType const
+        ::Editor::Transactions::EntityOperation::OperationType
     );
     // NOLINTEND
 

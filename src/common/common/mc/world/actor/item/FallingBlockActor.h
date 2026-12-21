@@ -98,8 +98,6 @@ public:
         ::EntityContext&                   entityContext
     );
 
-    MCNAPI bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos const blockPos) const;
-
     LL_PLATVAL_CA(MCAPI, MCNAPI) void breakBlock();
 
     MCNAPI void doNormalTick(::ITickDelegate& tickDelegate);
@@ -111,12 +109,24 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setFallingBlock(::Block const& block, bool creative);
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos const blockPos) const;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     FallingBlockActor();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _isBeingPushedUp(::Block const& pushingBlock, ::BlockSource& region, ::BlockPos blockPos);
+#endif
     // NOLINTEND
 
 public:

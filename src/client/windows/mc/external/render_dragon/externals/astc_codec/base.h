@@ -6,7 +6,7 @@ namespace astc_codec::base {
 
 // functions
 // NOLINTBEGIN
-MCNAPI int Log2Floor(uint n);
+MCNAPI int Log2Floor(uint);
 // NOLINTEND
 
 } // namespace astc_codec::base

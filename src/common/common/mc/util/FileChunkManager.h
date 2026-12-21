@@ -59,7 +59,9 @@ public:
     MCNAPI void reset(uint64 totalSize, uint chunkSize);
 
     MCNAPI bool writtenAllChunks() const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~FileChunkManager();
 #endif
     // NOLINTEND
@@ -85,7 +87,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

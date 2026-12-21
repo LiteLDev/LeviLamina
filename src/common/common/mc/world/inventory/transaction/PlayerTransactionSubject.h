@@ -42,9 +42,21 @@ public:
 
     virtual ::ItemStack unwrapItem(::NetworkItemStackDescriptor const& item) const /*override*/;
 
-    virtual ::ItemStack const& getItemInHandSlot(::HandSlot const slot) const;
+#if !defined(LL_PLAT_A)
+    virtual ::ItemStack const& getItemInHandSlot(::HandSlot slot) const /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual ::ItemStack const& getItemInHandSlot(::HandSlot const slot) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual void setItemInHandSlot(::HandSlot slot, ::ItemStack const& item) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setItemInHandSlot(::HandSlot const slot, ::ItemStack const& item);
+#endif
 
     virtual ::PlayerInventorySlotData getSelectedSlot() const /*override*/;
 
@@ -62,10 +74,35 @@ public:
 
     virtual void addExpectedAction(::InventoryAction const& action) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool baseUseItem(::ItemStack& item, ::HandSlot handSlot) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool baseUseItem(::ItemStack& item, ::HandSlot const handSlot);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::InteractionResult useItemOn(
+        ::ItemStack&      item,
+        ::BlockPos const& at,
+        uchar             face,
+        ::Vec3 const&     hit,
+        ::HandSlot        handSlot,
+        ::Block const*    targetBlock,
+        bool              isFirstEvent
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::InteractionResult useItemOn(
         ::ItemStack&      item,
         ::BlockPos const& at,
@@ -75,6 +112,7 @@ public:
         ::Block const*    targetBlock,
         bool              isFirstEvent
     );
+#endif
 
     virtual void resendBlocksAroundArea(::BlockPos const& pos, uchar facing) const /*override*/;
 
@@ -126,9 +164,21 @@ public:
 
     MCNAPI ::ItemStack $unwrapItem(::NetworkItemStackDescriptor const& item) const;
 
-    MCNAPI ::ItemStack const& $getItemInHandSlot(::HandSlot const slot) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& $getItemInHandSlot(::HandSlot slot) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStack const& $getItemInHandSlot(::HandSlot const slot) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setItemInHandSlot(::HandSlot slot, ::ItemStack const& item);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setItemInHandSlot(::HandSlot const slot, ::ItemStack const& item);
+#endif
 
     MCNAPI ::PlayerInventorySlotData $getSelectedSlot() const;
 
@@ -146,10 +196,35 @@ public:
 
     MCNAPI void $addExpectedAction(::InventoryAction const& action);
 
+#if !defined(LL_PLAT_A)
+    MCAPI bool $baseUseItem(::ItemStack& item, ::HandSlot handSlot);
+#endif
+
+#if defined(LL_PLAT_A)
     MCAPI bool $baseUseItem(::ItemStack& item, ::HandSlot const handSlot);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot handSlot);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $baseUseItemAsAttack(::ItemStack& item, ::Vec3 const& aimDirection, ::HandSlot const handSlot);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::InteractionResult $useItemOn(
+        ::ItemStack&      item,
+        ::BlockPos const& at,
+        uchar             face,
+        ::Vec3 const&     hit,
+        ::HandSlot        handSlot,
+        ::Block const*    targetBlock,
+        bool              isFirstEvent
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::InteractionResult $useItemOn(
         ::ItemStack&      item,
         ::BlockPos const& at,
@@ -159,6 +234,7 @@ public:
         ::Block const*    targetBlock,
         bool              isFirstEvent
     );
+#endif
 
     MCNAPI void $resendBlocksAroundArea(::BlockPos const& pos, uchar facing) const;
 

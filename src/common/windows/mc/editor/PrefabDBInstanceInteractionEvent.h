@@ -34,10 +34,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~MoveRejected();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         MoveRejected& operator=(MoveRejected const&);
         MoveRejected();
+        MoveRejected(MoveRejected const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -65,10 +78,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PrefabDBInstanceInteractionEvent();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     PrefabDBInstanceInteractionEvent& operator=(PrefabDBInstanceInteractionEvent const&);
     PrefabDBInstanceInteractionEvent();
+    PrefabDBInstanceInteractionEvent(PrefabDBInstanceInteractionEvent const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

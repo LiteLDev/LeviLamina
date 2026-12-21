@@ -33,35 +33,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI BakedStep(::ClientBlockPipeline::Description::BakedStep const&);
 
         MCNAPI ~BakedStep();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         BakedStep& operator=(BakedStep const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::ClientBlockPipeline::Description::BakedStep const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

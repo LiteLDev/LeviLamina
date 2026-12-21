@@ -93,17 +93,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PendingSceneStackChange();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -252,13 +248,33 @@ public:
     virtual void deferUpdatesUntilNextTick() = 0;
 
     virtual ::std::optional<uint64> getFirstSceneIndexOfSceneType(::ui::SceneType sceneType) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool popScreensBackTo(::ui::SceneType sceneType) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popScreensBackTo(::ui::SceneType const sceneType) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool popScreensBackToFirstInstanceOf(::ui::SceneType sceneType) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popScreensBackToFirstInstanceOf(::ui::SceneType const sceneType) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool popTopScreensOfType(::ui::SceneType sceneType) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popTopScreensOfType(::ui::SceneType const sceneType) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual bool update() = 0;
 
     virtual void resetScreenChangeDirtyFlag() = 0;

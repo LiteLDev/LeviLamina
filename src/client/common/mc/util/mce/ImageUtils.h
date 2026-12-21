@@ -45,6 +45,11 @@ MCNAPI ::nonstd::expected<void, ::std::error_condition> loadImageFromMemory(
 
 MCNAPI void stbiBlobDeleter(uchar* ptr);
 
+#if defined(LL_PLAT_C)
+MCNAPI void stbiDataToImage(::mce::Image& out, uchar*& ptr, int w, int h, uint64 imageSize, ::mce::ImageFormat fmt);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void stbiDataToImage(
     ::mce::Image&            out,
     uchar*&                  ptr,
@@ -54,7 +59,6 @@ MCNAPI void stbiDataToImage(
     ::mce::ImageFormat const fmt
 );
 
-#if defined(LL_PLAT_A)
 MCNAPI ::nonstd::expected<void, ::std::error_condition>
 loadImageFromMemory(::mce::Image& out, ::std::string const& buffer, bool splitAsArray);
 

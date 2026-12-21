@@ -17,7 +17,9 @@
 class LinkedAssetValidator;
 class LocalPlayer;
 class Music;
+#if defined(LL_PLAT_A)
 class Player;
+#endif
 class ResourceLoadManager;
 class ResourcePackManager;
 #if defined(LL_PLAT_A)
@@ -56,11 +58,12 @@ public:
 
     MCNAPI ~MusicManager();
 
+#if defined(LL_PLAT_C)
     MCNAPI ::Bedrock::NonOwnerPointer<::Music> _findBiomeSpecificMusic(
-        ::Player const&,
         ::std::string const&                  biomeName,
         ::std::optional<::std::string> const& biomeMusicDefinition
     ) const;
+#endif
 
     MCNAPI ::Bedrock::NonOwnerPointer<::Music> _getMusic(::std::string const& musicDefinition);
 
@@ -119,6 +122,12 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void update(::LocalPlayer const* player, bool const isCreditsScreen, bool const isLoadingProgressScreen);
+
+    MCNAPI ::Bedrock::NonOwnerPointer<::Music> _findBiomeSpecificMusic(
+        ::Player const&,
+        ::std::string const&                  biomeName,
+        ::std::optional<::std::string> const& biomeMusicDefinition
+    ) const;
 #endif
     // NOLINTEND
 
@@ -131,7 +140,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool shouldPlayCreativeMusic(bool playerIsCreative, ::BiomeIdType biomeId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool shouldPlayCreativeMusic(bool playerIsCreative, ::BiomeIdType const biomeId);
+#endif
     // NOLINTEND
 
 public:

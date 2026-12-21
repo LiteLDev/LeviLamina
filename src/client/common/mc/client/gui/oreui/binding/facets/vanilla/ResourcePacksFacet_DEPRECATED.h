@@ -106,17 +106,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~FacetPromptDetails();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -126,6 +122,40 @@ public:
         // NOLINTBEGIN
         ::OreUI::FacetResourcePackId mPackId;
         bool                         mForce;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI PackActivationRequest(::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest const&);
+
+        MCNAPI ~PackActivationRequest();
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        PackActivationRequest& operator=(PackActivationRequest const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::OreUI::ResourcePacksFacet_DEPRECATED::PackActivationRequest const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -144,17 +174,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PackCollection();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -175,6 +201,22 @@ public:
         ::PackListType                                            mToPackList;
         ::std::shared_ptr<::PackContentItem const>                mPackItem;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~PendingBehaviourPackRemoval();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct SelectedPackState {
@@ -183,6 +225,22 @@ public:
         // NOLINTBEGIN
         ::OreUI::FacetResourcePackId mPackId;
         int                          mSubpackIndex;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~SelectedPackState();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -279,17 +337,8 @@ public:
     MCNAPI void _deactivatePack(::OreUI::FacetResourcePackId const& packId);
 #endif
 
-    MCNAPI ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackViewAndItem> _findPackVectorInView(
-        ::OreUI::FacetResourcePackId const& fromPackId,
-        ::FindPackFlags                     findPackFlags,
-        ::ContentViews*                     contentView
-    );
-
     MCNAPI ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackViewAndItem>
     _findPackViewAndContent(::OreUI::FacetResourcePackId const& fromPackId, ::FindPackFlags findPackFlags);
-
-    MCNAPI ::std::vector<::OreUI::ResourcePacksFacet_DEPRECATED::SelectedPackState>
-    _getSelectedPackStates(::ContentViews* contentViews) const;
 
     MCNAPI ::OreUI::ResourcePacksFacet_DEPRECATED::ResourcePacksFacetStatus
     _handleDlcCheckError(::DlcCheckResult error);
@@ -375,6 +424,11 @@ public:
     MCNAPI void requestPackDeactivation(::OreUI::FacetResourcePackId const& packId);
 
     MCNAPI void requestToShowPackSettings(::OreUI::FacetResourcePackId const& packId);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::OreUI::ResourcePacksFacet_DEPRECATED::SelectedPackState>
+    _getSelectedPackStates(::ContentViews* contentViews) const;
+#endif
     // NOLINTEND
 
 public:
@@ -388,12 +442,21 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::optional<::OreUI::ResourcePacksFacet_DEPRECATED::PackViewAndItem> _findPackVectorInView(
+        ::OreUI::FacetResourcePackId const& fromPackId,
+        ::FindPackFlags                     findPackFlags,
+        ::ContentViews*                     contentView
+    );
+
     MCNAPI static ::OreUI::PromptAction _getActionForActionType(
         ::OreUI::ResourcePacksFacet_DEPRECATED::PromptActionType type,
         ::OreUI::PromptActionVariant                             variant
     );
 
 #if defined(LL_PLAT_C)
+    MCNAPI static ::std::vector<::OreUI::ResourcePacksFacet_DEPRECATED::SelectedPackState>
+    _getSelectedPackStates(::ContentViews* contentViews);
+
     MCNAPI static void
     _reserveMemoryUpfrontOnPackCollection(::OreUI::ResourcePacksFacet_DEPRECATED::PackCollection& packCollection);
 #endif
@@ -402,13 +465,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[22]> NAME();
-#endif
     // NOLINTEND
 
 public:

@@ -81,11 +81,7 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ::LegacyWorldInfo _getLegacyWorld(int worldIndex);
-#endif
 
-    MCNAPI ::std::string _getLegacyWorldsSize(uint numberElements, uint64 size);
-
-#if defined(LL_PLAT_C)
     MCNAPI ::LegacyWorldInfo _getRetailToPreviewWorld(int worldIndex);
 #endif
 
@@ -108,6 +104,8 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static void _deleteResources(::IStorageManagementModel& model, ::StorageManagementViews& views);
 #endif
+
+    MCNAPI static ::std::string _getLegacyWorldsSize(uint numberElements, uint64 size);
     // NOLINTEND
 
 public:

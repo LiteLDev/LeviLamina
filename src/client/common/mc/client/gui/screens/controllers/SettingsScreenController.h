@@ -41,6 +41,14 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~SettingsScreenTabInfo();
+#endif
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         SettingsScreenTabInfo(::std::string, int);
@@ -50,6 +58,14 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         SettingsScreenTabInfo();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -109,7 +125,7 @@ public:
 #if defined(LL_PLAT_C)
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
-        bool const                               createWorld,
+        bool                                     createWorld,
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
@@ -128,7 +144,7 @@ public:
     MCNAPI SettingsScreenController(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
-        bool const                               createFromTemplate,
+        bool                                     createFromTemplate,
         ::std::string                            packId,
         ::std::function<void()>                  onOpenCallback,
         ::SettingsTabIndex                       tabIndex,
@@ -153,11 +169,11 @@ public:
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
         ::SettingsTabIndex                       tabIndex,
-        bool const                               navToMenuOnExit,
+        bool                                     navToMenuOnExit,
         bool                                     maintainOldFocus,
         ::std::string const&                     initialPackId,
-        bool const                               fullscreen,
-        bool const                               legacySyncOnly
+        bool                                     fullscreen,
+        bool                                     legacySyncOnly
     );
 #endif
 
@@ -252,7 +268,7 @@ public:
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
-        bool const                               createWorld,
+        bool                                     createWorld,
         ::SettingsTabIndex                       tabIndex,
         bool                                     maintainOldFocus
     );
@@ -271,7 +287,7 @@ public:
     MCNAPI void* $constructor(
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
-        bool const                               createFromTemplate,
+        bool                                     createFromTemplate,
         ::std::string                            packId,
         ::std::function<void()>                  onOpenCallback,
         ::SettingsTabIndex                       tabIndex,
@@ -296,11 +312,11 @@ public:
         ::std::shared_ptr<::MainMenuScreenModel> model,
         ::LevelSummary const&                    levelSummary,
         ::SettingsTabIndex                       tabIndex,
-        bool const                               navToMenuOnExit,
+        bool                                     navToMenuOnExit,
         bool                                     maintainOldFocus,
         ::std::string const&                     initialPackId,
-        bool const                               fullscreen,
-        bool const                               legacySyncOnly
+        bool                                     fullscreen,
+        bool                                     legacySyncOnly
     );
 #endif
 

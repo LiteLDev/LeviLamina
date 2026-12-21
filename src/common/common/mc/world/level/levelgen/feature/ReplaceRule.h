@@ -20,9 +20,7 @@ public:
     MCNAPI ReplaceRule(::BlockDescriptor block, ::std::vector<::BlockDescriptor> mayReplace);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ReplaceRule();
-#endif
     // NOLINTEND
 
 public:
@@ -48,8 +46,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

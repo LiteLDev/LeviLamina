@@ -10,4 +10,20 @@ public:
     int           mFrame;
     int           mAtlasTotalFrames;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ItemIconInfo();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

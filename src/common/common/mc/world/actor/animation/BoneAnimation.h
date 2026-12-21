@@ -30,6 +30,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI explicit BoneAnimation(::std::string const& name);
+
+    MCNAPI ~BoneAnimation();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -63,6 +65,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string const& name);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -29,12 +29,18 @@ public:
     MCNAPI GameControllerInputMapping(::GameControllerInputMapping const&);
 
     MCNAPI ~GameControllerInputMapping();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::GameControllerInputMapping& operator=(::GameControllerInputMapping const&);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     GameControllerInputMapping& operator=(GameControllerInputMapping const&);
+#endif
     // NOLINTEND
 
 public:

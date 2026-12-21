@@ -3,12 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/certificates/identity/ADPopupButtonAction.h"
 #include "mc/certificates/identity/ADPopupTelemetryEvent.h"
 #include "mc/certificates/identity/ActiveDirectoryAction.h"
 #include "mc/certificates/identity/ActiveDirectoryExperience.h"
-#endif
 #include "mc/certificates/identity/ActiveDirectoryPopup.h"
 #include "mc/certificates/identity/edu/Role.h"
 #include "mc/client/gui/screens/controllers/ActiveDirectoryAuthenticationInterface.h"

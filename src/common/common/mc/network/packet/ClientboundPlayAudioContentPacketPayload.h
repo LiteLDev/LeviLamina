@@ -20,12 +20,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ClientboundPlayAudioContentPacketPayload(::ClientboundPlayAudioContentPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~ClientboundPlayAudioContentPacketPayload();
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ClientboundPlayAudioContentPacketPayload(::ClientboundPlayAudioContentPacketPayload const&);
+    MCNAPI ::ClientboundPlayAudioContentPacketPayload& operator=(::ClientboundPlayAudioContentPacketPayload const&);
+
+    MCNAPI ::ClientboundPlayAudioContentPacketPayload& operator=(::ClientboundPlayAudioContentPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -40,9 +42,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ClientboundPlayAudioContentPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

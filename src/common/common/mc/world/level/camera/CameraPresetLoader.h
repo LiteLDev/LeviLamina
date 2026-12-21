@@ -22,11 +22,21 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CameraPresetLoader(
+        ::MolangVersion,
+        ::cereal::ReflectionCtx const&,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     CameraPresetLoader(
         ::MolangVersion,
         ::cereal::ReflectionCtx const&,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const
     );
+#endif
     // NOLINTEND
 
 public:

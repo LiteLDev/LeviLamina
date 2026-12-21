@@ -27,10 +27,14 @@ public:
         ::ObjectiveSortOrder order
     );
 
+    MCNAPI SetDisplayObjectivePacketPayload(::SetDisplayObjectivePacketPayload const&);
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~SetDisplayObjectivePacketPayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI SetDisplayObjectivePacketPayload(::SetDisplayObjectivePacketPayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SetDisplayObjectivePacketPayload& operator=(::SetDisplayObjectivePacketPayload const&);
+
+    MCNAPI ::SetDisplayObjectivePacketPayload& operator=(::SetDisplayObjectivePacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -59,9 +63,7 @@ public:
         ::ObjectiveSortOrder order
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SetDisplayObjectivePacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

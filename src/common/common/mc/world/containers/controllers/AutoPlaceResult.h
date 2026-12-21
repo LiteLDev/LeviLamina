@@ -17,6 +17,10 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI AutoPlaceResult(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~AutoPlaceResult();
+#endif
     // NOLINTEND
 
 public:
@@ -30,8 +34,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     AutoPlaceResult& operator=(AutoPlaceResult const&);
     AutoPlaceResult();
+#endif
+
+#if defined(LL_PLAT_C)
+    AutoPlaceResult& operator=(AutoPlaceResult const&);
+    AutoPlaceResult();
+    AutoPlaceResult(AutoPlaceResult const&);
+#endif
     // NOLINTEND
 
 public:
@@ -39,6 +51,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::std::string const& _collectionName, int _collectionIndex, bool _slotEmpty);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

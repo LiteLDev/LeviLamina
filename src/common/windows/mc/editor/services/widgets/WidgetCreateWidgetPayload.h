@@ -63,7 +63,7 @@ public:
         ::std::string,
         ::Vec3 const&,
         ::Vec3 const&,
-        ::Editor::Widgets::WidgetCollisionType const
+        ::Editor::Widgets::WidgetCollisionType
     );
     // NOLINTEND
 
@@ -78,6 +78,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

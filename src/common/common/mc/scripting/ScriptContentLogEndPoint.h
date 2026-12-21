@@ -25,7 +25,13 @@ public:
     // NOLINTBEGIN
     virtual ~ScriptContentLogEndPoint() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void log(::LogArea, ::LogLevel logLevel, char const* message) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void log(::LogArea const, ::LogLevel const logLevel, char const* message) /*override*/;
+#endif
 
     virtual bool logOnlyOnce() const /*override*/;
 
@@ -77,7 +83,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $log(::LogArea, ::LogLevel logLevel, char const* message);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $log(::LogArea const, ::LogLevel const logLevel, char const* message);
+#endif
 
     MCNAPI bool $logOnlyOnce() const;
 

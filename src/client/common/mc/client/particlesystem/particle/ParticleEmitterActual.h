@@ -59,6 +59,14 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~AABBCacheElement();
+#endif
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         AABBCacheElement(::std::vector<::AABB> const&, uint const&);
@@ -68,6 +76,14 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         AABBCacheElement();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -191,7 +207,13 @@ public:
 
     virtual bool getAreParticlesFromActorButWorldRelative() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void tick(::std::chrono::nanoseconds const& dtIn, float a) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void tick(::std::chrono::nanoseconds const& dtIn, float const a) /*override*/;
+#endif
 
     virtual void frameUpdate(::ClientFrameUpdateContext& clientFrameUpdateContext) /*override*/;
 
@@ -199,8 +221,15 @@ public:
 
     virtual void setManualParticleEmission(bool manualParticleEmission) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void
+    emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float scaleMult) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult) /*override*/;
+#endif
 
     virtual ::ParticleSystem::EntityBindInfo getEntityBindInfo() const /*override*/;
 
@@ -299,14 +328,25 @@ public:
         bool      useActorRotation
     ) const;
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void _emitNewParticle(
+#if defined(LL_PLAT_C)
+    MCAPI void _emitNewParticle(
+        ::ParticleSystem::ParticleEffect const& effect,
+        ::Vec3 const&                           particleOriginOffset,
+        ::Vec3 const&                           velocityAdd,
+        float                                   scale,
+        float                                   a
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _emitNewParticle(
         ::ParticleSystem::ParticleEffect const& effect,
         ::Vec3 const&                           particleOriginOffset,
         ::Vec3 const&                           velocityAdd,
         float const                             scale,
         float const                             a
     );
+#endif
 
     MCNAPI void _executeEventNode(
         ::ParticleSystem::ParticleEventNode const& eventNode,
@@ -447,7 +487,13 @@ public:
 
     MCNAPI bool $getAreParticlesFromActorButWorldRelative() const;
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void $tick(::std::chrono::nanoseconds const& dtIn, float const a);
+#if defined(LL_PLAT_C)
+    MCAPI void $tick(::std::chrono::nanoseconds const& dtIn, float a);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $tick(::std::chrono::nanoseconds const& dtIn, float const a);
+#endif
 
     MCNAPI void $frameUpdate(::ClientFrameUpdateContext& clientFrameUpdateContext);
 
@@ -455,8 +501,13 @@ public:
 
     MCNAPI void $setManualParticleEmission(bool manualParticleEmission);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void $emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult);
+#if defined(LL_PLAT_C)
+    MCAPI void $emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float scaleMult);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult);
+#endif
 
     MCNAPI ::ParticleSystem::EntityBindInfo $getEntityBindInfo() const;
 

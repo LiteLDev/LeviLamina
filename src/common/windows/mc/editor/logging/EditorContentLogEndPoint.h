@@ -28,7 +28,7 @@ public:
     // NOLINTBEGIN
     virtual ~EditorContentLogEndPoint() /*override*/;
 
-    virtual void log(::LogArea const area, ::LogLevel const level, char const* message) /*override*/;
+    virtual void log(::LogArea area, ::LogLevel level, char const* message) /*override*/;
 
     virtual bool logOnlyOnce() const /*override*/;
 
@@ -70,7 +70,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $log(::LogArea const area, ::LogLevel const level, char const* message);
+    MCNAPI void $log(::LogArea area, ::LogLevel level, char const* message);
 
     MCNAPI bool $logOnlyOnce() const;
 

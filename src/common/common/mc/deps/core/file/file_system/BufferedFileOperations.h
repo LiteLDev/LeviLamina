@@ -15,6 +15,20 @@ class BufferedFileOperations {
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Core::Result _copyFileSection(
+        ::Core::FileSystemImpl* pSourceTransaction,
+        ::Core::PathView        sourceFilePath,
+        ::Core::FileSystemImpl* pTargetTransaction,
+        ::Core::PathView        targetFilePath,
+        uint64                  startPosition,
+        uint64                  sectionSize,
+        uint64&                 outBytesWritten,
+        uint64&                 outBytesRemaining
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static ::Core::Result _copyFileSection(
         ::Core::FileSystemImpl* pSourceTransaction,
         ::Core::PathView        sourceFilePath,
@@ -25,6 +39,7 @@ public:
         uint64&                 outBytesWritten,
         uint64&                 outBytesRemaining
     );
+#endif
 
     MCNAPI static ::Core::Result copyFile(
         ::Core::FileSystemImpl* pSourceTransaction,

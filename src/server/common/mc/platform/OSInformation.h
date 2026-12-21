@@ -12,9 +12,22 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~OSInformation();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     OSInformation& operator=(OSInformation const&);
     OSInformation();
+    OSInformation(OSInformation const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

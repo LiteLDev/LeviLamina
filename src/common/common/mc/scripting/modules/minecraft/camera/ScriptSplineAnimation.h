@@ -22,17 +22,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptSplineAnimation(::ScriptModuleMinecraft::ScriptSplineAnimation const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptSplineAnimation& operator=(::ScriptModuleMinecraft::ScriptSplineAnimation&&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ScriptSplineAnimation& operator=(ScriptSplineAnimation const&);
-#endif
     // NOLINTEND
 
 public:
@@ -44,9 +44,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSplineAnimation const&);
-#endif
     // NOLINTEND
 };
 

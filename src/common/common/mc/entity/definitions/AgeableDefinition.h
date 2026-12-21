@@ -30,6 +30,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI AgeableDefinition(::AgeableDefinition const&);
+
     MCNAPI ~AgeableDefinition();
 
     MCNAPI void addDropItem(::ItemDescriptor const& itemDescriptor);
@@ -49,25 +51,13 @@ public:
 #endif
 
     MCNAPI void initialize(::EntityContext& entity, ::AgeableComponent& component) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI AgeableDefinition(::AgeableDefinition const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     AgeableDefinition& operator=(AgeableDefinition const&);
     AgeableDefinition();
-    AgeableDefinition(AgeableDefinition const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    AgeableDefinition& operator=(AgeableDefinition const&);
-    AgeableDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -80,9 +70,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::AgeableDefinition const&);
-#endif
     // NOLINTEND
 
 public:

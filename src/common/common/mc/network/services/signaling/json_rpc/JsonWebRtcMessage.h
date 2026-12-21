@@ -27,10 +27,14 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI Params(::JsonRpc::JsonWebRtcMessage::Params const&);
 
         MCNAPI ~Params();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::JsonRpc::JsonWebRtcMessage::Params& operator=(::JsonRpc::JsonWebRtcMessage::Params const&);
+
+        MCNAPI ::JsonRpc::JsonWebRtcMessage::Params& operator=(::JsonRpc::JsonWebRtcMessage::Params&&);
 #endif
         // NOLINTEND
 
@@ -45,17 +49,13 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::JsonRpc::JsonWebRtcMessage::Params const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

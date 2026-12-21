@@ -17,15 +17,25 @@ struct GoalId;
 class MeleeAttackGoal : public ::MeleeAttackBaseGoal {
 public:
     // MeleeAttackGoal inner types define
+#if !defined(LL_PLAT_A)
+    using AttackReachEvaluator = bool (*)(::Mob const&, ::Vec3 const&, float, float, float, float, int);
+#endif
+#if defined(LL_PLAT_A)
     using AttackReachEvaluator =
         bool (*)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const);
+#endif
 
     using LineOfSightEvaluator = bool (*)(::Mob const&, ::Actor const&);
 
 public:
     // member variables
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    bool (*mReachEvaluator)(::Mob const&, ::Vec3 const&, float, float, float, float, int);
+#endif
+#if defined(LL_PLAT_A)
     bool (*mReachEvaluator)(::Mob const&, ::Vec3 const&, float const, float const, float const, float const, int const);
+#endif
     bool (*mLineOfSightEvaluator)(::Mob const&, ::Actor const&);
     float mReachMultiplier;
     // NOLINTEND

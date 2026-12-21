@@ -16,9 +16,6 @@ namespace absl { class Duration; }
 namespace absl { class Time; }
 namespace absl { class TimeZone; }
 #endif
-#if !defined(LL_PLAT_A)
-namespace absl { struct ExpDigits; }
-#endif
 namespace absl { struct MuHowS; }
 namespace absl { struct SynchEvent; }
 #if defined(LL_PLAT_A)
@@ -41,12 +38,6 @@ MCNAPI bool Base64Unescape(::std::string_view src, ::std::string* dest);
 MCNAPI bool EqualsIgnoreCase(::std::string_view piece1, ::std::string_view piece2);
 
 MCNAPI bool StartsWithIgnoreCase(::std::string_view text, ::std::string_view prefix);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::pair<uint64, uint64> PowFive(uint64 num, int expfive);
-
-MCNAPI ::absl::ExpDigits SplitToSix(double const value);
-#endif
 
 #if defined(LL_PLAT_A)
 MCNAPI int DefaultStackUnwinder(void** pcs, int* sizes, int depth, int skip, void const* uc, int* min_dropped_frames);
@@ -256,8 +247,6 @@ MCNAPI int64 ToUnixSeconds(::absl::Time t);
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::atomic<int (*)(void**, int*, int, int, void const*, int*)>& custom();
-
-MCNAPI ::std::array<schar, 256>& kAsciiToInt();
 
 MCNAPI ::std::array<uchar, 256>& kCEscapedLen();
 

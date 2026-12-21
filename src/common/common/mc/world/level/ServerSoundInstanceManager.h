@@ -66,12 +66,10 @@ public:
         // NOLINTBEGIN
         MCNAPI BroadcastInfo(::ServerSoundInstanceManager::BroadcastInfo const&);
 
+        MCNAPI ~BroadcastInfo();
+
 #if !defined(LL_PLAT_A)
         MCNAPI ::ServerSoundInstanceManager::BroadcastInfo& operator=(::ServerSoundInstanceManager::BroadcastInfo&&);
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI ~BroadcastInfo();
 #endif
         // NOLINTEND
 
@@ -91,9 +89,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -109,32 +105,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~BroadcastResync();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        BroadcastResync& operator=(BroadcastResync const&);
-        BroadcastResync();
-#endif
-
-#if defined(LL_PLAT_A)
         BroadcastResync& operator=(BroadcastResync const&);
         BroadcastResync();
         BroadcastResync(BroadcastResync const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

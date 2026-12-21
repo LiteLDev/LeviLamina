@@ -20,13 +20,17 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI ColorProxy(::SharedTypes::v1_20_80::ParticleAppearanceTintingComponentHelper::ColorProxy const&);
+#endif
+
+    MCNAPI ~ColorProxy();
+
+#if !defined(LL_PLAT_A)
     MCNAPI bool
     operator==(::SharedTypes::v1_20_80::ParticleAppearanceTintingComponentHelper::ColorProxy const& other) const;
 #endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~ColorProxy();
-
     MCNAPI ::SharedTypes::v1_20_80::ParticleAppearanceTintingComponentHelper::ColorProxy&
     operator=(::SharedTypes::v1_20_80::ParticleAppearanceTintingComponentHelper::ColorProxy const&);
 #endif
@@ -35,6 +39,10 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ColorProxy& operator=(ColorProxy const&);
+#endif
+
 #if defined(LL_PLAT_A)
     ColorProxy();
     ColorProxy(ColorProxy const&);
@@ -42,11 +50,17 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleAppearanceTintingComponentHelper::ColorProxy const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

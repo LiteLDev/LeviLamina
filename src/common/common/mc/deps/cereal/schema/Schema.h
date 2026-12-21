@@ -32,6 +32,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Schema();
+
 #if !defined(LL_PLAT_A)
     MCNAPI bool load(
         ::cereal::SchemaReader&       reader,
@@ -53,10 +55,6 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI bool save(::cereal::SchemaWriter& writer, ::entt::meta_handle data, ::cereal::SaverConfig const& config);
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~Schema();
-#endif
     // NOLINTEND
 
 public:
@@ -74,9 +72,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

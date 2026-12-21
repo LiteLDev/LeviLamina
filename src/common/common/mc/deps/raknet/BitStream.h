@@ -127,10 +127,16 @@ public:
 
     BitStream(::RakNet::BitStream const&) = default;
 
+#if !defined(LL_PLAT_A)
+    explicit BitStream(uint);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit BitStream(uint const);
+#endif
 
 #if !defined(LL_PLAT_A)
-    BitStream(uchar* _data, uint const lengthInBytes, bool _copyData);
+    BitStream(uchar* _data, uint lengthInBytes, bool _copyData);
 
     ~BitStream() = default;
 #endif

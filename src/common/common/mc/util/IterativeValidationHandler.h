@@ -22,9 +22,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~IterativeValidationHandler();
-#endif
     // NOLINTEND
 
 public:
@@ -36,24 +34,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    IterativeValidationHandler& operator=(IterativeValidationHandler const&);
-    IterativeValidationHandler();
-#endif
-
-#if defined(LL_PLAT_A)
     IterativeValidationHandler& operator=(IterativeValidationHandler const&);
     IterativeValidationHandler();
     IterativeValidationHandler(IterativeValidationHandler const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

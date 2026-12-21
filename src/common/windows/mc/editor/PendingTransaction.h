@@ -36,10 +36,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~RetainedBlockRegion();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         RetainedBlockRegion& operator=(RetainedBlockRegion const&);
         RetainedBlockRegion();
+        RetainedBlockRegion(RetainedBlockRegion const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 

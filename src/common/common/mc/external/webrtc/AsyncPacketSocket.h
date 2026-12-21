@@ -55,26 +55,22 @@ public:
 
     virtual ::webrtc::SocketAddress GetRemoteAddress() const = 0;
 
-    virtual int Send(void const* pv, uint64 cb, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual int Send(void const*, uint64, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual int SendTo(
-        void const*                               pv,
-        uint64                                    cb,
-        ::webrtc::SocketAddress const&            addr,
-        ::webrtc::AsyncSocketPacketOptions const& options
-    ) = 0;
+    virtual int
+    SendTo(void const*, uint64, ::webrtc::SocketAddress const&, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
     virtual int Close() = 0;
 
     virtual ::webrtc::AsyncPacketSocket::State GetState() const = 0;
 
-    virtual int GetOption(::webrtc::Socket::Option opt, int* value) = 0;
+    virtual int GetOption(::webrtc::Socket::Option, int*) = 0;
 
-    virtual int SetOption(::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::Socket::Option, int) = 0;
 
     virtual int GetError() const = 0;
 
-    virtual void SetError(int error) = 0;
+    virtual void SetError(int) = 0;
     // NOLINTEND
 
 public:

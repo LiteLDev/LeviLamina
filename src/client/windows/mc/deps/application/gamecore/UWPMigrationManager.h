@@ -245,6 +245,8 @@ public:
         uint                                     migrationVersion
     );
 
+    MCNAPI ~UWPMigrationManager();
+
     MCNAPI ::Bedrock::Result<void> migrateFromUWP();
     // NOLINTEND
 
@@ -253,6 +255,7 @@ public:
     // NOLINTBEGIN
     UWPMigrationManager& operator=(UWPMigrationManager const&);
     UWPMigrationManager();
+    UWPMigrationManager(UWPMigrationManager const&);
     // NOLINTEND
 
 public:
@@ -281,5 +284,11 @@ public:
         ::Core::PathBuffer<::std::string> const& uwpInstallationPath,
         uint                                     migrationVersion
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

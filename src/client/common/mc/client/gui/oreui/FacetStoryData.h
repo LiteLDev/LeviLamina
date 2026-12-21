@@ -40,6 +40,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FacetStoryData(::OreUI::RealmsStories::FacetStoryData const&);
+
+    MCNAPI FacetStoryData(::OreUI::RealmsStories::FacetStoryData&&);
+
+    MCNAPI ~FacetStoryData();
+
     MCNAPI ::std::string const& getAuthorXuid() const;
 
     MCNAPI ::Realms::Stories::FetchStatus getCommentsStatus() const;
@@ -83,14 +89,6 @@ public:
     MCNAPI int getTotalLikes() const;
 
     MCNAPI void setHasViewed(bool value);
-
-#if defined(LL_PLAT_A)
-    MCNAPI FacetStoryData(::OreUI::RealmsStories::FacetStoryData const&);
-
-    MCNAPI FacetStoryData(::OreUI::RealmsStories::FacetStoryData&&);
-
-    MCNAPI ~FacetStoryData();
-#endif
     // NOLINTEND
 
 public:
@@ -121,19 +119,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::RealmsStories::FacetStoryData const&);
 
     MCNAPI void* $constructor(::OreUI::RealmsStories::FacetStoryData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

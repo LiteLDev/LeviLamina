@@ -70,10 +70,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI SackChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>             cumulative_tsn_ack,
-        uint                                                      a_rwnd,
-        ::std::vector<::dcsctp::SackChunk::GapAckBlock>           gap_ack_blocks,
-        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> duplicate_tsns
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
     );
 #endif
     // NOLINTEND
@@ -83,10 +83,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     SackChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>             cumulative_tsn_ack,
-        uint                                                      a_rwnd,
-        ::std::vector<::dcsctp::SackChunk::GapAckBlock>           gap_ack_blocks,
-        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> duplicate_tsns
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
     );
 #endif
     // NOLINTEND
@@ -110,10 +110,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>             cumulative_tsn_ack,
-        uint                                                      a_rwnd,
-        ::std::vector<::dcsctp::SackChunk::GapAckBlock>           gap_ack_blocks,
-        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> duplicate_tsns
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        uint,
+        ::std::vector<::dcsctp::SackChunk::GapAckBlock>,
+        ::std::set<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>>
     );
 #endif
     // NOLINTEND

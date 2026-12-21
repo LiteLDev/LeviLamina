@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~OwnerMetadata();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     OwnerMetadata& operator=(OwnerMetadata const&);
     OwnerMetadata();
+    OwnerMetadata(OwnerMetadata const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

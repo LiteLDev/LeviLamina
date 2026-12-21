@@ -23,6 +23,16 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptMeshInfo(::Editor::ScriptModule::ScriptMeshInfo const&);
+
+    MCNAPI ~ScriptMeshInfo();
+
+    MCNAPI ::Editor::ScriptModule::ScriptMeshInfo& operator=(::Editor::ScriptModule::ScriptMeshInfo&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptMeshInfo& operator=(ScriptMeshInfo const&);
@@ -33,6 +43,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptMeshInfo const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

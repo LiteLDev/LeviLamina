@@ -51,17 +51,41 @@ public:
 
     virtual bool UsesReliabilityLayer() const;
 
+#if !defined(LL_PLAT_A)
+    virtual void OnDirectSocketSend(char const*, uint, ::RakNet::SystemAddress);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void OnDirectSocketSend(char const*, uint const, ::RakNet::SystemAddress);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void OnDirectSocketReceive(char const*, uint, ::RakNet::SystemAddress);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void OnDirectSocketReceive(char const*, uint const, ::RakNet::SystemAddress);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void OnReliabilityLayerNotification(char const*, uint, ::RakNet::SystemAddress, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void OnReliabilityLayerNotification(char const*, uint const, ::RakNet::SystemAddress, bool);
+#endif
 
     virtual void OnInternalPacket(::RakNet::InternalPacket*, uint, ::RakNet::SystemAddress, uint, int);
 
     virtual void OnAck(uint, ::RakNet::SystemAddress, uint);
 
+#if !defined(LL_PLAT_A)
+    virtual void OnPushBackPacket(char const*, uint, ::RakNet::SystemAddress);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void OnPushBackPacket(char const*, uint const, ::RakNet::SystemAddress);
+#endif
     // NOLINTEND
 
 public:

@@ -27,7 +27,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit Degree(::mce::Radian const rad);
+    explicit Degree(::mce::Radian rad);
 #endif
     // NOLINTEND
 

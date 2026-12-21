@@ -37,7 +37,7 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI DataTransferServiceRequestDefaultBiomeConfigResponsePayload(
-        ::mce::UUID const                                       requestId,
+        ::mce::UUID                                             requestId,
         ::std::string const&                                    biomeIdentifier,
         ::Editor::Network::BiomeConfigIdentifierMappings const& mappings
     );
@@ -54,7 +54,7 @@ public:
 
 #if defined(LL_PLAT_S)
     DataTransferServiceRequestDefaultBiomeConfigResponsePayload(
-        ::mce::UUID const                                       requestId,
+        ::mce::UUID                                             requestId,
         ::std::string const&                                    biomeIdentifier,
         ::Editor::Network::BiomeConfigIdentifierMappings const& mappings
     );
@@ -90,10 +90,18 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
-        ::mce::UUID const                                       requestId,
+        ::mce::UUID                                             requestId,
         ::std::string const&                                    biomeIdentifier,
         ::Editor::Network::BiomeConfigIdentifierMappings const& mappings
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 

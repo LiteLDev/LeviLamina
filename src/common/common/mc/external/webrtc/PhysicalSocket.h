@@ -77,7 +77,7 @@ public:
     virtual int RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual int RecvFrom(void* buffer, uint64 length, ::webrtc::SocketAddress* out_addr, int64* timestamp) /*override*/;
+    virtual int RecvFrom(void*, uint64, ::webrtc::SocketAddress*, int64*) /*override*/;
 #endif
 
     virtual int Listen(int backlog) /*override*/;
@@ -87,11 +87,11 @@ public:
     virtual int Close() /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual uint64 DoAccept(uint64 socket, ::sockaddr* addr, int* addrlen);
+    virtual uint64 DoAccept(uint64, ::sockaddr*, int*);
 
-    virtual int DoSend(uint64 socket, char const* buf, int len, int flags);
+    virtual int DoSend(uint64, char const*, int, int);
 
-    virtual int DoSendTo(uint64 socket, char const* buf, int len, int flags, ::sockaddr const* dest_addr, int addrlen);
+    virtual int DoSendTo(uint64, char const*, int, int, ::sockaddr const*, int);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -113,7 +113,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI PhysicalSocket(::webrtc::PhysicalSocketServer* ss, uint64 s);
+    MCNAPI PhysicalSocket(::webrtc::PhysicalSocketServer*, uint64);
 #endif
 
     MCNAPI int DoConnect(::webrtc::SocketAddress const& connect_addr);
@@ -155,7 +155,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::webrtc::PhysicalSocketServer* ss, uint64 s);
+    MCNAPI void* $constructor(::webrtc::PhysicalSocketServer*, uint64);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -205,7 +205,7 @@ public:
     MCNAPI int $RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI int $RecvFrom(void* buffer, uint64 length, ::webrtc::SocketAddress* out_addr, int64* timestamp);
+    MCNAPI int $RecvFrom(void*, uint64, ::webrtc::SocketAddress*, int64*);
 #endif
 
     MCNAPI int $Listen(int backlog);
@@ -215,11 +215,11 @@ public:
     MCNAPI int $Close();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI uint64 $DoAccept(uint64 socket, ::sockaddr* addr, int* addrlen);
+    MCNAPI uint64 $DoAccept(uint64, ::sockaddr*, int*);
 
-    MCNAPI int $DoSend(uint64 socket, char const* buf, int len, int flags);
+    MCNAPI int $DoSend(uint64, char const*, int, int);
 
-    MCNAPI int $DoSendTo(uint64 socket, char const* buf, int len, int flags, ::sockaddr const* dest_addr, int addrlen);
+    MCNAPI int $DoSendTo(uint64, char const*, int, int, ::sockaddr const*, int);
 #endif
 
 #if defined(LL_PLAT_A)

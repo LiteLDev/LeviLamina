@@ -75,8 +75,6 @@ public:
     // NOLINTBEGIN
     MCNAPI EditorVolumeHighlightRenderer();
 
-    MCNAPI ::std::vector<::BlockPos> _generateChunkStartPositions(::AABB const& area) const;
-
     MCNAPI void _initializeChunkBuilder(
         ::ClientBlockPipeline::TessellatorContext& pipelineContext,
         ::BlockSource&                             region,
@@ -96,6 +94,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::vector<::BlockPos> _generateChunkStartPositions(::AABB const& area);
+
     MCNAPI static bool _renderBlockEntities(
         ::BaseActorRenderContext& renderContext,
         ::BlockSource&            region,

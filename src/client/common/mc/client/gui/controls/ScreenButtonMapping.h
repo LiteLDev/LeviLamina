@@ -29,6 +29,24 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ScreenButtonMapping(
+        uint,
+        uint,
+        ::ButtonMappingType,
+        ::ScreenEventScope,
+        ::ButtonState,
+        bool,
+        bool,
+        bool,
+        bool,
+        bool,
+        ::ButtonMappingInputModeCondition,
+        bool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     ScreenButtonMapping(
         uint,
         uint,
@@ -43,6 +61,7 @@ public:
         ::ButtonMappingInputModeCondition,
         bool const
     );
+#endif
     // NOLINTEND
 
 public:

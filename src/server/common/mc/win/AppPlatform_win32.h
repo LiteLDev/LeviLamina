@@ -128,7 +128,7 @@ public:
 
     virtual ::std::string getModelName() /*override*/;
 
-    virtual void setFullscreenMode(::FullscreenMode const fullscreenMode) /*override*/;
+    virtual void setFullscreenMode(::FullscreenMode fullscreenMode) /*override*/;
 
     virtual bool isWebviewSupported() const /*override*/;
 
@@ -272,7 +272,7 @@ public:
 
     MCNAPI ::std::string $getModelName();
 
-    MCNAPI void $setFullscreenMode(::FullscreenMode const fullscreenMode);
+    MCNAPI void $setFullscreenMode(::FullscreenMode fullscreenMode);
 
     MCNAPI bool $isWebviewSupported() const;
 

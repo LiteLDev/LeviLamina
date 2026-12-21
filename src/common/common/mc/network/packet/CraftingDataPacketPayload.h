@@ -38,15 +38,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CraftingDataPacketPayload();
-
-#if defined(LL_PLAT_A)
     MCNAPI CraftingDataPacketPayload(::CraftingDataPacketPayload const&);
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ~CraftingDataPacketPayload();
 
     MCNAPI ::CraftingDataPacketPayload& operator=(::CraftingDataPacketPayload const&);
 
     MCNAPI ::CraftingDataPacketPayload& operator=(::CraftingDataPacketPayload&&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,9 +57,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::CraftingDataPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

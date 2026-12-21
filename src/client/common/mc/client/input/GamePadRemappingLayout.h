@@ -74,7 +74,13 @@ public:
         ::IconSize iconSize
     ) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::string const _getMappedKeyNameInternal(int key, bool checkUserConfiguredButtonSwapping) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string const _getMappedKeyNameInternal(int key, bool const checkUserConfiguredButtonSwapping) const;
+#endif
 
     MCNAPI void _swapGamepadKeyBindings(int key1, int key2);
 

@@ -48,7 +48,9 @@ public:
     MCNAPI bool isLeatherArmor() const;
 
     MCNAPI bool isValid() const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ArmorTrimIconGenerationInfo(::ArmorTrimIconGenerationInfo const&);
 
     MCNAPI ~ArmorTrimIconGenerationInfo();
@@ -76,7 +78,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ArmorTrimIconGenerationInfo& operator=(ArmorTrimIconGenerationInfo const&);
 #endif
     // NOLINTEND
@@ -101,9 +103,7 @@ public:
         ::std::string const&      trimMaterial,
         ::std::string const&      trimPalette
     );
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ArmorTrimIconGenerationInfo const&);
 #endif
     // NOLINTEND
@@ -111,7 +111,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

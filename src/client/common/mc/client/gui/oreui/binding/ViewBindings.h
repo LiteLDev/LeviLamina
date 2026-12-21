@@ -53,7 +53,7 @@ public:
 
     virtual void onBindingsReleased() /*override*/;
 
-    virtual void update(double time);
+    virtual void update(double time) /*override*/;
 
     virtual ::std::vector<::std::string> const& getUpdatedFacets() const /*override*/;
 

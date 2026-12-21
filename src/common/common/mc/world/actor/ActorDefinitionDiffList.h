@@ -33,6 +33,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ActorDefinitionDiffList(::ActorDefinitionGroup& definitions);
 
+    MCNAPI ~ActorDefinitionDiffList();
+
 #if defined(LL_PLAT_A)
     MCNAPI void _addDefinition(::ActorDefinitionDescriptor& def);
 #endif
@@ -74,25 +76,14 @@ public:
 
     MCNAPI void unlockChanges();
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorDefinitionDiffList();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ActorDefinitionDiffList& operator=(ActorDefinitionDiffList const&);
-    ActorDefinitionDiffList();
-#endif
-
-#if defined(LL_PLAT_A)
     ActorDefinitionDiffList& operator=(ActorDefinitionDiffList const&);
     ActorDefinitionDiffList();
     ActorDefinitionDiffList(ActorDefinitionDiffList const&);
-#endif
     // NOLINTEND
 
 public:
@@ -104,8 +95,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

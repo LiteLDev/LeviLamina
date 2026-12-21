@@ -31,7 +31,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void SetSink(::webrtc::AudioSource::Sink* sink) = 0;
+    virtual void SetSink(::webrtc::AudioSource::Sink*) = 0;
 
 #if !defined(LL_PLAT_A)
     virtual ~AudioSource();

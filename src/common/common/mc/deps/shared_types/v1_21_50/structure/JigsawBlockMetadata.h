@@ -32,6 +32,8 @@ public:
     MCNAPI ~JigsawBlockMetadata();
 
     MCNAPI ::SharedTypes::v1_21_50::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_50::JigsawBlockMetadata const&);
+
+    MCNAPI ::SharedTypes::v1_21_50::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_50::JigsawBlockMetadata&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::v1_21_50::JigsawBlockMetadata const& rhs) const;

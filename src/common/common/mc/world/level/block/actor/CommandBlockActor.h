@@ -6,8 +6,10 @@
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/safety/RedactableString.h"
-#if defined(LL_PLAT_A)
 #include "mc/server/commands/Command.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandFlag.h"
+#include "mc/server/commands/CommandPermissionLevel.h"
 #endif
 #include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/level/block/CommandBlockMode.h"

@@ -62,12 +62,12 @@ public:
     MCNAPI ChorusPlantBlock(::std::string const& nameId, int id);
 #endif
 
-#if !defined(LL_PLAT_C)
+    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI ::AABB const&
     _getShape(::Block const& block, ::IConstBlockSource const&, ::BlockPos const& pos, ::AABB& bufferValue) const;
 #endif
-
-    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
     // NOLINTEND
 
 public:
@@ -87,6 +87,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static ::AABB const& _getShape(::Block const& block, ::BlockPos const& pos, ::AABB& bufferValue);
+#endif
+
     MCNAPI static ::Block const& getConnectedBlock(
         ::IConstBlockSource const& region,
         ::Block const&             block,

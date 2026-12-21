@@ -60,10 +60,19 @@ public:
         ::Social::PlayerProfile const&    playerProfile
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _handlePlayerPermissionsChanged(
+        ::ActorUniqueID const&                   playerId,
+        ::std::optional<::PlayerPermissionLevel> permissionLevel
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _handlePlayerPermissionsChanged(
         ::ActorUniqueID const&                         playerId,
         ::std::optional<::PlayerPermissionLevel> const permissionLevel
     );
+#endif
 
     MCNAPI void _handlePlayersRefreshed();
     // NOLINTEND

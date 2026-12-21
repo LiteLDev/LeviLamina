@@ -34,6 +34,8 @@ public:
     MCNAPI GameVersion();
 #endif
 
+    MCNAPI GameVersion(::GameVersion const&);
+
     MCNAPI explicit GameVersion(::ListTag const& tag);
 
     MCNAPI GameVersion(uint major, uint minor, uint patch, uint revision, uint isBeta);
@@ -61,10 +63,6 @@ public:
     MCNAPI bool operator>=(::GameVersion const& other) const;
 
     MCNAPI ::std::unique_ptr<::ListTag> serialize() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI GameVersion(::GameVersion const&);
-#endif
     // NOLINTEND
 
 public:
@@ -78,9 +76,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     GameVersion& operator=(GameVersion const&);
-#endif
     // NOLINTEND
 
 public:
@@ -104,13 +100,11 @@ public:
     MCNAPI void* $constructor();
 #endif
 
+    MCNAPI void* $constructor(::GameVersion const&);
+
     MCNAPI void* $constructor(::ListTag const& tag);
 
     MCNAPI void* $constructor(uint major, uint minor, uint patch, uint revision, uint isBeta);
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::GameVersion const&);
-#endif
     // NOLINTEND
 
 public:

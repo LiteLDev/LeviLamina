@@ -49,8 +49,6 @@ public:
     // NOLINTBEGIN
     MCNAPI FactoryComponent(::UIControl& owner, ::std::weak_ptr<::UIControlFactory> factoryPtr);
 
-    MCNAPI void _prepareControlForDestruction(::std::shared_ptr<::UIControl> control);
-
 #if defined(LL_PLAT_A)
     MCNAPI void addControlIdToTemplateName(::std::string const& controlId, ::std::string const& templateName);
 #endif
@@ -63,9 +61,13 @@ public:
 
     MCNAPI void destroyAll();
 
-    MCNAPI void destroyAllStartingAtIndex(uint const index);
+#if defined(LL_PLAT_C)
+    MCNAPI void destroyAllStartingAtIndex(uint index);
+#endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI void destroyAllStartingAtIndex(uint const index);
+
     MCNAPI ::std::shared_ptr<::UIControl> getControlTemplate() const;
 
     MCNAPI ::std::string const& getFactoryName() const;
@@ -86,6 +88,12 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     FactoryComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static void _prepareControlForDestruction(::std::shared_ptr<::UIControl> control);
     // NOLINTEND
 
 public:

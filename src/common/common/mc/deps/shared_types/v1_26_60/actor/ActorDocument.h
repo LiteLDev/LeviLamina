@@ -32,6 +32,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ActorDocument(::SharedTypes::v1_26_60::ActorDocument const&);
 
+    MCNAPI ActorDocument(::SharedTypes::v1_26_60::ActorDocument&&);
+
     MCNAPI ~ActorDocument();
 
     MCNAPI ::SharedTypes::v1_26_60::ActorDocument& operator=(::SharedTypes::v1_26_60::ActorDocument const&);
@@ -39,10 +41,6 @@ public:
     MCNAPI ::SharedTypes::v1_26_60::ActorDocument& operator=(::SharedTypes::v1_26_60::ActorDocument&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_60::ActorDocument const&) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ActorDocument(::SharedTypes::v1_26_60::ActorDocument&&);
-#endif
     // NOLINTEND
 
 public:
@@ -62,9 +60,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_26_60::ActorDocument const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_60::ActorDocument&&);
-#endif
     // NOLINTEND
 
 public:

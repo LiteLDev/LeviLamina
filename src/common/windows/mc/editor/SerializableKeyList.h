@@ -13,6 +13,15 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI SerializableKeyList(::Editor::ReplicatedAssociativeContainerUtil::SerializableKeyList const&);
+
+    MCNAPI ::Editor::ReplicatedAssociativeContainerUtil::SerializableKeyList&
+    operator=(::Editor::ReplicatedAssociativeContainerUtil::SerializableKeyList&&);
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     SerializableKeyList() = default;
@@ -24,6 +33,12 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     SerializableKeyList& operator=(SerializableKeyList const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ReplicatedAssociativeContainerUtil::SerializableKeyList const&);
     // NOLINTEND
 };
 

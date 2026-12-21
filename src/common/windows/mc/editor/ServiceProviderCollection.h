@@ -68,6 +68,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ServiceProviderCollection();
+
 #if defined(LL_PLAT_C)
     MCNAPI ::std::vector<::std::string> getServiceList() const;
 #endif
@@ -85,6 +87,12 @@ public:
     ::Editor::ServiceProviderCollection& operator=(::Editor::ServiceProviderCollection const&) = default;
 
     ::Editor::ServiceProviderCollection& operator=(::Editor::ServiceProviderCollection&&) = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

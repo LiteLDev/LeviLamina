@@ -5,9 +5,7 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/audio/ServerSoundHandle.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/audio/online_streaming/SignedAudioContent.h"
-#endif
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -18,9 +16,7 @@
 #include "mc/deps/nether_net/realms/NetworkID.h"
 #include "mc/deps/raknet/RakNetGUID.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
-#if defined(LL_PLAT_A)
 #include "mc/legacy/ActorUniqueID.h"
-#endif
 #include "mc/network/NetworkIdentifier.h"
 #include "mc/network/NetworkIdentifierWithSubId.h"
 #include "mc/network/Packet.h"
@@ -35,10 +31,8 @@
 #include "mc/network/packet/sound_data_event/SetVolume.h"
 #include "mc/network/packet/sound_data_event/Stop.h"
 #include "mc/platform/UUID.h"
-#if defined(LL_PLAT_A)
 #include "mc/platform/brstd/flat_set.h"
 #include "mc/sound/SoundEventIdentifier.h"
-#endif
 #include "mc/world/level/ILevelSoundManagerConnector.h"
 #include "mc/world/level/ServerAudioContentRegistry.h"
 #include "mc/world/level/ServerSoundDefinitionPlayer.h"
@@ -66,9 +60,6 @@ struct BroadcastOptions;
 struct ClientboundUpdateSoundDataPacketPayload;
 #endif
 struct PlaySoundOptions;
-#if !defined(LL_PLAT_A)
-struct SoundEventIdentifier;
-#endif
 struct sockaddr_storage;
 // clang-format on
 
@@ -100,17 +91,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~QueuedSoundBroadcastMultipleUserIdsPacket();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

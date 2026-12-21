@@ -11,15 +11,11 @@
 #include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/actor/Hopper.h"
 #include "mc/world/actor/HopperCallbacks.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ItemStack.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemStackBase.h"
-#endif
 #include "mc/world/level/Tick.h"
 #include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"

@@ -34,12 +34,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ProgressiveTakeButtonData();
+
     MCNAPI bool isActiveContainerSlot(::std::string const& collectionName, int collectionIndex) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI void reset();
-
-    MCNAPI ~ProgressiveTakeButtonData();
 #endif
     // NOLINTEND
 
@@ -58,8 +58,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

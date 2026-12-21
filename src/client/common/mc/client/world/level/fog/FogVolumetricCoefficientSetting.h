@@ -24,12 +24,16 @@ public:
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& absorption
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI FogVolumetricCoefficientSetting(::FogVolumetricCoefficientSetting const&);
 
     MCNAPI FogVolumetricCoefficientSetting(::FogVolumetricCoefficientSetting&&);
 
     MCNAPI ~FogVolumetricCoefficientSetting();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::FogVolumetricCoefficientSetting& operator=(::FogVolumetricCoefficientSetting const&);
+
+    MCNAPI ::FogVolumetricCoefficientSetting& operator=(::FogVolumetricCoefficientSetting&&);
 #endif
     // NOLINTEND
 
@@ -63,18 +67,14 @@ public:
         ::Core::Keyframes<float, ::SharedTypes::ColorNormRGB> const& absorption
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::FogVolumetricCoefficientSetting const&);
 
     MCNAPI void* $constructor(::FogVolumetricCoefficientSetting&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

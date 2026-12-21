@@ -22,13 +22,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI BiomeNoiseGradientSurfaceData(::BiomeNoiseGradientSurfaceData const&);
+
     MCNAPI ~BiomeNoiseGradientSurfaceData();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BiomeNoiseGradientSurfaceData& operator=(::BiomeNoiseGradientSurfaceData const&);
+#endif
 
     MCNAPI bool operator==(::BiomeNoiseGradientSurfaceData const& other) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI BiomeNoiseGradientSurfaceData(::BiomeNoiseGradientSurfaceData const&);
-
     MCNAPI ::BiomeNoiseGradientSurfaceData& operator=(::BiomeNoiseGradientSurfaceData&&);
 #endif
     // NOLINTEND
@@ -50,9 +54,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::BiomeNoiseGradientSurfaceData const&);
-#endif
     // NOLINTEND
 
 public:

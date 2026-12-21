@@ -17,11 +17,33 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ViewStatistics();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ViewStatistics& operator=(ViewStatistics const&);
     ViewStatistics();
+#endif
+
+#if defined(LL_PLAT_C)
+    ViewStatistics& operator=(ViewStatistics const&);
+    ViewStatistics();
+    ViewStatistics(ViewStatistics const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -41,7 +41,7 @@ public:
 
     virtual void beginPainting(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback) = 0;
 
-    virtual void endPainting(bool const cancelled) = 0;
+    virtual void endPainting(bool cancelled) = 0;
 
     virtual void singlePaint(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback) = 0;
 
@@ -51,23 +51,23 @@ public:
 
     virtual ::Vec3 getBrushShapeOffset() const = 0;
 
-    virtual void setTerrainStrength(int const terrainStrength) = 0;
+    virtual void setTerrainStrength(int terrainStrength) = 0;
 
     virtual void setFlattenMode(::Editor::Brush::BrushFlattenMode flattenMode) = 0;
 
-    virtual void setFlattenSmoothing(int const flattenSmoothing) = 0;
+    virtual void setFlattenSmoothing(int flattenSmoothing) = 0;
 
-    virtual void setFloorBlockOverride(bool const floorBlockOverride) = 0;
+    virtual void setFloorBlockOverride(bool floorBlockOverride) = 0;
 
     virtual void setElevationMode(::Editor::Brush::BrushElevationMode elevationMode) = 0;
 
-    virtual void setElevationFalloff(int const elevationFalloff) = 0;
+    virtual void setElevationFalloff(int elevationFalloff) = 0;
 
-    virtual void setElevationSampleLayers(int const elevationSampleLayers) = 0;
+    virtual void setElevationSampleLayers(int elevationSampleLayers) = 0;
 
-    virtual void setElevationBrushRadius(int const elevationBrushRadius) = 0;
+    virtual void setElevationBrushRadius(int elevationBrushRadius) = 0;
 
-    virtual void setBrushShapeVisible(bool const visible) = 0;
+    virtual void setBrushShapeVisible(bool visible) = 0;
 
     virtual bool isBusy() = 0;
 
@@ -75,7 +75,7 @@ public:
 
     virtual ::Editor::Brush::DirectionalPlacementMode getDirectionalPlacementMode() const = 0;
 
-    virtual void setInverseEraseMode(bool const inverseErase) = 0;
+    virtual void setInverseEraseMode(bool inverseErase) = 0;
 
     virtual bool getInverseEraseMode() const = 0;
 
@@ -94,7 +94,7 @@ public:
 
     virtual void clearBlockStateOverrides() = 0;
 
-    virtual void setBlockFacePlacementBasedOnCamera(bool const enable) = 0;
+    virtual void setBlockFacePlacementBasedOnCamera(bool enable) = 0;
     // NOLINTEND
 };
 

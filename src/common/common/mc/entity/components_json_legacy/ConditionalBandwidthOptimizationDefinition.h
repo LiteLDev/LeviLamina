@@ -26,14 +26,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ConditionalBandwidthOptimizationDefinition();
+
     MCNAPI void addConditionalBandwidthOptimization(::ConditionalBandwidthOptimization const& optimization);
 
     MCNAPI void addDefaultBandwidthOptimization(::ConditionalBandwidthOptimization const& optimization);
 
 #if defined(LL_PLAT_A)
     MCNAPI void initialize(::EntityContext&, ::ConditionalBandwidthOptimizationComponent& component) const;
-
-    MCNAPI ~ConditionalBandwidthOptimizationDefinition();
 #endif
     // NOLINTEND
 
@@ -50,8 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -19,9 +19,7 @@ public:
     MCNAPI explicit Event(::std::string const& name);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~Event();
-#endif
     // NOLINTEND
 
 public:
@@ -35,16 +33,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    Event& operator=(Event const&);
-    Event();
-#endif
-
-#if defined(LL_PLAT_A)
     Event& operator=(Event const&);
     Event();
     Event(Event const&);
-#endif
     // NOLINTEND
 
 public:
@@ -58,9 +49,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

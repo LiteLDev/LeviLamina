@@ -29,7 +29,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    AllowedAnywhereConsume(::FullContainerName const& openContainerNetId, uchar const minSlot, uchar const maxSlot);
+    AllowedAnywhereConsume(::FullContainerName const& openContainerNetId, uchar minSlot, uchar maxSlot);
 #endif
     // NOLINTEND
 

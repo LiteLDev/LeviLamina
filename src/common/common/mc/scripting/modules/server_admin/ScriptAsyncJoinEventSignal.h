@@ -40,32 +40,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Subscriber();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        Subscriber& operator=(Subscriber const&);
-        Subscriber();
-#endif
-
-#if defined(LL_PLAT_A)
         Subscriber& operator=(Subscriber const&);
         Subscriber();
         Subscriber(Subscriber const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

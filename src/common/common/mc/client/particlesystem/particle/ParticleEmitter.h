@@ -49,10 +49,18 @@ public:
     virtual void onBlockChanged(::BlockPos const& blockPosition) = 0;
 
     virtual void expire() = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float scaleMult) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     emitParticleManually(::Vec3 const& particlePosition, ::Vec3 const& velocityAdd, float const scaleMult) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual bool isValid() const = 0;
 
     virtual bool isManualEmitter() const = 0;
@@ -76,9 +84,17 @@ public:
     virtual uint64 getTotalParticleCount() const = 0;
 
     virtual ::Vec3 const& getLastCameraPosition() const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void tick(::std::chrono::nanoseconds const& dtIn, float a) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void tick(::std::chrono::nanoseconds const& dtIn, float const a) = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void frameUpdate(::ClientFrameUpdateContext& clientFrameUpdateContext) = 0;
 
     virtual void extractForRendering(::ParticleRenderData& particleRenderData, float a) = 0;

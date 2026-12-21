@@ -5,16 +5,12 @@
 // auto generated inclusion list
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/util/IntRange.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
-#endif
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/NearestAttackableTargetGoal.h"
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
-#endif
 #include "mc/world/level/Tick.h"
 
 // auto generated forward declare list

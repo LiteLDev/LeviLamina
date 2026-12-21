@@ -80,7 +80,7 @@ public:
     MCNAPI void _checkEdgeForSubtractiveSkyLightProcessing(::SubChunkLightIndex const& coordIndex);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::SubChunk* _dirtySubChunk(::SubChunkLightIndex const coordIndex, uint& subChunkIndex);
+    MCNAPI ::SubChunk* _dirtySubChunk(::SubChunkLightIndex coordIndex, uint& subChunkIndex);
 #endif
 
 #if defined(LL_PLAT_A)

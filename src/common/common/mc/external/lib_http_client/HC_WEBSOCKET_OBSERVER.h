@@ -59,21 +59,13 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI static void BinaryMessageFragmentFunc(
-        ::HC_WEBSOCKET_OBSERVER* internalHandle,
-        uchar const*             payloadBytes,
-        uint                     payloadSize,
-        bool                     isLastFragment,
-        void*                    context
-    );
+    MCNAPI static void BinaryMessageFragmentFunc(::HC_WEBSOCKET_OBSERVER*, uchar const*, uint, bool, void*);
 
-    MCNAPI static void
-    BinaryMessageFunc(::HC_WEBSOCKET_OBSERVER* internalHandle, uchar const* bytes, uint payloadSize, void* context);
+    MCNAPI static void BinaryMessageFunc(::HC_WEBSOCKET_OBSERVER*, uchar const*, uint, void*);
 
-    MCNAPI static void
-    CloseFunc(::HC_WEBSOCKET_OBSERVER* internalHandle, ::HCWebSocketCloseStatus status, void* context);
+    MCNAPI static void CloseFunc(::HC_WEBSOCKET_OBSERVER*, ::HCWebSocketCloseStatus, void*);
 
-    MCNAPI static void MessageFunc(::HC_WEBSOCKET_OBSERVER* internalHandle, char const* message, void* context);
+    MCNAPI static void MessageFunc(::HC_WEBSOCKET_OBSERVER*, char const*, void*);
 #endif
     // NOLINTEND
 

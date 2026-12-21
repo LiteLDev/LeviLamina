@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if !defined(LL_PLAT_A)
-#include "mc/molang/MolangVersion.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
 #if !defined(LL_PLAT_A)
@@ -24,7 +19,6 @@ namespace SurfaceMatAdjustGlueInternals {
 MCNAPI bool resolveAndVerifyMolang(
     ::std::optional<::ExpressionNode>&              expressionNode,
     ::SharedTypes::Util::MolangJsonContainer const& molangJson,
-    ::MolangVersion                                 molangVersion,
     ::gsl::span<::HashedString const>               querySetID
 );
 #endif

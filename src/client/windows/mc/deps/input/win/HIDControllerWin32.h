@@ -3,7 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/islands/SignalReceiver.h"
+#include "mc/deps/core/signal/SignalPublisher.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/DeferredSubscriptionHub.h"
+#include "mc/deps/core/utility/pub_sub/RawSubscription.h"
+#include "mc/deps/core/utility/pub_sub/SubscriptionBase.h"
 #include "mc/deps/input/HIDController.h"
+#include "mc/deps/input/IKeyboardProxy.h"
+#include "mc/deps/input/KeyboardEventProcessor.h"
+#include "mc/deps/input/TextEditContext.h"
+#include "mc/deps/input/TextRange.h"
 
 // auto generated forward declare list
 // clang-format off

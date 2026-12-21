@@ -29,12 +29,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~EatMobGoalDefinition();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_100::EatMobGoalDefinition& operator=(::SharedTypes::v1_21_100::EatMobGoalDefinition&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~EatMobGoalDefinition();
 #endif
     // NOLINTEND
 
@@ -77,9 +75,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

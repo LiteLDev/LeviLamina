@@ -12,6 +12,22 @@ public:
     int           id;
     int           dimension;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~BiomeData();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };
 
 } // namespace OreUI

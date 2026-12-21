@@ -18,7 +18,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI ~ActorDefinitionTriggeredEvent();
 #endif
     // NOLINTEND
@@ -26,12 +26,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    ActorDefinitionTriggeredEvent& operator=(ActorDefinitionTriggeredEvent const&);
-    ActorDefinitionTriggeredEvent();
-#endif
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     ActorDefinitionTriggeredEvent& operator=(ActorDefinitionTriggeredEvent const&);
     ActorDefinitionTriggeredEvent();
     ActorDefinitionTriggeredEvent(ActorDefinitionTriggeredEvent const&);
@@ -41,7 +36,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

@@ -36,7 +36,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI DataToSend(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id, ::dcsctp::Data data);
+        MCNAPI DataToSend(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>, ::dcsctp::Data);
 
         MCNAPI ~DataToSend();
 #endif
@@ -46,7 +46,7 @@ public:
         // special member functions without symbols
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        DataToSend(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id, ::dcsctp::Data data);
+        DataToSend(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>, ::dcsctp::Data);
 #endif
         // NOLINTEND
 
@@ -69,8 +69,7 @@ public:
         // constructor thunks
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void*
-        $constructor(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id, ::dcsctp::Data data);
+        MCNAPI void* $constructor(::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>, ::dcsctp::Data);
 #endif
         // NOLINTEND
 
@@ -88,14 +87,14 @@ public:
     // NOLINTBEGIN
     virtual ~SendQueue() = default;
 
-    virtual ::std::optional<::dcsctp::SendQueue::DataToSend> Produce(::webrtc::Timestamp now, uint64 max_size) = 0;
+    virtual ::std::optional<::dcsctp::SendQueue::DataToSend> Produce(::webrtc::Timestamp, uint64) = 0;
 
     virtual bool Discard(
-        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>        stream_id,
-        ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint> message_id
+        ::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>,
+        ::webrtc::StrongAlias<::dcsctp::OutgoingMessageIdTag, uint>
     ) = 0;
 
-    virtual void PrepareResetStream(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) = 0;
+    virtual void PrepareResetStream(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>) = 0;
 
     virtual bool HasStreamsReadyToBeReset() const = 0;
 
@@ -107,17 +106,15 @@ public:
 
     virtual void Reset() = 0;
 
-    virtual uint64 buffered_amount(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const = 0;
+    virtual uint64 buffered_amount(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>) const = 0;
 
     virtual uint64 total_buffered_amount() const = 0;
 
-    virtual uint64
-    buffered_amount_low_threshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id) const = 0;
+    virtual uint64 buffered_amount_low_threshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>) const = 0;
 
-    virtual void
-    SetBufferedAmountLowThreshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id, uint64 bytes) = 0;
+    virtual void SetBufferedAmountLowThreshold(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort>, uint64) = 0;
 
-    virtual void EnableMessageInterleaving(bool enabled) = 0;
+    virtual void EnableMessageInterleaving(bool) = 0;
     // NOLINTEND
 };
 

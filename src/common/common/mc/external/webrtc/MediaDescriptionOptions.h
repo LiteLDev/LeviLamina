@@ -33,12 +33,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI MediaDescriptionOptions(
-        ::webrtc::MediaType               type,
-        ::std::string const&              mid,
-        ::webrtc::RtpTransceiverDirection direction,
-        bool                              stopped
-    );
+    MCNAPI MediaDescriptionOptions(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
 #endif
 
     MCNAPI MediaDescriptionOptions(::webrtc::MediaDescriptionOptions const&);
@@ -74,12 +69,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MediaDescriptionOptions(
-        ::webrtc::MediaType               type,
-        ::std::string const&              mid,
-        ::webrtc::RtpTransceiverDirection direction,
-        bool                              stopped
-    );
+    MediaDescriptionOptions(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
 #endif
     // NOLINTEND
 
@@ -94,12 +84,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
-        ::webrtc::MediaType               type,
-        ::std::string const&              mid,
-        ::webrtc::RtpTransceiverDirection direction,
-        bool                              stopped
-    );
+    MCNAPI void* $constructor(::webrtc::MediaType, ::std::string const&, ::webrtc::RtpTransceiverDirection, bool);
 #endif
 
     MCNAPI void* $constructor(::webrtc::MediaDescriptionOptions const&);

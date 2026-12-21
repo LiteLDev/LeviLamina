@@ -22,6 +22,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CompoundTagEditHelper();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::CompoundTag const* getParent() const;
 
@@ -29,10 +31,6 @@ public:
 #endif
 
     MCNAPI void replaceWith(::std::string const& newTagName, ::std::unique_ptr<::Tag> newTag);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~CompoundTagEditHelper();
-#endif
     // NOLINTEND
 
 public:
@@ -44,23 +42,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    CompoundTagEditHelper& operator=(CompoundTagEditHelper const&);
-    CompoundTagEditHelper();
-#endif
-
-#if defined(LL_PLAT_A)
     CompoundTagEditHelper& operator=(CompoundTagEditHelper const&);
     CompoundTagEditHelper();
     CompoundTagEditHelper(CompoundTagEditHelper const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

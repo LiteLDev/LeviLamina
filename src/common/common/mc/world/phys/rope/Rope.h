@@ -36,6 +36,22 @@ public:
         uint64       mToCutNode;
         bool         mAbandonCollision;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~IntermediateData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -59,13 +75,13 @@ public:
     MCNAPI Rope();
 
     MCNAPI void _finalizeBucket(::AABBBucket& bucket);
-#endif
 
-#if !defined(LL_PLAT_S)
-    MCNAPI float _solveCollisions(bool const checkDenyList);
+    MCNAPI float _solveCollisions(bool checkDenyList);
 #endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI float _solveCollisions(bool const checkDenyList);
+
     MCNAPI void addWave(::RopeWave&& wave);
 #endif
 

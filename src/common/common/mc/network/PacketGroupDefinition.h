@@ -46,6 +46,8 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~PacketGroupBuilder();
+
         MCNAPI void addPacketAlgorithm(
             ::std::vector<::MinecraftPacketIds> const& packetIds,
             ::std::unique_ptr<::IPacketLimitAlgorithm> algorithm
@@ -58,8 +60,6 @@ public:
         MCNAPI ::std::unique_ptr<::PacketGroupDefinition> createGroupDefinition() const;
 
         MCNAPI void setDefaultAlgorithm(::std::unique_ptr<::IPacketLimitAlgorithm> algorithm);
-
-        MCNAPI ~PacketGroupBuilder();
 #endif
         // NOLINTEND
 
@@ -76,9 +76,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

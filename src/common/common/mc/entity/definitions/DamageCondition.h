@@ -14,9 +14,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~DamageCondition();
+#if !defined(LL_PLAT_A)
+    MCNAPI DamageCondition(::DamageCondition const&);
 #endif
+
+    MCNAPI ~DamageCondition();
     // NOLINTEND
 
 public:
@@ -35,10 +37,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::DamageCondition const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

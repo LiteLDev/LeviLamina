@@ -23,6 +23,8 @@ public:
     // NOLINTBEGIN
     MCNAPI
     ScriptCurrentThemeColorChangeAfterEvent(::std::string colorKey, ::ScriptModuleMinecraft::ScriptRGBA const& color);
+
+    MCNAPI ~ScriptCurrentThemeColorChangeAfterEvent();
     // NOLINTEND
 
 public:
@@ -30,6 +32,7 @@ public:
     // NOLINTBEGIN
     ScriptCurrentThemeColorChangeAfterEvent& operator=(ScriptCurrentThemeColorChangeAfterEvent const&);
     ScriptCurrentThemeColorChangeAfterEvent();
+    ScriptCurrentThemeColorChangeAfterEvent(ScriptCurrentThemeColorChangeAfterEvent const&);
     // NOLINTEND
 
 public:
@@ -42,6 +45,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::std::string colorKey, ::ScriptModuleMinecraft::ScriptRGBA const& color);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

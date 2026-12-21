@@ -21,6 +21,9 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI AnimationSource(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource const&);
+
+    MCNAPI ::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource&
+    operator=(::SharedTypes::v1_26_40::PersonaPieceMetaDef::AnimationSource&&);
 #endif
     // NOLINTEND
 

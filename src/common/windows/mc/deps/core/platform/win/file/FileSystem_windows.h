@@ -77,15 +77,19 @@ public:
         ::std::shared_ptr<::Core::FileStorageArea>         storageArea,
         ::std::shared_ptr<::Core::FlatFileManifestTracker> manifestTracker
     );
-
-    MCNAPI ::Core::Result
-    _makeFailureFromFileSystemResult(::std::error_code const& errorCode, char const* function, char const* fileContext);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     FileSystem_windows();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Core::Result
+    _makeFailureFromFileSystemResult(::std::error_code const& errorCode, char const* function, char const* fileContext);
     // NOLINTEND
 
 public:

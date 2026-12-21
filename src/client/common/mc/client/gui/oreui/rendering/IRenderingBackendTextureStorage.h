@@ -38,18 +38,53 @@ public:
         ::renoir::Texture2DObject const& object
     ) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void
+    wrapUserTexture(uint64 id, ::renoir::Texture2D const& description, ::renoir::Texture2DObject object) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     wrapUserTexture(uint64 id, ::renoir::Texture2D const& description, ::renoir::Texture2DObject const object) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void createTexture(
+        ::renoir::Texture2DObject  object,
+        ::renoir::Texture2D const& description,
+        void const*                data,
+        uint                       dataLen
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void createTexture(
         ::renoir::Texture2DObject const object,
         ::renoir::Texture2D const&      description,
         void const*                     data,
         uint const                      dataLen
     ) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void destroyTexture(::renoir::Texture2DObject object) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void destroyTexture(::renoir::Texture2DObject const object) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void updateTexture(
+        ::renoir::Texture2DObject  object,
+        ::renoir::Texture2D const& description,
+        ::renoir::UpdateBox*       boxes,
+        void const**               newBytes,
+        uint                       count
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateTexture(
         ::renoir::Texture2DObject const object,
         ::renoir::Texture2D const&      description,
@@ -57,17 +92,45 @@ public:
         void const**                    newBytes,
         uint const                      count
     ) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void createDepthStencilTexture(
+        ::renoir::DepthStencilTextureObject  object,
+        ::renoir::DepthStencilTexture const& description
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void createDepthStencilTexture(
         ::renoir::DepthStencilTextureObject const object,
         ::renoir::DepthStencilTexture const&      description
     ) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void destroyDepthStencilTexture(::renoir::DepthStencilTextureObject object) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void destroyDepthStencilTexture(::renoir::DepthStencilTextureObject const object) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void createSampler2D(::renoir::Sampler2DObject object, ::renoir::Sampler2D const& description) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void createSampler2D(::renoir::Sampler2DObject const object, ::renoir::Sampler2D const& description) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void destroySampler2D(::renoir::Sampler2DObject object) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void destroySampler2D(::renoir::Sampler2DObject const object) = 0;
+#endif
 
     virtual void setPSSamplers(::renoir::SetPSSamplersCmd const& cmd, ::renoir::Sampler2DObject const* samplers) = 0;
 

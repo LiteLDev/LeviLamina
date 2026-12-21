@@ -28,11 +28,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~InterfaceBinding();
-
-#if defined(LL_PLAT_A)
     MCNAPI InterfaceBinding(::Scripting::InterfaceBinding const&);
-#endif
+
+    MCNAPI ~InterfaceBinding();
     // NOLINTEND
 
 public:
@@ -53,22 +51,13 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     InterfaceBinding& operator=(InterfaceBinding const&);
-    InterfaceBinding(InterfaceBinding const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    InterfaceBinding& operator=(InterfaceBinding const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Scripting::InterfaceBinding const&);
-#endif
     // NOLINTEND
 
 public:

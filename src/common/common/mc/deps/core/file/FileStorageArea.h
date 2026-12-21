@@ -107,7 +107,13 @@ public:
 
     virtual bool handlesPendingWrites() const;
 
+#if !defined(LL_PLAT_A)
+    virtual void informPendingWriteSize(uint64, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void informPendingWriteSize(uint64, bool const);
+#endif
 
     virtual uint64 estimatePendingWriteDiskSize(uint64 rawFileSize) const;
 
@@ -123,11 +129,21 @@ public:
 
     virtual void attemptExtendSize(int64 const& currentFreeSpace, ::std::function<void()> onCompleteCallback);
 
+#if !defined(LL_PLAT_A)
+    virtual void preemptiveExtendSize(
+        uint64                  expectedContentSize,
+        ::std::function<void()> successCallback,
+        ::std::function<void()> failureCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void preemptiveExtendSize(
         uint64 const            expectedContentSize,
         ::std::function<void()> successCallback,
         ::std::function<void()> failureCallback
     );
+#endif
 
     virtual uint64 getAvailableUserStorageSize();
 
@@ -285,7 +301,13 @@ public:
 
     MCNAPI bool $handlesPendingWrites() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $informPendingWriteSize(uint64, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $informPendingWriteSize(uint64, bool const);
+#endif
 
     MCNAPI uint64 $estimatePendingWriteDiskSize(uint64 rawFileSize) const;
 
@@ -301,11 +323,21 @@ public:
 
     MCNAPI void $attemptExtendSize(int64 const& currentFreeSpace, ::std::function<void()> onCompleteCallback);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $preemptiveExtendSize(
+        uint64                  expectedContentSize,
+        ::std::function<void()> successCallback,
+        ::std::function<void()> failureCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $preemptiveExtendSize(
         uint64 const            expectedContentSize,
         ::std::function<void()> successCallback,
         ::std::function<void()> failureCallback
     );
+#endif
 
     MCNAPI uint64 $getAvailableUserStorageSize();
 

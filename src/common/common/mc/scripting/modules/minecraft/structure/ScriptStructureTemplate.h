@@ -57,9 +57,6 @@ public:
         ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptStructureManager> scriptStructureManager,
         ::LevelStorage&                                                                     levelStorage
     );
-
-    MCNAPI ::Scripting::InvalidArgumentError
-    _createBoundsError(int index, ::BlockPos const& pos, ::BlockPos const& size) const;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -99,6 +96,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::InvalidArgumentError _createBoundsError(::BlockPos const& pos, ::BlockPos const& size);
+#endif
+
     MCNAPI static ::Scripting::ClassBinding bind();
 
     MCNAPI static ::Scripting::EnumBinding bindAnimationModeEnum();

@@ -57,7 +57,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockPlayerDestroyEvent(::Player& player, ::BlockPos const pos, ::Block const& destroyedBlock);
+    BlockPlayerDestroyEvent(::Player& player, ::BlockPos pos, ::Block const& destroyedBlock);
 #endif
     // NOLINTEND
 

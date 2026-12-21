@@ -18,7 +18,13 @@ namespace BlockMatrixHelpers {
 
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::Matrix const bakeRotationMatrix(int x, int y, int z);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::Matrix const bakeRotationMatrix(int const x, int const y, int const z);
+#endif
 
 MCNAPI ::Matrix calculateTransformMatrix(
     ::Vec3 const&                                       translation,

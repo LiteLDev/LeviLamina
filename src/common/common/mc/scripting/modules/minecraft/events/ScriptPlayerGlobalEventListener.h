@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
+#include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #endif
@@ -11,6 +15,7 @@
 #if !defined(LL_PLAT_A)
 #include "mc/scripting/modules/minecraft/Listener.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorData.h"
+#include "mc/scripting/modules/minecraft/actor/ScriptEntityRefType.h"
 #include "mc/scripting/modules/minecraft/events/ScriptActorContainerAccessAfterEventIntermediateData.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockContainerAccessAfterEventIntermediateData.h"
 #endif

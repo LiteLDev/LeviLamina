@@ -37,7 +37,9 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
         MCNAPI ::ComponentNetRelevancyRegistry::NetSerializationCallbacks& setNeverClientSide();
+#endif
 
+#if !defined(LL_PLAT_S)
         MCNAPI ~NetSerializationCallbacks();
 #endif
         // NOLINTEND
@@ -51,12 +53,12 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         NetSerializationCallbacks& operator=(NetSerializationCallbacks const&);
         NetSerializationCallbacks();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         NetSerializationCallbacks& operator=(NetSerializationCallbacks const&);
         NetSerializationCallbacks();
         NetSerializationCallbacks(NetSerializationCallbacks const&);
@@ -66,7 +68,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -90,14 +92,32 @@ public:
 
     MCNAPI bool
     serializeComponentDefinitionsForClient(::DefinitionInstanceGroup const& definitionGroup, ::CompoundTag& tag) const;
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~ComponentNetRelevancyRegistry();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ComponentNetRelevancyRegistry& operator=(ComponentNetRelevancyRegistry const&);
     ComponentNetRelevancyRegistry();
+#endif
+
+#if defined(LL_PLAT_C)
+    ComponentNetRelevancyRegistry& operator=(ComponentNetRelevancyRegistry const&);
+    ComponentNetRelevancyRegistry();
+    ComponentNetRelevancyRegistry(ComponentNetRelevancyRegistry const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

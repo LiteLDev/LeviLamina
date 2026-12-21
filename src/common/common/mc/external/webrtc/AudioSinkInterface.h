@@ -58,7 +58,7 @@ public:
     virtual ~AudioSinkInterface() = default;
 #endif
 
-    virtual void OnData(::webrtc::AudioSinkInterface::Data const& audio) = 0;
+    virtual void OnData(::webrtc::AudioSinkInterface::Data const&) = 0;
     // NOLINTEND
 
 public:

@@ -15,31 +15,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~AudioContentRegistration();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    AudioContentRegistration& operator=(AudioContentRegistration const&);
-    AudioContentRegistration();
-#endif
-
-#if !defined(LL_PLAT_S)
     AudioContentRegistration& operator=(AudioContentRegistration const&);
     AudioContentRegistration();
     AudioContentRegistration(AudioContentRegistration const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -31,6 +31,21 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~BlockMaterialInstance();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BlockMaterialInstance& operator=(::BlockMaterialInstance const&);
+
+    MCNAPI ::BlockMaterialInstance& operator=(::BlockMaterialInstance&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockMaterialInstance();
+    BlockMaterialInstance(BlockMaterialInstance const&);
+#endif
     // NOLINTEND
 
 public:

@@ -46,16 +46,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _fillPillarDownOrChainUp(
-        ::BlockSource&       region,
-        int const            x,
-        int const            y,
-        int const            z,
-        ::BoundingBox const& chunkBB
-    );
+#if !defined(LL_PLAT_A)
+    MCNAPI void _fillPillarDownOrChainUp(::BlockSource& region, int x, int z, ::BoundingBox const& chunkBB);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void _placeCobWeb(
+    MCAPI void
+    _placeCobWeb(::BlockSource& region, ::BoundingBox const& chunkBB, ::Random& random, float p, int x0, int y1, int z);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _placeCobWeb(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         ::Random&            random,
@@ -64,6 +63,15 @@ public:
         int const            y1,
         int                  z
     );
+
+    MCNAPI void _fillPillarDownOrChainUp(
+        ::BlockSource&       region,
+        int const            x,
+        int const            y,
+        int const            z,
+        ::BoundingBox const& chunkBB
+    );
+#endif
     // NOLINTEND
 
 public:

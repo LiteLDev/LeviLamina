@@ -69,7 +69,7 @@ public:
         ::Experiments const&,
         ::ResourcePackManager const&,
         ::cereal::ReflectionCtx const&,
-        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>,
         ::IMinecraftEventing&,
         ::IEducationOptions const&
     );

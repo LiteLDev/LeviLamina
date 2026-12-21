@@ -41,6 +41,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~CommandDispatcher();
+
     MCNAPI void tryDispatch(
         ::std::variant<
             ::GeometryAtlas::AllocateAtlasPayload,
@@ -53,10 +55,6 @@ public:
             ::GeometryAtlas::PaperDollSetBodyRotationPayload,
             ::GeometryAtlas::InitializeCallbackPayload>&& command
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~CommandDispatcher();
-#endif
     // NOLINTEND
 
 public:
@@ -77,9 +75,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

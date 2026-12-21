@@ -39,6 +39,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_80::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_80::JigsawBlockMetadata const&);
+
+    MCNAPI ::SharedTypes::v1_21_80::JigsawBlockMetadata& operator=(::SharedTypes::v1_21_80::JigsawBlockMetadata&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::v1_21_80::JigsawBlockMetadata const& rhs) const;

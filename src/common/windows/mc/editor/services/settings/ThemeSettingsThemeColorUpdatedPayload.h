@@ -5,9 +5,7 @@
 // auto generated inclusion list
 #include "mc/editor/ThemeSettingsColorKey.h"
 #include "mc/editor/network/NetworkPayload.h"
-#if defined(LL_PLAT_S)
 #include "mc/server/editor/selection/INetworkPayload.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -30,13 +28,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
     virtual ~ThemeSettingsThemeColorUpdatedPayload() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~ThemeSettingsThemeColorUpdatedPayload() /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -81,9 +73,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -66,17 +66,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Contexts();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -111,12 +107,30 @@ public:
 
     virtual ::World::WorldPacks& loadPackContentForWorld(::LevelSummary const& levelSummary) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::World::PackCollection
+    getWorldPackCollection(::LevelSummary const& levelSummary, ::ContentType contentType, bool isEduMode) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::World::PackCollection getWorldPackCollection(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
         bool const            isEduMode
     ) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::World::PackActionError> activatePack(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        bool                  isEduMode,
+        bool                  force
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::World::PackActionError> activatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -124,7 +138,19 @@ public:
         bool const            isEduMode,
         bool const            force
     ) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::World::PackActionError> deactivatePack(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        bool                  isEduMode,
+        bool                  force
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::World::PackActionError> deactivatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -132,6 +158,7 @@ public:
         bool const            isEduMode,
         bool const            force
     ) /*override*/;
+#endif
 
     virtual ::std::optional<::World::PackActionError>
     continuePackActivation(::LevelSummary const& levelSummary) /*override*/;
@@ -170,6 +197,17 @@ public:
 
     virtual bool hasLockedPacks(::LevelSummary const& levelSummary) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::World::PackActionError> changePackPriority(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        int                   fromIndex,
+        int                   toIndex
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::World::PackActionError> changePackPriority(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -177,9 +215,17 @@ public:
         int const             fromIndex,
         int const             toIndex
     ) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::World::PackCheckResult
+    checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::World::PackCheckResult
     checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) /*override*/;
+#endif
 
     virtual ::std::vector<::World::PackDetails> getPackDetailsForWorld(
         ::LevelSummary const&               levelSummary,
@@ -203,6 +249,83 @@ public:
         ::PackScope                                  scope
     ) const;
 
+    MCNAPI void _getMissingPackIds(
+        ::LevelSummary const&                                      levelSummary,
+        ::std::vector<::std::string> const&                        packIds,
+        ::std::function<void(::World::PackActionError)>            onErrorCallback,
+        ::std::function<void(::std::vector<::std::string> const&)> onCompleteCallback
+    );
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::PackDetails _getPackDetails(
+        ::World::WorldID                        worldID,
+        ::std::shared_ptr<::ContentItem> const& contentItem,
+        ::ContentViews const&                   contentViews,
+        ::World::PackStatus                     packStatus,
+        bool                                    isEduMode
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::World::PackDetails _getPackDetails(
+        ::World::WorldID const                  worldID,
+        ::std::shared_ptr<::ContentItem> const& contentItem,
+        ::ContentViews const&                   contentViews,
+        ::World::PackStatus const               packStatus,
+        bool const                              isEduMode
+    );
+#endif
+
+    MCNAPI ::World::WorldResourcePackHandler::Contexts
+    _initializeContentManagerForWorld(::LevelSummary const& levelSummary);
+
+    MCNAPI bool _needToDownloadPack(::std::shared_ptr<::ContentItem> const& contentItem) const;
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::optional<::World::PackActionError> _performPackMovement(
+        ::World::PackAction   packAction,
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        bool                  isEduMode,
+        bool                  force
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::optional<::World::PackActionError> _performPackMovement(
+        ::World::PackAction const packAction,
+        ::LevelSummary const&     levelSummary,
+        ::ContentType const       contentType,
+        ::std::string const&      packId,
+        bool const                isEduMode,
+        bool const                force
+    );
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void _populatePackDetails(
+        ::World::WorldID                          worldID,
+        ::std::vector<::World::PackDetails>&      packDetails,
+        ::Bedrock::NonOwnerPointer<::ContentView> contentView,
+        ::World::PackCollection const&            packCollection,
+        ::ContentViews const&                     contentViews,
+        ::World::PackStatus                       packStatus,
+        bool                                      isEduMode
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _populatePackDetails(
+        ::World::WorldID const                    worldID,
+        ::std::vector<::World::PackDetails>&      packDetails,
+        ::Bedrock::NonOwnerPointer<::ContentView> contentView,
+        ::World::PackCollection const&            packCollection,
+        ::ContentViews const&                     contentViews,
+        ::World::PackStatus const                 packStatus,
+        bool const                                isEduMode
+    );
+
     MCNAPI ::std::variant<::World::PackActionError, ::World::PackViewAndItem> _findPackByType(
         ::World::WorldPacks& worldPacks,
         ::ContentType const  contentType,
@@ -215,45 +338,7 @@ public:
         ::World::PackStatus const packStatus,
         ::std::string const&      packId
     ) const;
-
-    MCNAPI void _getMissingPackIds(
-        ::LevelSummary const&                                      levelSummary,
-        ::std::vector<::std::string> const&                        packIds,
-        ::std::function<void(::World::PackActionError)>            onErrorCallback,
-        ::std::function<void(::std::vector<::std::string> const&)> onCompleteCallback
-    );
-
-    MCNAPI ::World::PackDetails _getPackDetails(
-        ::World::WorldID const                  worldID,
-        ::std::shared_ptr<::ContentItem> const& contentItem,
-        ::ContentViews const&                   contentViews,
-        ::World::PackStatus const               packStatus,
-        bool const                              isEduMode
-    );
-
-    MCNAPI ::World::WorldResourcePackHandler::Contexts
-    _initializeContentManagerForWorld(::LevelSummary const& levelSummary);
-
-    MCNAPI bool _needToDownloadPack(::std::shared_ptr<::ContentItem> const& contentItem) const;
-
-    MCNAPI ::std::optional<::World::PackActionError> _performPackMovement(
-        ::World::PackAction const packAction,
-        ::LevelSummary const&     levelSummary,
-        ::ContentType const       contentType,
-        ::std::string const&      packId,
-        bool const                isEduMode,
-        bool const                force
-    );
-
-    MCNAPI void _populatePackDetails(
-        ::World::WorldID const                    worldID,
-        ::std::vector<::World::PackDetails>&      packDetails,
-        ::Bedrock::NonOwnerPointer<::ContentView> contentView,
-        ::World::PackCollection const&            packCollection,
-        ::ContentViews const&                     contentViews,
-        ::World::PackStatus const                 packStatus,
-        bool const                                isEduMode
-    );
+#endif
     // NOLINTEND
 
 public:
@@ -279,6 +364,22 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::variant<::World::PackActionError, ::World::PackViewAndItem>
+    _findPackByType(::World::WorldPacks& worldPacks, ::ContentType contentType, ::std::string const& packId);
+
+    MCNAPI static ::std::variant<::World::PackActionError, ::World::PackViewAndItem> _findPackViewAndContent(
+        ::World::WorldPacks& worldPacks,
+        ::ContentType        contentType,
+        ::World::PackStatus  packStatus,
+        ::std::string const& packId
+    );
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -291,9 +392,27 @@ public:
     // NOLINTBEGIN
     MCNAPI ::World::WorldPacks& $loadPackContentForWorld(::LevelSummary const& levelSummary);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::PackCollection
+    $getWorldPackCollection(::LevelSummary const& levelSummary, ::ContentType contentType, bool isEduMode);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::World::PackCollection
     $getWorldPackCollection(::LevelSummary const& levelSummary, ::ContentType const contentType, bool const isEduMode);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::optional<::World::PackActionError> $activatePack(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        bool                  isEduMode,
+        bool                  force
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::World::PackActionError> $activatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -301,7 +420,19 @@ public:
         bool const            isEduMode,
         bool const            force
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::optional<::World::PackActionError> $deactivatePack(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        bool                  isEduMode,
+        bool                  force
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::World::PackActionError> $deactivatePack(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -309,6 +440,7 @@ public:
         bool const            isEduMode,
         bool const            force
     );
+#endif
 
     MCNAPI ::std::optional<::World::PackActionError> $continuePackActivation(::LevelSummary const& levelSummary);
 
@@ -344,6 +476,17 @@ public:
 
     MCNAPI bool $hasLockedPacks(::LevelSummary const& levelSummary) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::optional<::World::PackActionError> $changePackPriority(
+        ::LevelSummary const& levelSummary,
+        ::ContentType         contentType,
+        ::std::string const&  packId,
+        int                   fromIndex,
+        int                   toIndex
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::World::PackActionError> $changePackPriority(
         ::LevelSummary const& levelSummary,
         ::ContentType const   contentType,
@@ -351,9 +494,17 @@ public:
         int const             fromIndex,
         int const             toIndex
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::World::PackCheckResult
+    $checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::World::PackCheckResult
     $checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms);
+#endif
 
     MCNAPI ::std::vector<::World::PackDetails>
     $getPackDetailsForWorld(::LevelSummary const& levelSummary, ::std::vector<::std::string> const& packIds);

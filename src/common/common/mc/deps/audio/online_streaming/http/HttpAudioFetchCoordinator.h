@@ -110,12 +110,14 @@ public:
     MCNAPI bool _isSeekTargetReady(::std::lock_guard<::std::mutex> const&) const;
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
     MCNAPI void _processCompletedResponse(
         ::std::lock_guard<::std::mutex> const&,
         ::std::chrono::steady_clock::time_point currentTime
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void _tryIssueRequest();
 #endif
 
@@ -125,6 +127,10 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI void stop();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void _processCompletedResponse(::std::chrono::steady_clock::time_point currentTime);
 #endif
     // NOLINTEND
 

@@ -25,6 +25,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI SliderSetting(::SharedTypes::v3_0_0::PackManifestDefinition::SliderSetting const&);
+
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::SliderSetting&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::SliderSetting&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::SliderSetting const& other) const;

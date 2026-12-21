@@ -21,9 +21,22 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~CustomBiomeSourceConfig();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     CustomBiomeSourceConfig& operator=(CustomBiomeSourceConfig const&);
     CustomBiomeSourceConfig();
+    CustomBiomeSourceConfig(CustomBiomeSourceConfig const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

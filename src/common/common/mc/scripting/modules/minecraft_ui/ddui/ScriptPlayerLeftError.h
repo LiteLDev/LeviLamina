@@ -24,24 +24,15 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ScriptPlayerLeftError(::std::string formId);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptPlayerLeftError();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptPlayerLeftError& operator=(ScriptPlayerLeftError const&);
-    ScriptPlayerLeftError();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptPlayerLeftError& operator=(ScriptPlayerLeftError const&);
     ScriptPlayerLeftError();
     ScriptPlayerLeftError(ScriptPlayerLeftError const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,9 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

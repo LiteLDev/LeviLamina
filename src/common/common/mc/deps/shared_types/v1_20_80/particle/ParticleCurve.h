@@ -30,12 +30,12 @@ public:
     // NOLINTBEGIN
     MCNAPI ParticleCurve(::SharedTypes::v1_20_80::ParticleCurve const&);
 
+    MCNAPI ~ParticleCurve();
+
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleCurve const&) const;
 
 #if !defined(LL_PLAT_S)
     MCNAPI ParticleCurve(::SharedTypes::v1_20_80::ParticleCurve&&);
-
-    MCNAPI ~ParticleCurve();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -70,9 +70,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -394,7 +394,13 @@ public:
 
     virtual bool leaveScreen(::std::string expectedScreenName, bool onlyThis) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void popScreensBackTo(::ui::SceneType sceneType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void popScreensBackTo(::ui::SceneType const sceneType) /*override*/;
+#endif
 
     virtual bool isLeaveGameDone() const /*override*/;
 
@@ -1913,7 +1919,7 @@ public:
 #if defined(LL_PLAT_C)
     MCNAPI void navigateToOptionsScreen(
         ::SettingsTabIndex   startingTabIndex,
-        bool const           navToMenuOnExit,
+        bool                 navToMenuOnExit,
         bool                 maintainOldFocus,
         ::std::string const& initialPackId
     );
@@ -2521,7 +2527,13 @@ public:
 
     MCNAPI bool $leaveScreen(::std::string expectedScreenName, bool onlyThis);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $popScreensBackTo(::ui::SceneType sceneType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $popScreensBackTo(::ui::SceneType const sceneType);
+#endif
 
     MCNAPI bool $isLeaveGameDone() const;
 

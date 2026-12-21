@@ -58,14 +58,6 @@ public:
     );
 #endif
 
-    MCNAPI bool _parseFilterParam(
-        ::std::string const&                                             filter,
-        ::std::string const&                                             member,
-        ::std::optional<::std::variant<bool, int, float, ::std::string>> param,
-        ::FilterParamDefinition const&                                   paramDef,
-        ::FilterInput&                                                   input
-    );
-
 #if !defined(LL_PLAT_A)
     MCNAPI bool _parseMemberCollection(
         ::FilterGroup::CollectionType                   collectionType,
@@ -118,6 +110,18 @@ public:
 #if defined(LL_PLAT_A)
     FilterGroup& operator=(FilterGroup const&);
 #endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static bool _parseFilterParam(
+        ::std::string const&                                             filter,
+        ::std::string const&                                             member,
+        ::std::optional<::std::variant<bool, int, float, ::std::string>> param,
+        ::FilterParamDefinition const&                                   paramDef,
+        ::FilterInput&                                                   input
+    );
     // NOLINTEND
 
 public:

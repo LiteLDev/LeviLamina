@@ -24,36 +24,28 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addGeneticVariant(::GeneticVariant const& geneticVariant);
-
-#if defined(LL_PLAT_A)
     MCNAPI GeneDefinition(::GeneDefinition const&);
 
     MCNAPI ~GeneDefinition();
-#endif
+
+    MCNAPI void addGeneticVariant(::GeneticVariant const& geneticVariant);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     GeneDefinition& operator=(GeneDefinition const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::GeneDefinition const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

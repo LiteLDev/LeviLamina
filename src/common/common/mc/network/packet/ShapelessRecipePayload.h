@@ -22,13 +22,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ShapelessRecipePayload();
-
-#if defined(LL_PLAT_A)
     MCNAPI ShapelessRecipePayload(::ShapelessRecipePayload const&);
 
-    MCNAPI ::ShapelessRecipePayload& operator=(::ShapelessRecipePayload&&);
+    MCNAPI ~ShapelessRecipePayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ShapelessRecipePayload& operator=(::ShapelessRecipePayload const&);
 #endif
+
+    MCNAPI ::ShapelessRecipePayload& operator=(::ShapelessRecipePayload&&);
     // NOLINTEND
 
 public:
@@ -42,9 +44,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ShapelessRecipePayload const&);
-#endif
     // NOLINTEND
 
 public:

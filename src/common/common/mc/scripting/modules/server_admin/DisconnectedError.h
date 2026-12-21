@@ -24,24 +24,15 @@ public:
     // NOLINTBEGIN
     MCNAPI DisconnectedError(::std::string const& message, ::std::string const& playerId);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~DisconnectedError();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    DisconnectedError& operator=(DisconnectedError const&);
-    DisconnectedError();
-#endif
-
-#if defined(LL_PLAT_A)
     DisconnectedError& operator=(DisconnectedError const&);
     DisconnectedError();
     DisconnectedError(DisconnectedError const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,9 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

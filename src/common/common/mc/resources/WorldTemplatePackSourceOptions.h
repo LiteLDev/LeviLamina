@@ -16,31 +16,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~WorldTemplatePackSourceOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    WorldTemplatePackSourceOptions& operator=(WorldTemplatePackSourceOptions const&);
-    WorldTemplatePackSourceOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     WorldTemplatePackSourceOptions& operator=(WorldTemplatePackSourceOptions const&);
     WorldTemplatePackSourceOptions();
     WorldTemplatePackSourceOptions(WorldTemplatePackSourceOptions const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

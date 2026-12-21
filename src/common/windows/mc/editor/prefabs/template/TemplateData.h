@@ -25,21 +25,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI TemplateData(::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData const&);
+
     MCNAPI ~TemplateData();
+
+    MCNAPI ::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData&
+    operator=(::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData const&);
+
+    MCNAPI ::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData&
+    operator=(::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData&&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    TemplateData& operator=(TemplateData const&);
     TemplateData();
-    TemplateData(TemplateData const&);
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::Prefabs::PrefabDBTemplateLoader::v1::TemplateData const&);
     // NOLINTEND
 
 public:

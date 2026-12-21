@@ -26,6 +26,10 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~GroupStrongHandle();
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI ::ServerWaypointGroup* get() const;
 
@@ -52,6 +56,14 @@ public:
 
         ::ServerLocatorBar::GroupStrongHandle& operator=(::ServerLocatorBar::GroupStrongHandle&&) = default;
         // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -63,20 +75,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ServerLocatorBar();
+
     MCNAPI ::ServerLocatorBar::GroupStrongHandle createGroupHandle();
 
     MCNAPI void update(::Player& player);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ServerLocatorBar();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

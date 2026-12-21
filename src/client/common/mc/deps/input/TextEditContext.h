@@ -50,6 +50,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
+    MCNAPI ~TextEditContext();
+
     MCNAPI void _onBackspace();
 
     MCNAPI void _onCopy();
@@ -70,5 +72,13 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     TextEditContext() = default;
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

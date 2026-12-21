@@ -115,14 +115,35 @@ public:
         int&                                            splitItemRemainder
     );
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerScreenActionResult
+    tryDrop(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount, bool randomly);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerScreenActionResult
     tryDrop(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount, bool randomly);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerScreenActionResult
+    tryDestroy(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerScreenActionResult
     tryDestroy(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerScreenActionResult
+    tryConsume(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerScreenActionResult
     tryConsume(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
     virtual ::ContainerScreenActionResult tryConsumeExpected(::ContainerValidationSlotData const& srcSlot);
 
@@ -174,13 +195,23 @@ public:
     );
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult _tryTransferSpecial(
+        ::ContainerValidationSlotData const& srcSlot,
+        ::ItemTransferAmount                 transferAmount,
+        ::ItemSpecialLocation                location
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenActionResult _tryTransferSpecial(
         ::ContainerValidationSlotData const& srcSlot,
         ::ItemTransferAmount const           transferAmount,
         ::ItemSpecialLocation                location
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContainerScreenActionResult _updateCurrentScope(::ContainerScreenActionResult result);
 
     MCNAPI ::ContainerScreenActionResult _updateCurrentScope(::ContainerValidationResult result);
@@ -193,7 +224,7 @@ public:
 #if defined(LL_PLAT_S)
     ContainerScreenSimulation(
         ::ContainerScreenContext const&                                           screenContext,
-        ::ContainerValidationCaller const                                         caller,
+        ::ContainerValidationCaller                                               caller,
         ::std::unique_ptr<::IContainerTransfer>&&                                 containerTransferInterface,
         ::std::unordered_map<::FullContainerName, ::std::shared_ptr<::Container>> predictiveContainers
     );
@@ -296,16 +327,39 @@ public:
         ::std::vector<::ContainerSimulationSplitStack>& containerSplitItemStackItems,
         int&                                            splitItemRemainder
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult
+    $tryDrop(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount, bool randomly);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenActionResult
     $tryDrop(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount, bool randomly);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult
+    $tryDestroy(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenActionResult
     $tryDestroy(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult
+    $tryConsume(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerScreenActionResult
     $tryConsume(::ContainerValidationSlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::ContainerScreenActionResult $tryConsumeExpected(::ContainerValidationSlotData const& srcSlot);
 
     MCNAPI void $_registerCoalesceOrder();

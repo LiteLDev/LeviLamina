@@ -50,6 +50,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
     MCNAPI void $destructor();
@@ -78,6 +88,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
     MCNAPI void $destructor();
@@ -101,6 +121,16 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_26_0::Brain::BaseSensorEntryDefinition<
                            ::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition> const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 
@@ -133,6 +163,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
     MCNAPI void $destructor();
@@ -160,6 +200,16 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ~BaseSensorEntryDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 
@@ -198,6 +248,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -226,6 +286,16 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ~BaseSensorEntryDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 
@@ -264,6 +334,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -291,6 +371,16 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ~BaseSensorEntryDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 
@@ -323,6 +413,16 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ~BaseSensorEntryDefinition();
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 
@@ -360,6 +460,16 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -387,6 +497,16 @@ public:
     MCNAPI bool
     operator==(::SharedTypes::v1_26_0::Brain::BaseSensorEntryDefinition<
                ::SharedTypes::v1_26_50::Brain::MemorySensors::FindRamChargePositionSensorEntryDefinition> const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string_view const& CONDITIONAL_FILTERS_NAME();
+
+    MCNAPI static ::std::string_view const& COOLDOWN_SECONDS_NAME();
 #endif
     // NOLINTEND
 

@@ -36,13 +36,11 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI DirectoryPickerResult(::Bedrock::FilePickerManager::DirectoryPickerResult const&);
 #endif
 
-#if !defined(LL_PLAT_S)
         MCNAPI ~DirectoryPickerResult();
-#endif
         // NOLINTEND
 
     public:
@@ -63,7 +61,7 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI void* $constructor(::Bedrock::FilePickerManager::DirectoryPickerResult const&);
 #endif
         // NOLINTEND
@@ -71,9 +69,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

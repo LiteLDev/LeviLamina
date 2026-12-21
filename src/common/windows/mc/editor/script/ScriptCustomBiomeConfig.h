@@ -30,6 +30,9 @@ public:
     MCNAPI ~ScriptCustomBiomeConfig();
 
     MCNAPI void addToMap(::std::map<::std::string, ::CustomBiome>& map) const;
+
+    MCNAPI ::Editor::ScriptModule::ScriptCustomBiomeConfig&
+    operator=(::Editor::ScriptModule::ScriptCustomBiomeConfig&&);
     // NOLINTEND
 
 public:

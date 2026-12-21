@@ -42,17 +42,15 @@ public:
     MCNAPI TextureAtlasTile(::TextureAtlasTile&& rhs);
 #endif
 
+    MCNAPI ~TextureAtlasTile();
+
 #if defined(LL_PLAT_C)
     MCNAPI void _calculateTileDimensions(
         ::AbstractTextureAccessor const&         textureAccessor,
         ::ResourceLocation const&                resourceLocation,
         ::std::optional<::cg::ImageDescription>& optImageDescription,
-        ::cg::TextureSetLayerType const          textureSetLayerType
+        ::cg::TextureSetLayerType                textureSetLayerType
     );
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TextureAtlasTile();
 #endif
     // NOLINTEND
 
@@ -63,8 +61,21 @@ public:
 
 #if defined(LL_PLAT_C)
     TextureAtlasTile(::TextureAtlasTile&& rhs) = default;
+
+    TextureAtlasTile(
+        ::mce::Color,
+        bool,
+        ::ResourceLocation const&,
+        ::ResourceLocation,
+        ::mce::Color const&,
+        ::TintMapColor const&,
+        ::TintMapColor const&,
+        bool,
+        ::cg::TextureSetLayerType
+    );
 #endif
 
+#if defined(LL_PLAT_A)
     TextureAtlasTile(
         ::mce::Color,
         bool,
@@ -76,6 +87,7 @@ public:
         bool,
         ::cg::TextureSetLayerType const
     );
+#endif
 
     ::TextureAtlasTile& operator=(::TextureAtlasTile const&) = default;
 
@@ -99,8 +111,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

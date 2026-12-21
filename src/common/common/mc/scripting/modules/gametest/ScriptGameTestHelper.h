@@ -53,12 +53,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::optional<::BlockType const*> _getBlockFromVariant(
-        ::std::variant<
-            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType>,
-            ::std::string> const& block
-    );
-
     MCNAPI ::Scripting::Result<void, ::gametest::GameTestError, ::gametest::GameTestCompletedError> assertBlockState(
         ::Vec3 const&                                                                                    position,
         ::Scripting::Closure<bool(::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>)> fn
@@ -372,6 +366,12 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::optional<::gametest::GameTestError> _callClosure(::Scripting::Closure<void()> const& closure);
 #endif
+
+    MCNAPI static ::std::optional<::BlockType const*> _getBlockFromVariant(
+        ::std::variant<
+            ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType>,
+            ::std::string> const& block
+    );
 
     MCNAPI static ::Scripting::ClassBinding bind();
     // NOLINTEND

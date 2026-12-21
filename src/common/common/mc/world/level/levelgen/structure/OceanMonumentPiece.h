@@ -41,6 +41,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI OceanMonumentPiece(
+        int&                                orientation,
+        ::std::shared_ptr<::RoomDefinition> roomDefinition,
+        int                                 roomWidth,
+        int                                 roomHeight,
+        int                                 roomDepth
+    );
+#endif
+
+    MCNAPI void
+    generateDefaultFloor(::BlockSource& region, ::BoundingBox const& chunkBB, int xOff, int zOff, bool downOpening);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void spawnElder(::BlockSource& region, int x, int z);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI OceanMonumentPiece(
         int                                 genDepth,
         int&                                orientation,
@@ -50,10 +68,8 @@ public:
         int                                 roomDepth
     );
 
-    MCNAPI void
-    generateDefaultFloor(::BlockSource& region, ::BoundingBox const& chunkBB, int xOff, int zOff, bool downOpening);
-
     MCNAPI void spawnElder(::BlockSource& region, ::BoundingBox const& chunkBB, int x, int y, int z);
+#endif
     // NOLINTEND
 
 public:
@@ -81,6 +97,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        int&                                orientation,
+        ::std::shared_ptr<::RoomDefinition> roomDefinition,
+        int                                 roomWidth,
+        int                                 roomHeight,
+        int                                 roomDepth
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         int                                 genDepth,
         int&                                orientation,
@@ -89,14 +116,13 @@ public:
         int                                 roomHeight,
         int                                 roomDepth
     );
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

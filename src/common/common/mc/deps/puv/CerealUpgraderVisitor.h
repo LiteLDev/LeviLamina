@@ -7,9 +7,7 @@
 
 // auto generated forward declare list
 // clang-format off
-#if defined(LL_PLAT_A)
 namespace cereal { struct ReflectionCtx; }
-#endif
 // clang-format on
 
 namespace Puv::internal {
@@ -57,21 +55,13 @@ public:
         ::std::shared_ptr<void> const&                                                                    visitorData
     ) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~CerealUpgraderVisitor() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~CerealUpgraderVisitor() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI explicit CerealUpgraderVisitor(::cereal::ReflectionCtx const&);
-#endif
     // NOLINTEND
 
 public:
@@ -85,9 +75,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::cereal::ReflectionCtx const&);
-#endif
     // NOLINTEND
 
 public:

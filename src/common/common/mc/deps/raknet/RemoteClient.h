@@ -19,9 +19,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void SendOrBuffer(char const** data, uint const* lengths, int const numParameters);
+#if !defined(LL_PLAT_A)
+    MCNAPI void SendOrBuffer(char const** data, uint const* lengths, int numParameters);
+#endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI void SendOrBuffer(char const** data, uint const* lengths, int const numParameters);
+
     MCNAPI ~RemoteClient();
 #endif
     // NOLINTEND

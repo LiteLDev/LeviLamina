@@ -83,9 +83,9 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI int PerformAsync(::XAsyncBlock* async);
+    MCNAPI HRESULT PerformAsync(::XAsyncBlock*);
 
-    MCNAPI bool ShouldRetry(uint& performDelay);
+    MCNAPI bool ShouldRetry(uint&);
 #endif
     // NOLINTEND
 
@@ -111,26 +111,19 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI static void CompressRequestBody(void* c, bool canceled);
+    MCNAPI static void CompressRequestBody(void*, bool);
 
-    MCNAPI static int PerfomAsyncProvider(::XAsyncOp op, ::XAsyncProviderData const* data);
+    MCNAPI static HRESULT PerfomAsyncProvider(::XAsyncOp, ::XAsyncProviderData const*);
 
-    MCNAPI static void PerformSingleRequest(void* c, bool canceled);
+    MCNAPI static void PerformSingleRequest(void*, bool);
 
-    MCNAPI static int PerformSingleRequestAsyncProvider(::XAsyncOp op, ::XAsyncProviderData const* data);
+    MCNAPI static HRESULT PerformSingleRequestAsyncProvider(::XAsyncOp, ::XAsyncProviderData const*);
 
-    MCNAPI static void PerformSingleRequestComplete(::XAsyncBlock* async);
+    MCNAPI static void PerformSingleRequestComplete(::XAsyncBlock*);
 
-    MCNAPI static int ReadRequestBody(
-        ::HC_CALL* call,
-        uint64     offset,
-        uint64     bytesAvailable,
-        void*,
-        uchar*  destination,
-        uint64* bytesWritten
-    );
+    MCNAPI static HRESULT ReadRequestBody(::HC_CALL*, uint64, uint64, void*, uchar*, uint64*);
 
-    MCNAPI static int ResponseBodyWrite(::HC_CALL* call, uchar const* source, uint64 bytesAvailable, void*);
+    MCNAPI static HRESULT ResponseBodyWrite(::HC_CALL*, uchar const*, uint64, void*);
 #endif
     // NOLINTEND
 

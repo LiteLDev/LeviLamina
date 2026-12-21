@@ -14,6 +14,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~InvalidPack();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::InvalidPack const& other) const;
 #endif
@@ -25,6 +29,15 @@ public:
 #if !defined(LL_PLAT_A)
     InvalidPack& operator=(InvalidPack const&);
     InvalidPack();
+    InvalidPack(InvalidPack const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

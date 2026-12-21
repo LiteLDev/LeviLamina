@@ -4,9 +4,15 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
+#include "mc/world/level/biome/BiomeNoiseTarget.h"
+#include "mc/world/level/biome/ClimateParameters.h"
 #include "mc/world/level/biome/ParameterList.h"
+#include "mc/world/level/biome/RTree.h"
 #endif
 #include "mc/world/level/biome/biomeproviders/BlendedMultiNoiseBiomeProvider.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/biome/climate_utils/Parameter.h"
+#endif
 #include "mc/world/level/biome/source/BiomeSource.h"
 #include "mc/world/level/biome/source/BiomeSourceType.h"
 #include "mc/world/level/dimension/DimensionHeightRange.h"
@@ -114,9 +120,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

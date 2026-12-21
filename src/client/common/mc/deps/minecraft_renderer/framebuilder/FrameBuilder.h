@@ -177,7 +177,13 @@ public:
 
     virtual void resetGPUTimeData() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual bool supportsRenderFeature(::mce::RenderFeature feature) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool supportsRenderFeature(::mce::RenderFeature const feature) const = 0;
+#endif
 
     virtual ::mce::framebuilder::FrameBuilder::FrameTimings getLastFrameTimings() const = 0;
 
@@ -218,19 +224,41 @@ public:
 
     virtual void setFramePacingConfig(::mce::framebuilder::FramePacingConfig const& config) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void setDefaultActorMERSUniforms(
+        float metalnessUniform,
+        float emissiveUniform,
+        float roughnessUniform,
+        float subsurfaceUniform
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDefaultActorMERSUniforms(
         float const metalnessUniform,
         float const emissiveUniform,
         float const roughnessUniform,
         float const subsurfaceUniform
     ) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void setDefaultParticleMERSUniforms(
+        float metalnessUniform,
+        float emissiveUniform,
+        float roughnessUniform,
+        float subsurfaceUniform
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDefaultParticleMERSUniforms(
         float const metalnessUniform,
         float const emissiveUniform,
         float const roughnessUniform,
         float const subsurfaceUniform
     ) = 0;
+#endif
 
     virtual void setBiomeBlendingData(::mce::framebuilder::BiomeBlendingData const& biomeBlendingData) = 0;
 
@@ -238,13 +266,31 @@ public:
 
     virtual void updateSurfaceParameters(::dragon::platform::SurfaceParameters const& surfaceParams) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void updateWindowSize(uint width, uint height) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateWindowSize(uint const width, uint const height) = 0;
+#endif
 
     virtual void updateClientViewSize(::glm::vec2 const& clientViewSize) = 0;
 
-    virtual bool updateMsaaLevel(uchar const level) = 0;
+#if defined(LL_PLAT_C)
+    virtual bool updateMsaaLevel(uchar level) = 0;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool updateMsaaLevel(uchar const level) = 0;
+#endif
+
+#if defined(LL_PLAT_C)
+    virtual void updateFrameRateLimit(::std::optional<int> frameRate) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateFrameRateLimit(::std::optional<int> const frameRate) = 0;
+#endif
 
     virtual void updateVSync(::dragon::platform::VerticalSync verticalSync) = 0;
 
@@ -311,7 +357,7 @@ public:
         ::RenderChunkDirectIndexData&                                             renderChunkDirectIndexData,
         ::std::function<::RangeIndices(::TerrainLayer const&, ::TerrainLayerLOD)> layerRanges,
         ::gsl::span<uchar const> const&                                           indexData,
-        ::dragon::mesh::IndexSize const                                           indexSize
+        ::dragon::mesh::IndexSize                                                 indexSize
     ) = 0;
 
     virtual void generateRenderChunkIndexData(
@@ -468,14 +514,31 @@ public:
 
     virtual void queueMaterialReload() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void registerWindowHandle(
+        ::dragon::platform::SurfaceParameters const& windowHandle,
+        ushort                                       viewId,
+        int                                          width,
+        int                                          height
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void registerWindowHandle(
         ::dragon::platform::SurfaceParameters const& windowHandle,
         ushort const                                 viewId,
         int const                                    width,
         int const                                    height
     ) = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void unregisterWindowHandle(ushort viewId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void unregisterWindowHandle(ushort const viewId) = 0;
+#endif
 
     virtual ::std::string getGraphicsCapabilitiesJsonString() = 0;
 

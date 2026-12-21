@@ -95,9 +95,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ButtonBlock(::std::string const& nameId, int id, ::Material const& material, bool sensitive);
 
-    MCNAPI void
-    _buttonUnpressed(::BlockSource& region, ::Block const& buttonBlock, ::Vec3 const& pos, ::Actor* sourceActor) const;
-
     MCNAPI void _checkPressed(::BlockSource& region, ::BlockPos const& pos) const;
 
 #if defined(LL_PLAT_A)
@@ -112,6 +109,11 @@ public:
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    _buttonUnpressed(::BlockSource& region, ::Block const& buttonBlock, ::Vec3 const& pos, ::Actor* sourceActor) const;
+#endif
     // NOLINTEND
 
 public:
@@ -123,6 +125,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void
+    _buttonUnpressed(::BlockSource& region, ::Block const& buttonBlock, ::Vec3 const& pos, ::Actor* sourceActor);
+#endif
+
     MCNAPI static bool canAttachTo(::BlockSource& region, ::BlockPos const& pos, uchar facing);
     // NOLINTEND
 

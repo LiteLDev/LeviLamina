@@ -34,6 +34,8 @@ public:
 
     MCNAPI ScriptNetHeader(::ScriptModuleMinecraftNet::ScriptNetHeader const&);
 
+    MCNAPI ~ScriptNetHeader();
+
     MCNAPI ::ScriptModuleMinecraftNet::ScriptNetHeader& operator=(::ScriptModuleMinecraftNet::ScriptNetHeader&&);
 #endif
     // NOLINTEND
@@ -80,6 +82,14 @@ public:
     );
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftNet::ScriptNetHeader const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

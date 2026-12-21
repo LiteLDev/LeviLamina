@@ -131,32 +131,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CreateServerNetworkHandlerArgs();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        CreateServerNetworkHandlerArgs& operator=(CreateServerNetworkHandlerArgs const&);
-        CreateServerNetworkHandlerArgs();
-#endif
-
-#if defined(LL_PLAT_A)
         CreateServerNetworkHandlerArgs& operator=(CreateServerNetworkHandlerArgs const&);
         CreateServerNetworkHandlerArgs();
         CreateServerNetworkHandlerArgs(CreateServerNetworkHandlerArgs const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -176,17 +165,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI ~MinecraftCommandsFactoryArguments();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -260,28 +245,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~MinecraftArguments();
+
     MCNAPI ::brstd::move_only_function<
         ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>
     createServerNetworkHandlerFactory(::MinecraftArguments::ServerNetworkHandlerFactoryArguments&& args);
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~MinecraftArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    MinecraftArguments& operator=(MinecraftArguments const&);
-    MinecraftArguments();
-#endif
-
-#if !defined(LL_PLAT_S)
     MinecraftArguments& operator=(MinecraftArguments const&);
     MinecraftArguments();
     MinecraftArguments(MinecraftArguments const&);
-#endif
     // NOLINTEND
 
 public:
@@ -305,8 +281,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

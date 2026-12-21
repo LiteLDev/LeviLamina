@@ -41,6 +41,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptMessageFormData(::ScriptModuleMinecraftServerUI::ScriptMessageFormData const&);
+
+    MCNAPI ScriptMessageFormData(::ScriptModuleMinecraftServerUI::ScriptMessageFormData&&);
+
+    MCNAPI ~ScriptMessageFormData();
+
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageFormData>
     body(::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface> text);
 
@@ -90,12 +96,6 @@ public:
     titleV010(::std::string const& title);
 
 #if defined(LL_PLAT_A)
-    MCNAPI ScriptMessageFormData(::ScriptModuleMinecraftServerUI::ScriptMessageFormData const&);
-
-    MCNAPI ScriptMessageFormData(::ScriptModuleMinecraftServerUI::ScriptMessageFormData&&);
-
-    MCNAPI ~ScriptMessageFormData();
-
     MCNAPI ::ScriptModuleMinecraftServerUI::ScriptMessageFormData&
     operator=(::ScriptModuleMinecraftServerUI::ScriptMessageFormData&&);
 #endif
@@ -122,19 +122,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageFormData const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptMessageFormData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

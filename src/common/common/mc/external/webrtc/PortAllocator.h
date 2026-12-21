@@ -60,20 +60,16 @@ public:
 
     virtual void set_restrict_ice_credentials_change(bool value);
 
-    virtual void SetNetworkIgnoreMask(int network_ignore_mask) = 0;
+    virtual void SetNetworkIgnoreMask(int) = 0;
 
     virtual void SetVpnPreference(::webrtc::VpnPreference preference);
 
-    virtual void SetVpnList(::std::vector<::webrtc::NetworkMask> const& vpn_list);
+    virtual void SetVpnList(::std::vector<::webrtc::NetworkMask> const&);
 
     virtual void GetCandidateStatsFromPooledSessions(::std::vector<::webrtc::CandidateStats>* candidate_stats_list);
 
-    virtual ::webrtc::PortAllocatorSession* CreateSessionInternal(
-        ::std::string_view content_name,
-        int                component,
-        ::std::string_view ice_ufrag,
-        ::std::string_view ice_pwd
-    ) = 0;
+    virtual ::webrtc::PortAllocatorSession*
+    CreateSessionInternal(::std::string_view, int, ::std::string_view, ::std::string_view) = 0;
 
     virtual bool MdnsObfuscationEnabled() const;
     // NOLINTEND
@@ -171,7 +167,7 @@ public:
 
     MCNAPI void $SetVpnPreference(::webrtc::VpnPreference preference);
 
-    MCNAPI void $SetVpnList(::std::vector<::webrtc::NetworkMask> const& vpn_list);
+    MCNAPI void $SetVpnList(::std::vector<::webrtc::NetworkMask> const&);
 
     MCNAPI void $GetCandidateStatsFromPooledSessions(::std::vector<::webrtc::CandidateStats>* candidate_stats_list);
 

@@ -23,6 +23,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptBlockMaskList();
+
     MCNAPI ::Scripting::Result_deprecated<::Editor::BlockMask::BlockMaskList> getBlockMaskList() const;
     // NOLINTEND
 
@@ -31,6 +33,7 @@ public:
     // NOLINTBEGIN
     ScriptBlockMaskList& operator=(ScriptBlockMaskList const&);
     ScriptBlockMaskList();
+    ScriptBlockMaskList(ScriptBlockMaskList const&);
     // NOLINTEND
 
 public:
@@ -39,6 +42,12 @@ public:
     MCNAPI static ::Scripting::EnumBinding bindEnums();
 
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

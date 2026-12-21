@@ -32,7 +32,11 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI
     ScriptActorHurtBeforeEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
+#endif
 
+    MCNAPI ~ScriptActorHurtBeforeEventFilter();
+
+#if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter const&);
 #endif
@@ -40,8 +44,6 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilterData const& data) const;
-
-    MCNAPI ~ScriptActorHurtBeforeEventFilter();
 
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&
     operator=(::ScriptModuleMinecraft::EventFilters::ScriptActorHurtBeforeEventFilter&&);
@@ -75,9 +77,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

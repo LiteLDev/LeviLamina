@@ -31,8 +31,14 @@ public:
         ::PackType           packType
     );
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+    MCNAPI ResourcePackDataInfoPacketPayload(::ResourcePackDataInfoPacketPayload const&);
+#endif
+
     MCNAPI ~ResourcePackDataInfoPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ResourcePackDataInfoPacketPayload& operator=(::ResourcePackDataInfoPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -40,6 +46,14 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     ResourcePackDataInfoPacketPayload() = default;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ResourcePackDataInfoPacketPayload& operator=(ResourcePackDataInfoPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
@@ -54,13 +68,15 @@ public:
         bool                 isPremium,
         ::PackType           packType
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ResourcePackDataInfoPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

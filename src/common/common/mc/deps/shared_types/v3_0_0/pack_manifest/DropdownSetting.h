@@ -35,12 +35,10 @@ public:
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownSetting const&);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownSetting const& other) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::DropdownSetting&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownSetting&&);
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::DropdownSetting const& other) const;
     // NOLINTEND
 
 public:

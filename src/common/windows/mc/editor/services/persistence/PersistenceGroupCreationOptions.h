@@ -21,7 +21,7 @@ public:
     // NOLINTBEGIN
     PersistenceGroupCreationOptions() = default;
 
-    explicit PersistenceGroupCreationOptions(::Editor::Services::PersistenceScope const);
+    explicit PersistenceGroupCreationOptions(::Editor::Services::PersistenceScope);
     // NOLINTEND
 
 public:

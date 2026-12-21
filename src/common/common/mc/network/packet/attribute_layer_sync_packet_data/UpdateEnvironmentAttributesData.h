@@ -25,19 +25,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const& rhs) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI UpdateEnvironmentAttributesData(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const&);
-#endif
+
+    MCNAPI bool operator==(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const& rhs) const;
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     UpdateEnvironmentAttributesData& operator=(UpdateEnvironmentAttributesData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -49,9 +45,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::AttributeLayerSyncPacketData::UpdateEnvironmentAttributesData const&);
-#endif
     // NOLINTEND
 };
 

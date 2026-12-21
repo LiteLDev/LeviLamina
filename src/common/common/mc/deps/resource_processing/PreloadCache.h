@@ -82,32 +82,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PreloadedContentMaps();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        PreloadedContentMaps& operator=(PreloadedContentMaps const&);
-        PreloadedContentMaps();
-#endif
-
-#if defined(LL_PLAT_A)
         PreloadedContentMaps& operator=(PreloadedContentMaps const&);
         PreloadedContentMaps();
         PreloadedContentMaps(PreloadedContentMaps const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -136,11 +125,6 @@ public:
 
     MCNAPI ::std::shared_ptr<::Bedrock::Resources::Archive::TOCReader>
     _cacheTOCReaderSingleFlight(::Core::Path const& archivePath) const;
-
-    MCNAPI ::Bedrock::Resources::PreloadedPathHandle _findPreloadedPath(
-        ::Bedrock::Resources::PreloadCache::PreloadedContentMaps const& contentMaps,
-        ::Core::Path const&                                             cleanPath
-    ) const;
 
     MCNAPI ::Bedrock::Resources::PreloadState _getAsset(
         ::Bedrock::Resources::PreloadCache::PreloadedContentMaps const& contentMaps,
@@ -171,6 +155,11 @@ public:
     MCNAPI void resumeFallbackCache();
 
     MCNAPI void suspendFallbackCache();
+
+    MCNAPI ::Bedrock::Resources::PreloadedPathHandle _findPreloadedPath(
+        ::Bedrock::Resources::PreloadCache::PreloadedContentMaps const& contentMaps,
+        ::Core::Path const&                                             cleanPath
+    ) const;
 #endif
     // NOLINTEND
 
@@ -197,6 +186,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Bedrock::Resources::PreloadedPathHandle _findPreloadedPath(
+        ::Bedrock::Resources::PreloadCache::PreloadedContentMaps const& contentMaps,
+        ::Core::Path const&                                             cleanPath
+    );
+#endif
+
     MCNAPI static void _preloadedPathDeleter(
         ::std::weak_ptr<::Bedrock::Resources::PreloadCache> weakThis,
         ::Core::Path const&                                 path,

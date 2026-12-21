@@ -27,15 +27,28 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~GameTestReport();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     GameTestReport& operator=(GameTestReport const&);
     GameTestReport();
+    GameTestReport(GameTestReport const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

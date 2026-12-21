@@ -57,6 +57,8 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) LegacyJigsawPlacement(int maxDepth, ::std::function<::std::unique_ptr<::PoolElementStructurePiece>(::StructurePoolElement const&, ::BlockPos const&, ::Rotation const&, int, ::JigsawJunction&, ::BoundingBox const&, ::BlockPos const&)> factory);
 
+    MCNAPI ~LegacyJigsawPlacement();
+
     MCNAPI void _addPiece(
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::PoolElementStructurePiece const&                  sourcePiece,
@@ -95,10 +97,6 @@ public:
         ::JigsawStructureRegistry const&                    pools,
         ::Dimension&                                        dimension
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~LegacyJigsawPlacement();
-#endif
     // NOLINTEND
 
 public:
@@ -128,8 +126,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

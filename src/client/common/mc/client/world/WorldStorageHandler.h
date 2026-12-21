@@ -128,11 +128,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void _exportWorld(
+        ::World::WorldID const&                                                 worldId,
+        ::FileArchiver::ExportType                                              exportType,
+        ::std::function<void(::World::IWorldStorageHandler::ExportWorldResult)> onComplete
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _exportWorld(
         ::World::WorldID const&                                                 worldId,
         ::FileArchiver::ExportType const                                        exportType,
         ::std::function<void(::World::IWorldStorageHandler::ExportWorldResult)> onComplete
     );
+#endif
 
 #if defined(LL_PLAT_C)
     MCNAPI void _onExportComplete(
@@ -140,14 +150,23 @@ public:
         ::std::function<void(::World::IWorldStorageHandler::ExportWorldResult)> onComplete,
         ::std::shared_ptr<::FilePickerSettings>                                 settings
     );
+
+    MCNAPI void _setupExportWorld(
+        ::World::WorldID const&                                                 worldId,
+        ::FileArchiver::ExportType                                              exportType,
+        ::World::ExportWorldFlags                                               flags,
+        ::std::function<void(::World::IWorldStorageHandler::ExportWorldResult)> onComplete
+    );
 #endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void _setupExportWorld(
         ::World::WorldID const&                                                 worldId,
         ::FileArchiver::ExportType const                                        exportType,
         ::World::ExportWorldFlags                                               flags,
         ::std::function<void(::World::IWorldStorageHandler::ExportWorldResult)> onComplete
     );
+#endif
     // NOLINTEND
 
 public:

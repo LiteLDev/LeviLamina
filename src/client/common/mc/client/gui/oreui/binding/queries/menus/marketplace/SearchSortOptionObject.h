@@ -31,6 +31,11 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SearchSortOptionObject(::OreUI::Detail::IPropertyObject*, int, ::std::string const&, ::std::string const&, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     SearchSortOptionObject(
         ::OreUI::Detail::IPropertyObject*,
         int const,
@@ -38,6 +43,7 @@ public:
         ::std::string const&,
         bool const
     );
+#endif
     // NOLINTEND
 
 public:
@@ -49,9 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

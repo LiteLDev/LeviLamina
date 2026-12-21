@@ -33,8 +33,8 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     ForwardTsnChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
     // NOLINTEND
 

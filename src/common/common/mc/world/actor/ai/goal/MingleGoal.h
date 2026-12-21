@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/entity/components/MingleComponent.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"

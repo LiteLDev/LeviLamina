@@ -27,7 +27,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TouchEventData(::Vec2, uint, ::OreUI::TouchEventData::EventType);
+#endif
+
+#if defined(LL_PLAT_A)
     TouchEventData(::Vec2 const, uint const, ::OreUI::TouchEventData::EventType const);
+#endif
     // NOLINTEND
 
 public:

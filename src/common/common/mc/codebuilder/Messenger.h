@@ -56,7 +56,13 @@ public:
 
     virtual void codeBuilderRuntimeAction(::std::string const& action) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void codeBuilderScoreChanged(::std::string const& objective, int score) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void codeBuilderScoreChanged(::std::string const& objective, int const score) const /*override*/;
+#endif
 
     virtual void chunkChanged(::LevelChunk& chunk) const /*override*/;
 
@@ -152,7 +158,13 @@ public:
         int             newBiome
     ) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void targetBlockHit(::Player const* player, int redstoneLevel) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void targetBlockHit(::Player const* player, int const redstoneLevel) const /*override*/;
+#endif
 
     virtual void tradeCompleted(
         ::Player const*         player,
@@ -221,7 +233,13 @@ public:
 
     MCNAPI void $codeBuilderRuntimeAction(::std::string const& action) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $codeBuilderScoreChanged(::std::string const& objective, int score) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $codeBuilderScoreChanged(::std::string const& objective, int const score) const;
+#endif
 
     MCNAPI void $chunkChanged(::LevelChunk& chunk) const;
 
@@ -312,7 +330,13 @@ public:
         int             newBiome
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $targetBlockHit(::Player const* player, int redstoneLevel) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $targetBlockHit(::Player const* player, int const redstoneLevel) const;
+#endif
 
     MCNAPI void $tradeCompleted(
         ::Player const*         player,

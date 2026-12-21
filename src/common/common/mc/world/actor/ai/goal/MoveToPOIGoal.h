@@ -57,7 +57,13 @@ public:
     // NOLINTBEGIN
     MCNAPI MoveToPOIGoal(::Mob& mob, ::std::string name, ::GoalId const& goalId, ::POIType poiType);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _canReachPOI(::Vec3 const& pos, float const radiusSqr, bool usingBoundingBox);
+#if !defined(LL_PLAT_A)
+    MCAPI bool _canReachPOI(::Vec3 const& pos, float radiusSqr, bool usingBoundingBox);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _canReachPOI(::Vec3 const& pos, float const radiusSqr, bool usingBoundingBox);
+#endif
 
     MCNAPI void _updatePOIBooking();
 

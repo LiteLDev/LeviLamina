@@ -87,8 +87,17 @@ public:
 
     MCNAPI explicit ShooterItemComponent(::SharedTypes::v1_20_50::ShooterItemComponent const& component);
 
+#if !defined(LL_PLAT_A)
+    MCAPI int _getAmmunition(::Player const* player, ::ItemStack& ammo, bool& fromOffhand) const;
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void _consumeAmmunition(
+    void _shootProjectiles(::ItemStack& shooterStack, ::Player* player, int durationLeft) const;
+
+    MCNAPI bool releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _consumeAmmunition(
         ::Player*          player,
         ::ItemStack const& ammunition,
         int                slotIndex,
@@ -96,13 +105,8 @@ public:
         bool               fromOffhand
     ) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    int _getAmmunition(::Player const* player, bool, ::ItemStack& ammo, bool& fromOffhand) const;
-
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void _shootProjectiles(::ItemStack& shooterStack, ::Player* player, int durationLeft) const;
-
-    MCNAPI bool releaseUsing(::ItemStack& item, ::Player* player, int durationLeft) const;
+    MCNAPI int _getAmmunition(::Player const* player, bool, ::ItemStack& ammo, bool& fromOffhand) const;
+#endif
     // NOLINTEND
 
 public:
@@ -125,6 +129,16 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCAPI static void _consumeAmmunition(
+        ::Player*          player,
+        ::ItemStack const& ammunition,
+        int                slotIndex,
+        bool               infiniteAmmo,
+        bool               fromOffhand
+    );
+#endif
+
     MCNAPI static void bindType(
         ::cereal::ReflectionCtx&               ctx,
         ::std::vector<::AllExperiments> const& requiredToggles,

@@ -18,23 +18,12 @@ namespace FlatteningUtils {
 
 // functions
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCNAPI void addUpdate(
-    ::CompoundTagUpdaterContext&                                             context,
-    uchar const* const                                                       version,
-    ::FlatteningUtils::LegacyBlockInfo const&                                legacyBlockInfo,
-    ::std::vector<::std::shared_ptr<::FlatteningUtils::RemovedState>> const& removedStates
-);
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI void addUpdate(
     ::CompoundTagUpdaterContext&                                             context,
     uchar const*                                                             version,
     ::FlatteningUtils::LegacyBlockInfo const&                                legacyBlockInfo,
     ::std::vector<::std::shared_ptr<::FlatteningUtils::RemovedState>> const& removedStates
 );
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::function<::Block const*(int)>

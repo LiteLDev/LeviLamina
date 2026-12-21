@@ -19,6 +19,8 @@ public:
     MCNAPI PluginDetails(::std::string name, ::std::string moduleId);
 
     MCNAPI PluginDetails(::ScriptDebuggerMessages::PluginDetails const&);
+
+    MCNAPI ::ScriptDebuggerMessages::PluginDetails& operator=(::ScriptDebuggerMessages::PluginDetails&&);
 #endif
     // NOLINTEND
 

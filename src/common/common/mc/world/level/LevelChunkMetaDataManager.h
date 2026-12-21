@@ -32,6 +32,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~LevelChunkMetaDataManager();
+
     MCNAPI void _consolidateLevelChunkMetaData(::LevelChunk& levelChunk);
 
     MCNAPI void _onNewDimensionCreated(::Dimension& dimension);
@@ -51,10 +53,6 @@ public:
         ::LevelChunkMetaDataBaseGameVersionWrapper const& levelChunkMetaDataBaseGameVersionWrapper,
         ::DimensionHeightRange const&                     dimensionHeightRange
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~LevelChunkMetaDataManager();
-#endif
     // NOLINTEND
 
 public:
@@ -105,8 +103,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

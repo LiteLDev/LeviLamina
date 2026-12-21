@@ -3,11 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/ExpressionNode.h"
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleCurveBase.h"
-#endif
 #include "mc/deps/shared_types/v1_20_80/particle/ParticleCurveSimpleBase.h"
 
 namespace SharedTypes::v1_20_80 {

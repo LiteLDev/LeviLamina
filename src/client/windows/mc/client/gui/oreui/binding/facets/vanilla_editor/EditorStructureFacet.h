@@ -43,6 +43,18 @@ public:
         bool                                     mIncludeInExports;
         ::std::unordered_map<::std::string, int> mContents;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~StructureData();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct StructureDescription {
@@ -54,6 +66,32 @@ public:
         ::std::string                mSource;
         bool                         mIsReadOnly;
         ::std::vector<::std::string> mTags;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI StructureDescription(::OreUI::EditorStructureFacet::StructureDescription const&);
+
+        MCNAPI ~StructureDescription();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        StructureDescription& operator=(StructureDescription const&);
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+        MCNAPI void* $constructor(::OreUI::EditorStructureFacet::StructureDescription const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -67,6 +105,18 @@ public:
         ::std::optional<::std::string>                mNamespace;
         ::std::optional<bool>                         mIncludeInExports;
         ::std::optional<::std::vector<::std::string>> mTags;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~StructureUpdatePayload();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -143,7 +193,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[24]> NAME();
 
     MCNAPI static ::std::map<::Editor::StructureSource, ::std::string> const& SOURCE_STRING();
     // NOLINTEND

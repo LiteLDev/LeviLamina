@@ -15,19 +15,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::vector<::std::string> const& getPackTitles() const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~PackDownloadErrorDataBindings();
-#endif
+
+    MCNAPI ::std::vector<::std::string> const& getPackTitles() const;
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

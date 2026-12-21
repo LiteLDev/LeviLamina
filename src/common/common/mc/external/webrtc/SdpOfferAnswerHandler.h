@@ -212,7 +212,7 @@ public:
 #if !defined(LL_PLAT_A)
         MCNAPI bool HaveSessionError();
 
-        MCNAPI void InvalidParam(::std::string message);
+        MCNAPI void InvalidParam(::std::string);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -304,7 +304,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void OnSetDescriptionComplete(::webrtc::RTCError error);
+        MCNAPI void OnSetDescriptionComplete(::webrtc::RTCError);
 #endif
         // NOLINTEND
 

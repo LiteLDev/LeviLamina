@@ -19,7 +19,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~CredentialsAcquired();
 #endif
     // NOLINTEND
@@ -27,12 +27,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     CredentialsAcquired& operator=(CredentialsAcquired const&);
     CredentialsAcquired();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     CredentialsAcquired& operator=(CredentialsAcquired const&);
     CredentialsAcquired();
     CredentialsAcquired(CredentialsAcquired const&);
@@ -42,7 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

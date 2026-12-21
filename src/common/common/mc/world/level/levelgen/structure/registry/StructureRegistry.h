@@ -40,6 +40,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~StructureRegistry();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::entt::internal::dense_map_iterator<
         ::entt::internal::dense_map_node<::std::string, ::std::shared_ptr<::br::worldgen::JigsawStructure>> const*>
@@ -66,17 +68,13 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI uint64 size() const;
-
-    MCNAPI ~StructureRegistry();
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -21,6 +21,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI TestConfig(::TestConfig const&);
+
+    MCNAPI ~TestConfig();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     TestConfig() = default;
@@ -32,5 +40,17 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     TestConfig& operator=(TestConfig const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::TestConfig const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

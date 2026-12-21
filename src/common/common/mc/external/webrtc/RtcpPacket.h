@@ -33,12 +33,8 @@ public:
 
     virtual uint64 BlockLength() const = 0;
 
-    virtual bool Create(
-        uchar*                                                         packet,
-        uint64*                                                        index,
-        uint64                                                         max_length,
-        ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)> callback
-    ) const = 0;
+    virtual bool
+    Create(uchar*, uint64*, uint64, ::webrtc::FunctionView<void(::webrtc::ArrayView<uchar const>)>) const = 0;
     // NOLINTEND
 
 public:

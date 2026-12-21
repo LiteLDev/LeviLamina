@@ -23,12 +23,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptToggleOptions(::ScriptModuleMinecraftServerUI::ScriptToggleOptions const&);
 
     MCNAPI ScriptToggleOptions(::ScriptModuleMinecraftServerUI::ScriptToggleOptions&&);
 
     MCNAPI ~ScriptToggleOptions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptToggleOptions&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptToggleOptions&&);
 #endif
     // NOLINTEND
 
@@ -48,19 +51,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptToggleOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptToggleOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

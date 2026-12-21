@@ -19,14 +19,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI BiomeConfigIdentifierMappings(::Editor::Network::BiomeConfigIdentifierMappings const&);
 
     MCNAPI ~BiomeConfigIdentifierMappings();
 
     MCNAPI ::Editor::Network::BiomeConfigIdentifierMappings&
     operator=(::Editor::Network::BiomeConfigIdentifierMappings&&);
-#endif
     // NOLINTEND
 
 public:
@@ -39,17 +37,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::Editor::Network::BiomeConfigIdentifierMappings const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

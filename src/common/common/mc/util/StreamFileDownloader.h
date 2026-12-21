@@ -47,6 +47,19 @@ public:
 
     virtual void update() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void initRealmsFileDownloader(
+        ::std::string const&                      downloadId,
+        int                                       slotIndex,
+        ::std::string const&                      downloadUrl,
+        ::FileInfo const&                         file,
+        uint64                                    fromByteOffset,
+        ::std::string const&                      downloadVersion,
+        ::std::function<void(::DownloaderResult)> callback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void initRealmsFileDownloader(
         ::std::string const&                      downloadId,
         int const                                 slotIndex,
@@ -56,6 +69,7 @@ public:
         ::std::string const&                      downloadVersion,
         ::std::function<void(::DownloaderResult)> callback
     ) /*override*/;
+#endif
 
     virtual void initFileDownloader(
         ::std::string const&,
@@ -130,7 +144,21 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void $update();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $initRealmsFileDownloader(
+        ::std::string const&                      downloadId,
+        int                                       slotIndex,
+        ::std::string const&                      downloadUrl,
+        ::FileInfo const&                         file,
+        uint64                                    fromByteOffset,
+        ::std::string const&                      downloadVersion,
+        ::std::function<void(::DownloaderResult)> callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $initRealmsFileDownloader(
         ::std::string const&                      downloadId,
         int const                                 slotIndex,
@@ -140,7 +168,9 @@ public:
         ::std::string const&                      downloadVersion,
         ::std::function<void(::DownloaderResult)> callback
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void $initFileDownloader(
         ::std::string const&,
         ::std::string const& downloadUrl,

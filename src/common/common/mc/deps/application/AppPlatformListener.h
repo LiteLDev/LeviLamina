@@ -42,13 +42,31 @@ public:
 
     virtual void onAppTerminated();
 
-    virtual void onOperationModeChanged(::OperationMode const operationMode);
+#if !defined(LL_PLAT_A)
+    virtual void onOperationModeChanged(::OperationMode operationMode);
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void onOperationModeChanged(::OperationMode const operationMode);
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual void onPerformanceModeChanged(bool boost);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onPerformanceModeChanged(bool const boost);
+#endif
 
     virtual void onPushNotificationReceived(::PushNotificationMessage const& msg);
 
+#if !defined(LL_PLAT_A)
+    virtual void onRefreshRateChanged(::RefreshRate refreshRate);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onRefreshRateChanged(::RefreshRate const refreshRate);
+#endif
 
     virtual void onResizeBegin();
 
@@ -128,13 +146,31 @@ public:
 
     MCNAPI void $onAppTerminated();
 
-    MCNAPI void $onOperationModeChanged(::OperationMode const operationMode);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onOperationModeChanged(::OperationMode operationMode);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $onOperationModeChanged(::OperationMode const operationMode);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onPerformanceModeChanged(bool boost);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onPerformanceModeChanged(bool const boost);
+#endif
 
     MCNAPI void $onPushNotificationReceived(::PushNotificationMessage const& msg);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $onRefreshRateChanged(::RefreshRate refreshRate);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onRefreshRateChanged(::RefreshRate const refreshRate);
+#endif
 
     MCNAPI void $onResizeBegin();
 

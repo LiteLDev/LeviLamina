@@ -682,10 +682,10 @@ MCNAPI ::std::string prependUrlWithHybridProtocolAndDomainIfMissing(::std::strin
 
 #if defined(LL_PLAT_C)
 MCNAPI ::Gameface::ResourceHandlerStatus respondWithImage(
-    ::Gameface::ResourceResponse&                         response,
-    ::Gameface::UserImageData::TextureFilteringMode const textureFilteringMode,
-    ::mce::Image&&                                        image,
-    ::Gameface::TemporaryTextureHolder&                   temporaryTextureHolder
+    ::Gameface::ResourceResponse&                   response,
+    ::Gameface::UserImageData::TextureFilteringMode textureFilteringMode,
+    ::mce::Image&&                                  image,
+    ::Gameface::TemporaryTextureHolder&             temporaryTextureHolder
 );
 #endif
 
@@ -735,13 +735,7 @@ MCNAPI void CoherentBind(::cohtml::Binder* binder, ::OreUI::AllowListProfileImag
 // NOLINTBEGIN
 MCNAPI ::std::string const& DATA_STORE_ARRAY_LENGTH_KEY();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> UI_RESOURCE_URL_DOMAIN_PREFIX();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[3]> UI_RESOURCE_URL_DOMAIN_PREFIX();
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::unordered_map<int, ::std::string> const& flatWorldPresetLabels();

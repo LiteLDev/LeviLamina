@@ -20,6 +20,10 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI VersionedActorDamageCause(::VersionedActorDamageCause const&);
+
+    MCNAPI VersionedActorDamageCause(::VersionedActorDamageCause&&);
+
     MCNAPI VersionedActorDamageCause(
         ::std::string                           name,
         ::SharedTypes::Legacy::ActorDamageCause cause,
@@ -28,6 +32,8 @@ public:
     );
 #endif
 
+    MCNAPI ~VersionedActorDamageCause();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::Legacy::ActorDamageCause getCause() const;
 
@@ -35,10 +41,6 @@ public:
 #endif
 
     MCNAPI ::Scripting::Version getVersion() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~VersionedActorDamageCause();
-#endif
     // NOLINTEND
 
 public:
@@ -57,13 +59,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    VersionedActorDamageCause& operator=(VersionedActorDamageCause const&);
     VersionedActorDamageCause();
+#endif
+
+#if defined(LL_PLAT_A)
+    VersionedActorDamageCause();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::VersionedActorDamageCause const&);
+
+    MCNAPI void* $constructor(::VersionedActorDamageCause&&);
+
     MCNAPI void* $constructor(
         ::std::string                           name,
         ::SharedTypes::Legacy::ActorDamageCause cause,
@@ -76,8 +89,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

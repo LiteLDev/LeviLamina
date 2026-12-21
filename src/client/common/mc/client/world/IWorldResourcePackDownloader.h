@@ -35,8 +35,15 @@ public:
 
     virtual void getDownloadingPackTitles(::std::function<void(::std::vector<::std::string>)> packTitlesCallback) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::World::PackCheckResult
+    checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool isForRealms) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::World::PackCheckResult
     checkDlc(::std::string const& levelId, ::PackIdVersion const& packIdVersion, bool const isForRealms) const = 0;
+#endif
     // NOLINTEND
 };
 

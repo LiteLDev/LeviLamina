@@ -3,8 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/islands/SignalReceiver.h"
+#include "mc/deps/core/signal/SignalPublisher.h"
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/DeferredSubscriptionHub.h"
+#include "mc/deps/core/utility/pub_sub/RawSubscription.h"
+#include "mc/deps/core/utility/pub_sub/SubscriptionBase.h"
+#include "mc/deps/input/HIDController.h"
+#include "mc/deps/input/IKeyboardProxy.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/KeyboardEventProcessor.h"
+#include "mc/deps/input/TextEditContext.h"
+#include "mc/deps/input/TextRange.h"
 #include "mc/deps/input/win/HIDControllerWin32.h"
 
 class HIDControllerGameCoreDesktop : public ::HIDControllerWin32 {
@@ -32,16 +42,12 @@ public:
     // NOLINTBEGIN
     virtual void update() /*override*/;
 
-    virtual void onShowKeyboard(
-        ::std::string_view const currentText,
-        int                      maxLength,
-        bool                     isMultiline,
-        ::InputMode              inputMode
-    ) /*override*/;
+    virtual void
+    onShowKeyboard(::std::string_view currentText, int maxLength, bool isMultiline, ::InputMode inputMode) /*override*/;
 
     virtual void onHideKeyboard() /*override*/;
 
-    virtual void onTextEditComponentGainedFocus(::std::string_view const currentText, int maxLength) /*override*/;
+    virtual void onTextEditComponentGainedFocus(::std::string_view currentText, int maxLength) /*override*/;
 
     virtual void onTextEditComponentLostFocus() /*override*/;
 
@@ -91,12 +97,11 @@ public:
     // NOLINTBEGIN
     MCNAPI void $update();
 
-    MCNAPI void
-    $onShowKeyboard(::std::string_view const currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
+    MCNAPI void $onShowKeyboard(::std::string_view currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
 
     MCNAPI void $onHideKeyboard();
 
-    MCNAPI void $onTextEditComponentGainedFocus(::std::string_view const currentText, int maxLength);
+    MCNAPI void $onTextEditComponentGainedFocus(::std::string_view currentText, int maxLength);
 
     MCNAPI void $onTextEditComponentLostFocus();
 

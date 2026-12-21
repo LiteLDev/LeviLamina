@@ -28,12 +28,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI explicit ContainerValidationResult(::ContainerValidationOutcome const outcome);
+#endif
 
+    MCNAPI ~ContainerValidationResult();
+
+#if defined(LL_PLAT_A)
     MCNAPI bool isSuccess() const;
 
     MCNAPI ::ContainerValidationOperation const* tryGetOperation(::ContainerValidationOperationType type) const;
-
-    MCNAPI ~ContainerValidationResult();
 
     MCNAPI ::ContainerValidationResult& operator=(::ContainerValidationResult&&);
 #endif
@@ -42,14 +44,24 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ContainerValidationResult(
+        ::std::vector<::ContainerValidationOperation>&&,
+        ::ContainerValidationOutcome,
+        ::ContainerScreenRequestActionType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     ContainerValidationResult(
         ::std::vector<::ContainerValidationOperation>&&,
         ::ContainerValidationOutcome const,
         ::ContainerScreenRequestActionType const
     );
+#endif
 
 #if !defined(LL_PLAT_A)
-    explicit ContainerValidationResult(::ContainerValidationOutcome const outcome);
+    explicit ContainerValidationResult(::ContainerValidationOutcome outcome);
 #endif
     // NOLINTEND
 
@@ -78,8 +90,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

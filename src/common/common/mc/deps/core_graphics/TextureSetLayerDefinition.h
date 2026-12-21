@@ -26,11 +26,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    virtual ~TextureSetLayerDefinition() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     virtual ~TextureSetLayerDefinition() /*override*/ = default;
 #endif
     // NOLINTEND

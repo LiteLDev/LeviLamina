@@ -26,24 +26,15 @@ public:
     // NOLINTBEGIN
     MCNAPI TransactionFrame(::Core::FileAccessType accessType, ::Core::PathView path);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~TransactionFrame();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TransactionFrame& operator=(TransactionFrame const&);
-    TransactionFrame();
-#endif
-
-#if defined(LL_PLAT_A)
     TransactionFrame& operator=(TransactionFrame const&);
     TransactionFrame();
     TransactionFrame(TransactionFrame const&);
-#endif
     // NOLINTEND
 
 public:
@@ -55,9 +46,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

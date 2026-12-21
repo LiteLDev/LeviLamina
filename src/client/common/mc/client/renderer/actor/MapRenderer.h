@@ -23,7 +23,9 @@ class MapDecoration;
 class MapItemSavedData;
 class Player;
 class ScreenContext;
+#if defined(LL_PLAT_A)
 class Tessellator;
+#endif
 class Vec3;
 namespace mce { class Color; }
 namespace mce { class TextureGroup; }
@@ -65,6 +67,33 @@ public:
         // NOLINTBEGIN
         MCNAPI ~MapInstance();
 
+#if defined(LL_PLAT_C)
+        MCNAPI void _drawIconBackground(
+            ::ScreenContext&                     screenContext,
+            ::mce::Color const&                  color,
+            ::OffscreenCaptureDescription const& offscreenCaptureDescription
+        );
+
+        MCNAPI bool _renderFaceIcon(
+            ::BaseActorRenderContext& renderContext,
+            ::Player*                 holdingPlayer,
+            ::mce::Color const&       lightColor,
+            float                     scale,
+            ::MapDecoration const&    dec,
+            ::ActorUniqueID const&    playerID,
+            int,
+            bool isEduWorld
+        );
+#endif
+
+        MCNAPI void _renderLabel(
+            ::BaseActorRenderContext& renderContext,
+            ::Vec3 const&             pos,
+            ::std::string const&      label,
+            ::mce::Color const&       labelColor
+        );
+
+#if defined(LL_PLAT_A)
         MCNAPI void _drawIconBackground(
             ::ScreenContext&                     screenContext,
             ::mce::Color const&                  color,
@@ -83,13 +112,7 @@ public:
             int,
             bool isEduWorld
         );
-
-        MCNAPI void _renderLabel(
-            ::BaseActorRenderContext& renderContext,
-            ::Vec3 const&             pos,
-            ::std::string const&      label,
-            ::mce::Color const&       labelColor
-        );
+#endif
         // NOLINTEND
 
     public:

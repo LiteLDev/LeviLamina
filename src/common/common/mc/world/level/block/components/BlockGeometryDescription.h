@@ -76,13 +76,7 @@ public:
 
     virtual void initializeUnboundDataFromNetwork(::CompoundTag const& tag) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~BlockGeometryDescription() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~BlockGeometryDescription() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

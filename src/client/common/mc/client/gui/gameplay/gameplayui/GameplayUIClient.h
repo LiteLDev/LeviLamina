@@ -49,7 +49,7 @@ public:
         ::std::string const&   classicSkinId,
         bool                   usingClassicSkin,
         ::NetworkType          networkType
-    );
+    ) /*override*/;
 
     virtual ::EventResult onEvent(::PlayerNotificationEvent const& event) /*override*/;
 

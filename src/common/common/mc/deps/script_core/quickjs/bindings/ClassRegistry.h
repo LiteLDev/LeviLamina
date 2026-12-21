@@ -50,6 +50,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ClassRegistry();
+
     MCNAPI void _collectAllInterfaceProperties(
         ::std::unordered_set<
             ::Scripting::PropertyBinding,
@@ -89,40 +91,38 @@ public:
     MCNAPI ::Scripting::QuickJS::RegisteredClass&
     registerClass(::JSContext* ctx, ::Scripting::ClassBinding const& classBinding, bool forModule);
 
-    MCNAPI void registerEnum(::JSContext*, ::Scripting::EnumBinding const& enumBinding);
+#if !defined(LL_PLAT_A)
+    MCNAPI void registerEnum(::Scripting::EnumBinding const& enumBinding);
+#endif
 
     MCNAPI ::Scripting::QuickJS::RegisteredError&
     registerError(::JSContext* ctx, ::Scripting::ErrorBinding const& errorBinding);
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::QuickJS::RegisteredInterface&
-    registerInterface(::JSContext*, ::Scripting::InterfaceBinding const& interfaceBinding);
+    registerInterface(::Scripting::InterfaceBinding const& interfaceBinding);
+#endif
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~ClassRegistry();
+    MCNAPI void registerEnum(::JSContext*, ::Scripting::EnumBinding const& enumBinding);
+
+    MCNAPI ::Scripting::QuickJS::RegisteredInterface&
+    registerInterface(::JSContext*, ::Scripting::InterfaceBinding const& interfaceBinding);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ClassRegistry& operator=(ClassRegistry const&);
-    ClassRegistry();
-#endif
-
-#if defined(LL_PLAT_A)
     ClassRegistry& operator=(ClassRegistry const&);
     ClassRegistry();
     ClassRegistry(ClassRegistry const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

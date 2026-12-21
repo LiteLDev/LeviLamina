@@ -32,12 +32,23 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    SearchFilterCollectionObject(
+        ::OreUI::Detail::IPropertyObject*,
+        ::std::string const&,
+        ::StoreFilter::FilterSectionType,
+        bool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     SearchFilterCollectionObject(
         ::OreUI::Detail::IPropertyObject*,
         ::std::string const&,
         ::StoreFilter::FilterSectionType const,
         bool const
     );
+#endif
     // NOLINTEND
 
 public:
@@ -49,9 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

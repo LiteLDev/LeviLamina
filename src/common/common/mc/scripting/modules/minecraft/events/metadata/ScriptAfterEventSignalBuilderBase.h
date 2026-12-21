@@ -3,17 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/script_core/binding_type/scripting/Comparison.h"
-#endif
 #include "mc/deps/script_core/binding_type/scripting/Release.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/script_core/binding_type/scripting/RemovedInMajorVersion.h"
-#endif
 #include "mc/deps/script_core/binding_type/scripting/TaggedBinding.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/script_core/scripting/Version.h"
-#endif
 #include "mc/scripting/modules/minecraft/events/metadata/IScriptAfterEventSignalBuilder.h"
 
 // auto generated forward declare list

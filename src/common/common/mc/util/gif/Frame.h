@@ -22,12 +22,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI Frame(::gif::Frame const&);
 
-    MCNAPI Frame(::gif::Frame&&);
-
     MCNAPI ~Frame();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI Frame(::gif::Frame&&);
 #endif
     // NOLINTEND
 
@@ -41,9 +43,11 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::gif::Frame const&);
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::gif::Frame&&);
 #endif
     // NOLINTEND
@@ -51,7 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

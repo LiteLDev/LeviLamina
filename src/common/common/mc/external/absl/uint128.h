@@ -32,9 +32,9 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::absl::uint128& operator<<=(int amount);
+    MCNAPI ::absl::uint128& operator<<=(int);
 
-    MCNAPI ::absl::uint128& operator>>=(int amount);
+    MCNAPI ::absl::uint128& operator>>=(int);
 #endif
 
 #if defined(LL_PLAT_A)

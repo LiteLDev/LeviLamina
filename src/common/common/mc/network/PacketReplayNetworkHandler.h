@@ -53,6 +53,19 @@ public:
     virtual void
     onUnableToConnect(::Connection::DisconnectFailReason, ::std::string const&, ::std::string const&) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void onDisconnect(
+        ::NetworkIdentifier const&,
+        ::Connection::DisconnectFailReason,
+        ::Connection::DisconnectionStage,
+        ::std::string const&,
+        ::std::string const&,
+        bool,
+        ::std::string const&
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onDisconnect(
         ::NetworkIdentifier const&,
         ::Connection::DisconnectFailReason const,
@@ -62,6 +75,7 @@ public:
         bool,
         ::std::string const&
     ) /*override*/;
+#endif
 
     virtual void handle(::NetworkIdentifier const&, ::NetworkSettingsPacket const&) /*override*/;
 

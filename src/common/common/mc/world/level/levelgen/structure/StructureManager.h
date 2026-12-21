@@ -84,8 +84,6 @@ public:
         ::LevelStorage*              levelStorage
     );
 
-    MCNAPI ::std::string _createLevelStorageId(::std::string const& dimensionPrefix, ::std::string const& saveId);
-
 #if defined(LL_PLAT_C)
     MCNAPI ::LegacyStructureTemplate* _readLegacyStructure(::std::string const& name);
 #endif
@@ -182,6 +180,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::string
+    _createLevelStorageId(::std::string const& dimensionPrefix, ::std::string const& saveId);
+
     MCNAPI static void
     _removePlacementQueueItem(::std::string const& dimensionPrefix, ::StructureAnimationData& structureAnimationData);
 

@@ -38,32 +38,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
         MCNAPI ~AllowListEntryInfo();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
         AllowListEntryInfo& operator=(AllowListEntryInfo const&);
         AllowListEntryInfo();
         AllowListEntryInfo(AllowListEntryInfo const&);
-#endif
-
-#if defined(LL_PLAT_C)
-        AllowListEntryInfo& operator=(AllowListEntryInfo const&);
-        AllowListEntryInfo();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

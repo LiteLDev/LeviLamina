@@ -32,13 +32,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BiomeSurfaceBuilderData();
+
     MCNAPI bool operator==(::BiomeSurfaceBuilderData const& other) const;
 
     MCNAPI void write(::BinaryStream& stream) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~BiomeSurfaceBuilderData();
-#endif
     // NOLINTEND
 
 public:
@@ -56,8 +54,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

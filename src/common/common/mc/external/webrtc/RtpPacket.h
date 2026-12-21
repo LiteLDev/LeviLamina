@@ -158,7 +158,7 @@ public:
     MCNAPI uchar* WriteAt(uint64 offset);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void WriteAt(uint64 offset, uchar byte);
+    MCNAPI void WriteAt(uint64, uchar);
 #endif
 
 #if defined(LL_PLAT_A)

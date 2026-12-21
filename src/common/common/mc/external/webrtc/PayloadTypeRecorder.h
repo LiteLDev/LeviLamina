@@ -28,7 +28,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI explicit PayloadTypeRecorder(::webrtc::PayloadTypePicker& suggester);
+    MCNAPI explicit PayloadTypeRecorder(::webrtc::PayloadTypePicker&);
 #endif
 
     MCNAPI ~PayloadTypeRecorder();
@@ -58,7 +58,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    explicit PayloadTypeRecorder(::webrtc::PayloadTypePicker& suggester);
+    explicit PayloadTypeRecorder(::webrtc::PayloadTypePicker&);
 #endif
     // NOLINTEND
 
@@ -74,7 +74,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::webrtc::PayloadTypePicker& suggester);
+    MCNAPI void* $constructor(::webrtc::PayloadTypePicker&);
 #endif
     // NOLINTEND
 

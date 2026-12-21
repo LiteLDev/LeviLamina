@@ -33,15 +33,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ParticleMotionParametricComponent(::SharedTypes::v1_20_80::ParticleMotionParametricComponent&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleMotionParametricComponent const&) const;
-#endif
 
-#if !defined(LL_PLAT_S)
-    MCNAPI ParticleMotionParametricComponent(::SharedTypes::v1_20_80::ParticleMotionParametricComponent&&);
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI ParticleMotionParametricComponent(::SharedTypes::v1_20_80::ParticleMotionParametricComponent const&);
 #endif
     // NOLINTEND
@@ -49,7 +45,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     ParticleMotionParametricComponent& operator=(ParticleMotionParametricComponent const&);
     ParticleMotionParametricComponent();
     ParticleMotionParametricComponent(ParticleMotionParametricComponent const&);
@@ -69,9 +65,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionParametricComponent&&);
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionParametricComponent const&);
@@ -81,7 +75,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

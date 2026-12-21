@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#endif
 #include "mc/entity/factory/EntityComponentFactoryBase.h"
 
 // auto generated forward declare list
@@ -36,13 +34,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~EntityComponentFactoryJson() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~EntityComponentFactoryJson() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

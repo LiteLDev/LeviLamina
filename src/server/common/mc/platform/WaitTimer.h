@@ -20,11 +20,11 @@ public:
 
     MCNAPI void Cancel();
 
-    MCNAPI uint64 GetAbsoluteTime(uint msFromNow);
+    MCNAPI uint64 GetAbsoluteTime(uint);
 
-    MCNAPI int Initialize(void* context, void (*callback)(void*));
+    MCNAPI HRESULT Initialize(void*, void (*)(void*));
 
-    MCNAPI void Start(uint64 absoluteTime);
+    MCNAPI void Start(uint64);
 
     MCNAPI void Terminate();
     // NOLINTEND

@@ -21,7 +21,12 @@ public:
     int (*mGetDistance)(::Random&);
     bool (*mIsDiggable)(::Block const&, ::Block const&);
     bool (*mIsSurface)(::BlockType const&);
+#if !defined(LL_PLAT_A)
+    int (*mGetRandomY)(::Random&, int);
+#endif
+#if defined(LL_PLAT_A)
     int (*mGetRandomY)(::Random&, int const);
+#endif
     // NOLINTEND
 };
 

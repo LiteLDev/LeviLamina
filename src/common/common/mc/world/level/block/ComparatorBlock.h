@@ -71,8 +71,6 @@ public:
     // NOLINTBEGIN
     MCNAPI ComparatorBlock(::std::string const& nameId, int id, bool on);
 
-    MCNAPI void _installCircuit(::BlockSource& region, ::BlockPos const& pos, bool loading) const;
-
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
     MCNAPI void _onStateChange(::BlockEvents::BlockStateChangeEvent const& eventData) const;
@@ -84,6 +82,8 @@ public:
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
 #if defined(LL_PLAT_A)
+    MCNAPI void _installCircuit(::BlockSource& region, ::BlockPos const& pos, bool loading) const;
+
     MCNAPI void _refreshOutputState(::BlockSource& region, ::BlockPos const& pos, int strength) const;
 #endif
     // NOLINTEND
@@ -98,6 +98,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static void _installCircuit(::BlockSource& region, ::BlockPos const& pos, bool loading);
+
     MCNAPI static void _refreshOutputState(::BlockSource& region, ::BlockPos const& pos, int strength);
 #endif
     // NOLINTEND

@@ -13,11 +13,33 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI ~ServerInitResult();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ServerInitResult& operator=(ServerInitResult const&);
     ServerInitResult();
+    ServerInitResult(ServerInitResult const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    ServerInitResult& operator=(ServerInitResult const&);
+    ServerInitResult();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

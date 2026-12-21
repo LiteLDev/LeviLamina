@@ -149,15 +149,15 @@ public:
     MCNAPI ::std::string _getHoverText(::Social::XboxLiveUserProfileData const* xboxUserProfileData) const;
 
 #if defined(LL_PLAT_C)
-    MCNAPI ::std::string _getLinkedAccountFirstDisplayName(int const collectionIndex) const;
+    MCNAPI ::std::string _getLinkedAccountFirstDisplayName(int collectionIndex) const;
 
-    MCNAPI ::std::string _getLinkedAccountFriendTitleName(int const collectionIndex) const;
+    MCNAPI ::std::string _getLinkedAccountFriendTitleName(int collectionIndex) const;
 
-    MCNAPI ::std::string _getPlatformDisplayName(int const collectionIndex) const;
+    MCNAPI ::std::string _getPlatformDisplayName(int collectionIndex) const;
 
-    MCNAPI ::std::string _getPlatformFriendTitleName(int const collectionIndex) const;
+    MCNAPI ::std::string _getPlatformFriendTitleName(int collectionIndex) const;
 
-    MCNAPI ::std::string _getXboxFriendTitleName(int const collectionIndex) const;
+    MCNAPI ::std::string _getXboxFriendTitleName(int collectionIndex) const;
 #endif
 
     MCNAPI ::std::string _getXboxLiveDisplayName(::Social::XboxLiveUserProfileData const* xboxUserProfileData) const;

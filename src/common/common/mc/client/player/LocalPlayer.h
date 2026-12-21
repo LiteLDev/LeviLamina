@@ -319,18 +319,39 @@ public:
     virtual void stopLoading() /*override*/;
 
     virtual void respawn() /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void
+    displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void displayClientMessage(
         ::std::string const&                 message,
         ::std::optional<::std::string> const filteredMessage
     ) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
         ::std::string const&    fromXuid,
         ::std::string const&    fromPlatformId
     ) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -338,7 +359,9 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     ) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::BedSleepingResult
     startSleepInBed(::BlockPos const& pos, bool setsRespawn, float sleepOffset) /*override*/;
 
@@ -353,9 +376,17 @@ public:
     virtual void setSneaking(bool _isSneaking) /*override*/;
 
     virtual void setSprinting(bool _isSprinting) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void playEmote(::std::string const& pieceId, bool playChatMessage) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playEmote(::std::string const& pieceId, bool const playChatMessage) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void resetRot() /*override*/;
 
     virtual void resetUserPos(::ActorResetRule resetRule) /*override*/;
@@ -812,16 +843,36 @@ public:
     MCNAPI void $stopLoading();
 
     MCNAPI void $respawn();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $displayClientMessage(::std::string const& message, ::std::optional<::std::string> filteredMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void
     $displayClientMessage(::std::string const& message, ::std::optional<::std::string> const filteredMessage);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void $displayTextObjectMessage(
         ::TextObjectRoot const& textObject,
         ::std::string const&    fromXuid,
         ::std::string const&    fromPlatformId
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $displayWhisperMessage(
+        ::std::string const&           author,
+        ::std::string const&           message,
+        ::std::optional<::std::string> filteredMessage,
+        ::std::string const&           xuid,
+        ::std::string const&           platformId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $displayWhisperMessage(
         ::std::string const&                 author,
         ::std::string const&                 message,
@@ -829,7 +880,9 @@ public:
         ::std::string const&                 xuid,
         ::std::string const&                 platformId
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::BedSleepingResult $startSleepInBed(::BlockPos const& pos, bool setsRespawn, float sleepOffset);
 
     MCNAPI void $stopSleepInBed(bool forcefulWakeUp, bool updateLevelList);
@@ -843,9 +896,17 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $setSneaking(bool _isSneaking);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $setSprinting(bool _isSprinting);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $playEmote(::std::string const& pieceId, bool playChatMessage);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $playEmote(::std::string const& pieceId, bool const playChatMessage);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void $resetRot();
 
     MCNAPI void $resetUserPos(::ActorResetRule resetRule);

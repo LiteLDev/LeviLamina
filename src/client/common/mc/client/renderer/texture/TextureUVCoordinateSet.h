@@ -44,6 +44,8 @@ public:
         ushort             sourceImageHeight
     );
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) TextureUVCoordinateSet(::TextureUVCoordinateSet const&);
+
     LL_PLATVAL_SC(MCNAPI, MCAPI) ~TextureUVCoordinateSet();
 
     MCNAPI ::TextureUVCoordinateSet getFlippedHorizontal() const;
@@ -60,6 +62,8 @@ public:
 
 #if defined(LL_PLAT_C)
     MCFOLD ::TextureUVCoordinateSet& operator=(::TextureUVCoordinateSet const&);
+
+    MCNAPI ::TextureUVCoordinateSet& operator=(::TextureUVCoordinateSet&&);
 #endif
 
     MCNAPI bool operator==(::TextureUVCoordinateSet const& other) const;
@@ -69,19 +73,11 @@ public:
 #endif
 
     MCNAPI ::TextureUVCoordinateSet subTexture(float u0ffset, float v0ffset, int sizeW, int sizeH) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI TextureUVCoordinateSet(::TextureUVCoordinateSet const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    TextureUVCoordinateSet(TextureUVCoordinateSet const&);
-#endif
-
 #if defined(LL_PLAT_A)
     TextureUVCoordinateSet& operator=(TextureUVCoordinateSet const&);
 #endif
@@ -114,9 +110,7 @@ public:
         ushort             sourceImageHeight
     );
 
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::TextureUVCoordinateSet const&);
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::TextureUVCoordinateSet const&);
     // NOLINTEND
 
 public:

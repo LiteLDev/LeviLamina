@@ -55,7 +55,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockStepOnEvent(::BlockPos const pos, ::Actor& entity);
+    BlockStepOnEvent(::BlockPos pos, ::Actor& entity);
 #endif
     // NOLINTEND
 

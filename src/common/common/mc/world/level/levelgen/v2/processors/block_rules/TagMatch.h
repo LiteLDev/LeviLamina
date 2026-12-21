@@ -29,13 +29,7 @@ public:
 
     virtual void appendMetadataKey(::Util::XXHash& hash) const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~TagMatch() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~TagMatch() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

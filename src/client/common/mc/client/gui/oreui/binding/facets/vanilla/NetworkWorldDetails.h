@@ -40,20 +40,16 @@ public:
     // NOLINTBEGIN
     MCNAPI NetworkWorldDetails();
 
-#if defined(LL_PLAT_A)
     MCNAPI ~NetworkWorldDetails();
 
     MCNAPI ::OreUI::NetworkWorldDetails& operator=(::OreUI::NetworkWorldDetails&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     NetworkWorldDetails& operator=(NetworkWorldDetails const&);
     NetworkWorldDetails(NetworkWorldDetails const&);
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +61,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

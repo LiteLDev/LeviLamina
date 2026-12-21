@@ -174,13 +174,25 @@ public:
 
     virtual ::std::shared_ptr<::AbstractScene>
     createTabbedUpsellScreen(::TabbedUpsellScreenDefaultTab tab) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
+        ::StoreDataDrivenScreenParams const& params,
+        bool                                 forceDisableProgressScreen,
+        ::std::function<void()>              initializedCallback
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::AbstractScene> createStoreDataDrivenScreen(
         ::StoreDataDrivenScreenParams const& params,
         bool const                           forceDisableProgressScreen,
         ::std::function<void()>              initializedCallback
     ) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::std::shared_ptr<::AbstractScene> createStartMenuScreen(bool shouldSendEvent) /*override*/;
 
     virtual ::Json::Value
@@ -708,11 +720,11 @@ public:
     MCNAPI ::std::shared_ptr<::AbstractScene> createOptionsScreen(
         ::LevelSummary const& levelSummary,
         ::SettingsTabIndex    startingTabIndex,
-        bool const            navToMenuOnExit,
+        bool                  navToMenuOnExit,
         bool                  maintainOldFocus,
         ::std::string const&  initialPackId,
-        bool const            fullscreen,
-        bool const            legacySyncOnly
+        bool                  fullscreen,
+        bool                  legacySyncOnly
     );
 #endif
 
@@ -1065,13 +1077,25 @@ public:
     MCNAPI ::std::shared_ptr<::AbstractScene> $createDevConsole();
 
     MCNAPI ::std::shared_ptr<::AbstractScene> $createTabbedUpsellScreen(::TabbedUpsellScreenDefaultTab tab);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::shared_ptr<::AbstractScene> $createStoreDataDrivenScreen(
+        ::StoreDataDrivenScreenParams const& params,
+        bool                                 forceDisableProgressScreen,
+        ::std::function<void()>              initializedCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::AbstractScene> $createStoreDataDrivenScreen(
         ::StoreDataDrivenScreenParams const& params,
         bool const                           forceDisableProgressScreen,
         ::std::function<void()>              initializedCallback
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::AbstractScene> $createStartMenuScreen(bool shouldSendEvent);
 #endif
     // NOLINTEND

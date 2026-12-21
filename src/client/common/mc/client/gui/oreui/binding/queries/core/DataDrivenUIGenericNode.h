@@ -32,13 +32,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    virtual ~DataDrivenUIGenericNode() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~DataDrivenUIGenericNode() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -88,6 +82,17 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataDrivenUIGenericNode(
+        ::OreUI::Detail::IPropertyObject*,
+        ::std::optional<::std::string>,
+        ::std::optional<::std::string>,
+        ::std::optional<::std::string>,
+        ::std::vector<::OreUI::DataDrivenUIGenericNode>
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     DataDrivenUIGenericNode(
         ::OreUI::Detail::IPropertyObject*,
         ::std::optional<::std::string> const,
@@ -95,6 +100,7 @@ public:
         ::std::optional<::std::string> const,
         ::std::vector<::OreUI::DataDrivenUIGenericNode>
     );
+#endif
     // NOLINTEND
 
 public:

@@ -70,11 +70,11 @@ public:
 
     virtual void DumpNetworks();
 
-    virtual bool GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const /*override*/;
+    virtual bool GetDefaultLocalAddress(int, ::webrtc::IPAddress*) const /*override*/;
 
     virtual ::webrtc::MdnsResponderInterface* GetMdnsResponder() const /*override*/;
 
-    virtual void set_vpn_list(::std::vector<::webrtc::NetworkMask> const& vpn);
+    virtual void set_vpn_list(::std::vector<::webrtc::NetworkMask> const&);
 
     virtual ~NetworkManager() /*override*/ = default;
     // NOLINTEND
@@ -113,11 +113,11 @@ public:
 
     MCNAPI void $DumpNetworks();
 
-    MCNAPI bool $GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const;
+    MCNAPI bool $GetDefaultLocalAddress(int, ::webrtc::IPAddress*) const;
 
     MCNAPI ::webrtc::MdnsResponderInterface* $GetMdnsResponder() const;
 
-    MCNAPI void $set_vpn_list(::std::vector<::webrtc::NetworkMask> const& vpn);
+    MCNAPI void $set_vpn_list(::std::vector<::webrtc::NetworkMask> const&);
     // NOLINTEND
 
 public:

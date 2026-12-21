@@ -19,32 +19,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ParseContextData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ParseContextData& operator=(ParseContextData const&);
-    ParseContextData();
-#endif
-
-#if defined(LL_PLAT_A)
     ParseContextData& operator=(ParseContextData const&);
     ParseContextData();
     ParseContextData(ParseContextData const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

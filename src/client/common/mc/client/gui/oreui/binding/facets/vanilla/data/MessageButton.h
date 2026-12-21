@@ -28,6 +28,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit MessageButton(::ButtonData const& button);
 
+    MCNAPI MessageButton(::OreUI::MessageButton const&);
+
     MCNAPI ~MessageButton();
 
     MCNAPI void openExternalLink();
@@ -35,25 +37,13 @@ public:
 #if defined(LL_PLAT_C)
     MCNAPI ::OreUI::MessageButton& operator=(::OreUI::MessageButton&&);
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI MessageButton(::OreUI::MessageButton const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MessageButton& operator=(MessageButton const&);
     MessageButton();
-    MessageButton(MessageButton const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MessageButton& operator=(MessageButton const&);
-    MessageButton();
-#endif
     // NOLINTEND
 
 public:
@@ -61,9 +51,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ButtonData const& button);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::MessageButton const&);
-#endif
     // NOLINTEND
 
 public:

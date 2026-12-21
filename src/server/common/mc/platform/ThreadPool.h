@@ -23,7 +23,7 @@ public:
 
     MCNAPI ~ThreadPool();
 
-    MCNAPI int Initialize(void* context, void (*callback)(void*, ::OS::ThreadPoolActionStatus&));
+    MCNAPI HRESULT Initialize(void*, void (*)(void*, ::OS::ThreadPoolActionStatus&));
 
     MCNAPI void Submit();
 

@@ -55,35 +55,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI Statistic(::OreUI::PlayerStatisticsFacet::Statistic const&);
 
         MCNAPI ~Statistic();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         Statistic& operator=(Statistic const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::OreUI::PlayerStatisticsFacet::Statistic const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -136,13 +128,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[25]> NAME();
-#endif
     // NOLINTEND
 
 public:

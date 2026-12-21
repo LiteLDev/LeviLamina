@@ -41,6 +41,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptDimensionType();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ::DimensionType getDimensionType() const;
 
@@ -70,6 +74,14 @@ public:
         ::DimensionManager const&             dimensionManager,
         ::Scripting::WeakLifetimeScope const& scope
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

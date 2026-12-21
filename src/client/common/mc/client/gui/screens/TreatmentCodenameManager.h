@@ -32,6 +32,8 @@ public:
     MCNAPI TreatmentCodenameManager();
 #endif
 
+    MCNAPI ~TreatmentCodenameManager();
+
     MCNAPI void const _generateCodenames(
         ::std::vector<::std::string> const& treatments,
         ::std::vector<::std::string>&       codenamesInUse,
@@ -49,10 +51,6 @@ public:
     MCNAPI void registerRealmsFeatureNamesListener(::RealmsAPI& realmsAPI);
 
     MCNAPI void registerTreatmentsListener(::std::weak_ptr<::FlightingService> flightingService);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TreatmentCodenameManager();
-#endif
     // NOLINTEND
 
 public:
@@ -74,8 +72,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

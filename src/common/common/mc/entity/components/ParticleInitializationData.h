@@ -20,9 +20,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~ParticleInitializationData();
-#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI ParticleInitializationData(::ParticleInitializationData const&);
@@ -52,8 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

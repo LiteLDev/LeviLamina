@@ -69,6 +69,17 @@ public:
     // NOLINTBEGIN
     MCNAPI ~AttachableDecoration();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void _placeMultiDecoration(
+        ::IBlockWorldGenAPI& target,
+        ::Random&            random,
+        ::BlockPos const&    pos,
+        ::CommonDirection    dir,
+        ::BlockPos const&    origin
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _placeMultiDecoration(
         ::IBlockWorldGenAPI&    target,
         ::Random&               random,
@@ -76,6 +87,7 @@ public:
         ::CommonDirection const dir,
         ::BlockPos const&       origin
     ) const;
+#endif
 
     MCNAPI void placeDecoration(
         ::IBlockWorldGenAPI&                                     target,

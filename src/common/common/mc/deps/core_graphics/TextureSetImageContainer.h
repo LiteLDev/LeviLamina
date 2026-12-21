@@ -38,11 +38,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    virtual ~TextureSetImageContainer() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     virtual ~TextureSetImageContainer() /*override*/ = default;
 #endif
     // NOLINTEND

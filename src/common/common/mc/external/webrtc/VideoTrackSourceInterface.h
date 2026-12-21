@@ -41,17 +41,17 @@ public:
 
     virtual ::std::optional<bool> needs_denoising() const = 0;
 
-    virtual bool GetStats(::webrtc::VideoTrackSourceInterface::Stats* a1) = 0;
+    virtual bool GetStats(::webrtc::VideoTrackSourceInterface::Stats*) = 0;
 
     virtual bool SupportsEncodedOutput() const = 0;
 
     virtual void GenerateKeyFrame() = 0;
 
-    virtual void AddEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>* a1) = 0;
+    virtual void AddEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>*) = 0;
 
-    virtual void RemoveEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>* a1) = 0;
+    virtual void RemoveEncodedSink(::webrtc::VideoSinkInterface<::webrtc::RecordableEncodedFrame>*) = 0;
 
-    virtual void ProcessConstraints(::webrtc::VideoTrackSourceConstraints const& a1);
+    virtual void ProcessConstraints(::webrtc::VideoTrackSourceConstraints const&);
 
 #if !defined(LL_PLAT_A)
     virtual ~VideoTrackSourceInterface() /*override*/;
@@ -73,7 +73,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $ProcessConstraints(::webrtc::VideoTrackSourceConstraints const& a1);
+    MCNAPI void $ProcessConstraints(::webrtc::VideoTrackSourceConstraints const&);
     // NOLINTEND
 };
 

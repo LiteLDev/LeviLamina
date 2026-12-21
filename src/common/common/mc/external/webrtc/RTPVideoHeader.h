@@ -35,7 +35,7 @@ public:
         // NOLINTBEGIN
         MCNAPI GenericDescriptorInfo();
 
-        MCNAPI GenericDescriptorInfo(::webrtc::RTPVideoHeader::GenericDescriptorInfo const&);
+        MCNAPI GenericDescriptorInfo(::webrtc::RTPVideoHeader::GenericDescriptorInfo const& other);
 
         MCNAPI ~GenericDescriptorInfo();
         // NOLINTEND
@@ -51,7 +51,7 @@ public:
         // NOLINTBEGIN
         MCNAPI void* $constructor();
 
-        MCNAPI void* $constructor(::webrtc::RTPVideoHeader::GenericDescriptorInfo const&);
+        MCNAPI void* $constructor(::webrtc::RTPVideoHeader::GenericDescriptorInfo const& other);
         // NOLINTEND
 
     public:
@@ -89,7 +89,7 @@ public:
     // NOLINTBEGIN
     MCNAPI RTPVideoHeader();
 
-    MCNAPI RTPVideoHeader(::webrtc::RTPVideoHeader const&);
+    MCNAPI RTPVideoHeader(::webrtc::RTPVideoHeader const& other);
 
     MCNAPI ~RTPVideoHeader();
 
@@ -115,7 +115,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::RTPVideoHeader const&);
+    MCNAPI void* $constructor(::webrtc::RTPVideoHeader const& other);
     // NOLINTEND
 
 public:

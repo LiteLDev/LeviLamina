@@ -49,7 +49,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    RecentFocusVector(int const size, bool const includeMagnetControls);
+    RecentFocusVector(int size, bool includeMagnetControls);
 #endif
     // NOLINTEND
 

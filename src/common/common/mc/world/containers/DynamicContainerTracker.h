@@ -33,6 +33,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DynamicContainerTracker();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::ItemStack> _initializeStorageItem(
         ::ItemStack const&                 item,
         ::StorageItemComponent*            storageItemComponent,
@@ -57,10 +59,6 @@ public:
     MCNAPI void sweep();
 
     MCNAPI ::std::optional<::ItemStack> tryTrackContainer(::ItemStack const& item);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~DynamicContainerTracker();
-#endif
     // NOLINTEND
 
 public:
@@ -78,8 +76,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

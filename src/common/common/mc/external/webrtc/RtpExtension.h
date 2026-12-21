@@ -84,21 +84,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kAbsSendTimeUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[59]> kAbsSendTimeUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kAbsoluteCaptureTimeUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[62]> kAbsoluteCaptureTimeUri();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[44]> kAudioLevelUri();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[57]> kColorSpaceUri();
@@ -106,71 +96,27 @@ public:
     MCNAPI static ::std::add_lvalue_reference_t<char const[66]> kCorruptionDetectionUri();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kDependencyDescriptorUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[88]> kDependencyDescriptorUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kEncryptHeaderExtensionsUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[35]> kEncryptHeaderExtensionsUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kGenericFrameDescriptorUri00();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[73]> kGenericFrameDescriptorUri00();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kMidUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[36]> kMidUri();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[59]> kPlayoutDelayUri();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kRepairedRidUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[55]> kRepairedRidUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kRidUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[46]> kRidUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kTimestampOffsetUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[35]> kTimestampOffsetUri();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kTransportSequenceNumberUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[74]> kTransportSequenceNumberUri();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[66]> kTransportSequenceNumberV2Uri();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[64]> kVideoContentTypeUri();
@@ -178,13 +124,9 @@ public:
     MCNAPI static ::std::add_lvalue_reference_t<char const[69]> kVideoFrameTrackingIdUri();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> kVideoLayersAllocationUri();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[71]> kVideoLayersAllocationUri();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[27]> kVideoRotationUri();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[58]> kVideoTimingUri();

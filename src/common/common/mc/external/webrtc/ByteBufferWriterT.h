@@ -26,7 +26,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ByteBufferWriterT(uchar const* bytes, uint64 len);
+    MCNAPI ByteBufferWriterT(uchar const*, uint64);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -34,11 +34,11 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void WriteBytesInternal(uchar const* val, uint64 len);
+    MCNAPI void WriteBytesInternal(uchar const*, uint64);
 
-    MCNAPI void WriteUInt16(ushort val);
+    MCNAPI void WriteUInt16(ushort);
 
-    MCNAPI void WriteUInt32(uint val);
+    MCNAPI void WriteUInt32(uint);
 #endif
     // NOLINTEND
 
@@ -50,7 +50,7 @@ public:
     ByteBufferWriterT(::webrtc::ByteBufferWriterT<::webrtc::BufferT<uchar, 0>> const&);
 
 #if defined(LL_PLAT_A)
-    ByteBufferWriterT(uchar const* bytes, uint64 len);
+    ByteBufferWriterT(uchar const*, uint64);
 #endif
     // NOLINTEND
 
@@ -58,7 +58,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(uchar const* bytes, uint64 len);
+    MCNAPI void* $constructor(uchar const*, uint64);
 #endif
     // NOLINTEND
 };

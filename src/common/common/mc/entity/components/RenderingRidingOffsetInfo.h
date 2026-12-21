@@ -17,9 +17,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI RenderingRidingOffsetInfo(::std::string const& baseLocator, ::std::string const& seatLocator);
+#endif
 
     MCNAPI ~RenderingRidingOffsetInfo();
-#endif
     // NOLINTEND
 
 public:
@@ -33,16 +33,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RenderingRidingOffsetInfo& operator=(RenderingRidingOffsetInfo const&);
-    RenderingRidingOffsetInfo();
-#endif
-
-#if defined(LL_PLAT_A)
     RenderingRidingOffsetInfo& operator=(RenderingRidingOffsetInfo const&);
     RenderingRidingOffsetInfo();
     RenderingRidingOffsetInfo(RenderingRidingOffsetInfo const&);
-#endif
     // NOLINTEND
 
 public:
@@ -56,8 +49,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

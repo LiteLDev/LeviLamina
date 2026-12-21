@@ -96,9 +96,13 @@ public:
 
     MCNAPI ::std::optional<::BlockPos> _findWantedTargetPos() const;
 
-    MCNAPI bool _isValidTarget(::BlockSource const& region, ::BlockPos const pos) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _isValidTarget(::BlockSource const& region, ::BlockPos pos) const;
+#endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI bool _isValidTarget(::BlockSource const& region, ::BlockPos const pos) const;
+
     MCNAPI void _resetCooldownEndTick();
 #endif
     // NOLINTEND

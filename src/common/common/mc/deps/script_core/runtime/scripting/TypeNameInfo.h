@@ -20,9 +20,7 @@ public:
     MCNAPI TypeNameInfo(::std::string bindingName, ::std::string typeName, bool bound);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~TypeNameInfo();
-#endif
     // NOLINTEND
 
 public:
@@ -36,16 +34,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TypeNameInfo& operator=(TypeNameInfo const&);
-    TypeNameInfo();
-#endif
-
-#if defined(LL_PLAT_A)
     TypeNameInfo& operator=(TypeNameInfo const&);
     TypeNameInfo();
     TypeNameInfo(TypeNameInfo const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,9 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

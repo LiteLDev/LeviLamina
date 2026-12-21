@@ -22,7 +22,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~PlayerTelemetryLoadout();
 #endif
     // NOLINTEND
@@ -36,12 +36,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     PlayerTelemetryLoadout& operator=(PlayerTelemetryLoadout const&);
     PlayerTelemetryLoadout();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     PlayerTelemetryLoadout& operator=(PlayerTelemetryLoadout const&);
     PlayerTelemetryLoadout();
     PlayerTelemetryLoadout(PlayerTelemetryLoadout const&);
@@ -51,7 +51,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

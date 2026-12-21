@@ -65,13 +65,13 @@ public:
     public:
         // virtual functions
         // NOLINTBEGIN
-        virtual void SetTmmbn(::std::vector<::webrtc::rtcp::TmmbItem> bounding_set) = 0;
+        virtual void SetTmmbn(::std::vector<::webrtc::rtcp::TmmbItem>) = 0;
 
         virtual void OnRequestSendReport() = 0;
 
-        virtual void OnReceivedNack(::std::vector<ushort> const& nack_sequence_numbers) = 0;
+        virtual void OnReceivedNack(::std::vector<ushort> const&) = 0;
 
-        virtual void OnReceivedRtcpReportBlocks(::webrtc::ArrayView<::webrtc::ReportBlockData const> report_blocks) = 0;
+        virtual void OnReceivedRtcpReportBlocks(::webrtc::ArrayView<::webrtc::ReportBlockData const>) = 0;
 
         virtual ~ModuleRtpRtcp() = default;
         // NOLINTEND
@@ -179,7 +179,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-        MCNAPI bool count(uint ssrc) const;
+        MCNAPI bool count(uint) const;
 #endif
 
 #if defined(LL_PLAT_A)

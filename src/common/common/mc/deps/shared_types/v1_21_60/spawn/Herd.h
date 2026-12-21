@@ -28,11 +28,13 @@ public:
     MCNAPI Herd(::SharedTypes::v1_21_60::Spawn::Herd const&);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v1_21_60::Spawn::Herd const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~Herd();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_60::Spawn::Herd& operator=(::SharedTypes::v1_21_60::Spawn::Herd&&);
 #endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_21_60::Spawn::Herd const&) const;
     // NOLINTEND
 
 public:
@@ -60,9 +62,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

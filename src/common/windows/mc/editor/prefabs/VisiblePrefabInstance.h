@@ -28,6 +28,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~VisiblePrefabInstance();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     VisiblePrefabInstance() = default;
@@ -39,12 +45,19 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     VisiblePrefabInstance& operator=(VisiblePrefabInstance const&);
+    VisiblePrefabInstance(VisiblePrefabInstance const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

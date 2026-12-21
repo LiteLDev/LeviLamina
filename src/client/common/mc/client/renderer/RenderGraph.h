@@ -33,6 +33,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~RenderGraph();
+
 #if defined(LL_PLAT_A)
     MCNAPI void
     addRenderStage(::EyeRenderingModeBit const eyeRenderingModeBits, ::std::unique_ptr<::mce::RenderStage> renderStage);
@@ -50,32 +52,21 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void render(::ScreenContext& screenContext, ::FrameRenderObject const& renderObj);
-
-    MCNAPI ~RenderGraph();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    RenderGraph& operator=(RenderGraph const&);
-    RenderGraph();
-#endif
-
-#if defined(LL_PLAT_A)
     RenderGraph& operator=(RenderGraph const&);
     RenderGraph();
     RenderGraph(RenderGraph const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

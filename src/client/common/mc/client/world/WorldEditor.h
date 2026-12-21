@@ -20,7 +20,6 @@
 #include "mc/client/world/SaveWorldError.h"
 #include "mc/client/world/WorldData.h"
 #include "mc/client/world/WorldID.h"
-#if defined(LL_PLAT_A)
 #include "mc/common/GameVersion.h"
 #include "mc/common/editor/WorldType.h"
 #include "mc/deps/core/file/PathBuffer.h"
@@ -28,10 +27,8 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/sem_ver/SemVersionBase.h"
 #include "mc/deps/core/string/StaticOptimizedString.h"
-#endif
 #include "mc/deps/core/utility/Observer.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/Difficulty.h"
 #include "mc/network/GamePublishSetting.h"
 #include "mc/options/EduSharedUriResource.h"
@@ -39,25 +36,18 @@
 #include "mc/options/EducationEditionOfferValue.h"
 #include "mc/platform/UUID.h"
 #include "mc/util/BaseGameVersion.h"
-#endif
 #include "mc/util/NewType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/GameType.h"
-#endif
 #include "mc/world/level/LevelListCacheObserver.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/LevelSeed64.h"
 #include "mc/world/level/storage/CloudSaveLevelInfo.h"
 #include "mc/world/level/storage/ExperimentStorage.h"
 #include "mc/world/level/storage/Experiments.h"
-#endif
 #include "mc/world/level/storage/LevelData.h"
 #include "mc/world/level/storage/LevelSummary.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/storage/StorageVersion.h"
 #include "mc/world/level/storage/WorldIconType.h"
 #include "mc/world/level/storage/edu_cloud/WorldSyncState.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -67,9 +57,6 @@ namespace Bedrock::PubSub { class Subscription; }
 #endif
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
-#if defined(LL_PLAT_C)
-namespace Core { template <typename T0> class PathBuffer; }
-#endif
 namespace World { class IWorldResourcePackHandler; }
 #if defined(LL_PLAT_A)
 namespace World { struct PackDownloadProgressInfo; }
@@ -299,7 +286,7 @@ public:
 #if defined(LL_PLAT_C)
     WorldEditor(
         ::ILevelListCache&                                levelListCache,
-        bool const                                        isEduMode,
+        bool                                              isEduMode,
         ::World::IWorldResourcePackHandler&               worldResourcePackHandler,
         ::World::IWorldStorageHandler&                    worldStorageHandler,
         ::std::unique_ptr<::World::IWorldTemplateHandler> worldTemplateHandler

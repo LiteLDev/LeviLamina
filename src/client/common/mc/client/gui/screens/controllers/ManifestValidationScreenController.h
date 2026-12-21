@@ -70,12 +70,14 @@ public:
         ::std::shared_ptr<::PackContentItem const> const&                 item
     );
 
+    MCNAPI void _finishValidation();
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string
     _colorLocString(::ManifestValidationScreenController::IssueType issue, ::std::string const& str) const;
 
-    MCNAPI void _finishValidation();
-
     MCNAPI ::Core::PathBuffer<::std::string> const _generateBaseIconPath(::PackManifest const& manifest) const;
+#endif
     // NOLINTEND
 
 public:
@@ -84,6 +86,17 @@ public:
     ManifestValidationScreenController& operator=(ManifestValidationScreenController const&);
     ManifestValidationScreenController();
     ManifestValidationScreenController(ManifestValidationScreenController const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string
+    _colorLocString(::ManifestValidationScreenController::IssueType issue, ::std::string const& str);
+
+    MCNAPI static ::Core::PathBuffer<::std::string> const _generateBaseIconPath(::PackManifest const& manifest);
+#endif
     // NOLINTEND
 
 public:

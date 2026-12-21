@@ -66,17 +66,6 @@ public:
         ::BiomeRegistry const&             biomeRegistry
     ) const;
 
-    MCNAPI void _addSurfaceBiome(
-        ::std::vector<::BiomeNoiseTarget>& biomes,
-        ::ClimateUtils::Parameter const&   temperature,
-        ::ClimateUtils::Parameter const&   humidity,
-        ::ClimateUtils::Parameter const&   continentalness,
-        ::ClimateUtils::Parameter const&   erosion,
-        ::ClimateUtils::Parameter const&   weirdness,
-        float                              offset,
-        ::Biome const*                     second
-    ) const;
-
 #if defined(LL_PLAT_A)
     MCNAPI void _addUndergroundBiome(
         ::std::vector<::BiomeNoiseTarget>& biomes,
@@ -92,6 +81,19 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI void _populateBiomeArrays(::BiomeRegistry const& biomeRegistry) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _addSurfaceBiome(
+        ::std::vector<::BiomeNoiseTarget>& biomes,
+        ::ClimateUtils::Parameter const&   temperature,
+        ::ClimateUtils::Parameter const&   humidity,
+        ::ClimateUtils::Parameter const&   continentalness,
+        ::ClimateUtils::Parameter const&   erosion,
+        ::ClimateUtils::Parameter const&   weirdness,
+        float                              offset,
+        ::Biome const*                     second
+    ) const;
 #endif
     // NOLINTEND
 
@@ -109,37 +111,37 @@ public:
     // NOLINTEND
 
 public:
-    // static variables
+    // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> EROSIONS();
+    MCNAPI static void _addSurfaceBiome(
+        ::std::vector<::BiomeNoiseTarget>& biomes,
+        ::ClimateUtils::Parameter const&   temperature,
+        ::ClimateUtils::Parameter const&   continentalness,
+        ::ClimateUtils::Parameter const&   erosion,
+        ::ClimateUtils::Parameter const&   weirdness,
+        float                              offset,
+        ::Biome const*                     second
+    );
 #endif
+    // NOLINTEND
 
-#if defined(LL_PLAT_A)
+public:
+    // static variables
+    // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[7]> EROSIONS();
-#endif
 
     MCNAPI static ::ClimateUtils::Parameter const& FULL_RANGE();
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> HUMIDITIES();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[5]> HUMIDITIES();
 
+#if defined(LL_PLAT_A)
     MCNAPI static float const& PEAK_END();
 
     MCNAPI static float const& PEAK_START();
 #endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[]> TEMPERATURES();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::ClimateUtils::Parameter const[5]> TEMPERATURES();
-#endif
 
     MCNAPI static ::ClimateUtils::Parameter const& coastContinentalness();
 

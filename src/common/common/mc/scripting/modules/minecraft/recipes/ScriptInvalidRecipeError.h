@@ -24,9 +24,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ScriptInvalidRecipeError(::std::string_view recipeId);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptInvalidRecipeError();
-#endif
     // NOLINTEND
 
 public:
@@ -50,9 +48,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

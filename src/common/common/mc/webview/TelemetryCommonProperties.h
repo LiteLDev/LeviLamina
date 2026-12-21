@@ -19,6 +19,10 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ~TelemetryCommonProperties();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Webview::TelemetryCommonProperties& operator=(::Webview::TelemetryCommonProperties&&);
+#endif
     // NOLINTEND
 
 public:

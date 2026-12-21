@@ -37,15 +37,33 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual void archiveAndUploadFileToRealmStorage(
+        ::std::string const& uploadId,
+        ::Core::Path const&  path,
+        int                  slotIndex,
+        ::std::string const& realmsGuid
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void archiveAndUploadFileToRealmStorage(
         ::std::string const& uploadId,
         ::Core::Path const&  path,
         int const            slotIndex,
         ::std::string const& realmsGuid
     ) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int slotIndex) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex) /*override*/;
+#endif
 
     virtual ~ResourcePackFileUploadManager() /*override*/ = default;
     // NOLINTEND
@@ -148,14 +166,31 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $archiveAndUploadFileToRealmStorage(
+        ::std::string const& uploadId,
+        ::Core::Path const&  path,
+        int                  slotIndex,
+        ::std::string const& realmsGuid
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $archiveAndUploadFileToRealmStorage(
         ::std::string const& uploadId,
         ::Core::Path const&  path,
         int const            slotIndex,
         ::std::string const& realmsGuid
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int slotIndex);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $uploadFileToRealmStorage(::std::string const& uploadId, ::Core::Path const& path, int const slotIndex);
+#endif
     // NOLINTEND
 
 public:

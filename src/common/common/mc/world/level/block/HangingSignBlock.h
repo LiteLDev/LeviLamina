@@ -55,10 +55,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI HangingSignBlock(::std::string const& nameId, int id, bool onGround, ::SignBlock::SignType signType);
-#endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool _canAttachTo(::BlockSource& region, ::BlockPos const attachPos, uchar attachFace, uchar ourFace) const;
+    MCNAPI bool _canAttachTo(::BlockSource& region, ::BlockPos const attachPos, uchar attachFace, uchar ourFace) const;
+#endif
     // NOLINTEND
 
 public:
@@ -78,6 +77,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCAPI static bool _canAttachTo(::BlockSource& region, ::BlockPos attachPos, uchar attachFace, uchar ourFace);
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isDoubleChainAttached(::Block const& block);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _isHangingSign(::Block const& block);

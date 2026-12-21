@@ -53,6 +53,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ToastMessage(::ToastMessage const&);
 
+    MCNAPI ToastMessage(::ToastMessage&&);
+
     MCNAPI explicit ToastMessage(::std::string const& message);
 
 #if defined(LL_PLAT_A)
@@ -88,11 +90,7 @@ public:
 
     MCNAPI ::ToastMessage& operator=(::ToastMessage const&);
 
-#if defined(LL_PLAT_A)
-    MCNAPI ToastMessage(::ToastMessage&&);
-
     MCNAPI ::ToastMessage& operator=(::ToastMessage&&);
-#endif
     // NOLINTEND
 
 public:
@@ -120,6 +118,8 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ToastMessage const&);
+
+    MCNAPI void* $constructor(::ToastMessage&&);
 
     MCNAPI void* $constructor(::std::string const& message);
 
@@ -151,10 +151,6 @@ public:
         ::std::string const&                link,
         ::PlayerMessaging::ButtonActionType buttonActionType
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ToastMessage&&);
-#endif
     // NOLINTEND
 
 public:

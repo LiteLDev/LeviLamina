@@ -78,9 +78,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static int& sNextRawId();
-#endif
     // NOLINTEND
 
 public:
@@ -187,9 +185,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static int& sNextRawId();
-#endif
     // NOLINTEND
 
 public:

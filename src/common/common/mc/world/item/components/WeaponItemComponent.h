@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/molang/ExpressionNode.h"
+#include "mc/util/molang/IComplexExpression.h"
+#endif
 #include "mc/world/actor/DefinitionTrigger.h"
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"
 #include "mc/world/level/storage/AllExperiments.h"
@@ -28,13 +33,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~WeaponItemComponent() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~WeaponItemComponent() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

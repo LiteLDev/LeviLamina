@@ -3,15 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
-#endif
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -20,9 +16,6 @@ class Mob;
 class Player;
 class WitherBoss;
 struct GoalId;
-#if !defined(LL_PLAT_A)
-struct MobDescriptor;
-#endif
 // clang-format on
 
 class WitherTargetHighestDamage : public ::TargetGoal {

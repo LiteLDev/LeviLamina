@@ -22,7 +22,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~InboxSummaryData();
 #endif
     // NOLINTEND
@@ -38,11 +38,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    InboxSummaryData& operator=(InboxSummaryData const&);
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     InboxSummaryData& operator=(InboxSummaryData const&);
     InboxSummaryData(InboxSummaryData const&);
 #endif
@@ -51,7 +47,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

@@ -56,6 +56,18 @@ public:
 #if !defined(LL_PLAT_S)
         MCNAPI bool decodeMusicCommand(::SharedTypes::Legacy::LevelEvent type, ::CompoundTag const& data);
 #endif
+
+#if defined(LL_PLAT_C)
+        MCNAPI ~CommandData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

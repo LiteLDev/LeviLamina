@@ -32,12 +32,12 @@ public:
     MCNAPI ItemListInfo(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
-        bool const                                       allowSeeMoreBy,
+        bool                                             allowSeeMoreBy,
         int                                              maxOffersVisible,
-        bool const                                       isClientSideInventorySearchEnabled,
+        bool                                             isClientSideInventorySearchEnabled,
         ::StoreCatalogCategory                           catelogCategory,
         bool                                             showSalesCollection,
-        bool const                                       hideNonSaleList
+        bool                                             hideNonSaleList
     );
 #endif
 
@@ -70,12 +70,12 @@ public:
     MCNAPI void* $constructor(
         ::std::string const&                             title,
         ::std::function<bool(::StoreCatalogItem const&)> filterFunction,
-        bool const                                       allowSeeMoreBy,
+        bool                                             allowSeeMoreBy,
         int                                              maxOffersVisible,
-        bool const                                       isClientSideInventorySearchEnabled,
+        bool                                             isClientSideInventorySearchEnabled,
         ::StoreCatalogCategory                           catelogCategory,
         bool                                             showSalesCollection,
-        bool const                                       hideNonSaleList
+        bool                                             hideNonSaleList
     );
 #endif
 

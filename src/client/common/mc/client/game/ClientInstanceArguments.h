@@ -68,32 +68,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CreateLegacyClientNetworkHandlerArguments();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        CreateLegacyClientNetworkHandlerArguments& operator=(CreateLegacyClientNetworkHandlerArguments const&);
-        CreateLegacyClientNetworkHandlerArguments();
-#endif
-
-#if defined(LL_PLAT_A)
         CreateLegacyClientNetworkHandlerArguments& operator=(CreateLegacyClientNetworkHandlerArguments const&);
         CreateLegacyClientNetworkHandlerArguments();
         CreateLegacyClientNetworkHandlerArguments(CreateLegacyClientNetworkHandlerArguments const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -110,32 +99,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CreateLevelRendererArguments();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        CreateLevelRendererArguments& operator=(CreateLevelRendererArguments const&);
-        CreateLevelRendererArguments();
-#endif
-
-#if defined(LL_PLAT_A)
         CreateLevelRendererArguments& operator=(CreateLevelRendererArguments const&);
         CreateLevelRendererArguments();
         CreateLevelRendererArguments(CreateLevelRendererArguments const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -161,31 +139,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ClientInstanceArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    ClientInstanceArguments& operator=(ClientInstanceArguments const&);
-    ClientInstanceArguments();
-#endif
-
-#if defined(LL_PLAT_A)
     ClientInstanceArguments& operator=(ClientInstanceArguments const&);
     ClientInstanceArguments();
     ClientInstanceArguments(ClientInstanceArguments const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

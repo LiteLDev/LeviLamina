@@ -3,25 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/math/Vec3.h"
-#endif
 #include "mc/world/item/FertilizerType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/DoublePlantBaseBlock.h"
-#endif
 #include "mc/world/level/block/DoublePlantBlock.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/FoliageBlock.h"
 #include "mc/world/phys/AABB.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
-#if !defined(LL_PLAT_A)
-class AABB;
-#endif
 class Actor;
 class Block;
 class BlockPos;
@@ -52,13 +43,7 @@ public:
     onFertilized(::BlockSource& region, ::BlockPos const& pos, ::Actor* entity, ::FertilizerType fertilizerType) const
         /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~DoubleSaplingBlock() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~DoubleSaplingBlock() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

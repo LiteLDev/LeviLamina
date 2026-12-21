@@ -23,12 +23,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptDropdownOptions(::ScriptModuleMinecraftServerUI::ScriptDropdownOptions const&);
 
     MCNAPI ScriptDropdownOptions(::ScriptModuleMinecraftServerUI::ScriptDropdownOptions&&);
 
     MCNAPI ~ScriptDropdownOptions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptDropdownOptions&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptDropdownOptions&&);
 #endif
     // NOLINTEND
 
@@ -48,19 +51,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptDropdownOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptDropdownOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

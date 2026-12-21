@@ -19,6 +19,16 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptCustomFormButtonData(::ScriptModuleMinecraftServerUI::ScriptCustomFormButtonData const&);
+
+    MCNAPI ScriptCustomFormButtonData(::ScriptModuleMinecraftServerUI::ScriptCustomFormButtonData&&);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
@@ -31,6 +41,16 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptCustomFormButtonData const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptCustomFormButtonData&&);
+#endif
     // NOLINTEND
 };
 

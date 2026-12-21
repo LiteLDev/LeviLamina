@@ -44,6 +44,8 @@ public:
     // NOLINTBEGIN
     MCNAPI BaseAttributeMap(::BaseAttributeMap const&);
 
+    MCNAPI ~BaseAttributeMap();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::AttributeInstanceRef UnsafePromoteRawRefToAccessRef(::AttributeInstance& rawRef) const;
 #endif
@@ -88,8 +90,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void updateOrCreateAttribute(::AttributeData const& attributeData);
-
-    MCNAPI ~BaseAttributeMap();
 #endif
     // NOLINTEND
 
@@ -135,8 +135,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

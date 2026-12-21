@@ -72,11 +72,21 @@ public:
 
     virtual void setPacketSender(::PacketSender* sender) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::DisplayObjective const* setDisplayObjective(
+        ::std::string const& displaySlotName,
+        ::Objective const&   objective,
+        ::ObjectiveSortOrder order
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::DisplayObjective const* setDisplayObjective(
         ::std::string const&       displaySlotName,
         ::Objective const&         objective,
         ::ObjectiveSortOrder const order
     ) /*override*/;
+#endif
 
     virtual ::Objective* clearDisplayObjective(::std::string const& displaySlotName) /*override*/;
 
@@ -111,13 +121,6 @@ public:
 
     MCNAPI void _onSaveEvent(::LevelStorage&);
 
-    MCNAPI ::std::variant<::RemoveScore, ::ChangePlayerScore, ::ChangeEntityScore, ::ChangeFakePlayerScore>
-    _unpackIdentityDefToScorePacket(
-        ::ScoreboardIdentityRef const& identityDef,
-        ::std::string const&           objName,
-        int                            score
-    );
-
     MCNAPI void _updateScoreTag(::ScoreboardId const& scoreboardId, bool assertOnFakePlayer);
 
     MCNAPI void
@@ -136,6 +139,17 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     ServerScoreboard();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::variant<::RemoveScore, ::ChangePlayerScore, ::ChangeEntityScore, ::ChangeFakePlayerScore>
+    _unpackIdentityDefToScorePacket(
+        ::ScoreboardIdentityRef const& identityDef,
+        ::std::string const&           objName,
+        int                            score
+    );
     // NOLINTEND
 
 public:
@@ -170,11 +184,21 @@ public:
 
     MCNAPI void $setPacketSender(::PacketSender* sender);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DisplayObjective const* $setDisplayObjective(
+        ::std::string const& displaySlotName,
+        ::Objective const&   objective,
+        ::ObjectiveSortOrder order
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::DisplayObjective const* $setDisplayObjective(
         ::std::string const&       displaySlotName,
         ::Objective const&         objective,
         ::ObjectiveSortOrder const order
     );
+#endif
 
     MCNAPI ::Objective* $clearDisplayObjective(::std::string const& displaySlotName);
 

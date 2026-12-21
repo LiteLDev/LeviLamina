@@ -64,7 +64,7 @@ public:
         ScopedItemRegistry(::ItemRegistryManager::ScopedItemRegistry&&) = default;
 
 #if !defined(LL_PLAT_A)
-        explicit ScopedItemRegistry(::ItemRegistryRef const registryRef);
+        explicit ScopedItemRegistry(::ItemRegistryRef registryRef);
 #endif
 
         ::ItemRegistryManager::ScopedItemRegistry&

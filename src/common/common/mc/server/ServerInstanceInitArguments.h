@@ -135,32 +135,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CreateLevelArguments();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        CreateLevelArguments& operator=(CreateLevelArguments const&);
-        CreateLevelArguments();
-#endif
-
-#if defined(LL_PLAT_A)
         CreateLevelArguments& operator=(CreateLevelArguments const&);
         CreateLevelArguments();
         CreateLevelArguments(CreateLevelArguments const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -176,32 +165,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CreateMinecraftArguments();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        CreateMinecraftArguments& operator=(CreateMinecraftArguments const&);
-        CreateMinecraftArguments();
-#endif
-
-#if defined(LL_PLAT_A)
         CreateMinecraftArguments& operator=(CreateMinecraftArguments const&);
         CreateMinecraftArguments();
         CreateMinecraftArguments(CreateMinecraftArguments const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -228,32 +206,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~HostMultiplayerArguments();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        HostMultiplayerArguments& operator=(HostMultiplayerArguments const&);
-        HostMultiplayerArguments();
-#endif
-
-#if defined(LL_PLAT_A)
         HostMultiplayerArguments& operator=(HostMultiplayerArguments const&);
         HostMultiplayerArguments();
         HostMultiplayerArguments(HostMultiplayerArguments const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -313,31 +280,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ServerInstanceInitArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServerInstanceInitArguments& operator=(ServerInstanceInitArguments const&);
-    ServerInstanceInitArguments();
-#endif
-
-#if defined(LL_PLAT_A)
     ServerInstanceInitArguments& operator=(ServerInstanceInitArguments const&);
     ServerInstanceInitArguments();
     ServerInstanceInitArguments(ServerInstanceInitArguments const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

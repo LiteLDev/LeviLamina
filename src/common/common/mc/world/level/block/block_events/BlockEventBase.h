@@ -48,7 +48,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit BlockEventBase(::BlockPos const pos);
+    explicit BlockEventBase(::BlockPos pos);
 #endif
     // NOLINTEND
 

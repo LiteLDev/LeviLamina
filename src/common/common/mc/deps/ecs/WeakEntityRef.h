@@ -27,12 +27,14 @@ public:
     MCNAPI operator ::WeakRef<::EntityContext>() const;
 
     MCNAPI bool operator!=(::WeakEntityRef entityRef) const;
+#endif
 
+    MCNAPI ::WeakEntityRef& operator=(::WeakEntityRef&&);
+
+#if defined(LL_PLAT_A)
     MCNAPI bool operator==(::WeakEntityRef entityRef) const;
 
     MCNAPI bool operator==(::WeakRef<::EntityContext> entityRef) const;
-
-    MCNAPI ::WeakEntityRef& operator=(::WeakEntityRef&&);
 #endif
     // NOLINTEND
 
@@ -51,10 +53,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     WeakEntityRef& operator=(WeakEntityRef const&);
     WeakEntityRef(WeakEntityRef const&);
-#endif
     // NOLINTEND
 
 public:

@@ -21,11 +21,9 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit SocialPlayer(::OreUI::SocialPlayerData const& data);
 
-    MCNAPI ::std::string const& getActiveProfileImageUrl() const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~SocialPlayer();
-#endif
+
+    MCNAPI ::std::string const& getActiveProfileImageUrl() const;
     // NOLINTEND
 
 public:
@@ -56,9 +54,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -40,11 +40,11 @@ public:
 
     virtual ::webrtc::StunAttributeValueType value_type() const = 0;
 
-    virtual void SetOwner(::webrtc::StunMessage* owner);
+    virtual void SetOwner(::webrtc::StunMessage*);
 
-    virtual bool Read(::webrtc::ByteBufferReader* buf) = 0;
+    virtual bool Read(::webrtc::ByteBufferReader*) = 0;
 
-    virtual bool Write(::webrtc::ByteBufferWriter* buf) const = 0;
+    virtual bool Write(::webrtc::ByteBufferWriter*) const = 0;
     // NOLINTEND
 
 public:
@@ -121,7 +121,7 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void $SetOwner(::webrtc::StunMessage* owner);
+    MCNAPI void $SetOwner(::webrtc::StunMessage*);
     // NOLINTEND
 
 public:

@@ -27,32 +27,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~RegisterResourceHandlersArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    RegisterResourceHandlersArguments& operator=(RegisterResourceHandlersArguments const&);
-    RegisterResourceHandlersArguments();
-#endif
-
-#if defined(LL_PLAT_A)
     RegisterResourceHandlersArguments& operator=(RegisterResourceHandlersArguments const&);
     RegisterResourceHandlersArguments();
     RegisterResourceHandlersArguments(RegisterResourceHandlersArguments const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

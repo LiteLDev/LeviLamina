@@ -36,7 +36,13 @@ public:
     ) = 0;
 #endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> category) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _hasSingleTickCategory(::Bedrock::typeid_t<::SystemCategory> const category) const = 0;
+#endif
 
     virtual void tickMovementCatchup(::EntityRegistry& registry) = 0;
 

@@ -13,7 +13,7 @@ namespace mce::framebuilder::bgfxbridge::camerautils {
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
 MCNAPI ::dragon::rendering::Camera
-resizeCameraViewport(::dragon::rendering::Camera const& inCamera, float const scalingFactor);
+resizeCameraViewport(::dragon::rendering::Camera const& inCamera, float scalingFactor);
 #endif
 
 #if defined(LL_PLAT_A)

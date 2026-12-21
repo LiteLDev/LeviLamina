@@ -40,8 +40,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI CreateDescriptionObserverWrapperWithCreationCallback(
-        ::std::function<void(::webrtc::SessionDescriptionInterface const*)> callback,
-        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver> observer
+        ::std::function<void(::webrtc::SessionDescriptionInterface const*)>,
+        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver>
     );
 #endif
     // NOLINTEND
@@ -51,8 +51,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     CreateDescriptionObserverWrapperWithCreationCallback(
-        ::std::function<void(::webrtc::SessionDescriptionInterface const*)> callback,
-        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver> observer
+        ::std::function<void(::webrtc::SessionDescriptionInterface const*)>,
+        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver>
     );
 #endif
     // NOLINTEND
@@ -71,8 +71,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::std::function<void(::webrtc::SessionDescriptionInterface const*)> callback,
-        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver> observer
+        ::std::function<void(::webrtc::SessionDescriptionInterface const*)>,
+        ::webrtc::scoped_refptr<::webrtc::CreateSessionDescriptionObserver>
     );
 #endif
     // NOLINTEND

@@ -82,13 +82,9 @@ public:
     MCNAPI static ::std::add_lvalue_reference_t<char const[10]> REALM_NAME();
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[22]> ROUTE();
 
+#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[15]> SUBSCRIPTION_ID();
 #endif
     // NOLINTEND

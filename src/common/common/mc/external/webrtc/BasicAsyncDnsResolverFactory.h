@@ -31,7 +31,7 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>
-    CreateAndResolve(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback) /*override*/;
+    CreateAndResolve(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>) /*override*/;
 #endif
 
     virtual ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> Create() /*override*/;
@@ -58,7 +58,7 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface>
-    $CreateAndResolve(::webrtc::SocketAddress const& addr, ::absl::AnyInvocable<void()> callback);
+    $CreateAndResolve(::webrtc::SocketAddress const&, ::absl::AnyInvocable<void()>);
 #endif
 
     MCNAPI ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> $Create();

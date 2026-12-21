@@ -47,7 +47,7 @@ public:
         ::Player&         player,
         ::BlockPos const& pos,
         ::Block const&    hitBlock,
-        uchar const       face
+        uchar             face
     );
 #endif
     // NOLINTEND

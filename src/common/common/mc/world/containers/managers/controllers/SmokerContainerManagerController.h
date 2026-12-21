@@ -19,6 +19,9 @@
 #if defined(LL_PLAT_S)
 #include "mc/world/containers/managers/controllers/ItemStateData.h"
 #include "mc/world/inventory/network/ContainerScreenContext.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/simulation/AutoPlaceTarget.h"
 #include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
 #include "mc/world/inventory/simulation/ContainerScreenValidation.h"

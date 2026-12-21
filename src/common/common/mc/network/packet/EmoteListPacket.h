@@ -68,13 +68,7 @@ public:
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~EmoteListPacket() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~EmoteListPacket() /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -110,9 +104,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

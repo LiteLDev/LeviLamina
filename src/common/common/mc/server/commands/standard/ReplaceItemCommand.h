@@ -17,9 +17,14 @@
 #include "mc/server/commands/CommandPermissionLevel.h"
 #endif
 #include "mc/server/commands/CommandPosition.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandSelectorBase.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
 #endif
 #include "mc/world/level/block/BlockSlot.h"
 
@@ -74,11 +79,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void
+    _outputError(::CommandOutput& output, ::Util::ReplacementResults errorDetails, ::std::string const& itemName) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _outputError(
         ::CommandOutput&                 output,
         ::Util::ReplacementResults const errorDetails,
         ::std::string const&             itemName
     ) const;
+#endif
     // NOLINTEND
 
 public:

@@ -87,7 +87,7 @@ public:
         ::BlockActorType  blockEntityType
     );
 
-    LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    LevelContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 #endif
     // NOLINTEND
 

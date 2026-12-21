@@ -24,6 +24,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~EditorJigsawSection();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     EditorJigsawSection() = default;
@@ -35,6 +41,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     EditorJigsawSection& operator=(EditorJigsawSection const&);
+    EditorJigsawSection(EditorJigsawSection const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -42,6 +42,10 @@ public:
         ::Block const&                 block,
         int                            updateFlags,
         ::ActorBlockSyncMessage const* syncMsg);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::UpdateSubChunkBlocksChangedInfo& operator=(::UpdateSubChunkBlocksChangedInfo const&);
+#endif
     // NOLINTEND
 
 public:
@@ -62,7 +66,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     UpdateSubChunkBlocksChangedInfo& operator=(UpdateSubChunkBlocksChangedInfo const&);
+#endif
     // NOLINTEND
 
 public:

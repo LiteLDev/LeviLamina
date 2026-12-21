@@ -40,6 +40,8 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         MCNAPI DefaultRouteEntry(::std::string const& baseScreenId, ::std::string const& route);
+
+        MCNAPI DefaultRouteEntry(::OreUI::RouteMatcher::DefaultRouteEntry&&);
 #endif
         // NOLINTEND
 
@@ -54,7 +56,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        DefaultRouteEntry& operator=(DefaultRouteEntry const&);
         DefaultRouteEntry();
+        DefaultRouteEntry(DefaultRouteEntry const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        DefaultRouteEntry();
+#endif
         // NOLINTEND
 
     public:
@@ -62,6 +72,8 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         MCNAPI void* $constructor(::std::string const& baseScreenId, ::std::string const& route);
+
+        MCNAPI void* $constructor(::OreUI::RouteMatcher::DefaultRouteEntry&&);
 #endif
         // NOLINTEND
     };
@@ -86,8 +98,10 @@ public:
         );
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI RedirectEntry(::OreUI::RouteMatcher::RedirectEntry const&);
+
+#if defined(LL_PLAT_C)
+        MCNAPI RedirectEntry(::OreUI::RouteMatcher::RedirectEntry&&);
 #endif
         // NOLINTEND
 
@@ -106,14 +120,8 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        RedirectEntry();
-#endif
-
-#if defined(LL_PLAT_A)
         RedirectEntry& operator=(RedirectEntry const&);
         RedirectEntry();
-#endif
         // NOLINTEND
 
     public:
@@ -127,8 +135,10 @@ public:
         );
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::OreUI::RouteMatcher::RedirectEntry const&);
+
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::OreUI::RouteMatcher::RedirectEntry&&);
 #endif
         // NOLINTEND
     };
@@ -171,22 +181,22 @@ public:
             ::std::function<bool()>                                                  isActiveCallback,
             ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
         );
+#endif
 
         MCNAPI RouteEntry(::OreUI::RouteMatcher::RouteEntry const&);
+
+#if defined(LL_PLAT_C)
+        MCNAPI RouteEntry(::OreUI::RouteMatcher::RouteEntry&&);
+
+        MCNAPI ~RouteEntry();
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        RouteEntry();
-#endif
-
-#if defined(LL_PLAT_A)
         RouteEntry& operator=(RouteEntry const&);
         RouteEntry();
-#endif
         // NOLINTEND
 
     public:
@@ -214,8 +224,20 @@ public:
             ::std::function<bool()>                                                  isActiveCallback,
             ::std::function<void(::std::string const&, ::OreUI::RouteHistoryAction)> matchCallback
         );
+#endif
 
         MCNAPI void* $constructor(::OreUI::RouteMatcher::RouteEntry const&);
+
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::OreUI::RouteMatcher::RouteEntry&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -284,9 +306,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -26,6 +26,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI OnEquipmentChangedSlotEntryDescriptor(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor const&);
+
+    MCNAPI ::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor&
+    operator=(::SharedTypes::v1_26_20::OnEquipmentChangedSlotEntryDescriptor&&);
 #endif
 
 #if defined(LL_PLAT_A)

@@ -81,9 +81,21 @@ public:
         ::std::weak_ptr<::mce::TextureGroup> textureGroupWeakPtr
     );
 
-    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 const fontId, ::std::shared_ptr<::Font> font);
+#if defined(LL_PLAT_C)
+    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 fontId, ::std::shared_ptr<::Font> font);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void _setDefaultFont(::std::string const& fontName, uint64 const fontId, ::std::shared_ptr<::Font> font);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void _setFontIfOverride(uint64 fontId, ::std::shared_ptr<::Font> font);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _setFontIfOverride(uint64 const fontId, ::std::shared_ptr<::Font> font);
+#endif
 
     MCNAPI void
     _setMinecraftSmoothFontStyle(float guiScale, ::std::string const& languageCode, bool supportsCjkSmoothFont);
@@ -102,7 +114,13 @@ public:
     MCNAPI ::Bedrock::NotNullNonOwnerPtr<::FontHandle const> getFontHandle() const;
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::FontHandle getFontHandle(uint64 fontId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::FontHandle getFontHandle(uint64 const fontId);
+#endif
 
     MCNAPI uint64 getFontIdentifier(::std::string const& fontName);
 

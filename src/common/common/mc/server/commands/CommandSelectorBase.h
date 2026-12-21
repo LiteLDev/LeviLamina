@@ -194,7 +194,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
+#if !defined(LL_PLAT_A)
+    MCAPI static ::Vec3 const getFeetPos(int version, ::Actor const& entity);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 const getFeetPos(int const version, ::Actor const& entity);
+#endif
     // NOLINTEND
 
 public:

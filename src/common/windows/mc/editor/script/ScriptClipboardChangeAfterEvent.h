@@ -19,6 +19,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptClipboardChangeAfterEvent();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptClipboardChangeAfterEvent(::mce::UUID const&, bool);
@@ -29,12 +35,19 @@ public:
     // NOLINTBEGIN
     ScriptClipboardChangeAfterEvent& operator=(ScriptClipboardChangeAfterEvent const&);
     ScriptClipboardChangeAfterEvent();
+    ScriptClipboardChangeAfterEvent(ScriptClipboardChangeAfterEvent const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

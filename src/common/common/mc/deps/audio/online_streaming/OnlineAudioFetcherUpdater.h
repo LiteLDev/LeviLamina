@@ -31,7 +31,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~Entry();
 #endif
         // NOLINTEND
@@ -39,12 +39,12 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         Entry& operator=(Entry const&);
         Entry();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         Entry& operator=(Entry const&);
         Entry();
         Entry(Entry const&);
@@ -54,7 +54,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND

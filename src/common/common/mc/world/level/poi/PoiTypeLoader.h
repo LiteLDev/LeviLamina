@@ -26,9 +26,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~PoiTypeLoader();
-#endif
     // NOLINTEND
 
 public:
@@ -40,23 +38,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    PoiTypeLoader& operator=(PoiTypeLoader const&);
-    PoiTypeLoader();
-#endif
-
-#if defined(LL_PLAT_A)
     PoiTypeLoader& operator=(PoiTypeLoader const&);
     PoiTypeLoader();
     PoiTypeLoader(PoiTypeLoader const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

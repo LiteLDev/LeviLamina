@@ -107,17 +107,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PropagationResult();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -157,12 +153,23 @@ public:
 
     virtual bool canReserve(::BlockPos const&) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void beginTransition(
+        ::BlockPos const&,
+        ::mce::PointLightParameters const&,
+        float,
+        ::PointLighting::BakedLightResources&
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void beginTransition(
         ::BlockPos const&,
         ::mce::PointLightParameters const&,
         float const,
         ::PointLighting::BakedLightResources&
     ) /*override*/;
+#endif
 
     virtual bool
     acquired(::BlockPos const&, ::mce::PointLightParameters const&, ::PointLighting::BakedLightResources&) const

@@ -61,9 +61,25 @@ public:
                 // NOLINTEND
 
             public:
+                // member functions
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI ~FogDescription();
+#endif
+                // NOLINTEND
+
+            public:
                 // special member functions without symbols
                 // NOLINTBEGIN
                 FogDescription() = default;
+                // NOLINTEND
+
+            public:
+                // destructor thunk
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI void $destructor();
+#endif
                 // NOLINTEND
             };
 
@@ -126,17 +142,32 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI ~FogVolumetricDensitySetting();
+
+#if defined(LL_PLAT_C)
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricDensitySetting&
+                operator=(
+                    ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricDensitySetting const&
+                );
+
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricDensitySetting&
+                operator=(::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricDensitySetting&&);
+#endif
+                // NOLINTEND
+
+            public:
+                // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                FogVolumetricDensitySetting();
+                FogVolumetricDensitySetting(FogVolumetricDensitySetting const&);
 #endif
                 // NOLINTEND
 
             public:
                 // destructor thunk
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void $destructor();
-#endif
                 // NOLINTEND
             };
 
@@ -164,7 +195,6 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI FogVolumetricDensityCollectionSetting(
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricDensityCollectionSetting const&
@@ -176,21 +206,17 @@ public:
                 );
 
                 MCNAPI ~FogVolumetricDensityCollectionSetting();
-#endif
                 // NOLINTEND
 
             public:
                 // prevent constructor by default
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 FogVolumetricDensityCollectionSetting& operator=(FogVolumetricDensityCollectionSetting const&);
-#endif
                 // NOLINTEND
 
             public:
                 // constructor thunks
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void* $constructor(
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricDensityCollectionSetting const&
@@ -200,15 +226,12 @@ public:
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricDensityCollectionSetting&&
                 );
-#endif
                 // NOLINTEND
 
             public:
                 // destructor thunk
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void $destructor();
-#endif
                 // NOLINTEND
             };
 
@@ -235,6 +258,10 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI ~FogVolumetricHenyeyGreensteinGCollectionSetting();
+#endif
+
 #if defined(LL_PLAT_A)
                 MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                     FogVolumetricHenyeyGreensteinGCollectionSetting&
@@ -256,6 +283,14 @@ public:
                 FogVolumetricHenyeyGreensteinGCollectionSetting(FogVolumetricHenyeyGreensteinGCollectionSetting const&);
 #endif
                 // NOLINTEND
+
+            public:
+                // destructor thunk
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                MCNAPI void $destructor();
+#endif
+                // NOLINTEND
             };
 
             struct FogVolumetricMediaCoeffsSetting {
@@ -269,17 +304,34 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI ~FogVolumetricMediaCoeffsSetting();
+
+#if defined(LL_PLAT_C)
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricMediaCoeffsSetting&
+                operator=(
+                    ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricMediaCoeffsSetting const&
+                );
+
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricMediaCoeffsSetting&
+                operator=(
+                    ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::FogVolumetricMediaCoeffsSetting&&
+                );
+#endif
+                // NOLINTEND
+
+            public:
+                // prevent constructor by default
+                // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+                FogVolumetricMediaCoeffsSetting();
+                FogVolumetricMediaCoeffsSetting(FogVolumetricMediaCoeffsSetting const&);
 #endif
                 // NOLINTEND
 
             public:
                 // destructor thunk
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void $destructor();
-#endif
                 // NOLINTEND
             };
 
@@ -301,7 +353,6 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI FogVolumetricMediaCoeffsCollectionSetting(
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricMediaCoeffsCollectionSetting const&
@@ -313,6 +364,17 @@ public:
                 );
 
                 MCNAPI ~FogVolumetricMediaCoeffsCollectionSetting();
+
+#if defined(LL_PLAT_C)
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
+                    FogVolumetricMediaCoeffsCollectionSetting&
+                    operator=(::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
+                                  FogVolumetricMediaCoeffsCollectionSetting const&);
+
+                MCNAPI ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
+                    FogVolumetricMediaCoeffsCollectionSetting&
+                    operator=(::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
+                                  FogVolumetricMediaCoeffsCollectionSetting&&);
 #endif
                 // NOLINTEND
 
@@ -327,7 +389,6 @@ public:
             public:
                 // constructor thunks
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void* $constructor(
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricMediaCoeffsCollectionSetting const&
@@ -337,15 +398,12 @@ public:
                     ::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings::
                         FogVolumetricMediaCoeffsCollectionSetting&&
                 );
-#endif
                 // NOLINTEND
 
             public:
                 // destructor thunk
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void $destructor();
-#endif
                 // NOLINTEND
             };
 
@@ -367,17 +425,13 @@ public:
             public:
                 // member functions
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI ~FogVolumetricCollectionSetting();
-#endif
                 // NOLINTEND
 
             public:
                 // destructor thunk
                 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
                 MCNAPI void $destructor();
-#endif
                 // NOLINTEND
             };
 
@@ -422,9 +476,11 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-            MCNAPI ~FogSettings();
+#if defined(LL_PLAT_C)
+            MCNAPI FogSettings(::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings const&);
 #endif
+
+            MCNAPI ~FogSettings();
             // NOLINTEND
 
         public:
@@ -434,11 +490,25 @@ public:
             // NOLINTEND
 
         public:
+            // prevent constructor by default
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            FogSettings& operator=(FogSettings const&);
+#endif
+            // NOLINTEND
+
+        public:
+            // constructor thunks
+            // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+            MCNAPI void* $constructor(::FogDefinitionCerealParser::FogParametersSrcV0::FogSettings const&);
+#endif
+            // NOLINTEND
+
+        public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 
@@ -452,10 +522,10 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~FogParametersSrcV0();
+
 #if defined(LL_PLAT_A)
         MCNAPI FogParametersSrcV0(::FogDefinitionCerealParser::FogParametersSrcV0 const&);
-
-        MCNAPI ~FogParametersSrcV0();
 #endif
         // NOLINTEND
 
@@ -484,9 +554,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -495,14 +563,6 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI static void bindParameters(::cereal::ReflectionCtx& ctx);
-#endif
-    // NOLINTEND
-
-public:
-    // static variables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::string_view const& PAYLOAD_KEY();
 #endif
     // NOLINTEND
 };

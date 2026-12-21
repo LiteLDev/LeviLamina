@@ -18,7 +18,13 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI Scene();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI Scene(::glTF::Scene const&);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~Scene();
 #endif
     // NOLINTEND
@@ -50,12 +56,16 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glTF::Scene const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

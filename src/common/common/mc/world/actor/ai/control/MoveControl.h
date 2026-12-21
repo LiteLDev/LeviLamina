@@ -46,13 +46,30 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static float
+    calculateMoveSpeed(::MoveControlComponent const& parent, ::Mob& mob, ::Vec3 const& endPosition, float maxMoveSpeed);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static float calculateMoveSpeed(
         ::MoveControlComponent const& parent,
         ::Mob&                        mob,
         ::Vec3 const&                 endPosition,
         float const                   maxMoveSpeed
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static float calculateYRotation(
+        ::MoveControlComponent const& parent,
+        ::Mob const&                  mob,
+        ::Vec3 const&                 positionDifference,
+        float                         maxMoveSpeed
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static float calculateYRotation(
         ::MoveControlComponent const& parent,
         ::Mob const&                  mob,
@@ -60,12 +77,17 @@ public:
         float const                   maxMoveSpeed
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI static ::Vec3 getDiffVector(::Vec3 const& wantedPosition, ::Mob const& mob);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool shouldSlowSpeed(::MoveControlComponent const& parent, ::Mob const& mob, float endDistanceSqr);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool
     shouldSlowSpeed(::MoveControlComponent const& parent, ::Mob const& mob, float const endDistanceSqr);
+#endif
     // NOLINTEND
 
 public:

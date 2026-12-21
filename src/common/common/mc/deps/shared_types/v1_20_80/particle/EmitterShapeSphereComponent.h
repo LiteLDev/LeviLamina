@@ -38,21 +38,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&) const;
-
-#if !defined(LL_PLAT_S)
     MCNAPI EmitterShapeSphereComponent(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
 
     MCNAPI EmitterShapeSphereComponent(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
 
     MCNAPI ::SharedTypes::v1_20_80::EmitterShapeSphereComponent&
     operator=(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
-#endif
 
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_80::EmitterShapeSphereComponent&
     operator=(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
 #endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&) const;
     // NOLINTEND
 
 public:
@@ -64,19 +62,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent const&);
 
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::EmitterShapeSphereComponent&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

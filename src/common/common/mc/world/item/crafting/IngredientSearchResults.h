@@ -14,4 +14,20 @@ public:
     ::std::vector<::std::vector<::IngredientSearchInfo>> mSearchInfo;
     int                                                  mTotalCraftable;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~IngredientSearchResults();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

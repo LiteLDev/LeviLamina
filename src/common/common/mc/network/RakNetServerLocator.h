@@ -66,9 +66,7 @@ public:
         // NOLINTBEGIN
         MCNAPI AnnounceServerData(::RakNetServerLocator::AnnounceServerData const& announceData);
 
-#if defined(LL_PLAT_A)
         MCNAPI ~AnnounceServerData();
-#endif
         // NOLINTEND
 
     public:
@@ -104,9 +102,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -177,32 +173,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~StateChangeRequestData();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        StateChangeRequestData& operator=(StateChangeRequestData const&);
-        StateChangeRequestData();
-#endif
-
-#if defined(LL_PLAT_A)
         StateChangeRequestData& operator=(StateChangeRequestData const&);
         StateChangeRequestData();
         StateChangeRequestData(StateChangeRequestData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -216,11 +201,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~SuspendStateData();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         SuspendStateData& operator=(SuspendStateData const&);
         SuspendStateData();
+        SuspendStateData(SuspendStateData const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -343,7 +345,9 @@ public:
     MCNAPI void _initializeBroadcastAddresses();
 #endif
 
-    MCNAPI void _onPingSend(::std::string const& guid, ::std::string const& addr, int ipVersion);
+#if !defined(LL_PLAT_A)
+    MCNAPI void _onPingSend(::std::string const& guid, int ipVersion);
+#endif
 
     MCNAPI bool _onPongReceive(
         ::std::chrono::milliseconds&                   latencyToSet,
@@ -374,6 +378,10 @@ public:
     MCNAPI void _stopAnnouncingServer();
 
     MCNAPI void _stopServerDiscovery();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _onPingSend(::std::string const& guid, ::std::string const& addr, int ipVersion);
 #endif
     // NOLINTEND
 

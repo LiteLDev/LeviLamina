@@ -25,6 +25,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MemoryDefinition();
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
@@ -43,6 +51,14 @@ public:
     MCNAPI static ::std::string_view const& MEMORY_TYPE();
 
     MCAPI static ::std::string_view const& NAME();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -42,12 +42,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptLootItem(::ScriptModuleMinecraft::ScriptLootItem const&);
+
     MCNAPI ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLootItemFunction>>
     getFunctions();
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptLootItem(::ScriptModuleMinecraft::ScriptLootItem const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,16 +57,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     ScriptLootItem& operator=(ScriptLootItem const&);
     ScriptLootItem();
-    ScriptLootItem(ScriptLootItem const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    ScriptLootItem& operator=(ScriptLootItem const&);
-    ScriptLootItem();
-#endif
     // NOLINTEND
 
 public:
@@ -80,9 +70,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptLootItem const&);
-#endif
     // NOLINTEND
 
 public:

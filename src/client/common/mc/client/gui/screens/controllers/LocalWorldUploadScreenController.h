@@ -58,7 +58,13 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _upload(int worldIndex);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _upload(int const worldIndex);
+#endif
     // NOLINTEND
 
 public:

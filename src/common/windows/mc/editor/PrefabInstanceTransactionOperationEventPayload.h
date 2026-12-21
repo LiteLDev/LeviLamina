@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PrefabInstanceTransactionOperationEventPayload();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     PrefabInstanceTransactionOperationEventPayload& operator=(PrefabInstanceTransactionOperationEventPayload const&);
     PrefabInstanceTransactionOperationEventPayload();
+    PrefabInstanceTransactionOperationEventPayload(PrefabInstanceTransactionOperationEventPayload const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

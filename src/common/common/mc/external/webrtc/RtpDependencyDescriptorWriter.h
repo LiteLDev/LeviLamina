@@ -75,7 +75,6 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::RtpDependencyDescriptorWriter::TemplateMatch CalculateMatch(
         ::std::_Vector_const_iterator<::std::_Vector_val<::std::_Simple_types<::webrtc::FrameDependencyTemplate>>>
-            frame_template
     ) const;
 #endif
 

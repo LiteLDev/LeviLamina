@@ -30,13 +30,11 @@ public:
 
     MCNAPI StructureTemplateDataResponsePacketPayload(::StructureTemplateDataResponsePacketPayload const& other);
 
+    MCNAPI ~StructureTemplateDataResponsePacketPayload();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::StructureTemplateDataResponsePacketPayload&
     operator=(::StructureTemplateDataResponsePacketPayload const& other);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~StructureTemplateDataResponsePacketPayload();
 #endif
     // NOLINTEND
 
@@ -70,8 +68,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

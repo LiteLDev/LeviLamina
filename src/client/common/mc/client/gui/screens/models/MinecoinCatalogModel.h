@@ -53,9 +53,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ActiveModelImageTracker();
-#endif
         // NOLINTEND
 
     public:
@@ -73,9 +71,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -107,12 +103,23 @@ public:
 
     MCNAPI void _handleOfferSearchResults(::std::weak_ptr<bool> weakExistence, ::MinecoinSearchResults const& results);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _onFetchKeyArtForActiveOfferModelFinished(
+        ::std::weak_ptr<bool>   weakExistence,
+        ::std::string const&    activeModelProductId,
+        ::Bedrock::Http::Status status,
+        ::Core::Path const&     fullpath
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _onFetchKeyArtForActiveOfferModelFinished(
         ::std::weak_ptr<bool>         weakExistence,
         ::std::string const&          activeModelProductId,
         ::Bedrock::Http::Status const status,
         ::Core::Path const&           fullpath
     );
+#endif
 
     MCNAPI void
     _onTreatmentTagsReceived(::std::weak_ptr<bool> weakExistence, ::std::vector<::std::string> const& treatments);
@@ -121,12 +128,23 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MinecoinCatalogModel(
+        ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
+        ::Bedrock::NotNullNonOwnerPtr<::DateManager const>
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MinecoinCatalogModel(
         ::Bedrock::NotNullNonOwnerPtr<::FlightingService> const&,
         ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository> const&,
         ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> const&,
         ::Bedrock::NotNullNonOwnerPtr<::DateManager const> const
     );
+#endif
     // NOLINTEND
 
 public:

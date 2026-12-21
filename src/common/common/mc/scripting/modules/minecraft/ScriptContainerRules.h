@@ -43,6 +43,10 @@ public:
     MCNAPI void _setAllowedItems(::std::vector<::std::string> const& allowedItems);
 
     MCNAPI void _setBannedItems(::std::vector<::std::string> const& bannedItems);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraft::ScriptContainerRules& operator=(::ScriptModuleMinecraft::ScriptContainerRules&&);
+#endif
     // NOLINTEND
 
 public:
@@ -55,6 +59,15 @@ public:
         ::StorageItemComponent const&            storageItemComponent,
         ::StorageWeightLimitItemComponent const* storageWeightLimitItemComponent
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptContainerRules& operator=(ScriptContainerRules const&);
+    ScriptContainerRules(ScriptContainerRules const&);
 #endif
     // NOLINTEND
 

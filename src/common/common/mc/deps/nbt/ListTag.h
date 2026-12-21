@@ -52,13 +52,7 @@ public:
 
     virtual void deleteChildren() /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~ListTag() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ListTag() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

@@ -27,7 +27,7 @@ public:
     // NOLINTBEGIN
     EditorRealmsStatusPayload() = default;
 
-    explicit EditorRealmsStatusPayload(::Editor::Services::RealmsServiceStatus const);
+    explicit EditorRealmsStatusPayload(::Editor::Services::RealmsServiceStatus);
     // NOLINTEND
 
 public:

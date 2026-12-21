@@ -68,6 +68,8 @@ public:
         ::BlockPos const&   mapOrigin
     );
 
+    MCNAPI ClientboundMapItemDataPacketPayload(::ClientboundMapItemDataPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~ClientboundMapItemDataPacketPayload();
 #endif
@@ -100,6 +102,12 @@ public:
     MCNAPI bool isTextureUpdate() const;
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ClientboundMapItemDataPacketPayload& operator=(::ClientboundMapItemDataPacketPayload const&);
+#endif
+
+    MCNAPI ::ClientboundMapItemDataPacketPayload& operator=(::ClientboundMapItemDataPacketPayload&&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI void resampleClientMap(
         ::MapItemSavedData& map,
@@ -107,12 +115,6 @@ public:
         ::BlockPos const&   updatePosition,
         int                 scale
     ) const;
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ClientboundMapItemDataPacketPayload(::ClientboundMapItemDataPacketPayload const&);
-
-    MCNAPI ::ClientboundMapItemDataPacketPayload& operator=(::ClientboundMapItemDataPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -150,9 +152,7 @@ public:
         ::BlockPos const&   mapOrigin
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ClientboundMapItemDataPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

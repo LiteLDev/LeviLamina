@@ -5,8 +5,15 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaReader.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 #include "mc/deps/json/Value.h"
 #include "mc/deps/json/ValueConstIterator.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/json/ValueIteratorBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -92,7 +99,13 @@ public:
 
     virtual uint64 length(uint64 expectedSize) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view name) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const name) /*override*/;
+#endif
 
     virtual ::std::string_view pushNextMember() /*override*/;
 
@@ -122,13 +135,7 @@ public:
 
     virtual bool _allowAsDouble() = 0;
 
-#if !defined(LL_PLAT_A)
-    virtual ~JSONCppSchemaReaderBase() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~JSONCppSchemaReaderBase() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -212,7 +219,13 @@ public:
 
     MCNAPI uint64 $length(uint64 expectedSize);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $pushMember(::std::string_view name);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view const name);
+#endif
 
     MCNAPI ::std::string_view $pushNextMember();
 

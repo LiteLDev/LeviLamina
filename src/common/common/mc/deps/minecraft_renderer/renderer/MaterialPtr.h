@@ -52,7 +52,9 @@ public:
     MCNAPI ::mce::RenderMaterial* operator->();
 
     MCNAPI ::mce::RenderMaterial const* operator->() const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::mce::MaterialPtr& operator=(::mce::MaterialPtr const&);
 #endif
     // NOLINTEND
@@ -64,14 +66,6 @@ public:
 
 #if !defined(LL_PLAT_S)
     MaterialPtr(::mce::MaterialPtr const&) = default;
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MaterialPtr& operator=(MaterialPtr const&);
 #endif
     // NOLINTEND
 

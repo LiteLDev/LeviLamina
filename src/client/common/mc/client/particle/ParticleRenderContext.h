@@ -26,7 +26,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ParticleRenderContext(::ScreenContext&, ::Vec3 const&, ::Vec3 const&, float, ::ParticleEngine const&);
+#endif
+
+#if defined(LL_PLAT_A)
     ParticleRenderContext(::ScreenContext&, ::Vec3 const&, ::Vec3 const&, float const, ::ParticleEngine const&);
+#endif
     // NOLINTEND
 
 public:

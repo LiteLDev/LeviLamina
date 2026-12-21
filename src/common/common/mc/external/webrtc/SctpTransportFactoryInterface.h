@@ -24,7 +24,7 @@ public:
 #endif
 
     virtual ::std::unique_ptr<::webrtc::SctpTransportInternal>
-    CreateSctpTransport(::webrtc::Environment const& env, ::webrtc::DtlsTransportInternal* transport) = 0;
+    CreateSctpTransport(::webrtc::Environment const&, ::webrtc::DtlsTransportInternal*) = 0;
     // NOLINTEND
 
 public:

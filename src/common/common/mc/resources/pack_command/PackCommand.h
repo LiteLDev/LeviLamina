@@ -26,9 +26,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~PackCommand();
-#endif
     // NOLINTEND
 
 public:
@@ -40,24 +38,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    PackCommand& operator=(PackCommand const&);
-    PackCommand();
-#endif
-
-#if defined(LL_PLAT_A)
     PackCommand& operator=(PackCommand const&);
     PackCommand();
     PackCommand(PackCommand const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 
@@ -73,9 +62,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~PackCommand();
-#endif
     // NOLINTEND
 
 public:
@@ -87,24 +74,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    PackCommand& operator=(PackCommand const&);
-    PackCommand();
-#endif
-
-#if defined(LL_PLAT_A)
     PackCommand& operator=(PackCommand const&);
     PackCommand();
     PackCommand(PackCommand const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -34,6 +34,8 @@ public:
     MCNAPI explicit DBStoragePerformanceTelemetry(::Bedrock::NonOwnerPointer<::LevelStorageEventing> const eventing);
 #endif
 
+    MCNAPI ~DBStoragePerformanceTelemetry();
+
 #if !defined(LL_PLAT_A)
     MCNAPI void _fireEventLevelDBPerformanceData(::Bedrock::Threading::LockGuard<::std::mutex>&, bool force);
 #endif
@@ -47,25 +49,14 @@ public:
     MCNAPI void recordReadData(bool successfulRead, uint64 bytesRead, ::std::chrono::nanoseconds readTime);
 
     MCNAPI void recordWriteData(uint64 numWrites, uint64 bytesWritten, ::std::chrono::nanoseconds writeTime);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~DBStoragePerformanceTelemetry();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    DBStoragePerformanceTelemetry& operator=(DBStoragePerformanceTelemetry const&);
-    DBStoragePerformanceTelemetry();
-#endif
-
-#if defined(LL_PLAT_A)
     DBStoragePerformanceTelemetry& operator=(DBStoragePerformanceTelemetry const&);
     DBStoragePerformanceTelemetry();
     DBStoragePerformanceTelemetry(DBStoragePerformanceTelemetry const&);
-#endif
     // NOLINTEND
 
 public:
@@ -83,8 +74,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

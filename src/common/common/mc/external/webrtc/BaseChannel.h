@@ -132,17 +132,9 @@ public:
 
     virtual void UpdateMediaSendRecvState_w() = 0;
 
-    virtual bool SetLocalContent_w(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetLocalContent_w(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
 
-    virtual bool SetRemoteContent_w(
-        ::webrtc::MediaContentDescription const* content,
-        ::webrtc::SdpType                        type,
-        ::std::string&                           error_desc
-    ) = 0;
+    virtual bool SetRemoteContent_w(::webrtc::MediaContentDescription const*, ::webrtc::SdpType, ::std::string&) = 0;
     // NOLINTEND
 
 public:

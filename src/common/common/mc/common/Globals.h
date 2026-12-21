@@ -8,11 +8,6 @@
 #endif
 #if !defined(LL_PLAT_S)
 #include "mc/client/gui/DirtyFlag.h"
-#endif
-#if defined(LL_PLAT_C)
-#include "mc/client/gui/EncyclopediaTopicIndex.h"
-#endif
-#if !defined(LL_PLAT_S)
 #include "mc/client/gui/HowToPlayTopicIndex.h"
 #include "mc/client/gui/UIDefType.h"
 #include "mc/client/gui/UIOperation.h"
@@ -35,9 +30,6 @@
 #include "mc/client/services/requests/payment/ReceiptFulfillment.h"
 #include "mc/client/store/iap/OfferCategory.h"
 #include "mc/client/store/iap/ProductType.h"
-#endif
-#if defined(LL_PLAT_C)
-#include "mc/client/store/services/ReportArea.h"
 #endif
 #include "mc/common/SubClientId.h"
 #if defined(LL_PLAT_A)
@@ -78,9 +70,6 @@
 #endif
 #include "mc/deps/vanilla_components/MovementAbilities.h"
 #include "mc/diagnostics/LogAreaID.h"
-#if defined(LL_PLAT_C)
-#include "mc/events/RealmsPurchaseTelemetryFailureReason.h"
-#endif
 #if !defined(LL_PLAT_A)
 #include "mc/events/TextProcessingEventOrigin.h"
 #endif
@@ -180,14 +169,12 @@
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/platform/diagnostics/bedrock_log/LogCategory.h"
 #include "mc/platform/diagnostics/bedrock_log/LogRule.h"
+#if !defined(LL_PLAT_A)
+#include "mc/resources/ResourceLoadManager.h"
+#endif
 #include "mc/util/HudElement.h"
 #if defined(LL_PLAT_A)
 #include "mc/util/gif/GifRecordType.h"
-#endif
-#if !defined(LL_PLAT_A)
-#include "mc/util/gltf/Accessor.h"
-#include "mc/util/gltf/Image.h"
-#include "mc/util/gltf/Material.h"
 #endif
 #if !defined(LL_PLAT_S)
 #include "mc/util/molang/ExpressionOp.h"
@@ -202,9 +189,6 @@
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/actor/ActorTypeNamespaceRules.h"
 #include "mc/world/actor/item/MinecartType.h"
-#if defined(LL_PLAT_C)
-#include "mc/world/actor/player/persona/ProfileType.h"
-#endif
 #if defined(LL_PLAT_A)
 #include "mc/world/attribute/AttributeBuffType.h"
 #endif
@@ -227,9 +211,6 @@
 #endif
 #include "mc/world/level/levelgen/flat/FlatWorldPresetID.h"
 #include "mc/world/level/storage/loot/functions/SpecificEnchantFunction.h"
-#if !defined(LL_PLAT_A)
-#include "mc/world/redstone/circuit/components/CircuitComponentType.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -240,9 +221,6 @@ class Abilities;
 class Actor;
 class ActorOwnerComponent;
 class ActorTickNeededComponent;
-#if defined(LL_PLAT_C)
-class AllowList;
-#endif
 #if defined(LL_PLAT_A)
 class AndroidApplicationInitHandler;
 #endif
@@ -281,9 +259,6 @@ class DataDrivenRenderer;
 #endif
 class DataLoadHelper;
 class DimensionHeightRange;
-#if defined(LL_PLAT_C)
-class EditorAllowList;
-#endif
 class EntityContext;
 class ExplodeComponent;
 #if !defined(LL_PLAT_S)
@@ -367,7 +342,9 @@ class StrictEntityContext;
 class SubChunkBrightnessStorage;
 class TeleportComponent;
 class TextPacket;
+#if !defined(LL_PLAT_S)
 class ThirdPartyInfo;
+#endif
 #if defined(LL_PLAT_S)
 class TraceState;
 #endif
@@ -459,10 +436,6 @@ namespace Social::Events { class Event; }
 #if defined(LL_PLAT_A)
 namespace absl { class Duration; }
 #endif
-#if defined(LL_PLAT_C)
-namespace bgfx { struct CheckerboardActions; }
-namespace bgfx { struct Matrix4; }
-#endif
 #if !defined(LL_PLAT_S)
 namespace brstd { template <typename T0, typename T1> class function_ref; }
 #endif
@@ -473,10 +446,6 @@ namespace bx { struct ErrorResult; }
 namespace cereal { struct ReflectionCtx; }
 #if !defined(LL_PLAT_S)
 namespace cohtml { class Binder; }
-#endif
-#if defined(LL_PLAT_C)
-namespace dragon::materials { struct MaterialUniformName; }
-namespace mce { class Camera; }
 #endif
 namespace mce { class Color; }
 namespace mce { class UUID; }
@@ -518,9 +487,6 @@ struct APP_LOCAL_DEVICE_ID;
 #if defined(LL_PLAT_A)
 struct ARect;
 #endif
-#if !defined(LL_PLAT_A)
-struct AccessorTypeEnumHasher;
-#endif
 struct ActorDataControllingSeatIndexComponent;
 struct ActorDataFlagComponent;
 struct ActorDefinitionIdentifier;
@@ -546,6 +512,9 @@ struct BSDF_Worker_;
 struct BakedRenderControllerResults;
 #endif
 struct BlockLayer;
+#if defined(LL_PLAT_C)
+struct BlockQueueEntry;
+#endif
 struct BossComponent;
 #if defined(LL_PLAT_C)
 struct BrotliBitReader;
@@ -786,7 +755,9 @@ struct GroundTravelFlagComponent;
 #if defined(LL_PLAT_S)
 struct HCInitArgs;
 #endif
+#if !defined(LL_PLAT_C)
 struct HCTraceImplArea;
+#endif
 #if defined(LL_PLAT_S)
 struct HC_CALL;
 struct HC_WEBSOCKET_OBSERVER;
@@ -814,9 +785,6 @@ struct IWorldTransferHandler;
 #endif
 #if !defined(LL_PLAT_S)
 struct ImageInfo_t;
-#endif
-#if !defined(LL_PLAT_A)
-struct ImageMimeTypeEnumHasher;
 #endif
 struct ImmuneToLavaDragComponent;
 struct IteratePackResult;
@@ -909,9 +877,6 @@ struct MI_MEM_EXTENDED_PARAMETER_S;
 struct MI_PROCESSOR_NUMBER_S;
 #endif
 struct MapSample;
-#if !defined(LL_PLAT_A)
-struct MaterialAlphaModeEnumHasher;
-#endif
 struct MobBodyRotationComponent;
 struct MobFlagComponent;
 struct MobIsJumpingFlagComponent;
@@ -987,7 +952,6 @@ struct ProductSku;
 struct Purchase;
 #endif
 #if defined(LL_PLAT_C)
-struct QueryManifestDocument;
 struct QueuedSkinUpdate;
 #endif
 #if defined(LL_PLAT_A)
@@ -1076,6 +1040,9 @@ struct TT_SizeRec_;
 struct TextProcessingEventOriginEnumHasher;
 #endif
 struct TimerComponent;
+#if !defined(LL_PLAT_A)
+struct TlsDtorNode;
+#endif
 struct TradeItem;
 struct TriggerJumpRequestComponent;
 #if !defined(LL_PLAT_A)
@@ -1357,8 +1324,10 @@ struct tm;
 struct trad_pkware;
 struct tree_desc_s;
 struct unz64_file_pos_s;
+#endif
 struct unz_file_info64_internal_s;
 struct unz_file_info64_s;
+#if defined(LL_PLAT_A)
 struct unz_file_info_s;
 struct unz_file_pos_s;
 struct unz_global_info64_s;
@@ -1580,7 +1549,7 @@ MCNAPI bool DoesMockCallMatch(::HC_CALL const* mockCall, ::HC_CALL const* origin
 
 MCNAPI bool Mock_Internal_HCHttpCallPerformAsync(::HC_CALL* originalCall);
 
-MCNAPI int Mock_Internal_ReadRequestBodyIntoMemory(
+MCNAPI HRESULT Mock_Internal_ReadRequestBodyIntoMemory(
     ::HC_CALL*                                         originalCall,
     ::std::vector<uchar, ::http_stl_allocator<uchar>>* bodyBytes
 );
@@ -4664,7 +4633,13 @@ MCNAPI ::srtp_err_status_t srtp_install_err_report_handler(void (*func)(::srtp_e
 
 MCNAPI ::srtp_err_status_t srtp_key_limit_clone(::srtp_key_limit_ctx_t* original, ::srtp_key_limit_ctx_t** new_key);
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::srtp_err_status_t srtp_key_limit_set(::srtp_key_limit_ctx_t* key, uint64 s);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::srtp_err_status_t srtp_key_limit_set(::srtp_key_limit_ctx_t* key, uint64 const s);
+#endif
 
 MCNAPI ::srtp_key_event_t srtp_key_limit_update(::srtp_key_limit_ctx_t* key);
 
@@ -4799,8 +4774,15 @@ srtp_stream_dealloc(::srtp_stream_ctx_t_* stream, ::srtp_stream_ctx_t_ const* st
 
 MCNAPI ::srtp_err_status_t srtp_stream_init(::srtp_stream_ctx_t_* srtp, ::srtp_policy_t const* p);
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::srtp_err_status_t
+srtp_stream_init_keys(::srtp_stream_ctx_t_* srtp, ::srtp_master_key_t* master_key, uint current_mki_index);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::srtp_err_status_t
 srtp_stream_init_keys(::srtp_stream_ctx_t_* srtp, ::srtp_master_key_t* master_key, uint const current_mki_index);
+#endif
 
 MCNAPI ::srtp_err_status_t srtp_unprotect(::srtp_ctx_t_* ctx, void* srtp_hdr, int* pkt_octet_len);
 
@@ -5291,12 +5273,10 @@ MCNAPI bool _extractConstructionData(
 );
 
 MCNAPI void _addEnvironmentSubfilter(
-    ::std::string const&                 legacyPredicate,
-    ::FilterGroup::CollectionType        type,
-    ::std::string const&                 filterName,
-    ::SharedTypes::Legacy::FilterSubject subject,
-    ::FilterOperator                     op,
-    ::ActorFilterGroup::Processing       process
+    ::std::string const&           legacyPredicate,
+    ::std::string const&           filterName,
+    ::FilterOperator               op,
+    ::ActorFilterGroup::Processing process
 );
 
 MCNAPI void _addLegacyFilterDefinition(
@@ -5370,7 +5350,7 @@ MCNAPI ::std::string _resultItemName(::Recipe const& recipe);
 
 MCNAPI void checkAndAddConvertedVariantFilter(
     ::Json::Value&       anyOfFilter,
-    ::std::string const  biomeName,
+    ::std::string        biomeName,
     ::std::string const& targetBiome,
     int                  targetVariant
 );
@@ -5379,16 +5359,13 @@ MCNAPI void convertBiomesFilterToGenericFilter(::Json::Value& tradeItem);
 
 MCNAPI ::std::optional<::TradeItem> fromSharedTypes(
     ::SharedTypes::v1_21_30::TradeItem trade,
-    ::ItemRegistryRef const            itemRegistry,
+    ::ItemRegistryRef                  itemRegistry,
     int                                defaultAux,
     bool                               usingUpcomingCreatorFeaturesExperiment
 );
 
-MCNAPI ::Json::Value getBiomeFilteredChoice(
-    int const                           auxValue,
-    ::std::vector<::std::string> const& biomes,
-    ::Json::Value const&                originalItem
-);
+MCNAPI ::Json::Value
+getBiomeFilteredChoice(int auxValue, ::std::vector<::std::string> const& biomes, ::Json::Value const& originalItem);
 
 MCNAPI bool parseSingleTradeJson(::SharedTypes::v1_21_30::TradeItem& inoutTrade, ::Json::Value const& inputData);
 
@@ -5408,11 +5385,11 @@ MCNAPI bool parseTradeGroupJson(
 MCNAPI ::Json::Value upgradeTraderMaterialFunction(::Json::Value& tradeItem);
 
 MCNAPI ::SharedTypes::v1_21_90::CameraPresetFile parseLegacy(
-    ::Puv::Input const&                                      input,
-    ::Puv::Logger&                                           logger,
-    ::MolangVersion                                          molangVersion,
-    ::gsl::not_null<::cereal::ReflectionCtx const*>          ctx,
-    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
+    ::Puv::Input const&                                input,
+    ::Puv::Logger&                                     logger,
+    ::MolangVersion                                    molangVersion,
+    ::gsl::not_null<::cereal::ReflectionCtx const*>    ctx,
+    ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
 );
 
 MCNAPI bool isChunkAtStage(::std::weak_ptr<::LevelChunk> lcwp, ::ChunkState stateToCheck);
@@ -5455,7 +5432,6 @@ MCNAPI void addToFillQueue(
 MCNAPI void checkComponent(
     ::CircuitSceneGraph&                                                      graph,
     ::CircuitComponentList&                                                   powerAssociationMap,
-    ::CircuitComponentType                                                    typeId,
     uchar                                                                     id,
     ::BlockPos const&                                                         otherPos,
     ::CircuitTrackingInfo&                                                    info,
@@ -5513,10 +5489,16 @@ MCNAPI void Bedrock_Diagnostics_logFmt(
     ::fmt::v11::basic_format_args<::fmt::v11::context> args
 );
 
-LL_PLATVAL_CA(MCAPI, MCNAPI) void BedrockLogOut(uint const _priority, char const* pszFormat, ...);
+#if !defined(LL_PLAT_A)
+MCAPI void BedrockLogOut(uint _priority, char const* pszFormat, ...);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI void BedrockLogOut(uint const _priority, char const* pszFormat, ...);
+#endif
 
 #if defined(LL_PLAT_S)
-MCNAPI void PlatformBedrockLogOut(uint const _priority, char const* buf, uint64 nullTerminatorPos);
+MCNAPI void PlatformBedrockLogOut(uint _priority, char const* buf, uint64 nullTerminatorPos);
 #endif
 
 MCNAPI bool Bedrock_Diagnostics_shouldDebugBreak();
@@ -5593,6 +5575,18 @@ MCNAPI uint64 ftell64_file_func(void* opaque, void* stream);
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::_iobuf* mcpeOpenFile(char const* filename, char const* mode);
+
+MCNAPI int unz64local_GetCurrentFileInfoInternal(
+    void*                         file,
+    ::unz_file_info64_s*          pfile_info,
+    ::unz_file_info64_internal_s* pfile_info_internal,
+    char*                         szFileName,
+    uint                          fileNameBufferSize,
+    void*                         extraField,
+    uint                          extraFieldBufferSize,
+    char*                         szComment,
+    uint                          commentBufferSize
+);
 #endif
 
 MCNAPI int unzClose(void* file);
@@ -5603,10 +5597,8 @@ MCNAPI int unzLocateFile(void* file, char const* szFileName, int iCaseSensitivit
 
 MCNAPI int unzOpenCurrentFile3(void* file, int* method, int* level, int raw, char const* password);
 
-#if defined(LL_PLAT_A)
 MCNAPI void*
 unzOpenInternal(void const* path, ::zlib_filefunc64_32_def_s* pzlib_filefunc64_32_def, int is64bitOpenFunction);
-#endif
 
 MCNAPI int unzReadCurrentFile(void* file, void* buf, uint len);
 
@@ -7505,9 +7497,17 @@ MCNAPI int DGifDecompressLine(::GifFileType* GifFile, uchar* Line, int LineLen);
 
 #if !defined(LL_PLAT_S)
 MCNAPI void DGifDecreaseImageCounter(::GifFileType* GifFile);
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI int DGifExtensionToGCB(uint64 GifExtensionLength, uchar const* GifExtension, ::GraphicsControlBlock* GCB);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI int DGifExtensionToGCB(uint64 const GifExtensionLength, uchar const* GifExtension, ::GraphicsControlBlock* GCB);
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI int DGifGetCodeNext(::GifFileType* GifFile, uchar** CodeBlock);
 
 MCNAPI int DGifGetExtensionNext(::GifFileType* GifFile, uchar** Extension);
@@ -7577,7 +7577,6 @@ MCNAPI ::cgltf_result
 cgltf_parse_json(::cgltf_options* options, uchar const* json_chunk, uint64 size, ::cgltf_data** out_data);
 
 MCNAPI int cgltf_parse_json_anisotropy(
-    ::cgltf_options*    options,
     ::jsmntok_t const*  tokens,
     int                 i,
     uchar const*        json_chunk,
@@ -7602,7 +7601,6 @@ MCNAPI int cgltf_parse_json_cameras(
 );
 
 MCNAPI int cgltf_parse_json_diffuse_transmission(
-    ::cgltf_options*              options,
     ::jsmntok_t const*            tokens,
     int                           i,
     uchar const*                  json_chunk,
@@ -7617,7 +7615,6 @@ MCNAPI int cgltf_parse_json_dispersion(
 );
 
 MCNAPI int cgltf_parse_json_iridescence(
-    ::cgltf_options*     options,
     ::jsmntok_t const*   tokens,
     int                  i,
     uchar const*         json_chunk,
@@ -7659,7 +7656,6 @@ MCNAPI int cgltf_parse_json_string_array(
 );
 
 MCNAPI int cgltf_parse_json_texture_view(
-    ::cgltf_options*      options,
     ::jsmntok_t const*    tokens,
     int                   i,
     uchar const*          json_chunk,
@@ -9113,7 +9109,7 @@ MCNAPI bool IsValidDirectoryPath(wchar_t const* path);
 
 MCNAPI int NGXGetPathFromRegistry(wchar_t const* InRegKeyHive, wchar_t const* InRegKeyName, wchar_t* OutPath);
 
-MCNAPI HRESULT NGXGetPathUsingQAI(::_LUID const adapterLUID, wchar_t* pathToDriverStore);
+MCNAPI HRESULT NGXGetPathUsingQAI(::_LUID adapterLUID, wchar_t* pathToDriverStore);
 
 MCNAPI void NVSDK_NGX_Parameter_SetF(::NVSDK_NGX_Parameter* InParameter, char const* InName, float InValue);
 
@@ -9131,15 +9127,15 @@ MCNAPI int inflateReset2(::z_stream_s* strm, int windowBits);
 #if defined(LL_PLAT_C)
 MCNAPI HRESULT GameInputCreate(::IUnknown** unknown);
 
-MCNAPI int DoesLocalGameRuntimeDllExist(bool& exists);
+MCNAPI HRESULT DoesLocalGameRuntimeDllExist(bool& exists);
 
-MCNAPI int InitializeGameRuntimeDll(uint64 flags, ::_INITIALIZE_OPTIONS* const options);
+MCNAPI HRESULT InitializeGameRuntimeDll(uint64 flags, ::_INITIALIZE_OPTIONS* const options);
 
-MCNAPI int IsPackageFamilyNameInstalled(ushort const* familyName, bool& isInstalled);
+MCNAPI HRESULT IsPackageFamilyNameInstalled(wchar_t const* familyName, bool& isInstalled);
 
 MCNAPI bool IsUseLocalServicesRegistryOverrideSet();
 
-MCNAPI int LoadGameRuntimeDll();
+MCNAPI HRESULT LoadGameRuntimeDll();
 
 MCNAPI auto LoadGetPackagesByPackageFamilyFn() -> int64 (*)();
 
@@ -9375,9 +9371,19 @@ MCNAPI bool _clientHasMenuUI(::IClientInstance const* client);
 MCNAPI ::cg::MipMapSupport _globalMipMapSupport();
 
 MCNAPI void _updateFramePacing(::std::shared_ptr<::OptionRegistry> const& Options);
+
+MCNAPI void updateLevelSettingsConsideringPlayerIntents(
+    ::Bedrock::NotNullNonOwnerPtr<::ILevel>       level,
+    ::Bedrock::NotNullNonOwnerPtr<::IAppPlatform> appPlatform,
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> const&,
+    bool                                                  isNxAdhocMultiplayer,
+    ::Bedrock::NotNullNonOwnerPtr<::Social::IUserManager> userManager,
+    ::Bedrock::NotNullNonOwnerPtr<::TrialManager>         trialManager,
+    bool                                                  hasAllValidCrossPlatformSkin
+);
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
 MCNAPI void updateLevelSettingsConsideringPlayerIntents(
     ::Bedrock::NotNullNonOwnerPtr<::ILevel>             level,
     ::Bedrock::NotNullNonOwnerPtr<::IAppPlatform> const appPlatform,
@@ -9387,7 +9393,9 @@ MCNAPI void updateLevelSettingsConsideringPlayerIntents(
     ::Bedrock::NotNullNonOwnerPtr<::TrialManager> const         trialManager,
     bool const                                                  hasAllValidCrossPlatformSkin
 );
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI void _forEachObject(
     ::Json::Value&                                                                  value,
     ::brstd::function_ref<void(::Json::Value&, ::std::string_view, ::Json::Value&)> callback
@@ -9482,7 +9490,13 @@ MCNAPI void CoherentBind(
 MCNAPI void CoherentBind(::cohtml::Binder* binder, ::RealmsWorldInfo* realmsWorldInfo);
 
 MCNAPI bool _haveSameScrollSection(::std::weak_ptr<::UIControl> const& a, ::std::weak_ptr<::UIControl> const& b);
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI float getControlVariableValue(::UIControl& control, ::LayoutVariableType type);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI float getControlVariableValue(::UIControl& control, ::LayoutVariableType const type);
 #endif
 
@@ -9595,10 +9609,14 @@ MCNAPI ::BakedRenderControllerResults bakeRenderController(
     ::ExtractedRenderController const&        renderController,
     ::DataDrivenRendererPreprocessingContext& ctx
 );
+#endif
 
+#if defined(LL_PLAT_C)
 MCNAPI ::std::optional<::ExtractedDataDataDrivenModel>
-extractModelData(::HashedString const& name, ::std::shared_ptr<::DataDrivenRenderer> const rendererPtr);
+extractModelData(::std::shared_ptr<::DataDrivenRenderer> rendererPtr);
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI ::ResourceOffset generateExpressionOffset(
     ::ExpressionNode&&               expression,
     ::ExpressionOp                   expectedOperator,
@@ -9621,9 +9639,26 @@ MCNAPI ::std::optional<uint> tryCreateDataDrivenV2Resource(
 
 #if defined(LL_PLAT_C)
 MCNAPI bool _chunkSeesSkyDirectly(::BlockPos const& worldMin, ::BlockSource& region);
+
+MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
+    float                                                     fov,
+    float                                                     aspectRatio,
+    float                                                     resolution,
+    ::mce::framebuilder::ShadowRange const&                   range,
+    ::glm::mat4x4 const&                                      playerView,
+    ::glm::vec3 const&                                        viewPos,
+    ::glm::vec3 const&                                        up,
+    ::glm::mat4x4 const&                                      worldToLight,
+    ::glm::mat4x4 const&                                      lightToWorld,
+    ::glm::vec3 const&                                        playerPosition,
+    float                                                     maxWorldTexelSnappingPosition,
+    float                                                     zNear,
+    float                                                     maxShadowFrustumRadius,
+    ::mce::framebuilder::PerCascadeRenderingParameters const& renderingParameters
+);
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
 MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
     float                                                     fov,
     float                                                     aspectRatio,
@@ -9640,7 +9675,9 @@ MCNAPI ::ShadowRenderingParameters::ShadowMap _calculateCascade(
     float const                                               maxShadowFrustumRadius,
     ::mce::framebuilder::PerCascadeRenderingParameters const& renderingParameters
 );
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI ::glm::vec3 _clampShadowAngle(::glm::vec3 const& lightDir, ::glm::vec3 const& up, float shadowClampAngle);
 
 MCNAPI ::glm::vec3 _quantizeLightDirection(float angle, float perpendicularAngle, int step);
@@ -9674,7 +9711,21 @@ MCNAPI ::std::string _appendToLocTable(
 MCNAPI bool checkMinMaxClientVer(::Json::Value const& documentObject, bool pascalCase);
 
 MCNAPI bool checkMinMaxClientVer(::std::string const& minClientVersion, ::std::string const& maxClientVersion);
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI void fillLangValue(
+    ::std::string const&                                jsonFieldStr,
+    ::std::string const&                                langCode,
+    ::std::string const&                                modifiedCode,
+    ::Json::Value const&                                documentObject,
+    bool                                                pascalCase,
+    ::CommonLocTextPair&                                locTextPairToFill,
+    ::std::unordered_map<::std::string, ::std::string>& locDictionary
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void fillLangValue(
     ::std::string const&                                jsonFieldStr,
     ::std::string const&                                langCode,
@@ -9684,7 +9735,9 @@ MCNAPI void fillLangValue(
     ::CommonLocTextPair&                                locTextPairToFill,
     ::std::unordered_map<::std::string, ::std::string>& locDictionary
 );
+#endif
 
+#if !defined(LL_PLAT_S)
 MCNAPI void fillPackIdentityListFromJson(
     ::std::vector<::PackIdVersion>& packIdentityListToFill,
     ::Json::Value const&            packIdentitiesJsonArray
@@ -19091,6 +19144,9 @@ MCNAPI void emplaceMatchedBoneIndex(
     ::std::vector<::std::vector<uint64>>& indices
 );
 
+MCNAPI ::std::optional<::ExtractedDataDataDrivenModel>
+extractModelData(::HashedString const& name, ::std::shared_ptr<::DataDrivenRenderer> const rendererPtr);
+
 MCNAPI void fillDynamicValues(::ExpressionNode const* expression, ::StreamValuesConfig const& config, uint* output);
 
 MCNAPI bool _chunkSeesSkyDirectly(::BlockPos const& worldMin, ::BlockSource& region);
@@ -19952,10 +20008,6 @@ MCNAPI int zipRemoveExtraInfoBlock(char* pData, int* dataLen, short sHeader);
 MCNAPI ::std::string_view const& ACTOR_DEFINITIONS_VERSION_TRACKER();
 #endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string const& ACTOR_LEVELDB_KEY_PREFIX();
-#endif
-
 MCNAPI ::std::string const& ACTOR_SPAWN_RULE_GROUP_FILE_TYPE();
 
 MCNAPI ::std::string const& ACTOR_SPAWN_RULE_GROUP_ROOT_KEY();
@@ -19967,11 +20019,7 @@ MCNAPI ::SemVersionConstant const& ALLOW_GENERIC_FILTERS();
 MCNAPI ::std::vector<::HudElement> const& ALL_HUD_ELEMENTS();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::unordered_map<
-    ::glTF::Accessor::Type,
-    ::std::string,
-    ::AccessorTypeEnumHasher,
-    ::std::equal_to<::glTF::Accessor::Type>> const& AccessorTypeEnumMap();
+MCNAPI ::std::vector<::std::string>& ASSERT_MESSAGES_FROM_MOCK();
 #endif
 
 MCNAPI ::std::array<::std::array<::Facing::Name, 2>, 12> const& AllDiagonalDirections();
@@ -20029,6 +20077,8 @@ MCNAPI ::std::string const& CHUNK_LOADED_REQUEST_PREFIX();
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::map<::HashedString, ::std::function<bool(::ItemStackBase&, ::Json::Value const&)>> const&
 COMPONENT_PARSING_MAP();
+
+MCNAPI ::ResourceLoadManager::ResourceLoadTaskGroup*& CURRENT_RUNNING_GROUP();
 #endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_map<::ContainerEnumName, ::std::string>& ContainerCollectionNameMap();
@@ -20037,8 +20087,6 @@ MCNAPI ::std::string const& DELAY_ACTION_REQUEST_PREFIX();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::Block const*& DOT_DECO_DATA();
-
-MCNAPI ::std::array<::ChunkState, 8>& EE();
 #endif
 
 MCNAPI ::std::string const& ENTITY_DIGEST_LEVELDB_KEY_PREFIX();
@@ -20050,18 +20098,6 @@ MCNAPI ::std::string const& ENTITY_ROTATION_TAG();
 MCNAPI ::std::string const& ENTITY_TEXT_TAG();
 
 MCNAPI ::std::string const& ENTITY_TYPE_TAG();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::unordered_map<::std::string, ::SharedTypes::CreativeItemCategory>& ENUM_MAP();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string const& ENUM_TYPE();
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::array<::ChunkState, 8>& EO();
-#endif
 
 MCNAPI ::std::string const& ERROR_TYPE();
 
@@ -20097,10 +20133,6 @@ MCNAPI ::std::vector<char> const& GREEK_WORLD_KEY();
 
 MCNAPI ::std::string const& GROUND_TAG();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::AABB const& HONEY_BLOCK_AABB();
-#endif
-
 MCNAPI ::std::array<::std::pair<::HudElement, ::std::string>, 13> const& HUD_ELEMENTS_TO_STRINGS();
 
 MCNAPI ::HashedString const& INITIALIZED_SCRIPTS_RUN_ID();
@@ -20113,17 +20145,8 @@ MCNAPI ::std::string const& INT_TYPE();
 
 MCNAPI ::Abilities& INVALID_ABILITIES();
 
-MCNAPI ::ThirdPartyInfo const& INVALID_THIRD_PARTY_INFO();
-
 #if !defined(LL_PLAT_A)
 MCNAPI ::BaseGameVersion const& IRON_GOLEMS_CRACK_AND_REPAIR_VER();
-
-MCNAPI ::std::unordered_map<
-    ::glTF::Image::ImageMimeType,
-    ::std::string,
-    ::ImageMimeTypeEnumHasher,
-    ::std::equal_to<::glTF::Image::ImageMimeType>> const&
-ImageMimeTypeEnumMap();
 
 MCNAPI ::std::string const& InsideBlockNotifierComponentDescription();
 
@@ -20148,29 +20171,13 @@ MCNAPI ::std::string const& LOCKED_TAG();
 
 MCNAPI ::std::string const& MANIFEST_FORMAT_KEY();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_AllTargetsWillFail();
-#endif
-
 MCNAPI ::MCRESULT const& MCRESULT_ChatMuted();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_CommandExecIncomplete();
-#endif
 
 MCNAPI ::MCRESULT const& MCRESULT_CommandNotFound();
 
 MCNAPI ::MCRESULT const& MCRESULT_CommandRequestInitiated();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_CommandStepDone();
-#endif
-
 MCNAPI ::MCRESULT const& MCRESULT_CommandStepFail();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_CommandVersionMismatch();
-#endif
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::MCRESULT const& MCRESULT_CommandsDisabled();
 
@@ -20178,69 +20185,25 @@ MCNAPI ::MCRESULT const& MCRESULT_EncryptionRequired();
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::MCRESULT const& MCRESULT_ExecutionFail();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_ExpectedRequestMsg();
-
-MCNAPI ::MCRESULT const& MCRESULT_FailWithoutFailMsg();
-#endif
-
 LL_PLATVAL_CA(MCAPI, MCNAPI)::MCRESULT const& MCRESULT_FailedToParseCommand();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_InvalidCommandCall();
-#endif
 
 MCNAPI ::MCRESULT const& MCRESULT_InvalidCommandContext();
 
 MCNAPI ::MCRESULT const& MCRESULT_InvalidCommandOrigin();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_InvalidOverloadSyntax();
-#endif
-
 MCNAPI ::MCRESULT const& MCRESULT_MalformedRequest();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_MustSpecifyVersion();
-
-MCNAPI ::MCRESULT const& MCRESULT_NewCommandVersionAvailable();
-
-MCNAPI ::MCRESULT const& MCRESULT_NoChatPermissions();
-
-MCNAPI ::MCRESULT const& MCRESULT_NoTargetsFound();
-#endif
-
-MCNAPI ::MCRESULT const& MCRESULT_NotEnoughPermissions();
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::MCRESULT const& MCRESULT_Success();
 
 MCNAPI ::MCRESULT const& MCRESULT_TooManyPendingRequests();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::MCRESULT const& MCRESULT_VersionMismatch();
-#endif
-
-MCNAPI ::SemVersionConstant const& MIN_ENGINE_VERSION_MINIMUM_V2();
-
 MCNAPI ::ChunkLocalHeight const& MIN_Y();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::unordered_map<
-    ::glTF::Material::AlphaMode,
-    ::std::string,
-    ::MaterialAlphaModeEnumHasher,
-    ::std::equal_to<::glTF::Material::AlphaMode>> const& MaterialAlphaModeEnumMap();
-
 MCNAPI ::std::string const& MetaString();
 #endif
 
 MCNAPI ::std::unordered_map<::MovementAbilities, int> const& MovementAbilitiesToFloatAbilities();
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::array<::ChunkState, 8>& OE();
-
-MCNAPI ::std::array<::ChunkState, 8>& OO();
-#endif
 
 MCNAPI ::std::string const& OWNER_TAG();
 
@@ -20320,14 +20283,6 @@ MCNAPI ::_tlgProvider_t& _Tlgg_hTraceLoggingProviderProv();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::std::string> const& _deprecatedComponentNames();
-
-MCNAPI ::std::unordered_map<::std::string, ::ActorFilterGroup::LegacyMapping>& _environmentSubfilters();
-
-MCNAPI uchar const& _guard_dispatch_icall_nop();
-
-MCNAPI uchar const& _guard_xfg_dispatch_icall_nop();
-
-MCNAPI ::std::unordered_map<::std::string, ::ActorFilterGroup::LegacyMapping>& _legacyPredicates();
 #endif
 
 MCNAPI ::std::add_lvalue_reference_t<char const* [19]> agentCommandNames();
@@ -20346,17 +20301,17 @@ MCNAPI ::std::add_lvalue_reference_t<uint const[2][12]> daysUntilMonthTable();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[64]> daysUntilYearTable();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::mutex& debugUtilMutex();
-#endif
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& discoveryEnvironmentLabels();
-
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<::std::string, ::DiscoveryEnvironment> const& discoveryEnvironmentStrings();
 #endif
 
 MCNAPI ::std::unordered_map<::DiscoveryEnvironment, ::std::string> const& discoveryEnvironments();
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::TlsDtorNode*& dtor_list();
+
+MCNAPI ::TlsDtorNode& dtor_list_head();
+#endif
 
 MCNAPI int const& dynamicPropertyThresholdMB();
 
@@ -20364,13 +20319,7 @@ MCNAPI int const& dynamicPropertyThresholdMB();
 MCNAPI ::std::vector<::std::pair<::std::string, ::std::string>> const& earlierVersions();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uint[]> englishCharacterFrequencies();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<uint[256]> englishCharacterFrequencies();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::srtp_auth_type_t& external_hmac();
@@ -20381,10 +20330,6 @@ MCNAPI ::srtp_auth_type_t const& external_hmac();
 #endif
 
 MCNAPI ::std::add_lvalue_reference_t<::std::string const[12]> fullMonthStrings();
-
-#if defined(LL_PLAT_S)
-MCNAPI ::std::vector<::std::string>& gAreaFilters();
-#endif
 
 MCNAPI ::SubChunkDelayedDeleter<::SubChunkStorage<::Biome>>& gBiomeChunkGC();
 
@@ -20403,8 +20348,6 @@ MCNAPI ::std::vector<::ChunkPos> const& gPrimaryClientTickingChunksOffsetList();
 #endif
 
 #if defined(LL_PLAT_S)
-MCNAPI ::std::vector<::std::string>& gPriorityFilters();
-
 MCNAPI ::std::add_lvalue_reference_t<void* (*)(uint64, uint)> g_memAllocFunc();
 
 MCNAPI ::std::add_lvalue_reference_t<void (*)(void*, uint)> g_memFreeFunc();
@@ -20418,13 +20361,7 @@ MCNAPI ::HCTraceImplArea& g_traceWEBSOCKET();
 MCNAPI ::_RTL_CONDITION_VARIABLE& g_tss_cv();
 
 MCNAPI ::_RTL_SRWLOCK& g_tss_srw();
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<float[256]> inverse_db_table();
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI bool& is_initialized_as_dll();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[256]> kByteExtensionTable();
@@ -20562,10 +20499,6 @@ MCNAPI ::std::add_lvalue_reference_t<uchar const[8]> kExternalHmacTestCase0Data(
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[20]> kExternalHmacTestCase0Key();
 
-#if defined(LL_PLAT_S)
-MCNAPI ::std::map<::std::string, int> const& kNames();
-#endif
-
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<::std::string_view[8]> kRTCErrorDetailTypeNames();
 
@@ -20612,19 +20545,9 @@ MCNAPI bool& module_local_atexit_table_initialized();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::string const[12]> monthStrings();
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<uchar[4]> ogg_page_header();
-#endif
-
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::unordered_map<int, ::std::unordered_map<int, bool>> const& playerPermissionLayouts();
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::std::add_lvalue_reference_t<::ContainerPopulationData const[5]> populationData();
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<int (*)()> post_pgo_initializer();
 
 MCNAPI ::std::add_lvalue_reference_t<int (*)()> pre_c_initializer();
@@ -20638,12 +20561,15 @@ MCNAPI ::std::add_lvalue_reference_t<void* (*)(void*, uint64, char const*, uint)
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::string const& sExpectedAudience();
+
+MCNAPI bool& sIsInRecursiveCall();
 #endif
 
 MCNAPI ::std::atomic<double>& sMainThreadTaskTimeMs();
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::entt::meta_type const& sVariantTemplateType();
+MCNAPI ::std::queue<::std::pair<::BlockPos, ::BlockPos>, ::std::deque<::std::pair<::BlockPos, ::BlockPos>>>&
+sSolidifyQueue();
 #endif
 
 MCNAPI ::std::atomic<double>& sWorkerTaskTimeMs();
@@ -20673,10 +20599,6 @@ MCNAPI ::std::add_lvalue_reference_t<ushort const[4352]> utf8proc_stage1table();
 MCNAPI ::std::add_lvalue_reference_t<ushort const[23296]> utf8proc_stage2table();
 
 MCNAPI ::std::add_lvalue_reference_t<::Vec3 const[16]> uvMask();
-
-#if !defined(LL_PLAT_A)
-MCNAPI uint const& wildcardHash();
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::string const& ADDONS_FAQ_LINK();
@@ -20744,13 +20666,7 @@ MCNAPI ::std::string const& CAPE_CONTROLLER();
 MCNAPI ::std::array<::mce::Color, 29>& COLORS();
 
 MCNAPI ::std::string const& COMPLETE_DOWNLOAD_FILE_EXT();
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_AREA_PANEL();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::string const& CONTENT_SECTION_ICON();
 
 MCNAPI ::std::string const& CONTENT_SECTION_PACKS();
@@ -20783,13 +20699,7 @@ MCNAPI ::std::string const& EXTEND_STR();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<::std::string_view, ::EncyclopediaTopicIndex> const& EncyclopediaTopicIndexMap();
-
 MCNAPI ::std::string const& FAILED_TO_FETCH_MESSAGE();
-
-MCNAPI ::std::string const& FEATURED_SKIN_PACK_COLLECTION_INDEX();
-
-MCNAPI ::std::string const& FEATURED_SKIN_PACK_COLLECTION_NAME();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -20835,7 +20745,7 @@ MCNAPI ::std::string const& FONT_SCALE_FIELD_NAME();
 #if defined(LL_PLAT_C)
 MCNAPI ::std::string const& FULL_GAME_PRODUCT_URL();
 
-MCNAPI ushort const*& GAME_RUNTIME_DLL_NAME();
+MCNAPI wchar_t const*& GAME_RUNTIME_DLL_NAME();
 
 MCNAPI bool& GAppPathValid();
 
@@ -20858,7 +20768,13 @@ MCNAPI ::std::string const& GRAYSCALE_FIELD_NAME();
 MCNAPI ::std::string const& HIGHLIGHT_FIELD_NAME();
 
 MCNAPI ::std::string const& HIGHLIGHT_TEXT_FIELD_NAME();
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI ::AABB const& HONEY_BLOCK_AABB();
+#endif
+
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::string const& HTTP_HEADER_REQUEST_ID();
 
 MCNAPI ::std::string const& HYPHEN_STR();
@@ -20875,6 +20791,8 @@ MCNAPI uint64 const& INVALID_SOUND_HANDLE();
 #endif
 
 #if !defined(LL_PLAT_S)
+MCNAPI ::ThirdPartyInfo const& INVALID_THIRD_PARTY_INFO();
+
 MCNAPI ::std::add_lvalue_reference_t<::std::pair<::InitiatorCategory, ::std::string> const[6]>
 InitiatorCategoryStringLookups();
 
@@ -20907,16 +20825,8 @@ MCNAPI ::std::string const& MCPACK_IMPORT_FILE_EXT();
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> MC_TEN_FONT_NAME();
-#endif
 
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[11]> MINECOIN_EMOTICON();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::string const& MULTIPLAYER_FEATURE();
-
-MCNAPI ::dragon::materials::MaterialUniformName const& MatTexture();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -20929,14 +20839,7 @@ MCNAPI ::std::string const& PARTIAL_DOWNLOAD_FILE_EXT();
 MCNAPI ::std::string const& PLAYFAB_ONESTORE_PLATFORMNAME();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::pair<::ProcessState, ::std::string> const[9]> ProcessStateStringLookups();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::map<::std::string, ::RealmsPurchaseTelemetryFailureReason> const&
-REALMS_PURCHASE_FULFILLMENT_FAILURE_REASON_TO_ENUM();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::Bedrock::ConstexprString<char, 7> const& REPORTED_MESSAGE_FORMAT_STRING();
 
 MCNAPI ::Bedrock::ConstexprString<char, 18> const& REPORTED_MESSAGE_FORMAT_STRING_WITH_PREFIX();
@@ -20944,12 +20847,6 @@ MCNAPI ::Bedrock::ConstexprString<char, 18> const& REPORTED_MESSAGE_FORMAT_STRIN
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::string const& RESOURCE_PACKS_FEATURE();
-
-MCNAPI ::std::add_lvalue_reference_t<char const* [75]> RtResourcesIdentifiers();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string const& SCREENSHOTS_TYPE();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -20971,10 +20868,6 @@ MCNAPI ::std::add_lvalue_reference_t<char const[23]> SKIN_COLLECTION_INDEX();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::string const& SKIN_PACK_COLLECTION_INDEX_DEP();
-
-MCNAPI ::std::string const& SKIN_PACK_COLLECTION_NAME_DEP();
-
 MCNAPI ::std::vector<::std::string> const& SKIN_PACK_SEARCH_TAGS();
 #endif
 
@@ -21012,17 +20905,17 @@ _generalMultiplayerWarningStateInfoList();
 
 MCNAPI bool& _mi_cpu_has_fsrm();
 
-MCNAPI ::std::add_lvalue_reference_t<void*[]> _mi_externs();
+MCNAPI ::std::add_lvalue_reference_t<void* [9]> _mi_externs();
 
 MCNAPI ::mi_heap_s*& _mi_heap_default();
 
-MCNAPI ::mi_heap_s const& _mi_heap_empty();
+MCNAPI ::mi_heap_s& _mi_heap_empty();
 
 MCNAPI ::mi_heap_s& _mi_heap_main();
 
 MCNAPI ::std::atomic<uint64>& _mi_numa_node_count();
 
-MCNAPI ::mi_page_s const& _mi_page_empty();
+MCNAPI ::mi_page_s& _mi_page_empty();
 
 MCNAPI bool& _mi_process_is_initialized();
 
@@ -21038,40 +20931,16 @@ MCNAPI ::std::atomic<::mi_segment_s*>& abandoned_visited();
 
 MCNAPI ::std::atomic<uint64>& abandoned_visited_count();
 
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::CheckerboardActions const[20]> actions();
-
 MCNAPI ::std::atomic<uint64>& aligned_base();
-
-MCNAPI ::HashedString const& alphaTestPassName();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& autoUpdateModeLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::HashedString const& blendPassName();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& blockLightQualityLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::mce::Camera& camera();
-
-MCNAPI float& causticsWCoord();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& chatDurationLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& chunkMapModeLabels();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& cloudQualityLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& contentLogGUILevelLables();
@@ -21083,34 +20952,22 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& debugHudLabels();
 MCNAPI ::std::atomic<void*>& deferred_arg();
 
 MCNAPI ::std::add_lvalue_reference_t<void (*volatile)(bool, uint64, void*)> deferred_free();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& devConnectionQualityLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& devEducationServicesEnvironmentLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& devMarketplaceRotationSpeedMultiplierLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& devTimeZoneTypeLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& devWindowsStoreLabels();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& deviceInfoMemoryTierLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& difficultyLabels();
+
+MCNAPI ::std::unordered_map<int, ::std::string> const& discoveryEnvironmentLabels();
 #endif
 
 #if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<wchar_t const* [1]> driverCompatibleIds();
 
-MCNAPI ::QueryManifestDocument& emptyDocument();
-
 MCNAPI ::std::atomic<uint64>& error_count();
 
 MCNAPI ::std::string const& expandSkinPackButtonFocusId();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& exposureTechniqueLabels();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -21118,14 +20975,10 @@ MCNAPI ::std::add_lvalue_reference_t<uchar[5]> first_row_filter();
 
 MCNAPI ::std::add_lvalue_reference_t<uint const[104]> fp32_to_srgb8_tab4();
 
-MCNAPI ::std::add_lvalue_reference_t<uchar[86796]> gMinecraftLogoImage();
-
 MCNAPI ::std::add_lvalue_reference_t<::std::string_view const[13]> gResourceFileSystemMap();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI double& gTotalRealWorldTime();
-
 MCNAPI ::MainGameCore::WinMain*& gWinMainInstance();
 
 MCNAPI ::HINSTANCE__*& g_advapi32Dll();
@@ -21156,27 +21009,13 @@ MCNAPI ::HINSTANCE__*& g_kernel32Dll();
 MCNAPI ::std::add_lvalue_reference_t<HRESULT (*)(::_GUID const&, ::_GUID const&, void**)> g_queryApiImpl();
 
 MCNAPI ::NGXMutex& g_sdkLibMutexD3D12();
-#endif
 
-#if !defined(LL_PLAT_S)
-MCNAPI ::HCTraceImplArea& g_traceXAL();
-
-MCNAPI ::HCTraceImplArea& g_traceXAL_TELEMETRY();
-#endif
-
-#if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<void (*)()> g_unInitializeApiImpl();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& gameModeLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& graphicsApiLabels();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& graphicsModeLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& graphicsQualityPresetModeLabels();
@@ -21184,19 +21023,13 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& graphicsQualityPresetMode
 
 #if defined(LL_PLAT_C)
 MCNAPI ::HINSTANCE__*& hModSetupapi();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& interactionModelLabels();
 #endif
 
 #if !defined(LL_PLAT_S)
+MCNAPI ::std::add_lvalue_reference_t<float[256]> inverse_db_table();
+
 MCNAPI ::std::unordered_map<int, ::std::string> const& joystickVisibilityOptionLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::array<char const*, 5> const& kBucketNames();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::array<::glm::vec3, 101> const& kCDOMAbsorption();
 
 MCNAPI ::std::array<::glm::vec3, 101> const& kChlorophyllAbsorption();
@@ -21209,8 +21042,6 @@ MCNAPI ::std::array<::glm::vec3, 101> const& kSSScattering();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::set<uint> const& mBelowSpecRtxDevices();
-
 MCNAPI ::std::atomic<uint64>& mi_arena_count();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar[8192]> mi_arena_static();
@@ -21245,34 +21076,18 @@ MCNAPI bool& mi_redirected();
 
 MCNAPI ::std::add_lvalue_reference_t<::std::atomic<uint64>[20481]> mi_segment_map();
 
-MCNAPI ::std::string const& moduleName();
-
 MCNAPI ::std::add_lvalue_reference_t<::ChunkPos const[9]> neighborOffsets();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& nethernetLoggingVerbosityLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& networkLoggingVerbosityLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& newPlayerFlowV3ABCTestGroupLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& newPlayerPathTutorialModeABTestGroupLabels();
 #endif
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::atomic<uint64>& nextUniqueTextureIdentity();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI uint& numFramesSinceTeleport();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<::BlockPos const[27]> offsets();
+
+MCNAPI ::std::add_lvalue_reference_t<uchar[4]> ogg_page_header();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::HashedString const& opaquePassName();
-
 MCNAPI ::std::add_lvalue_reference_t<::mi_option_desc_s[26]> options();
 
 MCNAPI bool& os_preloading();
@@ -21312,13 +21127,7 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& partyInviteReceivedFilter
 MCNAPI ::std::unordered_map<int, ::std::string> const& partyInviteSendPrivilegesLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& partyPrivacyLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::HashedString const& passName();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<::std::string, int> const& permissionsNameValuePairs();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& permissionsValueLabelPairs();
@@ -21349,22 +21158,12 @@ pfnSetupDiGetDeviceRegistryPropertyW();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& playerWaypointsLabels();
+
+MCNAPI ::std::add_lvalue_reference_t<::ContainerPopulationData const[5]> populationData();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI bool& prevCameraIsUnderWater();
-
-MCNAPI ::bgfx::Matrix4& prevInvViewProjMat();
-
-MCNAPI ::bgfx::Matrix4& prevProjMat();
-
-MCNAPI float& prevTanHalfFov();
-
-MCNAPI ::bgfx::Matrix4& prevViewMat();
-
-MCNAPI float& previousConstantAmbientLuminance();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& realmsEnvironmentLabels();
+MCNAPI ::std::array<::std::vector<::BlockQueueEntry>, 22>& queuePool();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -21372,7 +21171,7 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& realmsGameModeLabels();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& realmsSkuLabels();
+MCNAPI bool& recurse();
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -21380,16 +21179,6 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& reflectionQualityLabels()
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<float const[5]> refractiveIndices();
-
-MCNAPI ::std::add_lvalue_reference_t<
-    ::std::pair<::std::string_view, ::Bedrock::Services::safety_client::model::ReportArea> const[23]>
-reportAreas();
-
-MCNAPI ::AllowList& sMinecraftGame_DummyAllowList();
-
-MCNAPI ::EditorAllowList& sMinecraftGame_DummyEditorAllowList();
-
 MCNAPI ::std::queue<::QueuedSkinUpdate, ::std::deque<::QueuedSkinUpdate>>& sQueuedSkinUpdates();
 #endif
 
@@ -21404,8 +21193,6 @@ MCNAPI int& s_SectionsAllocated();
 
 MCNAPI int& s_SectionsRead();
 
-MCNAPI uint64& s_cachedglVersion();
-
 MCNAPI ::std::array<::std::string, 52> const& screenAllowList();
 #endif
 
@@ -21413,21 +21200,27 @@ MCNAPI ::std::array<::std::string, 52> const& screenAllowList();
 MCNAPI ::std::unordered_map<int, ::std::string> const& scriptDebuggerAttachModeLabels();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& shadowQualityLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& sneakOptionLabels();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& splitScreenLabels();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& startupStatisticsLabels();
+MCNAPI ::std::vector<::BlockQueueEntry>& simpleOpaqueBlockQueue();
 #endif
 
 #if !defined(LL_PLAT_S)
+MCNAPI ::std::unordered_map<int, ::std::string> const& sneakOptionLabels();
+
+MCNAPI ::std::unordered_map<int, ::std::string> const& splitScreenLabels();
+
 MCNAPI ::std::add_lvalue_reference_t<uint const[17]> stbi__bmask();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[9]> stbi__depth_scale_table();
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI char const*& stbi__g_failure_reason();
+#endif
+
+#if !defined(LL_PLAT_S)
 MCNAPI ::std::add_lvalue_reference_t<int const[16]> stbi__jbias();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[79]> stbi__jpeg_dezigzag();
@@ -21519,19 +21312,11 @@ MCNAPI ::std::add_lvalue_reference_t<void (*[8])(float**, float const*, float co
 stbir__vertical_scatter_sets();
 
 MCNAPI ::std::unordered_map<int, ::std::string> const& storageLocationLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<::std::string_view, ::persona::ProfileType> const& stringToProfileTypeMap();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& subtitlePositionLabels();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& sunsettingTierLabels();
-
 MCNAPI ::std::add_lvalue_reference_t<::std::atomic<::mi_thread_data_s*>[16]> td_cache();
 #endif
 
@@ -21549,19 +21334,11 @@ MCNAPI ::mi_tld_s& tld_main();
 
 #if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& toastsDurationLabels();
-#endif
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::unordered_map<int, ::std::string> const& tonemapTechniqueLabels();
-#endif
-
-#if !defined(LL_PLAT_S)
 MCNAPI ::std::unordered_map<int, ::std::string> const& topButtonScaleOptionLabels();
 #endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::HashedString const& transparentPassName();
-
 MCNAPI ::std::string const& treatmentMetadataPath();
 #endif
 
@@ -21582,9 +21359,7 @@ MCNAPI ::std::unordered_map<int, ::std::string> const& vsyncLabels();
 #if defined(LL_PLAT_C)
 MCNAPI ::std::atomic<uint64>& warning_count();
 
-MCNAPI ::std::add_lvalue_reference_t<int (*)(void*) noexcept> winrt_to_hresult_handler();
-
-MCNAPI ::std::unordered_map<int, ::std::string> const& xboxEnvironmentLabels();
+MCNAPI ::std::add_lvalue_reference_t<int (*)(void*)> winrt_to_hresult_handler();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -23120,6 +22895,10 @@ MCNAPI uint const& XAL_NO_USER_IDENTIFIER();
 
 MCNAPI ::HCTraceImplArea& g_traceXALJAVA();
 
+MCNAPI ::HCTraceImplArea& g_traceXAL_TELEMETRY();
+
+MCNAPI ::HCTraceImplArea& g_traceXAL();
+
 MCNAPI ::std::array<uchar, 128> const& _base64_dectbl();
 
 MCNAPI ::std::array<schar, 128>& _hexval();
@@ -23192,6 +22971,14 @@ MCNAPI ::_jmethodID*& mMethodIsBrazeDisabled();
 
 MCNAPI ::_jmethodID*& mMethodSetBrazeID();
 
+MCNAPI ::std::add_lvalue_reference_t<uchar[86796]> gMinecraftLogoImage();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[13]> CONTENT_AREA_PANEL();
+
+MCNAPI ::std::string const& SCREENSHOTS_TYPE();
+
+MCNAPI ::std::add_lvalue_reference_t<char const[11]> MINECOIN_EMOTICON();
+
 MCNAPI ::_jclass*& _classWindow();
 
 MCNAPI ::_jmethodID*& mMethodCopyToPickedFile();
@@ -23208,7 +22995,15 @@ MCNAPI ::RakStringCleanup& cleanup();
 
 MCNAPI ::DataStructures::List<::_findinfo_t*>& fileInfo();
 
+MCNAPI ::std::string const& ENUM_TYPE();
+
+MCNAPI ::std::string const& ACTOR_LEVELDB_KEY_PREFIX();
+
+MCNAPI ::MCRESULT const& MCRESULT_NotEnoughPermissions();
+
 MCNAPI ::std::add_lvalue_reference_t<schar const[256]> utf8proc_utf8class();
+
+MCNAPI ::SemVersionConstant const& MIN_ENGINE_VERSION_MINIMUM_V2();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[81]> unz_copyright();
 

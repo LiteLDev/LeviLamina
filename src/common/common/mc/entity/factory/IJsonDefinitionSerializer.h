@@ -25,19 +25,41 @@ public:
     virtual ::std::shared_ptr<::IDefinitionInstance>
     serializeDefinitionInstance(::Json::Value const& input, ::MinEngineVersion const& minEngineVersion) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        ::SemVersion const&       formatVersion,
+        bool                      isBaseGamePack
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::IDefinitionInstance> serializeDefinitionInstance(
         ::Json::Value const&      input,
         ::MinEngineVersion const& minEngineVersion,
         ::SemVersion const&       formatVersion,
         bool const                isBaseGamePack
     ) = 0;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::IDefinitionInstance> _serializeDefinitionInstance(
+        ::Json::Value const&      input,
+        ::MinEngineVersion const& minEngineVersion,
+        bool                      removeUnrecognizedFields,
+        bool                      isBaseGamePack
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::IDefinitionInstance> _serializeDefinitionInstance(
         ::Json::Value const&      input,
         ::MinEngineVersion const& minEngineVersion,
         bool                      removeUnrecognizedFields,
         bool const                isBaseGamePack
     ) const = 0;
+#endif
     // NOLINTEND
 
 public:

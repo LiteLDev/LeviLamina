@@ -25,11 +25,9 @@ public:
     MCNAPI explicit ServerPlayerLoader(::Bedrock::NonOwnerPointer<::ILevel> const& level);
 #endif
 
-    MCNAPI bool loadNewPlayer(::ServerPlayer& newPlayer, bool isXboxLive);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ServerPlayerLoader();
-#endif
+
+    MCNAPI bool loadNewPlayer(::ServerPlayer& newPlayer, bool isXboxLive);
     // NOLINTEND
 
 public:
@@ -43,16 +41,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServerPlayerLoader& operator=(ServerPlayerLoader const&);
-    ServerPlayerLoader();
-#endif
-
-#if defined(LL_PLAT_A)
     ServerPlayerLoader& operator=(ServerPlayerLoader const&);
     ServerPlayerLoader();
     ServerPlayerLoader(ServerPlayerLoader const&);
-#endif
     // NOLINTEND
 
 public:
@@ -66,8 +57,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

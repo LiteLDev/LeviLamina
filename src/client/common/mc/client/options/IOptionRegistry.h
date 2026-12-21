@@ -612,7 +612,13 @@ public:
 
     virtual bool getUseIPv6Only() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void setUseRetailXboxSandbox(bool retail) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setUseRetailXboxSandbox(bool const retail) = 0;
+#endif
 
     virtual bool getUseRetailXboxSandbox() const = 0;
 

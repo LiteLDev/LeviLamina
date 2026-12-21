@@ -33,7 +33,13 @@ public:
 
     GameEvent(::GameEvent&&) = default;
 
+#if !defined(LL_PLAT_A)
+    GameEvent(::GameEventConfig::GameEventType, uchar);
+#endif
+
+#if defined(LL_PLAT_A)
     GameEvent(::GameEventConfig::GameEventType, uchar const);
+#endif
 
     ::GameEvent& operator=(::GameEvent const&) = default;
 

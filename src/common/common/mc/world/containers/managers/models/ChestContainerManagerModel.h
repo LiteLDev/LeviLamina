@@ -71,7 +71,7 @@ public:
         ::BlockActorType  blockActorType
     );
 
-    ChestContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID const uniqueID);
+    ChestContainerManagerModel(::ContainerID containerId, ::Player& player, ::ActorUniqueID uniqueID);
 #endif
     // NOLINTEND
 

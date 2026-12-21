@@ -45,7 +45,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI bool _isInsideBorderBlock(::AABB const& aabb, ::BlockSource const& region, float grow) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _isInsideBorderBlock(::AABB const& aabb, ::BlockSource const& region, float grow);
+#endif
     // NOLINTEND
 
 public:

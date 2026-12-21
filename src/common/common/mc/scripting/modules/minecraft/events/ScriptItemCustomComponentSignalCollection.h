@@ -3,13 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/scripting/modules/minecraft/events/IScriptAfterEventSignal.h"
-#endif
 #include "mc/scripting/modules/minecraft/events/IScriptItemCustomComponentSignalCollection.h"
-#if defined(LL_PLAT_A)
 #include "mc/scripting/modules/minecraft/events/metadata/IScriptCustomComponentAfterEventSignal.h"
-#endif
 #include "mc/scripting/modules/minecraft/events/metadata/ScriptCustomComponentAfterEventList.h"
 #include "mc/world/events/ScriptDeferredEventListener.h"
 

@@ -34,12 +34,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI void _addPackIconPathToAllowList(
-        ::World::PackCollection&                                   packCollection,
-        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
-    );
-#endif
+    MCNAPI ~LevelPackBindings();
 
     MCNAPI ::std::vector<::World::PackDetails> const& getActiveBehaviorPacks() const;
 
@@ -58,10 +53,6 @@ public:
     MCNAPI bool isRealmsPlusSubscriptionActive();
 
     MCNAPI bool isRealmsPlusSupported() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~LevelPackBindings();
-#endif
     // NOLINTEND
 
 public:
@@ -83,11 +74,20 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void _addPackIconPathToAllowList(
+        ::World::PackCollection&                                   packCollection,
+        ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
+    );
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

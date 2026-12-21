@@ -50,6 +50,10 @@ public:
     MCNAPI ::ITickingAreaView const* _getTickingArea(::Dimension const& dimension) const;
 
     MCNAPI ::ChunksLoadedStatus areAllChunksLoaded(::Dimension& dimension, ::Tick currentLevelTick) const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ChunkLoadedRequest& operator=(::ChunkLoadedRequest&&);
+#endif
     // NOLINTEND
 
 public:
@@ -68,7 +72,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChunkLoadedRequest& operator=(ChunkLoadedRequest const&);
     ChunkLoadedRequest();
+    ChunkLoadedRequest(ChunkLoadedRequest const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ChunkLoadedRequest();
+#endif
     // NOLINTEND
 
 public:

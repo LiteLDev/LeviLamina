@@ -38,7 +38,6 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::Scripting::ModuleBinding _generateBindings(
         ::Scripting::ModuleBindingBuilder&  moduleBuilder,
-        bool                                allowUntagged,
         ::std::vector<::std::string> const& allowedTags
     );
 #endif

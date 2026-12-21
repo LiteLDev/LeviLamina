@@ -51,7 +51,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI TransportStats(::std::string transport_name, ::webrtc::TransportStats transport_stats);
+        MCNAPI TransportStats(::std::string, ::webrtc::TransportStats);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -65,7 +65,7 @@ public:
         TransportStats() = default;
 
 #if defined(LL_PLAT_A)
-        TransportStats(::std::string transport_name, ::webrtc::TransportStats transport_stats);
+        TransportStats(::std::string, ::webrtc::TransportStats);
 #endif
 
         TransportStats(::webrtc::LegacyStatsCollector::TransportStats const&) = default;
@@ -83,7 +83,7 @@ public:
         // constructor thunks
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void* $constructor(::std::string transport_name, ::webrtc::TransportStats transport_stats);
+        MCNAPI void* $constructor(::std::string, ::webrtc::TransportStats);
 #endif
         // NOLINTEND
 

@@ -64,6 +64,11 @@ public:
     // NOLINTBEGIN
     explicit NapGoal(::Mob&);
 
+#if !defined(LL_PLAT_A)
+    NapGoal(::Mob&, float, float, float, float, ::ActorFilterGroup const&, ::ActorFilterGroup const&);
+#endif
+
+#if defined(LL_PLAT_A)
     NapGoal(
         ::Mob&,
         float const,
@@ -73,6 +78,7 @@ public:
         ::ActorFilterGroup const&,
         ::ActorFilterGroup const&
     );
+#endif
     // NOLINTEND
 
 public:

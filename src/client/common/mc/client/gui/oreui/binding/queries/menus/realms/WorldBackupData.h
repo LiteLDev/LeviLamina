@@ -40,10 +40,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI WorldBackupData(::OreUI::WorldBackupData&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI explicit WorldBackupData(::Realms::WorldBackup const& backup);
-
-    MCNAPI WorldBackupData(::OreUI::WorldBackupData&&);
 #endif
     // NOLINTEND
 
@@ -58,33 +58,25 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    WorldBackupData();
-#endif
-
-#if defined(LL_PLAT_A)
     WorldBackupData& operator=(WorldBackupData const&);
     WorldBackupData();
     WorldBackupData(WorldBackupData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::WorldBackupData&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Realms::WorldBackup const& backup);
-
-    MCNAPI void* $constructor(::OreUI::WorldBackupData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

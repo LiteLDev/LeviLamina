@@ -49,14 +49,32 @@ public:
 
     virtual bool uniqueAuxValues() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& stack, bool playerIsCreative) const
+        /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string buildEffectDescriptionName(::ItemStackBase const& stack, bool const playerIsCreative) const;
+#endif
 
     virtual ~SuspiciousStewItem() /*override*/ = default;
     // NOLINTEND
@@ -90,15 +108,31 @@ public:
 
     MCNAPI bool $uniqueAuxValues() const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $appendFormattedHovertext(
+#if !defined(LL_PLAT_A)
+    MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 showCategory
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           showCategory
     ) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& stack, bool playerIsCreative) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string $buildEffectDescriptionName(::ItemStackBase const& stack, bool const playerIsCreative) const;
+#endif
     // NOLINTEND
 
 public:

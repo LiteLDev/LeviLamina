@@ -99,7 +99,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_extmap_allow_mixed(bool supported);
+    MCNAPI void set_extmap_allow_mixed(bool);
 #endif
     // NOLINTEND
 

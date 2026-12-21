@@ -29,10 +29,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~Config();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         Config& operator=(Config const&);
         Config();
+        Config(Config const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -41,6 +54,12 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, 72> mUnk6a3de8;
     ::ll::UntypedStorage<8, 72> mUnkd05522;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PackOptimizer();
     // NOLINTEND
 
 public:
@@ -56,6 +75,13 @@ public:
     // NOLINTBEGIN
     PackOptimizer& operator=(PackOptimizer const&);
     PackOptimizer();
+    PackOptimizer(PackOptimizer const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

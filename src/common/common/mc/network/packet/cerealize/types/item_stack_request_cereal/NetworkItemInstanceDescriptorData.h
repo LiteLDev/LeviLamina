@@ -32,10 +32,10 @@ public:
     MCNAPI NetworkItemInstanceDescriptorData(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&);
 #endif
 
+    MCNAPI ~NetworkItemInstanceDescriptorData();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::ItemStackRequestCereal::NetworkItemInstanceDescriptorData const&) const;
-
-    MCNAPI ~NetworkItemInstanceDescriptorData();
 #endif
     // NOLINTEND
 
@@ -58,9 +58,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

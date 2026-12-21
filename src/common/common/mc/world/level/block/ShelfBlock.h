@@ -111,6 +111,16 @@ public:
     // NOLINTBEGIN
     MCNAPI ShelfBlock(::std::string const& nameId, int id);
 
+    MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
+
+    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
+    _blockHasPoweredShelfType(::BlockSource const& region, ::BlockPos const& pos, ::ShelfBlock::PoweredType type) const;
+
     MCNAPI ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
     _getPoweredShelfBlockActorsForDoubleShelf(
         ::BlockSource&    region,
@@ -126,24 +136,14 @@ public:
         ::BlockPos const& shelfRight
     ) const;
 
-    MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
-
-    MCNAPI void
-    _setShelfData(::BlockSource& region, ::BlockPos const& pos, bool powered, ::ShelfBlock::PoweredType type) const;
-
-    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
-
-    LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI bool
-    _blockHasPoweredShelfType(::BlockSource const& region, ::BlockPos const& pos, ::ShelfBlock::PoweredType type) const;
-
     MCNAPI bool _isMatchingPoweredShelfInMatchingDirection(
         ::BlockSource const& region,
         ::BlockPos const&    pos,
         ::BlockPos const&    neighbor
     ) const;
+
+    MCNAPI void
+    _setShelfData(::BlockSource& region, ::BlockPos const& pos, bool powered, ::ShelfBlock::PoweredType type) const;
 
     MCNAPI void _validatePoweredShelfCurrentStateFromNeighbors(::BlockSource& region, ::BlockPos const& pos) const;
 #endif
@@ -161,6 +161,21 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI static bool
     _blockHasPoweredShelfType(::BlockSource const& region, ::BlockPos const& pos, ::ShelfBlock::PoweredType type);
+
+    MCNAPI static ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
+    _getPoweredShelfBlockActorsForDoubleShelf(
+        ::BlockSource&    region,
+        ::BlockPos const& shelfLeft,
+        ::BlockPos const& shelfRight
+    );
+
+    MCNAPI static ::std::tuple<::ShelfBlockActor*, ::ShelfBlockActor*, ::ShelfBlockActor*>
+    _getPoweredShelfBlockActorsForTripleShelf(
+        ::BlockSource&    region,
+        ::BlockPos const& shelfLeft,
+        ::BlockPos const& shelfCenter,
+        ::BlockPos const& shelfRight
+    );
 #endif
 
     MCNAPI static ::AABB const& _getShape(::BlockPos const& pos, ::Block const& block, ::AABB& bufferValue);
@@ -171,6 +186,9 @@ public:
         ::BlockPos const&    pos,
         ::BlockPos const&    neighbor
     );
+
+    MCNAPI static void
+    _setShelfData(::BlockSource& region, ::BlockPos const& pos, bool powered, ::ShelfBlock::PoweredType type);
 
     MCNAPI static bool _swapItemsWithUnpoweredShelf(
         ::Player&          player,

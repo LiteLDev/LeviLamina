@@ -38,6 +38,8 @@ public:
     );
 #endif
 
+    MCNAPI ~WorldTemplateLevelData();
+
     MCNAPI void _getTagData(::CompoundTag const& tag);
 
     MCNAPI void _setTagData(::CompoundTag& tag) const;
@@ -66,8 +68,6 @@ public:
     MCNAPI void setTagData(::CompoundTag& tag) const;
 
     MCNAPI void setWorldTemplateIdentity(::PackIdVersion const& identity);
-
-    MCNAPI ~WorldTemplateLevelData();
 #endif
     // NOLINTEND
 
@@ -102,8 +102,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

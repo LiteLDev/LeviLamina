@@ -66,17 +66,34 @@ public:
     virtual ~ICameraAPI();
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::Vec3> tryGetActorRelativeLocation(
+        ::WeakRef<::EntityContext>           actorRef,
+        ::SharedTypes::Legacy::ActorLocation actorLoc
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::Vec3> tryGetActorRelativeLocation(
         ::WeakRef<::EntityContext> const     actorRef,
         ::SharedTypes::Legacy::ActorLocation actorLoc
     ) const = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::std::optional<::Vec3>
     tryGetActorInterpolatedPosition(::WeakRef<::EntityContext> actorRef, float interpolationFactor) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::Vec2> tryGetActorRotation(::WeakRef<::EntityContext const> actorRef) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::Vec2> tryGetActorRotation(::WeakRef<::EntityContext const> const actorRef) const = 0;
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::std::optional<::Vec3> tryGetActorPositionDelta(::WeakRef<::EntityContext> actorRef) const = 0;
 
     virtual ::std::vector<::ICameraAPI::ShakeParameters> tryGetShakeParameters(
@@ -105,7 +122,13 @@ public:
     virtual ::std::optional<::Vec3> clip(::glm::vec3 const& A, ::glm::vec3 const& B) = 0;
 
     virtual bool isInWall(::Vec3 const& pos) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool isAlive(::WeakRef<::EntityContext> actorRef) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool isAlive(::WeakRef<::EntityContext> const actorRef) const = 0;
 #endif
     // NOLINTEND

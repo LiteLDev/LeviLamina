@@ -104,7 +104,13 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     DataDrivenGeometry() = default;
+#endif
 
+#if defined(LL_PLAT_C)
+    DataDrivenGeometry(::DataDrivenModel&, ::std::string const&, ::GeometryPtr);
+#endif
+
+#if defined(LL_PLAT_A)
     DataDrivenGeometry(::DataDrivenModel&, ::std::string const&, ::GeometryPtr const);
 #endif
     // NOLINTEND

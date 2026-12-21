@@ -191,8 +191,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>> AddTrack(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::std::vector<::std::string> const&                          stream_ids
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::std::vector<::std::string> const&
     ) /*override*/;
 #endif
 
@@ -201,14 +201,14 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> AddTransceiver(
-        ::webrtc::MediaType                                          media_type,
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::webrtc::RtpTransceiverInit const&                          init,
-        bool                                                         update_negotiation_needed
+        ::webrtc::MediaType,
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::webrtc::RtpTransceiverInit const&,
+        bool
     ) /*override*/;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    AddTransceiver(::webrtc::MediaType media_type, ::webrtc::RtpTransceiverInit const& init) /*override*/;
+    AddTransceiver(::webrtc::MediaType, ::webrtc::RtpTransceiverInit const&) /*override*/;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -226,12 +226,12 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> AddTransceiver(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::webrtc::RtpTransceiverInit const&                          init
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::webrtc::RtpTransceiverInit const&
     ) /*override*/;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track) /*override*/;
+        AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>) /*override*/;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -254,16 +254,16 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual void GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>      selector,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> callback
+        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     ) /*override*/;
 
     virtual void GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>        selector,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> callback
+        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     ) /*override*/;
 
-    virtual void GetStats(::webrtc::RTCStatsCollectorCallback* callback) /*override*/;
+    virtual void GetStats(::webrtc::RTCStatsCollectorCallback*) /*override*/;
 #endif
 
     virtual bool GetStats(
@@ -344,17 +344,15 @@ public:
     virtual void SetLocalDescription(::webrtc::SetSessionDescriptionObserver* observer) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual void SetLocalDescription(
-        ::webrtc::SetSessionDescriptionObserver* observer,
-        ::webrtc::SessionDescriptionInterface*   desc_ptr
-    ) /*override*/;
+    virtual void
+    SetLocalDescription(::webrtc::SetSessionDescriptionObserver*, ::webrtc::SessionDescriptionInterface*) /*override*/;
 
     virtual void
-    SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer) /*override*/;
+        SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>) /*override*/;
 
     virtual void SetLocalDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                desc,
-        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>
     ) /*override*/;
 #endif
 
@@ -372,8 +370,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     virtual void SetRemoteDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 desc,
-        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface> observer
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface>
     ) /*override*/;
 #endif
 
@@ -392,7 +390,7 @@ public:
     ) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool AddIceCandidate(::webrtc::IceCandidate const* ice_candidate) /*override*/;
+    virtual bool AddIceCandidate(::webrtc::IceCandidate const*) /*override*/;
 #endif
 
     virtual bool RemoveIceCandidate(::webrtc::IceCandidate const* candidate) /*override*/;
@@ -422,8 +420,7 @@ public:
     virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> output) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool
-    StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> output, int64 output_period_ms) /*override*/;
+    virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput>, int64) /*override*/;
 #endif
 
     virtual void StopRtcEventLog() /*override*/;
@@ -817,24 +814,22 @@ public:
     );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>> $AddTrack(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::std::vector<::std::string> const&                          stream_ids
-    );
+    MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>>
+    $AddTrack(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>, ::std::vector<::std::string> const&);
 #endif
 
     MCNAPI ::webrtc::RTCError $RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface> sender);
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> $AddTransceiver(
-        ::webrtc::MediaType                                          media_type,
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::webrtc::RtpTransceiverInit const&                          init,
-        bool                                                         update_negotiation_needed
+        ::webrtc::MediaType,
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::webrtc::RtpTransceiverInit const&,
+        bool
     );
 
     MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    $AddTransceiver(::webrtc::MediaType media_type, ::webrtc::RtpTransceiverInit const& init);
+    $AddTransceiver(::webrtc::MediaType, ::webrtc::RtpTransceiverInit const&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -851,13 +846,11 @@ public:
     $AddTransceiver(::webrtc::MediaType media_type);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> $AddTransceiver(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::webrtc::RtpTransceiverInit const&                          init
-    );
+    MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
+    $AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>, ::webrtc::RtpTransceiverInit const&);
 
     MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    $AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track);
+        $AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -879,16 +872,16 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI void $GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>      selector,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> callback
+        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     );
 
     MCNAPI void $GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>        selector,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> callback
+        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     );
 
-    MCNAPI void $GetStats(::webrtc::RTCStatsCollectorCallback* callback);
+    MCNAPI void $GetStats(::webrtc::RTCStatsCollectorCallback*);
 #endif
 
     MCNAPI bool $GetStats(
@@ -968,16 +961,13 @@ public:
     MCNAPI void $SetLocalDescription(::webrtc::SetSessionDescriptionObserver* observer);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void $SetLocalDescription(
-        ::webrtc::SetSessionDescriptionObserver* observer,
-        ::webrtc::SessionDescriptionInterface*   desc_ptr
-    );
+    MCNAPI void $SetLocalDescription(::webrtc::SetSessionDescriptionObserver*, ::webrtc::SessionDescriptionInterface*);
 
-    MCNAPI void $SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer);
+    MCNAPI void $SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>);
 
     MCNAPI void $SetLocalDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                desc,
-        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> observer
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>
     );
 #endif
 
@@ -995,8 +985,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI void $SetRemoteDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 desc,
-        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface> observer
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface>
     );
 #endif
 
@@ -1015,7 +1005,7 @@ public:
     );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $AddIceCandidate(::webrtc::IceCandidate const* ice_candidate);
+    MCNAPI bool $AddIceCandidate(::webrtc::IceCandidate const*);
 #endif
 
     MCNAPI bool $RemoveIceCandidate(::webrtc::IceCandidate const* candidate);
@@ -1044,7 +1034,7 @@ public:
     MCNAPI bool $StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> output);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> output, int64 output_period_ms);
+    MCNAPI bool $StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput>, int64);
 #endif
 
     MCNAPI void $StopRtcEventLog();

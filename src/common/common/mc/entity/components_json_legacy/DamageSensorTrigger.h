@@ -24,9 +24,22 @@ public:
     // NOLINTBEGIN
     MCNAPI ~DamageSensorTrigger();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DamageSensorTrigger& operator=(::DamageSensorTrigger const&);
+#endif
+
     MCNAPI void setCause(::std::string const& causeName);
 
     MCNAPI void setDealsDamage(::std::string const& value);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DamageSensorTrigger();
+    DamageSensorTrigger(DamageSensorTrigger const&);
+#endif
     // NOLINTEND
 
 public:

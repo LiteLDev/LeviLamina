@@ -33,13 +33,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PoiTagLoader();
+
 #if defined(LL_PLAT_C)
     MCNAPI ::std::unordered_map<::std::string, ::SharedTypes::v1_26_40::Poi::TagDocument>
     loadResources(::ResourcePackManager const& packs, ::IMinecraftEventing& eventing) const;
-#endif
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~PoiTagLoader();
 #endif
     // NOLINTEND
 
@@ -52,23 +50,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    PoiTagLoader& operator=(PoiTagLoader const&);
-    PoiTagLoader();
-#endif
-
-#if !defined(LL_PLAT_S)
     PoiTagLoader& operator=(PoiTagLoader const&);
     PoiTagLoader();
     PoiTagLoader(PoiTagLoader const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

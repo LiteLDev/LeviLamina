@@ -33,6 +33,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI OverworldNoises3d(::OverworldNoises3d const&);
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~OverworldNoises3d();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ChunkLocalNoiseCache::CacheEntry _computeBaseValueSetForCacheEntry(
@@ -51,10 +53,6 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI OverworldNoises3d(::OverworldNoises3d&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI OverworldNoises3d(::OverworldNoises3d const&);
 #endif
     // NOLINTEND
 
@@ -75,20 +73,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    OverworldNoises3d();
-#endif
-
-#if defined(LL_PLAT_C)
     OverworldNoises3d& operator=(OverworldNoises3d const&);
     OverworldNoises3d();
-    OverworldNoises3d(OverworldNoises3d const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    OverworldNoises3d& operator=(OverworldNoises3d const&);
-    OverworldNoises3d();
-#endif
     // NOLINTEND
 
 public:
@@ -101,12 +87,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OverworldNoises3d const&);
+
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::OverworldNoises3d&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::OverworldNoises3d const&);
 #endif
     // NOLINTEND
 

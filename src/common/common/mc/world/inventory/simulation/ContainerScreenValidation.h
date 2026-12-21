@@ -47,11 +47,25 @@ public:
     // NOLINTBEGIN
     virtual ~ContainerScreenValidation();
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerValidationResult
+    tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerValidationResult
     tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerValidationCraftResult
+    getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerValidationCraftResult
     getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
+#endif
 
     virtual ::ContainerValidationResult tryActivate();
     // NOLINTEND
@@ -207,11 +221,25 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ContainerValidationResult
+    $tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationResult
     $tryCraft(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ContainerValidationCraftResult
+    $getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationCraftResult
     $getCraftResults(::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs, uchar const numCrafts);
+#endif
 
     MCNAPI ::ContainerValidationResult $tryActivate();
     // NOLINTEND

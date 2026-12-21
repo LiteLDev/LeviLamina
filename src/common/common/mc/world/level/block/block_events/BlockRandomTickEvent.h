@@ -49,7 +49,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockRandomTickEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    BlockRandomTickEvent(::BlockSource& region, ::BlockPos pos, ::Random& random);
 #endif
     // NOLINTEND
 

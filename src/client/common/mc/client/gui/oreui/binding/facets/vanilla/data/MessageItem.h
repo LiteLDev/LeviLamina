@@ -46,24 +46,22 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
     );
+#endif
 
     MCNAPI MessageItem(::OreUI::MessageItem const&);
 
-    MCNAPI ~MessageItem();
+#if defined(LL_PLAT_C)
+    MCNAPI MessageItem(::OreUI::MessageItem&&);
 #endif
+
+    MCNAPI ~MessageItem();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MessageItem();
-#endif
-
-#if defined(LL_PLAT_A)
     MessageItem& operator=(MessageItem const&);
     MessageItem();
-#endif
     // NOLINTEND
 
 public:
@@ -85,17 +83,19 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList,
         ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const     client
     );
+#endif
 
     MCNAPI void* $constructor(::OreUI::MessageItem const&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::MessageItem&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

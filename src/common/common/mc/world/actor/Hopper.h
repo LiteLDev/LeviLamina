@@ -31,7 +31,11 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI Hopper(int moveItemSpeed, bool isEntity);
+#endif
 
+    MCNAPI ~Hopper();
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Container* _getAttachedContainerInBlock(::BlockSource& region, ::Vec3 const& pos, int attachedFace);
 
     MCNAPI ::std::vector<::Container*>
@@ -97,8 +101,6 @@ public:
     MCNAPI void setCooldownTime(int time);
 
     MCNAPI void setMoveCooldownTime(int time);
-
-    MCNAPI ~Hopper();
 #endif
     // NOLINTEND
 
@@ -127,8 +129,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

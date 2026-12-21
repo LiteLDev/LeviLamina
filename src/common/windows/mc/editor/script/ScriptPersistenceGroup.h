@@ -44,7 +44,7 @@ public:
         ::Scripting::WeakTypedObjectHandle<::Editor::ScriptModule::ScriptPersistenceGroupItem>>
     createItem(::std::string const& itemName, ::std::optional<::std::string> defaultJsonValue);
 
-    MCNAPI ::Scripting::Result_deprecated<bool> disposeGroupItem(::std::string const key);
+    MCNAPI ::Scripting::Result_deprecated<bool> disposeGroupItem(::std::string key);
 
     MCNAPI ::Scripting::Result_deprecated<
         ::Scripting::WeakTypedObjectHandle<::Editor::ScriptModule::ScriptPersistenceGroupItem>>

@@ -34,10 +34,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~TaskSnapshot();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     TaskSnapshot& operator=(TaskSnapshot const&);
     TaskSnapshot();
+    TaskSnapshot(TaskSnapshot const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

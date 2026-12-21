@@ -12,11 +12,28 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~DirectoryWithBrpakAccessStrategyOptions();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     DirectoryWithBrpakAccessStrategyOptions& operator=(DirectoryWithBrpakAccessStrategyOptions const&);
     DirectoryWithBrpakAccessStrategyOptions();
+    DirectoryWithBrpakAccessStrategyOptions(DirectoryWithBrpakAccessStrategyOptions const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

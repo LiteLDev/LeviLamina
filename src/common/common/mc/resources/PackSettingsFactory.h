@@ -111,7 +111,9 @@ public:
         ::SharedTypes::v1_26_40::PackSettingsDefinition::Document doc,
         ::Core::Path const&                                       path
     ) const;
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void _syncPackSettingsToSaveDoc(
         ::mce::UUID                                                packId,
         ::PackSettings const&                                      packSettings,
@@ -161,6 +163,19 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     PackSettingsFactory();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void _syncPackSettingsToSaveDoc(
+        ::mce::UUID                                                packId,
+        ::PackSettings const&                                      packSettings,
+        ::SharedTypes::v1_26_40::PackSettingsDefinition::Document& userOverrides,
+        bool                                                       includeTimestamp
+    );
+#endif
     // NOLINTEND
 
 public:

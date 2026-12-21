@@ -20,10 +20,26 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~NetworkChunkPublisherUpdatePacketPayload();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     NetworkChunkPublisherUpdatePacketPayload() = default;
 
     NetworkChunkPublisherUpdatePacketPayload(::BlockPos const&, uint);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

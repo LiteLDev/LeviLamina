@@ -303,7 +303,23 @@ public:
     );
 
     virtual void textEditComponentLostFocus();
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void showKeyboard(
+        ::std::string const& currentText,
+        int                  maxLength,
+        bool                 limitInput,
+        bool                 numbersOnly,
+        bool                 isMultiline,
+        int                  controllerId,
+        ::glm::vec2 const&   position,
+        float                controlHeight,
+        ::InputMode          inputMode
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void showKeyboard(
         ::std::string const& currentText,
         int                  maxLength,
@@ -315,7 +331,9 @@ public:
         float                controlHeight,
         ::InputMode          inputMode
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void hideKeyboard();
 
     virtual bool blankLineDismissesChat() const;
@@ -468,9 +486,17 @@ public:
     virtual bool hasExternalStoragePermission();
 
     virtual bool delayOptionSaveUntilCloudSync() const;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const&, float);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const&, float const);
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual ::BatteryMonitorInterface const& getBatteryMonitorInterface() const;
 
     virtual ::ThermalMonitorInterface const& getThermalMonitorInterface() const;
@@ -781,7 +807,13 @@ public:
     virtual bool isRealmsEnabled() const /*override*/;
 #endif
 
+#if !defined(LL_PLAT_A)
+    virtual void setFullscreenMode(::FullscreenMode fullscreenMode);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setFullscreenMode(::FullscreenMode const fullscreenMode);
+#endif
 
     virtual bool isNetworkThrottled() const;
 
@@ -1242,7 +1274,23 @@ public:
     );
 
     MCNAPI void $textEditComponentLostFocus();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $showKeyboard(
+        ::std::string const& currentText,
+        int                  maxLength,
+        bool                 limitInput,
+        bool                 numbersOnly,
+        bool                 isMultiline,
+        int                  controllerId,
+        ::glm::vec2 const&   position,
+        float                controlHeight,
+        ::InputMode          inputMode
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $showKeyboard(
         ::std::string const& currentText,
         int                  maxLength,
@@ -1254,7 +1302,9 @@ public:
         float                controlHeight,
         ::InputMode          inputMode
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void $hideKeyboard();
 
     MCNAPI bool $blankLineDismissesChat() const;
@@ -1401,9 +1451,17 @@ public:
     MCNAPI bool $hasExternalStoragePermission();
 
     MCNAPI bool $delayOptionSaveUntilCloudSync() const;
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const&, float);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $updateTextEditBoxPosition(::RectangleArea const&, ::RectangleArea const&, float const);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::BatteryMonitorInterface const& $getBatteryMonitorInterface() const;
 
     MCNAPI ::ThermalMonitorInterface const& $getThermalMonitorInterface() const;
@@ -1680,7 +1738,13 @@ public:
     MCNAPI bool $isRealmsEnabled() const;
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setFullscreenMode(::FullscreenMode fullscreenMode);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setFullscreenMode(::FullscreenMode const fullscreenMode);
+#endif
 
     MCNAPI bool $isNetworkThrottled() const;
 

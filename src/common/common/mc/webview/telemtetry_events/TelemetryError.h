@@ -14,7 +14,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+    MCNAPI ~TelemetryError();
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::string toJsonStr() const;
 #endif
     // NOLINTEND
@@ -22,9 +26,23 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     TelemetryError& operator=(TelemetryError const&);
     TelemetryError();
+#endif
+
+#if defined(LL_PLAT_C)
+    TelemetryError& operator=(TelemetryError const&);
+    TelemetryError();
+    TelemetryError(TelemetryError const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

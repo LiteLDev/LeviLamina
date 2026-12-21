@@ -32,6 +32,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DedicatedServerGameTestRunner();
+
     MCNAPI bool _saveReport();
     // NOLINTEND
 
@@ -46,11 +48,18 @@ public:
     // NOLINTBEGIN
     DedicatedServerGameTestRunner& operator=(DedicatedServerGameTestRunner const&);
     DedicatedServerGameTestRunner();
+    DedicatedServerGameTestRunner(DedicatedServerGameTestRunner const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static bool _writeFile(::std::string const& fileName, ::std::string const& contents);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

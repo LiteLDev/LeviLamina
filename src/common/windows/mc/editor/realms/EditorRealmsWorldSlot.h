@@ -13,17 +13,40 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~EditorRealmsWorldSlot();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     EditorRealmsWorldSlot() = default;
 
-    EditorRealmsWorldSlot(int const, ::std::string const&);
+    EditorRealmsWorldSlot(int, ::std::string const&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     EditorRealmsWorldSlot& operator=(EditorRealmsWorldSlot const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    EditorRealmsWorldSlot& operator=(EditorRealmsWorldSlot const&);
+    EditorRealmsWorldSlot(EditorRealmsWorldSlot const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

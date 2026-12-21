@@ -20,11 +20,11 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI FilterInputDefinition(::FilterInput f, ::std::string const& d);
+
+    MCNAPI FilterInputDefinition(::FilterInputDefinition const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~FilterInputDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -67,14 +67,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::FilterInput f, ::std::string const& d);
+
+    MCNAPI void* $constructor(::FilterInputDefinition const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

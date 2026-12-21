@@ -3,44 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
 #include "mc/util/Mirror.h"
-#endif
 #include "mc/util/Rotation.h"
 #include "mc/world/level/BlockPos.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/ChunkPos.h"
-#endif
 #include "mc/world/level/biome/OceanTempCategory.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 #include "mc/world/level/levelgen/structure/LegacyStructureSettings.h"
 #include "mc/world/level/levelgen/structure/Projection.h"
 #include "mc/world/level/levelgen/structure/StructurePiece.h"
-#endif
 #include "mc/world/level/levelgen/structure/StructurePieceType.h"
 #include "mc/world/level/levelgen/structure/TemplateStructurePiece.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/structure/structurepools/IStructurePoolBlockPredicate.h"
 #include "mc/world/level/levelgen/structure/structurepools/StructurePoolBlockRule.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
-#if !defined(LL_PLAT_A)
-class BoundingBox;
-#endif
 class Random;
 class StructureManager;
-#if !defined(LL_PLAT_A)
-class StructurePiece;
-class StructurePoolBlockRule;
-#endif
 struct OceanRuinConfiguration;
 // clang-format on
 
@@ -163,6 +146,20 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _addPiece(
+        ::Bedrock::NotNullNonOwnerPtr<::StructureManager>   structureManager,
+        ::BlockPos const&                                   position,
+        ::Rotation const&                                   rotation,
+        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
+        ::Random&                                           random,
+        ::OceanRuinConfiguration const&                     configuration,
+        bool                                                isLarge,
+        float                                               baseIntegrity
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _addPiece(
         ::Bedrock::NotNullNonOwnerPtr<::StructureManager>   structureManager,
         ::BlockPos const&                                   position,
@@ -173,6 +170,7 @@ public:
         bool const                                          isLarge,
         float const                                         baseIntegrity
     );
+#endif
     // NOLINTEND
 
 public:

@@ -197,6 +197,20 @@ public:
         ::Core::FileSystemImpl*                                 transaction
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Core::Result _copyFilesWithLimit(
+        ::Core::PathView                                  from,
+        ::Core::PathView                                  to,
+        ::std::vector<::Core::FileSystem::BasicFileData>& files,
+        uint64&                                           currentFileBytesWritten,
+        uint64                                            transactionLimit,
+        ::std::function<
+            ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
+            fileTransferFunction
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::Result _copyFilesWithLimit(
         ::Core::PathView                                  from,
         ::Core::PathView                                  to,
@@ -207,6 +221,7 @@ public:
             ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
             fileTransferFunction
     ) /*override*/;
+#endif
 
     virtual ::Core::Result _copyFlatFile(
         ::Core::PathView                           flatFileParentDirectory,
@@ -404,6 +419,20 @@ public:
         ::Core::FileSystemImpl*                                 transaction
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Core::Result $_copyFilesWithLimit(
+        ::Core::PathView                                  from,
+        ::Core::PathView                                  to,
+        ::std::vector<::Core::FileSystem::BasicFileData>& files,
+        uint64&                                           currentFileBytesWritten,
+        uint64                                            transactionLimit,
+        ::std::function<
+            ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
+            fileTransferFunction
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::Result $_copyFilesWithLimit(
         ::Core::PathView                                  from,
         ::Core::PathView                                  to,
@@ -414,6 +443,7 @@ public:
             ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
             fileTransferFunction
     );
+#endif
 
     MCNAPI ::Core::Result $_copyFlatFile(
         ::Core::PathView                           flatFileParentDirectory,

@@ -173,9 +173,9 @@ public:
 
     virtual void DestroyConnectionAsync(::webrtc::Connection* conn) /*override*/;
 
-    virtual bool HandleIncomingPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::ReceivedIpPacket const& packet);
+    virtual bool HandleIncomingPacket(::webrtc::AsyncPacketSocket*, ::webrtc::ReceivedIpPacket const&);
 
-    virtual bool CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const& addr) const;
+    virtual bool CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const&) const;
 
     virtual void SendBindingErrorResponse(
         ::webrtc::StunMessage*         message,
@@ -202,13 +202,13 @@ public:
         ::std::string_view             remote_ufrag
     ) /*override*/;
 
-    virtual void OnSentPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::SentPacketInfo const& sent_packet) = 0;
+    virtual void OnSentPacket(::webrtc::AsyncPacketSocket*, ::webrtc::SentPacketInfo const&) = 0;
 
     virtual void AddPrflxCandidate(::webrtc::Candidate const& local) /*override*/;
 
     virtual short network_cost() const /*override*/;
 
-    virtual void GetStunStats(::std::optional<::webrtc::StunStats>* stats) /*override*/;
+    virtual void GetStunStats(::std::optional<::webrtc::StunStats>*) /*override*/;
 
     virtual void SubscribeRoleConflict(::absl::AnyInvocable<void()> callback) /*override*/;
 
@@ -228,7 +228,7 @@ public:
 
     virtual ::webrtc::DiffServCodePoint StunDscpValue() const /*override*/;
 
-    virtual void HandleConnectionDestroyed(::webrtc::Connection* conn);
+    virtual void HandleConnectionDestroyed(::webrtc::Connection*);
     // NOLINTEND
 
 public:
@@ -338,7 +338,7 @@ public:
     SubscribeCandidateReadyCallback(::absl::AnyInvocable<void(::webrtc::Port*, ::webrtc::Candidate const&)> callback);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_content_name(::std::string_view content_name);
+    MCNAPI void set_content_name(::std::string_view);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -415,9 +415,9 @@ public:
 
     MCNAPI void $DestroyConnectionAsync(::webrtc::Connection* conn);
 
-    MCNAPI bool $HandleIncomingPacket(::webrtc::AsyncPacketSocket* socket, ::webrtc::ReceivedIpPacket const& packet);
+    MCNAPI bool $HandleIncomingPacket(::webrtc::AsyncPacketSocket*, ::webrtc::ReceivedIpPacket const&);
 
-    MCNAPI bool $CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const& addr) const;
+    MCNAPI bool $CanHandleIncomingPacketsFrom(::webrtc::SocketAddress const&) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void $SendBindingErrorResponse(
@@ -449,7 +449,7 @@ public:
 
     MCNAPI short $network_cost() const;
 
-    MCNAPI void $GetStunStats(::std::optional<::webrtc::StunStats>* stats);
+    MCNAPI void $GetStunStats(::std::optional<::webrtc::StunStats>*);
 
     MCNAPI void $SubscribeRoleConflict(::absl::AnyInvocable<void()> callback);
 
@@ -469,7 +469,7 @@ public:
 
     MCNAPI ::webrtc::DiffServCodePoint $StunDscpValue() const;
 
-    MCNAPI void $HandleConnectionDestroyed(::webrtc::Connection* conn);
+    MCNAPI void $HandleConnectionDestroyed(::webrtc::Connection*);
     // NOLINTEND
 
 public:

@@ -87,13 +87,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ShareableComponentDefinition();
+
     MCNAPI void addShareable(::SharedTypes::v1_26_60::ShareableComponentDefinition::ShareableData const& shareable);
 
     MCNAPI void addShareableByName(::SharedTypes::Legacy::ItemDescriptor const& itemDescriptor);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ShareableComponentDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -121,9 +119,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

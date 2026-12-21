@@ -36,14 +36,14 @@ public:
         ::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition const&
     );
 
+    MCNAPI
+    GameEventSensorEntryDefinition(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition&&);
+
     MCNAPI ~GameEventSensorEntryDefinition();
 
     MCNAPI bool operator==(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition const&) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI
-    GameEventSensorEntryDefinition(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition&&);
-
     MCNAPI ::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition const&);
 
@@ -79,9 +79,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::GameEventSensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

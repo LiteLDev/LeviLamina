@@ -37,8 +37,8 @@ public:
     PersistenceRequestGroupPayload() = default;
 
     PersistenceRequestGroupPayload(
-        ::std::string const,
-        ::std::string const,
+        ::std::string,
+        ::std::string,
         ::Editor::Services::PersistenceScope,
         ::std::optional<int>
     );
@@ -55,6 +55,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

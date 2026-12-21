@@ -32,13 +32,13 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI PoolElementStructureSection(::SharedTypes::v1_21_50::PoolElementStructureSection const&);
-
-    MCNAPI ::SharedTypes::v1_21_50::PoolElementStructureSection&
-    operator=(::SharedTypes::v1_21_50::PoolElementStructureSection&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~PoolElementStructureSection();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SharedTypes::v1_21_50::PoolElementStructureSection&
+    operator=(::SharedTypes::v1_21_50::PoolElementStructureSection&&);
 #endif
     // NOLINTEND
 
@@ -67,9 +67,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

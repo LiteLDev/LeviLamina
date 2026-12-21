@@ -97,7 +97,13 @@ public:
 
     MCNAPI void setDoNotShowEntitlementWarning(bool newValue);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void setDoNotShowExperimentalWorldWarning(::std::string const& worldID, bool shouldNotShow);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void setDoNotShowExperimentalWorldWarning(::std::string const& worldID, bool const shouldNotShow);
+#endif
 
     MCNAPI void setDoNotShowFriendsListFTUE(bool newValue);
 
@@ -163,13 +169,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[28]> NAME();
-#endif
     // NOLINTEND
 
 public:

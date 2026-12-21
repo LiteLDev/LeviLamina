@@ -14,9 +14,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~DeduplicatePacksVisitor();
-#endif
     // NOLINTEND
 
 public:
@@ -28,24 +26,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    DeduplicatePacksVisitor& operator=(DeduplicatePacksVisitor const&);
-    DeduplicatePacksVisitor();
-#endif
-
-#if defined(LL_PLAT_A)
     DeduplicatePacksVisitor& operator=(DeduplicatePacksVisitor const&);
     DeduplicatePacksVisitor();
     DeduplicatePacksVisitor(DeduplicatePacksVisitor const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

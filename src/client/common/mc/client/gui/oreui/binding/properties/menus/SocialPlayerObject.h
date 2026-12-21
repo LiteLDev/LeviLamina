@@ -48,15 +48,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SocialPlayerObject(::OreUI::SocialPlayerObject&&);
+
     MCNAPI SocialPlayerObject(
         ::std::string                     name,
         ::OreUI::Detail::IPropertyObject* parent,
         ::OreUI::SocialPlayerData const&  data
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI SocialPlayerObject(::OreUI::SocialPlayerObject&&);
-#endif
     // NOLINTEND
 
 public:
@@ -68,34 +66,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    SocialPlayerObject();
-#endif
-
-#if defined(LL_PLAT_A)
     SocialPlayerObject& operator=(SocialPlayerObject const&);
     SocialPlayerObject();
     SocialPlayerObject(SocialPlayerObject const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::OreUI::SocialPlayerObject&&);
+
     MCNAPI void*
     $constructor(::std::string name, ::OreUI::Detail::IPropertyObject* parent, ::OreUI::SocialPlayerData const& data);
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::OreUI::SocialPlayerObject&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

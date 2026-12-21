@@ -57,11 +57,27 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI TextureMesh(::ModelPart::TextureMesh const&);
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         TextureMesh& operator=(TextureMesh const&);
         TextureMesh();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::ModelPart::TextureMesh const&);
 #endif
         // NOLINTEND
     };
@@ -192,12 +208,23 @@ public:
     MCNAPI bool load(::GeometryPtr const source, ::std::string_view nodeName, ::ModelPart* parentPart);
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool load(
+        ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
+        ::GeometryPtr                                source,
+        ::std::string_view                           nodeName,
+        ::ModelPart*                                 parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool load(
         ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
         ::GeometryPtr const                                source,
         ::std::string_view                                 nodeName,
         ::ModelPart*                                       parentPart
     );
+#endif
 
     MCNAPI void loadBoxes(
         ::Vec3 const&                         newPivot,
@@ -217,6 +244,18 @@ public:
     MCNAPI void loadPos(::Vec3 const& newPivot, ::ModelPart* parentPart, bool pivotSubtractsParentPivot);
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool loadWithOrientation(
+        ::std::shared_ptr<::ActorResourceDefinition> resourceDefinition,
+        ::GeometryPtr                                source,
+        ::std::string_view                           nodeName,
+        ::Vec3 const&                                basePos,
+        ::Vec3 const&                                pivot,
+        ::ModelPart*                                 parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool loadWithOrientation(
         ::std::shared_ptr<::ActorResourceDefinition> const resourceDefinition,
         ::GeometryPtr const                                source,
@@ -225,7 +264,19 @@ public:
         ::Vec3 const&                                      pivot,
         ::ModelPart*                                       parentPart
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool loadWithOrientation_(
+        ::GeometryPtr      source,
+        ::std::string_view nodeName,
+        ::Vec3 const&      basePos,
+        ::Vec3 const&      pivot,
+        ::ModelPart*       parentPart
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool loadWithOrientation_(
         ::GeometryPtr const source,
         ::std::string_view  nodeName,
@@ -234,7 +285,6 @@ public:
         ::ModelPart*        parentPart
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI bool needsColourVertexFormatField(::MaterialVariants const& defaultMaterialVariants) const;
 #endif
 

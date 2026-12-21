@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/scripting/debugger/script_debugger_messages/INetworkPayload.h"
-#endif
 #include "mc/scripting/debugger/script_debugger_messages/NetworkPayload.h"
 
 // auto generated forward declare list
@@ -31,13 +29,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~DebuggerRequestMessage() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~DebuggerRequestMessage() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

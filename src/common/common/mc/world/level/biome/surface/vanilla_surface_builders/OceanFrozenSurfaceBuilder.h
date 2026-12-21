@@ -3,9 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/IPositionalRandomFactory.h"
+#include "mc/util/random/XoroshiroPositionalRandomFactory.h"
+#endif
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
 #if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/synth/FrozenOceanBuilderNoises.h"
+#include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 #endif
 
 // auto generated forward declare list

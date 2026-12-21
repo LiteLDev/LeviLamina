@@ -17,32 +17,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~RealmsServicePackSourceOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RealmsServicePackSourceOptions& operator=(RealmsServicePackSourceOptions const&);
-    RealmsServicePackSourceOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     RealmsServicePackSourceOptions& operator=(RealmsServicePackSourceOptions const&);
     RealmsServicePackSourceOptions();
     RealmsServicePackSourceOptions(RealmsServicePackSourceOptions const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

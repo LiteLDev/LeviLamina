@@ -26,6 +26,10 @@ public:
 #endif
 
     MCAPI ~PlayerJoinWorldContext();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PlayerJoinWorldContext& operator=(::PlayerJoinWorldContext&&);
+#endif
     // NOLINTEND
 
 public:

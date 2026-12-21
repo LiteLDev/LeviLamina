@@ -18,6 +18,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI ServerboundPackSettingChangePacketPayload(::ServerboundPackSettingChangePacketPayload const&);
+
     MCNAPI ~ServerboundPackSettingChangePacketPayload();
 #endif
     // NOLINTEND
@@ -32,6 +34,22 @@ public:
         ::std::string const&,
         ::std::variant<float, bool, ::std::string, ::std::vector<::std::string>>
     );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ServerboundPackSettingChangePacketPayload& operator=(ServerboundPackSettingChangePacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ServerboundPackSettingChangePacketPayload const&);
+#endif
     // NOLINTEND
 
 public:

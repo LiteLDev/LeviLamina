@@ -184,6 +184,8 @@ public:
 
     MCNAPI InteractionData(::SharedTypes::v1_26_50::InteractionData const&);
 
+    MCNAPI InteractionData(::SharedTypes::v1_26_50::InteractionData&&);
+
     MCNAPI ~InteractionData();
 
     MCNAPI void addActorDefinitionIdentifier(::std::string const& name);
@@ -192,15 +194,11 @@ public:
 
     MCNAPI ::SharedTypes::v1_26_50::InteractionData& operator=(::SharedTypes::v1_26_50::InteractionData const&);
 
+    MCNAPI ::SharedTypes::v1_26_50::InteractionData& operator=(::SharedTypes::v1_26_50::InteractionData&&);
+
     MCNAPI bool operator==(::SharedTypes::v1_26_50::InteractionData const&) const;
 
     MCNAPI void setVibrationType(::std::string const& name);
-
-#if defined(LL_PLAT_A)
-    MCNAPI InteractionData(::SharedTypes::v1_26_50::InteractionData&&);
-
-    MCNAPI ::SharedTypes::v1_26_50::InteractionData& operator=(::SharedTypes::v1_26_50::InteractionData&&);
-#endif
     // NOLINTEND
 
 public:
@@ -231,9 +229,7 @@ public:
 
     MCNAPI void* $constructor(::SharedTypes::v1_26_50::InteractionData const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_50::InteractionData&&);
-#endif
     // NOLINTEND
 
 public:

@@ -35,6 +35,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
+    MCNAPI ~JSONSchemaDumper();
+
     MCNAPI void dump(::std::function<void(::Core::PathView const&, ::std::string_view)> func);
 
     MCNAPI ::SharedTypes::JSONSchemaDumper& minecraftVersion(::std::string version);
@@ -57,8 +59,15 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI static ::Core::Path
-    buildSchemaOutputPath(::Core::PathView const baseFolder, ::JSONSchemaProperty const& property);
+    MCNAPI static ::Core::Path buildSchemaOutputPath(::Core::PathView baseFolder, ::JSONSchemaProperty const& property);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

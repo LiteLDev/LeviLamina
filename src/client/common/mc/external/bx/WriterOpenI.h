@@ -16,7 +16,7 @@ public:
     // NOLINTBEGIN
     virtual ~WriterOpenI() = 0;
 
-    virtual bool open(::bx::FilePath const& _filePath, bool _append, ::bx::Error* _err) = 0;
+    virtual bool open(::bx::FilePath const&, bool, ::bx::Error*) = 0;
     // NOLINTEND
 };
 

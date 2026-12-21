@@ -22,6 +22,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ParticlesBlockExplosionEvent();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void addExplodePosition(::Vec3 const& position);
 #endif
@@ -31,10 +35,6 @@ public:
 #endif
 
     MCNAPI ::std::unique_ptr<::CompoundTag> save() const;
-
-#if defined(LL_PLAT_C)
-    MCNAPI ~ParticlesBlockExplosionEvent();
-#endif
     // NOLINTEND
 
 public:
@@ -48,7 +48,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

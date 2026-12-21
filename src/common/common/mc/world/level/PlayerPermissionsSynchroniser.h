@@ -31,14 +31,14 @@ public:
     );
 #endif
 
+    MCNAPI ~PlayerPermissionsSynchroniser();
+
 #if !defined(LL_PLAT_S)
     MCNAPI void sendPermissionsRequest(::ActorUniqueID playerId);
 #endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void setPacketSender(::PacketSender& packetSender);
-
-    MCNAPI ~PlayerPermissionsSynchroniser();
 #endif
     // NOLINTEND
 
@@ -67,8 +67,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

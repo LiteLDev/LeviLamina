@@ -43,6 +43,22 @@ public:
         ::std::string                           mData;
         ::std::chrono::steady_clock::time_point mTimepoint;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PausedPacket();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
 public:
@@ -85,16 +101,14 @@ public:
         ::std::optional<::WebKey>                      identityPublicKey
     );
 
+    MCNAPI ~NetworkConnection();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::gsl::not_null<::std::shared_ptr<::IPacketSecurityController>> getPacketSecurityController();
 #endif
 
 #if !defined(LL_PLAT_S)
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setChannelPaused(uint channel, bool paused);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~NetworkConnection();
 #endif
     // NOLINTEND
 
@@ -133,8 +147,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

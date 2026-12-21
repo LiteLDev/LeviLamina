@@ -32,13 +32,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BlockStateCommandParam(::BlockStateCommandParam const&);
+#endif
+
+    LL_PLATVAL_CA(MCNAPI, MCAPI) ~BlockStateCommandParam();
+
     MCNAPI bool _createCompoundTag(::CompoundTag& tag, ::CommandOutput& output) const;
 
     MCNAPI ::BlockState const* getBlockState(::Block const& block) const;
-
-#if defined(LL_PLAT_A)
-    MCAPI ~BlockStateCommandParam();
-#endif
     // NOLINTEND
 
 public:
@@ -50,15 +52,28 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockStateCommandParam& operator=(BlockStateCommandParam const&);
     BlockStateCommandParam();
+#endif
+
+#if defined(LL_PLAT_A)
+    BlockStateCommandParam();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BlockStateCommandParam const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCAPI void $destructor();
-#endif
+    LL_PLATVAL_CA(MCNAPI, MCAPI) void $destructor();
     // NOLINTEND
 };
 #if !defined(LL_PLAT_A)

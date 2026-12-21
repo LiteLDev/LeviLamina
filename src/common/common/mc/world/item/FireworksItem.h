@@ -40,12 +40,23 @@ public:
     virtual bool dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 advancedToolTips
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           advancedToolTips
     ) const;
+#endif
 
     virtual bool isDestructive(int) const /*override*/;
 
@@ -127,13 +138,23 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     bool $dispense(::BlockSource& region, ::Container& container, int slot, ::Vec3 const& pos, uchar face) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $appendFormattedHovertext(
+#if !defined(LL_PLAT_A)
+    MCAPI void $appendFormattedHovertext(
+        ::ItemStackBase const&               stack,
+        ::Level&                             level,
+        ::Bedrock::Safety::RedactableString& hovertext,
+        bool                                 advancedToolTips
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $appendFormattedHovertext(
         ::ItemStackBase const&               stack,
         ::Level&                             level,
         ::Bedrock::Safety::RedactableString& hovertext,
         bool const                           advancedToolTips
     ) const;
+#endif
 
     MCNAPI bool $isDestructive(int) const;
     // NOLINTEND

@@ -196,7 +196,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -222,7 +222,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeSettingsQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -236,7 +236,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -280,7 +280,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -306,7 +306,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::ContentBadgeVisibleBadgesQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -320,7 +320,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -364,7 +364,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -390,7 +390,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::EditorFeatureFlagQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -404,7 +404,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -448,7 +448,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -474,7 +474,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::MinimapMarkersQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -488,7 +488,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -532,7 +532,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -558,7 +558,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoPlayerQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -572,7 +572,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -616,7 +616,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -642,7 +642,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectInfoSystemQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -650,7 +650,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -694,7 +694,7 @@ public:
 
     virtual bool isValid() const /*override*/;
 
-    virtual void update(double const time);
+    virtual void update(double time) /*override*/;
 
     virtual char const* name() const /*override*/;
 
@@ -720,7 +720,7 @@ public:
 
     QueryBase(::OreUI::QueryBase<::Editor::UI::ProjectSessionStateQuery>&&);
 
-    explicit QueryBase(::OreUI::EQueryState const);
+    explicit QueryBase(::OreUI::EQueryState);
     // NOLINTEND
 
 public:
@@ -734,7 +734,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
-    MCNAPI void $update(double const time);
+    MCNAPI void $update(double time);
 
     MCNAPI char const* $name() const;
 
@@ -779,7 +779,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -814,7 +820,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::AccessibilityScreenQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -837,7 +843,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -894,7 +906,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -920,7 +938,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::AccountQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -934,7 +958,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -992,7 +1022,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1018,7 +1054,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ActiveLevelHardcoreModeQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1032,7 +1074,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1089,7 +1137,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1115,7 +1169,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ActiveSubscriptionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1129,7 +1189,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1186,7 +1252,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1212,7 +1284,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::AdminLogQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1226,7 +1304,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1283,7 +1367,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1318,7 +1408,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::AnimatedButtonQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -1341,7 +1431,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1398,7 +1494,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1424,7 +1526,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::AnimationQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1438,7 +1546,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1495,7 +1609,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1521,7 +1641,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::AnvilQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1535,7 +1661,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1588,7 +1720,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1614,7 +1752,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::BedtimeQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1628,7 +1772,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1685,7 +1835,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1720,7 +1876,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::BoolOptionQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -1743,7 +1899,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1800,7 +1962,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1826,7 +1994,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::BrewingStandQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1840,7 +2014,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1893,7 +2073,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -1919,7 +2105,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::BuildInfoQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -1933,7 +2125,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -1990,7 +2188,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2016,7 +2220,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::BundleContentQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2030,7 +2240,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2083,7 +2299,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2109,7 +2331,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::BundleTooltipQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2123,7 +2351,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2177,7 +2411,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2212,7 +2452,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::ClientUpdatesSupportQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -2235,7 +2475,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2293,7 +2539,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2319,7 +2571,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CloudStorageInformationQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2333,7 +2591,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2386,7 +2650,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2412,7 +2682,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CloudSyncFlowQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2426,7 +2702,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2483,7 +2765,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2509,7 +2797,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CommandStateQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2523,7 +2817,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2580,7 +2880,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2606,7 +2912,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerColorModeQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2620,7 +2932,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2674,7 +2992,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2700,7 +3024,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerInputLegendQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2714,7 +3044,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2768,7 +3104,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2794,7 +3136,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerInteractionStateQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2808,7 +3156,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2861,7 +3215,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2887,7 +3247,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerItemQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2901,7 +3267,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -2954,7 +3326,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -2980,7 +3358,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerNameQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -2994,7 +3378,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3047,7 +3437,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3073,7 +3469,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerSizeQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3087,7 +3489,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3140,7 +3548,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3166,7 +3580,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ContainerTooltipQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3180,7 +3600,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3233,7 +3659,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3259,7 +3691,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CurrentPartyDataQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3273,7 +3711,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3331,7 +3775,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3357,7 +3807,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CurrentPartyDestinationQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3371,7 +3827,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3429,7 +3891,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3455,7 +3923,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CurrentPartyMembersQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3469,7 +3943,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3526,7 +4006,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3552,7 +4038,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CurrentRealmQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3566,7 +4058,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3623,7 +4121,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3649,7 +4153,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::CustomSplitQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3663,7 +4173,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3717,7 +4233,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3743,7 +4265,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataDrivenUIDefinitionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3757,7 +4285,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3815,7 +4349,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3841,7 +4381,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataDrivenUIScreenIdQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3855,7 +4401,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -3909,7 +4461,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -3935,7 +4493,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataDrivenUIStyleVersionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -3949,7 +4513,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4006,7 +4576,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4032,7 +4608,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataStoreQueryBool>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4046,7 +4628,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4099,7 +4687,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4125,7 +4719,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataStoreQueryNumber>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4139,7 +4739,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4192,7 +4798,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4218,7 +4830,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataStoreQueryObject>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4232,7 +4850,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4286,7 +4910,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4312,7 +4942,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataStoreQueryObjectArray>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4326,7 +4962,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4379,7 +5021,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4405,7 +5053,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DataStoreQueryString>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4419,7 +5073,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4472,7 +5132,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4496,7 +5162,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::Debug::EchoQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 };
 
@@ -4528,7 +5200,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4563,7 +5241,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::Debug::SettingsUiDebugQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -4586,7 +5264,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4644,7 +5328,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4670,7 +5360,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DeviceDisplayInformationQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4684,7 +5380,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4741,7 +5443,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4767,7 +5475,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DeviceNetworkQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4781,7 +5495,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4838,7 +5558,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4864,7 +5590,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DevicePlatformQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4878,7 +5610,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -4936,7 +5674,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -4962,7 +5706,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::DeviceStorageInformationQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -4976,7 +5726,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5030,7 +5786,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5065,7 +5827,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::EntitlementServicesQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -5088,7 +5850,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5146,7 +5914,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5181,7 +5955,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::ExperiencePlayerCountsQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -5204,7 +5978,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5261,7 +6041,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5296,7 +6082,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::ExtraLargeUIQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -5319,7 +6105,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5376,7 +6168,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5402,7 +6200,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FabQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5416,7 +6220,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5469,7 +6279,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5495,7 +6311,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FeatureToggleQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5509,7 +6331,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5567,7 +6395,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5593,7 +6427,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FlightingConfigQueryBool>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5607,7 +6447,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5665,7 +6511,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5691,7 +6543,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FlightingConfigQueryNumber>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5705,7 +6563,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5763,7 +6627,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5789,7 +6659,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FlightingConfigQueryString>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5803,7 +6679,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5860,7 +6742,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5886,7 +6774,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FlightingToggleQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5900,7 +6794,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -5957,7 +6857,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -5983,7 +6889,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FloatOptionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -5997,7 +6909,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6054,7 +6972,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6080,7 +7004,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FollowersListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6094,7 +7024,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6151,7 +7087,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6177,7 +7119,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FriendsListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6191,7 +7139,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6244,7 +7198,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6270,7 +7230,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::FurnaceQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6284,7 +7250,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6338,7 +7310,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6364,7 +7342,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::GiftRecipientEligibilityMembersQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6378,7 +7362,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6435,7 +7425,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6461,7 +7457,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::GiftRecipientErrorQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6475,7 +7477,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6532,7 +7540,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6558,7 +7572,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ImageQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6572,7 +7592,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6629,7 +7655,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6664,7 +7696,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::ImmediateRespawnQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -6687,7 +7719,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6744,7 +7782,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6770,7 +7814,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::InputQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6784,7 +7834,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6841,7 +7897,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6867,7 +7929,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::IntOptionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6881,7 +7949,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -6938,7 +8012,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -6964,7 +8044,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::IsLocalPlayerAliveQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -6978,7 +8064,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7036,7 +8128,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7062,7 +8160,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::IsPaperDollSkinReadyQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7076,7 +8180,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7133,7 +8243,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7159,7 +8275,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LayoutQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7173,7 +8295,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7226,7 +8354,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7252,7 +8386,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LicenseQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7266,7 +8406,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7324,7 +8470,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7350,7 +8502,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LocalPlayerWeatherLightningQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7364,7 +8522,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7421,7 +8585,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7447,7 +8617,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LocalWorldListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7461,7 +8637,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7518,7 +8700,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7544,7 +8732,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LocalWorldQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7558,7 +8752,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7611,7 +8811,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7637,7 +8843,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::LocaleQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7651,7 +8863,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7708,7 +8926,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7743,7 +8967,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::MainMenuGateQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -7766,7 +8990,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7824,7 +9054,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7850,7 +9086,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::MarketplaceSearchOptionsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7864,7 +9106,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -7922,7 +9170,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -7948,7 +9202,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::MarketplaceSearchResultsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -7962,7 +9222,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8020,7 +9286,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8046,7 +9318,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::MarketplaceSearchSelectionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8060,7 +9338,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8118,7 +9402,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8144,7 +9434,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::MarketplaceSearchTextQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8158,7 +9454,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8215,7 +9517,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8241,7 +9549,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::MatchmakingQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8255,7 +9569,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8312,7 +9632,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8338,7 +9664,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::OldWorldsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8352,7 +9684,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8406,7 +9744,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8432,7 +9776,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatComposedMessageQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8446,7 +9796,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8503,7 +9859,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8529,7 +9891,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatEnabledQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8543,7 +9911,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8601,7 +9975,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8627,7 +10007,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatFirstMessageOrderQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8641,7 +10027,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8699,7 +10091,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8725,7 +10123,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatLastMessageOrderQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8739,7 +10143,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8796,7 +10206,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8822,7 +10238,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatMemberQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8836,7 +10258,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8890,7 +10318,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -8916,7 +10350,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatMessageByOrderQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -8930,7 +10370,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -8988,7 +10434,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9014,7 +10466,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatMessagesFromRangeQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9028,7 +10486,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9086,7 +10550,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9112,7 +10582,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatTotalMessagesQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9126,7 +10602,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9184,7 +10666,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9210,7 +10698,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyChatUnreadMessagesQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9224,7 +10718,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9281,7 +10781,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9307,7 +10813,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PartyEligibilityQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9321,7 +10833,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9374,7 +10892,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9409,7 +10933,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::PlayerDeathInfoQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -9432,7 +10956,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9489,7 +11019,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9515,7 +11051,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PlayerFriendListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9529,7 +11071,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9586,7 +11134,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9612,7 +11166,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PlayerProfileQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9626,7 +11186,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9680,7 +11246,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9706,7 +11278,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PlayerReportOptionsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9720,7 +11298,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9777,7 +11361,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9803,7 +11393,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::PreStartFlowQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9817,7 +11413,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9875,7 +11477,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9901,7 +11509,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsAvailableEntitlementQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -9915,7 +11529,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -9973,7 +11593,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -9999,7 +11625,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsBackupDownloadQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10013,7 +11645,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10070,7 +11708,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10096,7 +11740,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsEntitlementQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10110,7 +11760,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10167,7 +11823,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10193,7 +11855,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsInviteQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10207,7 +11875,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10264,7 +11938,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10290,7 +11970,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsPlayerListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10304,7 +11990,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10361,7 +12053,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10387,7 +12085,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsPurchaseQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10401,7 +12105,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10455,7 +12165,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10481,7 +12197,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsRolesAndPermissionsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10495,7 +12217,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10552,7 +12280,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10578,7 +12312,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsSavesQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10592,7 +12332,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10650,7 +12396,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10676,7 +12428,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RealmsServerSettingsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10690,7 +12448,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10748,7 +12512,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10774,7 +12544,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ReceivedFriendRequestsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10788,7 +12564,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10845,7 +12627,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10871,7 +12659,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ReceivedGiftQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10885,7 +12679,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -10939,7 +12739,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -10965,7 +12771,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecentlyPlayedWithListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -10979,7 +12791,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11037,7 +12855,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11063,7 +12887,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecipeBookFilteringQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11077,7 +12907,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11130,7 +12966,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11156,7 +12998,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecipeBookQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11170,7 +13018,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11224,7 +13078,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11250,7 +13110,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecipeBookSearchStringQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11264,7 +13130,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11318,7 +13190,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11344,7 +13222,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecipeBookSelectedTabQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11358,7 +13242,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11411,7 +13301,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11437,7 +13333,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecipeBookTabsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11451,7 +13353,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11505,7 +13413,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11531,7 +13445,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::RecommendedFriendsListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11545,7 +13465,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11602,7 +13528,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11628,7 +13560,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SafeZoneQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11642,7 +13580,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11699,7 +13643,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11725,7 +13675,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::ScreenReaderQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11739,7 +13695,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11796,7 +13758,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11822,7 +13790,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SelectedBundleItemQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11836,7 +13810,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11889,7 +13869,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -11915,7 +13901,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsActionQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -11929,7 +13921,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -11982,7 +13980,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12008,7 +14012,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsBannerQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12022,7 +14032,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12079,7 +14095,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12105,7 +14127,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsBooleanQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12119,7 +14147,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12172,7 +14206,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12198,7 +14238,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsGroupInfoQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12212,7 +14258,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12265,7 +14317,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12291,7 +14349,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsGroupQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12305,7 +14369,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12362,7 +14432,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12388,7 +14464,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsNumberQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12402,7 +14484,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12455,7 +14543,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12481,7 +14575,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsOptionsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12495,7 +14595,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12548,7 +14654,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12574,7 +14686,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12588,7 +14706,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12645,7 +14769,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12671,7 +14801,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsStringQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12685,7 +14821,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12742,7 +14884,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12768,7 +14916,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SettingsTextQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12782,7 +14936,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12839,7 +14999,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12865,7 +15031,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SocialInvitesQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12879,7 +15051,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -12936,7 +15114,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -12962,7 +15146,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SplashTextQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -12976,7 +15166,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13033,7 +15229,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13059,7 +15261,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::SplitScreenQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13073,7 +15281,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13130,7 +15344,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13156,7 +15376,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::StaticFeatureFlagQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13170,7 +15396,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13228,7 +15460,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13254,7 +15492,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::StorageContentDependencyQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13268,7 +15512,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13325,7 +15575,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13351,7 +15607,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::StorageContentQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13365,7 +15627,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13418,7 +15686,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13453,7 +15727,7 @@ public:
     QueryBase(::OreUI::QueryBase<::OreUI::StringOptionQuery>&&);
 
 #if defined(LL_PLAT_C)
-    explicit QueryBase(::OreUI::EQueryState const state);
+    explicit QueryBase(::OreUI::EQueryState state);
 #endif
     // NOLINTEND
 
@@ -13476,7 +15750,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13533,7 +15813,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13559,7 +15845,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::TradeOfferQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13573,7 +15865,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13626,7 +15924,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13652,7 +15956,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::TradeOverviewQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13666,7 +15976,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13719,7 +16035,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13745,7 +16067,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::TradeTierQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13759,7 +16087,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13812,7 +16146,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13838,7 +16178,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::WorldPlayersListQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13852,7 +16198,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -13909,7 +16261,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -13935,7 +16293,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::WorldStorageInfoQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -13949,7 +16313,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -14002,7 +16372,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -14028,7 +16404,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::XALEnvironmentQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -14042,7 +16424,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 
@@ -14099,7 +16487,13 @@ public:
 
     virtual bool isValid() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time);
+#endif
 
     virtual char const* name() const /*override*/;
 
@@ -14125,7 +16519,13 @@ public:
 
     QueryBase(::OreUI::QueryBase<::OreUI::XboxLiveUserQuery>&&);
 
+#if defined(LL_PLAT_C)
+    explicit QueryBase(::OreUI::EQueryState);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit QueryBase(::OreUI::EQueryState const);
+#endif
     // NOLINTEND
 
 public:
@@ -14139,7 +16539,13 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $isValid() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $update(double time);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $update(double const time);
+#endif
 
     MCNAPI char const* $name() const;
 

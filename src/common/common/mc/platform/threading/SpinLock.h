@@ -42,7 +42,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    MCNAPI static void Lock(::std::atomic_flag& flag);
+    MCNAPI static void Lock(::std::atomic_flag&);
 #endif
     // NOLINTEND
 

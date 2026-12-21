@@ -34,11 +34,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Entry();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         Entry& operator=(Entry const&);
         Entry();
+        Entry(Entry const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -53,6 +70,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ServerSoundDefinitionRegistry();
+#endif
+
     MCNAPI void _addDefinitions(
         ::std::variant<
             ::ServerSoundDefinitionWorld,
@@ -92,6 +113,7 @@ public:
 #if !defined(LL_PLAT_A)
     ServerSoundDefinitionRegistry& operator=(ServerSoundDefinitionRegistry const&);
     ServerSoundDefinitionRegistry();
+    ServerSoundDefinitionRegistry(ServerSoundDefinitionRegistry const&);
 #endif
     // NOLINTEND
 
@@ -100,5 +122,13 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::optional<::SharedTypes::v1_26_60::Sound::ServerSoundDefinitionDocument>
     parseDefinitionDocument(::cereal::ReflectionCtx const& ctx, ::std::string fileData);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

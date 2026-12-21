@@ -108,6 +108,23 @@ public:
         bool                      isItem
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderGuiBlockTypeItem(
+        ::BaseActorRenderContext& renderContext,
+        ::ItemStack const&        item,
+        ::BlockGraphics const*    blockGraphics,
+        ::mce::TexturePtr const&  texture,
+        float                     x,
+        float                     y,
+        float                     lightMultiplier,
+        float                     alphaMultiplier,
+        float                     scale,
+        float                     pickupPopPercentage,
+        int                       zOrder
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderGuiBlockTypeItem(
         ::BaseActorRenderContext& renderContext,
         ::ItemStack const&        item,
@@ -121,7 +138,21 @@ public:
         float const               pickupPopPercentage,
         int const                 zOrder
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderGuiDataDrivenBlockItem(
+        ::BaseActorRenderContext& renderContext,
+        ::Block const*            block,
+        float                     x,
+        float                     y,
+        float                     scale,
+        float                     squeezeAmount,
+        int                       zOrder
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderGuiDataDrivenBlockItem(
         ::BaseActorRenderContext& renderContext,
         ::Block const*            block,
@@ -131,9 +162,21 @@ public:
         float const               squeezeAmount,
         int const                 zOrder
     );
+#endif
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void _renderItemGroup(
+#if defined(LL_PLAT_C)
+    MCAPI void _renderItemGroup(
+        ::BaseActorRenderContext& renderContext,
+        ::ItemActor&              itemEntity,
+        int                       itemCount,
+        float                     scaleValue,
+        float                     frameAlpha,
+        bool                      useMatrixAsIs
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _renderItemGroup(
         ::BaseActorRenderContext& renderContext,
         ::ItemActor&              itemEntity,
         int                       itemCount,
@@ -142,7 +185,6 @@ public:
         bool const                useMatrixAsIs
     ) const;
 
-#if defined(LL_PLAT_A)
     MCNAPI void clearDataDrivenRenderers();
 #endif
 
@@ -150,8 +192,29 @@ public:
 
     MCNAPI ::ItemGraphics& getGraphics(::ItemStack const& item);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void iconBlit(
+#if defined(LL_PLAT_C)
+    MCAPI void iconBlit(
+        ::BaseActorRenderContext&       renderContext,
+        ::mce::TexturePtr const&        texture,
+        float                           x,
+        float                           y,
+        float                           z,
+        ::TextureUVCoordinateSet const& iconTextureCoord,
+        float                           w,
+        float                           h,
+        float                           lightMultiplier,
+        float                           alphaMultiplier,
+        int                             colorMultiplier,
+        int                             secondaryColorMultiplier,
+        float                           xscale,
+        float                           yscale,
+        ::IconBlitGlint                 iconBlitGlint,
+        bool                            useMultiColorTextureTinting
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void iconBlit(
         ::BaseActorRenderContext&       renderContext,
         ::mce::TexturePtr const&        texture,
         float                           x,
@@ -169,6 +232,7 @@ public:
         ::IconBlitGlint const           iconBlitGlint,
         bool const                      useMultiColorTextureTinting
     );
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void renderGuiItemInChunk(

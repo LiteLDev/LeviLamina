@@ -144,6 +144,20 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static void _addLeashPinToOutput(
+        ::Vec3 const&                                             fromLeashes,
+        ::Vec3 const&                                             toLeashes,
+        ::Actor const&                                            actor,
+        ::Actor const*                                            roper,
+        ::ActorUniqueID                                           roperID,
+        uint64                                                    ropeIndex,
+        float                                                     actorFrameAlpha,
+        ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void _addLeashPinToOutput(
         ::Vec3 const&                                             fromLeashes,
         ::Vec3 const&                                             toLeashes,
@@ -154,6 +168,7 @@ public:
         float const                                               actorFrameAlpha,
         ::Bedrock::small_vector_base<::ActorRenderer::LeashPins>& output
     );
+#endif
 
     MCNAPI static void _drawRopeRange(
         ::BaseActorRenderContext& renderContext,

@@ -46,6 +46,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit AddActorPacketPayload(::Actor& e);
 
+    MCNAPI AddActorPacketPayload(::AddActorPacketPayload const&);
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~AddActorPacketPayload();
 
 #if defined(LL_PLAT_A)
@@ -70,13 +72,11 @@ public:
     MCNAPI float getYBodyRotation() const;
 
     MCNAPI float getYHeadRotation() const;
-
-    MCNAPI AddActorPacketPayload(::AddActorPacketPayload const&);
+#endif
 
     MCNAPI ::AddActorPacketPayload& operator=(::AddActorPacketPayload const&);
 
     MCNAPI ::AddActorPacketPayload& operator=(::AddActorPacketPayload&&);
-#endif
     // NOLINTEND
 
 public:
@@ -90,9 +90,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Actor& e);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::AddActorPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

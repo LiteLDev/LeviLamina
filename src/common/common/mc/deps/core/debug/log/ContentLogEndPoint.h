@@ -26,7 +26,13 @@ public:
     // NOLINTBEGIN
     virtual ~ContentLogEndPoint() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void log(::LogArea area, ::LogLevel level, char const* message) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void log(::LogArea const area, ::LogLevel const level, char const* message) = 0;
+#endif
 
     virtual void log(char const*) /*override*/;
 

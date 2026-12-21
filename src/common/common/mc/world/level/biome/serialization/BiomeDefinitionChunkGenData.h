@@ -41,36 +41,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI BiomeDefinitionChunkGenData(::BiomeDefinitionChunkGenData const&);
+
     MCNAPI BiomeDefinitionChunkGenData(::BiomeDefinitionChunkGenData&&);
 
     MCNAPI ~BiomeDefinitionChunkGenData();
+
+    MCNAPI ::BiomeDefinitionChunkGenData& operator=(::BiomeDefinitionChunkGenData const&);
 
     MCNAPI ::BiomeDefinitionChunkGenData& operator=(::BiomeDefinitionChunkGenData&&);
 
     MCNAPI bool operator==(::BiomeDefinitionChunkGenData const& other) const;
 
     MCNAPI void write(::BinaryStream& stream) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI BiomeDefinitionChunkGenData(::BiomeDefinitionChunkGenData const&);
-
-    MCNAPI ::BiomeDefinitionChunkGenData& operator=(::BiomeDefinitionChunkGenData const&);
-#endif
     // NOLINTEND
 
 public:
     // special member functions without symbols
     // NOLINTBEGIN
     BiomeDefinitionChunkGenData() = default;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    BiomeDefinitionChunkGenData& operator=(BiomeDefinitionChunkGenData const&);
-    BiomeDefinitionChunkGenData(BiomeDefinitionChunkGenData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -82,11 +71,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::BiomeDefinitionChunkGenData&&);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::BiomeDefinitionChunkGenData const&);
-#endif
+
+    MCNAPI void* $constructor(::BiomeDefinitionChunkGenData&&);
     // NOLINTEND
 
 public:

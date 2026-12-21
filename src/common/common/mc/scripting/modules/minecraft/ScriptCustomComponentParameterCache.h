@@ -70,6 +70,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ScriptCustomComponentParameterCache(::ServerScriptManagerEvents& events);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptCustomComponentParameterCache();
+#endif
+
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCustomComponentParameters> const&
     _getOrCreatePayload(
         ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache::ParameterCache& cache,
@@ -96,6 +100,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ServerScriptManagerEvents& events);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

@@ -42,35 +42,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI BindingInfo(::ControlsSettingsScreenController::BindingInfo const&);
 
         MCNAPI ~BindingInfo();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         BindingInfo& operator=(BindingInfo const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::ControlsSettingsScreenController::BindingInfo const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -94,17 +86,13 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~BindingInfoCollection();
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 
@@ -121,9 +109,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~KeyboardLayoutInfo();
-#endif
         // NOLINTEND
 
     public:
@@ -135,24 +121,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        KeyboardLayoutInfo& operator=(KeyboardLayoutInfo const&);
-        KeyboardLayoutInfo();
-#endif
-
-#if defined(LL_PLAT_A)
         KeyboardLayoutInfo& operator=(KeyboardLayoutInfo const&);
         KeyboardLayoutInfo();
         KeyboardLayoutInfo(KeyboardLayoutInfo const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -203,20 +180,6 @@ public:
         uint                                                    layoutStartIndex
     );
 
-    MCNAPI ::std::string _getBindingText(
-        ::std::vector<::ControlsSettingsScreenController::BindingInfo>& bindings,
-        int                                                             collectionIndex,
-        ::RemappingLayout&                                              layout
-    );
-
-#if defined(LL_PLAT_C)
-    MCNAPI ::std::string _getIconSprite(
-        ::std::vector<::ControlsSettingsScreenController::BindingInfo>& bindings,
-        int                                                             collectionIndex,
-        ::RemappingLayout&                                              layout
-    );
-#endif
-
     MCNAPI int _getIndexAdjustmentOffsetFromCollectionGroup(::std::string const& collectionGroup, int gridIndex);
 
     MCNAPI bool
@@ -225,7 +188,7 @@ public:
     MCNAPI ::ui::ViewRequest _resetAllBindingsToDefault(::InputMode inputMode);
 
 #if defined(LL_PLAT_C)
-    MCNAPI void _setCommandMacroCommandAtIndex(int collectionIndex, ::std::string const command);
+    MCNAPI void _setCommandMacroCommandAtIndex(int collectionIndex, ::std::string command);
 #endif
 
     MCNAPI void
@@ -250,6 +213,20 @@ public:
     MCNAPI static bool _canSetCommandMacroCommandAtIndex(
         int                                                     collectionIndex,
         ::ControlsSettingsScreenController::KeyboardLayoutInfo& layout
+    );
+#endif
+
+    MCNAPI static ::std::string _getBindingText(
+        ::std::vector<::ControlsSettingsScreenController::BindingInfo>& bindings,
+        int                                                             collectionIndex,
+        ::RemappingLayout&                                              layout
+    );
+
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _getIconSprite(
+        ::std::vector<::ControlsSettingsScreenController::BindingInfo>& bindings,
+        int                                                             collectionIndex,
+        ::RemappingLayout&                                              layout
     );
 #endif
     // NOLINTEND

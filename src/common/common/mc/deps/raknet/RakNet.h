@@ -29,14 +29,25 @@ MCNAPI void* _RakRealloc_Ex(void* p, uint64 size, char const* file, uint line);
 MCNAPI void ProcessNetworkPacket(
     ::RakNet::SystemAddress  systemAddress,
     char const*              data,
-    int const                length,
+    int                      length,
     ::RakNet::RakPeer*       rakPeer,
     ::RakNet::RakNetSocket2* rakNetSocket,
     uint64                   timeRead,
     ::RakNet::BitStream&     updateBitStream
 );
+
+MCNAPI bool ProcessOfflineNetworkPacket(
+    ::RakNet::SystemAddress  systemAddress,
+    char const*              data,
+    int                      length,
+    ::RakNet::RakPeer*       rakPeer,
+    ::RakNet::RakNetSocket2* rakNetSocket,
+    bool*                    isOfflineMessage,
+    uint64                   timeRead
+);
 #endif
 
+#if defined(LL_PLAT_A)
 MCNAPI bool ProcessOfflineNetworkPacket(
     ::RakNet::SystemAddress  systemAddress,
     char const*              data,
@@ -46,6 +57,7 @@ MCNAPI bool ProcessOfflineNetworkPacket(
     bool*                    isOfflineMessage,
     uint64                   timeRead
 );
+#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI uint UpdateNetworkLoop(void* arguments);

@@ -90,7 +90,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>& out, uint64 variable_size);
+    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>&, uint64);
 #endif
     // NOLINTEND
 };
@@ -363,7 +363,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>& out, uint64 variable_size);
+    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>&, uint64);
 #endif
     // NOLINTEND
 };
@@ -374,7 +374,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::dcsctp::BoundedByteWriter<8> AllocateTLV(::std::vector<uchar>& out, uint64 variable_size);
+    MCNAPI static ::dcsctp::BoundedByteWriter<8> AllocateTLV(::std::vector<uchar>&, uint64);
 #endif
     // NOLINTEND
 };
@@ -385,7 +385,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>& out, uint64 variable_size);
+    MCNAPI static ::dcsctp::BoundedByteWriter<4> AllocateTLV(::std::vector<uchar>&, uint64);
 #endif
     // NOLINTEND
 };

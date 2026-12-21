@@ -29,6 +29,10 @@ public:
     MCNAPI ~IceCandidate();
 
     MCNAPI ::std::string ToString() const;
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool ToString(::std::string* out) const;
+#endif
     // NOLINTEND
 
 public:

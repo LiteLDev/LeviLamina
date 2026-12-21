@@ -391,32 +391,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PredictionDbgData();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        PredictionDbgData& operator=(PredictionDbgData const&);
-        PredictionDbgData();
-#endif
-
-#if defined(LL_PLAT_A)
         PredictionDbgData& operator=(PredictionDbgData const&);
         PredictionDbgData();
         PredictionDbgData(PredictionDbgData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

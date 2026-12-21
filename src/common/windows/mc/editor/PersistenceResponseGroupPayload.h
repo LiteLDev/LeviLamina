@@ -34,7 +34,7 @@ public:
     // NOLINTBEGIN
     PersistenceResponseGroupPayload() = default;
 
-    explicit PersistenceResponseGroupPayload(::std::string const);
+    explicit PersistenceResponseGroupPayload(::std::string);
     // NOLINTEND
 
 public:
@@ -48,6 +48,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

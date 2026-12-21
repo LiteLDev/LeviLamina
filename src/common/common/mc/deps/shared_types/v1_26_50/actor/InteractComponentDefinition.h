@@ -20,11 +20,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addInteraction(::SharedTypes::v1_26_50::InteractionData const& interaction);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~InteractComponentDefinition();
-#endif
+
+    MCNAPI void addInteraction(::SharedTypes::v1_26_50::InteractionData const& interaction);
     // NOLINTEND
 
 public:
@@ -44,9 +42,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

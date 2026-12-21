@@ -32,27 +32,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ParticleEventNode(::SharedTypes::v1_20_80::ParticleEventNode const&);
 
+    MCNAPI ParticleEventNode(::SharedTypes::v1_20_80::ParticleEventNode&&);
+
     MCNAPI ~ParticleEventNode();
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEventNode const&) const;
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ParticleEventNode(::SharedTypes::v1_20_80::ParticleEventNode&&);
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_80::ParticleEventNode& operator=(::SharedTypes::v1_20_80::ParticleEventNode const&);
 
     MCNAPI ::SharedTypes::v1_20_80::ParticleEventNode& operator=(::SharedTypes::v1_20_80::ParticleEventNode&&);
-#endif
-    // NOLINTEND
 
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ParticleEventNode& operator=(ParticleEventNode const&);
-#endif
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEventNode const&) const;
     // NOLINTEND
 
 public:
@@ -66,9 +54,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleEventNode const&);
 
-#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleEventNode&&);
-#endif
     // NOLINTEND
 
 public:

@@ -42,23 +42,23 @@ public:
     MCNAPI ::Scripting::Result_deprecated<void>
     beginPainting(::Scripting::Closure<void(::Editor::Brush::BrushPaintCompletionState)> const& closureEvent);
 
-    MCNAPI void setBlockFacePlacementBasedOnCamera(bool const enable);
+    MCNAPI void setBlockFacePlacementBasedOnCamera(bool enable);
 
-    MCNAPI void setBrushShapeVisible(bool const visible);
+    MCNAPI void setBrushShapeVisible(bool visible);
 
-    MCNAPI void setElevationBrushRadius(int const elevationBrushRadius);
+    MCNAPI void setElevationBrushRadius(int elevationBrushRadius);
 
-    MCNAPI void setElevationFalloff(int const elevationFalloff);
+    MCNAPI void setElevationFalloff(int elevationFalloff);
 
-    MCNAPI void setElevationSampleLayers(int const elevationSampleLayers);
+    MCNAPI void setElevationSampleLayers(int elevationSampleLayers);
 
-    MCNAPI void setFlattenSmoothing(int const flattenSmoothing);
+    MCNAPI void setFlattenSmoothing(int flattenSmoothing);
 
-    MCNAPI void setFloorBlockOverride(bool const floorBlockOverride);
+    MCNAPI void setFloorBlockOverride(bool floorBlockOverride);
 
-    MCNAPI void setInverseEraseMode(bool const inverseEraseMode);
+    MCNAPI void setInverseEraseMode(bool inverseEraseMode);
 
-    MCNAPI void setTerrainStrength(int const terrainStrength);
+    MCNAPI void setTerrainStrength(int terrainStrength);
 
     MCNAPI ::Scripting::Result_deprecated<void>
     singlePaint(::Scripting::Closure<void(::Editor::Brush::BrushPaintCompletionState)> const& closureEvent);

@@ -57,6 +57,9 @@ public:
 
     MCNAPI ::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&
     operator=(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption const&);
+
+    MCNAPI ::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&
+    operator=(::ScriptModuleMinecraft::ScriptPropertyTargetSelectorOption&&);
 #endif
     // NOLINTEND
 

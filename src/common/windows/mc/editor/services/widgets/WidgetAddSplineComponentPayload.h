@@ -3,16 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/scripting/SplineType.h"
 #include "mc/editor/network/NetworkPayload.h"
+#include "mc/editor/services/widgets/WidgetCommonBasePayload.h"
 #include "mc/editor/services/widgets/WidgetComponentBasePayload.h"
+#include "mc/platform/UUID.h"
 #include "mc/server/editor/selection/INetworkPayload.h"
 
 // auto generated forward declare list
 // clang-format off
-class Vec3;
 namespace cereal { struct ReflectionCtx; }
-namespace mce { class UUID; }
 // clang-format on
 
 namespace Editor::Network {
@@ -57,7 +58,7 @@ public:
         bool,
         bool,
         ::std::vector<::mce::UUID>,
-        ::Scripting::RenderHelper::SplineType const
+        ::Scripting::RenderHelper::SplineType
     );
     // NOLINTEND
 
@@ -77,6 +78,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::Network::WidgetAddSplineComponentPayload const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 
 public:

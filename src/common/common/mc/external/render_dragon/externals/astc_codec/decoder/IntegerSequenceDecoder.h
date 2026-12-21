@@ -28,7 +28,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    explicit IntegerSequenceDecoder(int range);
+    explicit IntegerSequenceDecoder(int);
 
     IntegerSequenceDecoder(int, int, int);
     // NOLINTEND

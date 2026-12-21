@@ -19,36 +19,25 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptPluginManagerResult();
+
     MCNAPI ::ScriptPluginResult&
     getOrCreatePluginResults(::PackIdVersion packId, ::Scripting::ModuleDescriptor const& descriptor);
 
     MCNAPI void logMessages() const;
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~ScriptPluginManagerResult();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    ScriptPluginManagerResult& operator=(ScriptPluginManagerResult const&);
-    ScriptPluginManagerResult();
-#endif
-
-#if !defined(LL_PLAT_S)
     ScriptPluginManagerResult& operator=(ScriptPluginManagerResult const&);
     ScriptPluginManagerResult();
     ScriptPluginManagerResult(ScriptPluginManagerResult const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

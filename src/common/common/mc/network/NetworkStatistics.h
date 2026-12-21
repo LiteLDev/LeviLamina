@@ -137,12 +137,23 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NetworkStatistics(
+        ::ClientNetworkSystem&                               client,
+        ::TrackerType                                        type,
+        ::std::function<bool(::RakNet::RakNetStatistics&)>&& getRakNetStatsReading,
+        ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> networkDebugManager
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     NetworkStatistics(
         ::ClientNetworkSystem&                                     client,
         ::TrackerType                                              type,
         ::std::function<bool(::RakNet::RakNetStatistics&)>&&       getRakNetStatsReading,
         ::Bedrock::NotNullNonOwnerPtr<::NetworkDebugManager> const networkDebugManager
     );
+#endif
     // NOLINTEND
 
 public:

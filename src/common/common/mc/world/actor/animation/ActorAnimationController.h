@@ -31,14 +31,14 @@ public:
         ::SemVersion const&   version,
         ::std::string const&  sourceFilePathWithExtension
     );
+#endif
 
+    MCNAPI ~ActorAnimationController();
+
+#if !defined(LL_PLAT_S)
     MCNAPI ::std::shared_ptr<::ActorAnimationControllerState>& addState(::HashedString const& name);
 
     MCNAPI void resolveTransitionStateIndices();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorAnimationController();
 #endif
     // NOLINTEND
 
@@ -75,8 +75,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

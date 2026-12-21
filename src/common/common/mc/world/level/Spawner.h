@@ -108,8 +108,15 @@ public:
 
     virtual void postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos const chunkPos) = 0;
+#endif
 
     virtual void tickMobCount() = 0;
 

@@ -48,7 +48,13 @@ public:
 
     virtual ::Core::Result getExtendSizeThreshold(uint64&) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void preemptiveExtendSize(uint64, ::std::function<void()>, ::std::function<void()>) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void preemptiveExtendSize(uint64 const, ::std::function<void()>, ::std::function<void()>) /*override*/;
+#endif
 
     virtual uint64 getTransactionWriteSizeLimit() const /*override*/;
 

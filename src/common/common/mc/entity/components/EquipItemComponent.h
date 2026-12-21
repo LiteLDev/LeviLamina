@@ -17,18 +17,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void onEquipItemPickedUp(::ItemStack item, int countToPickup);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~EquipItemComponent();
-#endif
+
+    MCNAPI void onEquipItemPickedUp(::ItemStack item, int countToPickup);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -22,13 +22,22 @@ public:
     // NOLINTBEGIN
     MCNAPI ~ScriptRawMessageScoreInterface();
 
+    MCNAPI ::ScriptModuleMinecraft::ScriptRawMessageScoreInterface&
+    operator=(::ScriptModuleMinecraft::ScriptRawMessageScoreInterface const&);
+
     MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptRawMessageScoreInterface const& other) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ScriptRawMessageScoreInterface(::ScriptModuleMinecraft::ScriptRawMessageScoreInterface const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptRawMessageScoreInterface&
-    operator=(::ScriptModuleMinecraft::ScriptRawMessageScoreInterface const&);
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptRawMessageScoreInterface();
+    ScriptRawMessageScoreInterface(ScriptRawMessageScoreInterface const&);
 #endif
     // NOLINTEND
 

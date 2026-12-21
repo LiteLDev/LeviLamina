@@ -29,9 +29,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI ~RpcResultStreamCancellationToken();
-#endif
     // NOLINTEND
 
 public:
@@ -45,24 +43,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    RpcResultStreamCancellationToken& operator=(RpcResultStreamCancellationToken const&);
-    RpcResultStreamCancellationToken();
-#endif
-
-#if defined(LL_PLAT_C)
     RpcResultStreamCancellationToken& operator=(RpcResultStreamCancellationToken const&);
     RpcResultStreamCancellationToken();
     RpcResultStreamCancellationToken(RpcResultStreamCancellationToken const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

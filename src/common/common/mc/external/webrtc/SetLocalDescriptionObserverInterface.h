@@ -16,7 +16,7 @@ class SetLocalDescriptionObserverInterface : public ::webrtc::RefCountInterface 
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void OnSetLocalDescriptionComplete(::webrtc::RTCError error) = 0;
+    virtual void OnSetLocalDescriptionComplete(::webrtc::RTCError result) = 0;
 
 #if !defined(LL_PLAT_A)
     virtual ~SetLocalDescriptionObserverInterface() /*override*/ = default;

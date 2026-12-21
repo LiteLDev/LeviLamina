@@ -80,11 +80,11 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     BlockPlayerInteractEvent(
-        ::Player&                     player,
-        ::BlockPos const              pos,
-        uchar const                   face,
-        ::HandSlot                    handSlot,
-        ::std::optional<::Vec3> const hit
+        ::Player&               player,
+        ::BlockPos              pos,
+        uchar                   face,
+        ::HandSlot              handSlot,
+        ::std::optional<::Vec3> hit
     );
 #endif
     // NOLINTEND

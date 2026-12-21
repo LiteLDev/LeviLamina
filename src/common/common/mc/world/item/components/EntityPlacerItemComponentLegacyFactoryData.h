@@ -3,6 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/platform/threading/SpinLockImpl.h"
+#endif
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"
 #include "mc/world/level/block/BlockDescriptor.h"
@@ -30,13 +35,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~EntityPlacerItemComponentLegacyFactoryData() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~EntityPlacerItemComponentLegacyFactoryData() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

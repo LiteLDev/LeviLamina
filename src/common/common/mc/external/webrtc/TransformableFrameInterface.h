@@ -52,7 +52,7 @@ public:
 
     virtual ::webrtc::ArrayView<uchar const> GetData() const = 0;
 
-    virtual void SetData(::webrtc::ArrayView<uchar const> data) = 0;
+    virtual void SetData(::webrtc::ArrayView<uchar const>) = 0;
 
     virtual uchar GetPayloadType() const = 0;
 
@@ -64,7 +64,7 @@ public:
 
     virtual uint GetTimestamp() const = 0;
 
-    virtual void SetRTPTimestamp(uint timestamp) = 0;
+    virtual void SetRTPTimestamp(uint) = 0;
 
     virtual ::std::optional<::webrtc::Timestamp> GetCaptureTimeIdentifier() const;
 
@@ -89,7 +89,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey passkey);
+    MCNAPI explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey);
 #endif
     // NOLINTEND
 
@@ -99,7 +99,7 @@ public:
     TransformableFrameInterface(::webrtc::TransformableFrameInterface&&) = default;
 
 #if !defined(LL_PLAT_A)
-    explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey passkey);
+    explicit TransformableFrameInterface(::webrtc::TransformableFrameInterface::Passkey);
 #endif
 
     ::webrtc::TransformableFrameInterface& operator=(::webrtc::TransformableFrameInterface&&) = default;
@@ -117,7 +117,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::webrtc::TransformableFrameInterface::Passkey passkey);
+    MCNAPI void* $constructor(::webrtc::TransformableFrameInterface::Passkey);
 #endif
     // NOLINTEND
 
@@ -138,7 +138,9 @@ public:
 
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetCaptureTimeIdentifier() const;
 
+#if !defined(LL_PLAT_A)
     MCNAPI ::std::optional<::webrtc::Timestamp> $GetPresentationTimestamp() const;
+#endif
 
     MCNAPI ::webrtc::TransformableFrameInterface::Direction $GetDirection() const;
 

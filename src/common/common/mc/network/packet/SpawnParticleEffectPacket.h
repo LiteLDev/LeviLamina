@@ -68,13 +68,7 @@ public:
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~SpawnParticleEffectPacket() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~SpawnParticleEffectPacket() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

@@ -62,7 +62,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI CampfireBlock(::std::string const& nameId, int id, bool spawnRandomParticles, bool setsOnFire);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI CampfireBlock(::std::string const& nameId, int id, bool const spawnRandomParticles, bool setsOnFire);
+#endif
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
@@ -90,7 +96,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::std::string const& nameId, int id, bool spawnRandomParticles, bool setsOnFire);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string const& nameId, int id, bool const spawnRandomParticles, bool setsOnFire);
+#endif
     // NOLINTEND
 
 public:

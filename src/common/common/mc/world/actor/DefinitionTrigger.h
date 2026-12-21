@@ -31,6 +31,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI DefinitionTrigger(::DefinitionTrigger const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI explicit DefinitionTrigger(::SharedTypes::Legacy::DefinitionTrigger trigger);
 #endif
@@ -61,7 +65,11 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
+    DefinitionTrigger& operator=(DefinitionTrigger const&);
+#endif
+
+#if defined(LL_PLAT_C)
     DefinitionTrigger& operator=(DefinitionTrigger const&);
     DefinitionTrigger(DefinitionTrigger const&);
 #endif
@@ -76,6 +84,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::DefinitionTrigger const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::Legacy::DefinitionTrigger trigger);
 #endif

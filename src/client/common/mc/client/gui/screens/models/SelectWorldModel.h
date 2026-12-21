@@ -39,6 +39,8 @@ public:
     );
 #endif
 
+    MCNAPI ~SelectWorldModel();
+
     MCNAPI void getCachedRealmsWorlds(
         ::std::function<bool(::Realms::World const&, ::Realms::PlayerRoleActions)> canUserDoRealmAction
     );
@@ -51,8 +53,6 @@ public:
     MCNAPI int getRealmsWorldCount() const;
 
     MCNAPI ::optional_ref<::Realms::World const> getRealmsWorldInfo(int index) const;
-
-    MCNAPI ~SelectWorldModel();
 #endif
     // NOLINTEND
 
@@ -87,8 +87,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -24,6 +24,8 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::SentryEnvelopePayloadException& operator=(::SentryEnvelopePayloadException const&);
+
+    MCNAPI ::SentryEnvelopePayloadException& operator=(::SentryEnvelopePayloadException&&);
 #endif
     // NOLINTEND
 

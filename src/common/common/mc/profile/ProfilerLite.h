@@ -101,21 +101,17 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ScopedData();
+
 #if !defined(LL_PLAT_S)
         MCNAPI void resetRecursive();
-#endif
-
-#if defined(LL_PLAT_A)
-        MCNAPI ~ScopedData();
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -246,13 +242,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static void
-    _writeHeadersIfEmpty(::std::string const& header, ::Core::Path logFileName, ::Core::OutputFileStream& file);
-#endif
-
 #if !defined(LL_PLAT_S)
     MCNAPI static void getNetworkStats(::NetworkStatMetrics& stats, uint& lastSampleNum, ::TrackerType type);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void _writeHeadersIfEmpty(::Core::Path logFileName, ::Core::OutputFileStream& file);
 #endif
     // NOLINTEND
 

@@ -48,7 +48,7 @@ public:
     attemptExtendSize(int64 const& currentFreeSpace, ::std::function<void()> onCompleteCallback) /*override*/;
 
     virtual void preemptiveExtendSize(
-        uint64 const            expectedContentSize,
+        uint64                  expectedContentSize,
         ::std::function<void()> successCallback,
         ::std::function<void()> failureCallback
     ) /*override*/;
@@ -100,7 +100,7 @@ public:
     MCNAPI void $attemptExtendSize(int64 const& currentFreeSpace, ::std::function<void()> onCompleteCallback);
 
     MCNAPI void $preemptiveExtendSize(
-        uint64 const            expectedContentSize,
+        uint64                  expectedContentSize,
         ::std::function<void()> successCallback,
         ::std::function<void()> failureCallback
     );

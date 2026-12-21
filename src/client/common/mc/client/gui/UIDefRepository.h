@@ -53,17 +53,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~DefEntry();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -78,9 +74,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~UIDefNamespace();
-#endif
         // NOLINTEND
 
     public:
@@ -98,9 +92,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -169,7 +161,13 @@ public:
 
     virtual ::Json::Value const& getGlobalVariables() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef itemRegistry) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry) /*override*/;
+#endif
 
     virtual ~UIDefRepository() /*override*/ = default;
     // NOLINTEND
@@ -190,18 +188,22 @@ public:
         ::std::shared_ptr<::std::vector<::UIDefRepository::DefEntry>>           allDefEntries,
         ::std::shared_ptr<::std::unordered_map<::PackInstanceId, ::PackReport>> packReports
     ) const;
-
-    MCNAPI void _forEachControl(
-        ::Json::Value const&                                              value,
-        ::std::string const&                                              namePath,
-        ::std::function<void(::Json::Value const&, ::std::string const&)> callback
-    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     UIDefRepository();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static void _forEachControl(
+        ::Json::Value const&                                              value,
+        ::std::string const&                                              namePath,
+        ::std::function<void(::Json::Value const&, ::std::string const&)> callback
+    );
     // NOLINTEND
 
 public:
@@ -275,7 +277,13 @@ public:
 
     MCNAPI ::Json::Value const& $getGlobalVariables() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $translateLegacyItemIdsInRepository(::ItemRegistryRef itemRegistry);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $translateLegacyItemIdsInRepository(::ItemRegistryRef const itemRegistry);
+#endif
     // NOLINTEND
 
 public:

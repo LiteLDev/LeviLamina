@@ -3,14 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
 #include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/block/BlockType.h"
-#endif
 #include "mc/world/level/block/GrassBlockBase.h"
 #include "mc/world/level/levelgen/synth/PerlinSimplexNoise.h"
 
@@ -19,9 +17,6 @@
 class BlockPos;
 class BlockSource;
 class IRandom;
-#if !defined(LL_PLAT_A)
-namespace mce { class Color; }
-#endif
 // clang-format on
 
 class GrassBlock : public ::GrassBlockBase {

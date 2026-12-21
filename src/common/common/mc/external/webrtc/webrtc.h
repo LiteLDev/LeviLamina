@@ -63,9 +63,6 @@ namespace webrtc { class IfAddrsConverter; }
 namespace webrtc { class InterfaceAddress; }
 #endif
 namespace webrtc { class JsepSessionDescription; }
-#if !defined(LL_PLAT_A)
-namespace webrtc { class KeyParams; }
-#endif
 #if defined(LL_PLAT_A)
 namespace webrtc { class MediaContentDescription; }
 #endif
@@ -91,6 +88,9 @@ namespace webrtc { class StringBuilder; }
 #if defined(LL_PLAT_A)
 namespace webrtc { class StunAttribute; }
 #endif
+#if !defined(LL_PLAT_A)
+namespace webrtc { class TaskQueueBase; }
+#endif
 namespace webrtc { class TaskQueueFactory; }
 namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
@@ -99,6 +99,9 @@ namespace webrtc { class TransceiverList; }
 namespace webrtc { class TransformableVideoFrameInterface; }
 #endif
 namespace webrtc { class VideoContentDescription; }
+#if !defined(LL_PLAT_A)
+namespace webrtc { class YieldInterface; }
+#endif
 namespace webrtc { struct Codec; }
 namespace webrtc { struct DataChannelInit; }
 namespace webrtc { struct H264ProfileLevelId; }
@@ -130,11 +133,8 @@ namespace webrtc { struct cipher_list; }
 #endif
 namespace webrtc { template <typename T0> class scoped_refptr; }
 struct addrinfo;
-struct bio_st;
-#if !defined(LL_PLAT_A)
-struct evp_pkey_st;
-#endif
 #if defined(LL_PLAT_A)
+struct bio_st;
 struct ifaddrmsg;
 struct ifaddrs;
 #endif
@@ -147,65 +147,7 @@ namespace webrtc {
 
 // functions
 // NOLINTBEGIN
-MCNAPI LL_PLATVAL_CA(uint, int) CurrentThreadId();
-
-MCNAPI LL_PLATVAL_CA(uint, int64) CurrentThreadRef();
-
-MCNAPI bool IPIsUnspec(::webrtc::IPAddress const& ip);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::absl::AnyInvocable<void() &&>
-SafeTask(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> flag, ::absl::AnyInvocable<void() &&> task);
-#endif
-
-MCNAPI ::std::string_view IceCandidateTypeToString(::webrtc::IceCandidateType type);
-
-MCNAPI ::std::optional<::webrtc::SdpType> SdpTypeFromString(::std::string const& type_str);
-
-MCNAPI char const* SdpTypeToString(::webrtc::SdpType type);
-
-MCNAPI ::std::string MediaTypeToString(::webrtc::MediaType type);
-
-MCNAPI ::std::string_view ToString(::webrtc::RTCErrorDetailType error);
-
-MCNAPI ::std::string_view ToString(::webrtc::RTCErrorType error);
-
-MCNAPI ::std::unique_ptr<::webrtc::TaskQueueFactory>
-CreateDefaultTaskQueueFactory(::webrtc::FieldTrialsView const* field_trials);
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::absl::AnyInvocable<void()>
-SafeInvocable(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> flag, ::absl::AnyInvocable<void()> task);
-#endif
-
-MCNAPI bool ComputeStunCredentialHash(
-    ::std::string const& username,
-    ::std::string const& realm,
-    ::std::string const& password,
-    ::std::string*       hash
-);
-
-MCNAPI int GetStunErrorResponseType(int req_type);
-
-MCNAPI int GetStunSuccessResponseType(int req_type);
-
-MCNAPI bool IsStunErrorResponseType(int msg_type);
-
-MCNAPI bool IsStunRequestType(int msg_type);
-
-MCNAPI bool IsStunSuccessResponseType(int msg_type);
-
-MCNAPI ::std::string StunMethodToString(int msg_type);
-
-MCNAPI ::std::string ToString(::webrtc::DataRate value);
-
-MCNAPI ::std::string ToString(::webrtc::DataSize value);
-
-MCNAPI ::std::string ToString(::webrtc::TimeDelta value);
-
-MCNAPI ::std::string ToString(::webrtc::Timestamp value);
-
-MCNAPI void CheckValidDimensions(int width, int height, int stride_y, int stride_u, int stride_v);
+MCNAPI int64 ASN1TimeToSec(uchar const* s, uint64 length, bool long_format);
 
 MCNAPI bool AV1IsSameProfile(
     ::std::map<::std::string, ::std::string> const& params1,
@@ -214,62 +156,15 @@ MCNAPI bool AV1IsSameProfile(
 
 MCNAPI ::std::string_view AV1ProfileToString(::webrtc::AV1Profile profile);
 
-MCNAPI ::std::optional<::webrtc::AV1Profile>
-ParseSdpForAV1Profile(::std::map<::std::string, ::std::string> const& params);
+MCNAPI ::std::string AdapterTypeToString(::webrtc::AdapterType type);
 
-MCNAPI bool H264IsSameProfile(
-    ::std::map<::std::string, ::std::string> const& params1,
-    ::std::map<::std::string, ::std::string> const& params2
-);
+MCNAPI void AlignedFree(void* mem_block);
 
-MCNAPI ::std::optional<::std::string> H264ProfileLevelIdToString(::webrtc::H264ProfileLevelId const& profile_level_id);
+MCNAPI void* AlignedMalloc(uint64 size, uint64 alignment);
 
-MCNAPI ::std::optional<::webrtc::H264ProfileLevelId>
-ParseSdpForH264ProfileLevelId(::std::map<::std::string, ::std::string> const& params);
+MCNAPI ::std::optional<::std::string> Base64Decode(::std::string_view data, ::webrtc::Base64DecodeOptions options);
 
-MCNAPI ::std::string_view ScalabilityModeToString(::webrtc::ScalabilityMode scalability_mode);
-
-MCNAPI char const* CodecTypeToPayloadString(::webrtc::VideoCodecType type);
-
-MCNAPI ::webrtc::VideoCodecType PayloadStringToCodecType(::std::string const& name);
-
-MCNAPI ::std::optional<::webrtc::VP9Profile>
-ParseSdpForVP9Profile(::std::map<::std::string, ::std::string> const& params);
-
-MCNAPI bool VP9IsSameProfile(
-    ::std::map<::std::string, ::std::string> const& params1,
-    ::std::map<::std::string, ::std::string> const& params2
-);
-
-MCNAPI ::std::string VP9ProfileToString(::webrtc::VP9Profile profile);
-
-MCNAPI ::webrtc::Codec CreateAudioCodec(int id, ::std::string const& name, int clockrate, uint64 channels);
-
-MCNAPI ::webrtc::Codec CreateAudioCodec(::webrtc::SdpAudioFormat const& c);
-
-MCNAPI ::webrtc::Codec CreateVideoCodec(int id, ::std::string const& name);
-
-MCNAPI ::std::vector<::webrtc::Codec const*>
-FindAllMatchingCodecs(::std::vector<::webrtc::Codec> const& supported_codecs, ::webrtc::Codec const& codec);
-
-MCNAPI ::webrtc::Codec const* FindCodecById(::std::vector<::webrtc::Codec> const& codecs, int payload_type);
-
-MCNAPI ::std::optional<::webrtc::Codec> FindMatchingCodec(
-    ::std::vector<::webrtc::Codec> const& codecs1,
-    ::std::vector<::webrtc::Codec> const& codecs2,
-    ::webrtc::Codec const&                codec_to_match
-);
-
-MCNAPI bool IsSameRtpCodec(::webrtc::Codec const& codec, ::webrtc::RtpCodec const& rtp_codec);
-
-MCNAPI bool IsSameRtpCodecIgnoringLevel(::webrtc::Codec const& codec, ::webrtc::RtpCodec const& rtp_codec);
-
-MCNAPI bool MatchesWithCodecRules(::webrtc::Codec const& left_codec, ::webrtc::Codec const& right_codec);
-
-MCNAPI bool MatchesWithReferenceAttributes(::webrtc::Codec const& codec1, ::webrtc::Codec const& codec2);
-
-MCNAPI ::webrtc::RTCError
-InvokeSetParametersCallback(::absl::AnyInvocable<void(::webrtc::RTCError) &&>& callback, ::webrtc::RTCError error);
+MCNAPI ::std::string Base64Encode(::std::string_view data);
 
 MCNAPI ::webrtc::RTCError CheckRtpParametersInvalidModificationAndValues(
     ::webrtc::RtpParameters const&       old_rtp_parameters,
@@ -298,298 +193,17 @@ MCNAPI ::webrtc::RTCError CheckScalabilityModeValues(
     ::std::optional<::webrtc::Codec>     send_codec
 );
 
-MCNAPI ::std::vector<::webrtc::RtpExtension>
-GetDefaultEnabledRtpHeaderExtensions(::webrtc::RtpHeaderExtensionQueryInterface const& query_interface);
+MCNAPI void CheckValidDimensions(int width, int height, int stride_y, int stride_u, int stride_v);
 
-MCNAPI bool GetRtcpType(void const* data, uint64 len, int* value);
-
-MCNAPI ::webrtc::RtpPacketType InferRtpPacketType(::webrtc::ArrayView<uchar const> packet);
-
-MCNAPI bool IsValidRtpPacketSize(::webrtc::RtpPacketType packet_type, uint64 size);
-
-MCNAPI bool IsValidRtpPayloadType(int payload_type);
-
-MCNAPI ::std::string_view RtpPacketTypeToString(::webrtc::RtpPacketType packet_type);
-
-MCNAPI void H264GenerateProfileLevelIdForAnswer(
-    ::std::map<::std::string, ::std::string> const& local_supported_params,
-    ::std::map<::std::string, ::std::string> const& remote_offered_params,
-    ::std::map<::std::string, ::std::string>*       answer_params
-);
-
-#if !defined(LL_PLAT_A)
-MCNAPI bool IsNewerSequenceNumber(ushort sequence_number, ushort prev_sequence_number);
-#endif
-
-MCNAPI bool IsLegalRsidName(::std::string_view name);
-
-MCNAPI int Leb128Size(uint64 value);
-
-MCNAPI int WriteLeb128(uint64 value, uchar* buffer);
+MCNAPI char const* CodecTypeToPayloadString(::webrtc::VideoCodecType type);
 
 MCNAPI ::webrtc::TimeDelta CompactNtpIntervalToTimeDelta(uint compact_ntp_interval);
 
 MCNAPI ::webrtc::TimeDelta CompactNtpRttToTimeDelta(uint compact_ntp_interval);
 
-MCNAPI ::std::vector<uchar> RtpDescriptorAuthentication(::webrtc::RTPVideoHeader const& rtp_video_header);
-
-MCNAPI int RtpHeaderExtensionSize(
-    ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> extensions,
-    ::webrtc::RtpHeaderExtensionMap const&                registered_extensions
-);
-
-MCNAPI bool IsRtcpPacket(::webrtc::ArrayView<uchar const> packet);
-
-MCNAPI bool IsRtpPacket(::webrtc::ArrayView<uchar const> packet);
-
-MCNAPI ushort ParseRtpSequenceNumber(::webrtc::ArrayView<uchar const> rtp_packet);
-
-MCNAPI uint ParseRtpSsrc(::webrtc::ArrayView<uchar const> rtp_packet);
-
-MCNAPI ::std::string IceSwitchReasonToString(::webrtc::IceSwitchReason reason);
-
-MCNAPI ::webrtc::RTCError VerifyCandidate(::webrtc::Candidate const& cand);
-
-MCNAPI bool IceCredentialsChanged(
-    ::std::string_view old_ufrag,
-    ::std::string_view old_pwd,
-    ::std::string_view new_ufrag,
-    ::std::string_view new_pwd
-);
-
-MCNAPI char const* ProtoToString(::webrtc::ProtocolType proto);
-
-MCNAPI ::std::optional<::webrtc::ProtocolType> StringToProto(::std::string_view proto_name);
-
-MCNAPI bool ConnectionRoleToString(::webrtc::ConnectionRole const& role, ::std::string* role_str);
-
-MCNAPI ::std::optional<::webrtc::ConnectionRole> StringToConnectionRole(::std::string_view role_str);
+MCNAPI uint64 ComputeDigest(::std::string_view alg, void const* input, uint64 in_len, void* output, uint64 out_len);
 
 MCNAPI uint ComputeDtlsPacketHash(::webrtc::ArrayView<uchar const> dtls_packet);
-
-MCNAPI bool IsDtlsClientHelloPacket(::webrtc::ArrayView<uchar const> payload);
-
-MCNAPI bool IsDtlsPacket(::webrtc::ArrayView<uchar const> payload);
-
-MCNAPI ::webrtc::RTCError ParseAndValidateIceServersFromConfiguration(
-    ::webrtc::PeerConnectionInterface::RTCConfiguration const& configuration,
-    ::std::set<::webrtc::SocketAddress>&                       stun_servers,
-    ::std::vector<::webrtc::RelayServerConfig>&                turn_servers
-);
-
-MCNAPI ::webrtc::RTCError ParseIceServersOrError(
-    ::std::vector<::webrtc::PeerConnectionInterface::IceServer> const& servers,
-    ::std::set<::webrtc::SocketAddress>*                               stun_servers,
-    ::std::vector<::webrtc::RelayServerConfig>*                        turn_servers
-);
-
-MCNAPI ::webrtc::IceCandidate* CreateIceCandidate(
-    ::std::string const&     sdp_mid,
-    int                      sdp_mline_index,
-    ::std::string const&     sdp,
-    ::webrtc::SdpParseError* error
-);
-
-MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface>
-CreateSessionDescription(::webrtc::SdpType type, ::std::string const& sdp);
-
-MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface>
-CreateSessionDescription(::webrtc::SdpType type, ::std::string const& sdp, ::webrtc::SdpParseError* error_out);
-
-MCNAPI bool IsDtlsRtp(::std::string_view protocol);
-
-MCNAPI bool IsDtlsSctp(::std::string_view protocol);
-
-MCNAPI bool IsPlainRtp(::std::string_view protocol);
-
-MCNAPI bool IsPlainSctp(::std::string_view protocol);
-
-MCNAPI bool IsRtpProtocol(::std::string_view protocol);
-
-MCNAPI bool IsSctpProtocol(::std::string_view protocol);
-
-MCNAPI ::webrtc::ContentInfo const* GetFirstAudioContent(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI ::webrtc::AudioContentDescription const*
-GetFirstAudioContentDescription(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI ::webrtc::ContentInfo const* GetFirstDataContent(::std::vector<::webrtc::ContentInfo> const& contents);
-
-MCNAPI ::webrtc::ContentInfo const* GetFirstDataContent(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI ::webrtc::ContentInfo const*
-GetFirstMediaContent(::std::vector<::webrtc::ContentInfo> const& contents, ::webrtc::MediaType media_type);
-
-MCNAPI ::webrtc::SctpDataContentDescription const*
-GetFirstSctpDataContentDescription(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI ::webrtc::ContentInfo const* GetFirstVideoContent(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI ::webrtc::VideoContentDescription const*
-GetFirstVideoContentDescription(::webrtc::SessionDescription const* sdesc);
-
-MCNAPI bool IsAudioContent(::webrtc::ContentInfo const* content);
-
-MCNAPI bool IsUnsupportedContent(::webrtc::ContentInfo const* content);
-
-MCNAPI bool IsVideoContent(::webrtc::ContentInfo const* content);
-
-MCNAPI ::std::vector<::std::string const*> GetStatsReferencedIds(::webrtc::RTCStats const& stats);
-
-MCNAPI ::webrtc::scoped_refptr<::webrtc::RTCStatsReport>
-TakeReferencedStats(::webrtc::scoped_refptr<::webrtc::RTCStatsReport> report, ::std::vector<::std::string> const& ids);
-
-MCNAPI ::webrtc::RtpTransceiverDirection RtpTransceiverDirectionFromSendRecv(bool send, bool recv);
-
-MCNAPI bool RtpTransceiverDirectionHasRecv(::webrtc::RtpTransceiverDirection direction);
-
-MCNAPI bool RtpTransceiverDirectionHasSend(::webrtc::RtpTransceiverDirection direction);
-
-MCNAPI ::webrtc::RtpTransceiverDirection
-RtpTransceiverDirectionIntersection(::webrtc::RtpTransceiverDirection lhs, ::webrtc::RtpTransceiverDirection rhs);
-
-MCNAPI ::webrtc::RtpTransceiverDirection RtpTransceiverDirectionReversed(::webrtc::RtpTransceiverDirection direction);
-
-MCNAPI char const* RtpTransceiverDirectionToString(::webrtc::RtpTransceiverDirection direction);
-
-MCNAPI ::webrtc::RtpTransceiverDirection
-RtpTransceiverDirectionWithRecvSet(::webrtc::RtpTransceiverDirection direction, bool recv);
-
-MCNAPI ::std::optional<::webrtc::RtcpFeedback> ToRtcpFeedback(::webrtc::FeedbackParam const& cricket_feedback);
-
-MCNAPI ::webrtc::RtpCapabilities ToRtpCapabilities(
-    ::std::vector<::webrtc::Codec> const&        cricket_codecs,
-    ::std::vector<::webrtc::RtpExtension> const& cricket_extensions
-);
-
-MCNAPI ::webrtc::RtpCodecCapability ToRtpCodecCapability(::webrtc::Codec const& cricket_codec);
-
-MCNAPI bool UnimplementedRtpParameterHasValue(::webrtc::RtpParameters const& parameters);
-
-MCNAPI bool IsOpenMessage(::webrtc::CopyOnWriteBuffer const& payload);
-
-MCNAPI bool ParseDataChannelOpenAckMessage(::webrtc::CopyOnWriteBuffer const& payload);
-
-MCNAPI bool ParseDataChannelOpenMessage(
-    ::webrtc::CopyOnWriteBuffer const& payload,
-    ::std::string*                     label,
-    ::webrtc::DataChannelInit*         config
-);
-
-MCNAPI void WriteDataChannelOpenAckMessage(::webrtc::CopyOnWriteBuffer* payload);
-
-MCNAPI bool WriteDataChannelOpenMessage(
-    ::std::string const&                     label,
-    ::std::string const&                     protocol,
-    ::std::optional<::webrtc::PriorityValue> opt_priority,
-    bool                                     ordered,
-    ::std::optional<int>                     max_retransmits,
-    ::std::optional<int>                     max_retransmit_time,
-    ::webrtc::CopyOnWriteBuffer*             payload
-);
-
-MCNAPI ::webrtc::SdpMungingType DetermineSdpMungingType(
-    ::webrtc::SessionDescriptionInterface const* sdesc,
-    ::webrtc::SessionDescriptionInterface const* last_created_desc
-);
-
-MCNAPI bool HasUfragSdpMunging(
-    ::webrtc::SessionDescriptionInterface const* sdesc,
-    ::webrtc::SessionDescriptionInterface const* last_created_desc
-);
-
-MCNAPI bool IsSdpMungingAllowed(::webrtc::SdpMungingType sdp_munging_type, ::webrtc::FieldTrialsView const& trials);
-
-MCNAPI void UpdateRtpHeaderExtensionPreferencesFromSdpMunging(
-    ::webrtc::SessionDescription const* description,
-    ::webrtc::TransceiverList*          transceivers
-);
-
-MCNAPI bool
-ParseCandidate(::std::string_view message, ::webrtc::Candidate* candidate, ::webrtc::SdpParseError* error, bool is_raw);
-
-MCNAPI bool ParseFmtpParameterSet(
-    ::std::string_view                        line_params,
-    ::std::map<::std::string, ::std::string>& codec_params,
-    ::webrtc::SdpParseError*                  error
-);
-
-MCNAPI bool
-SdpDeserialize(::std::string_view message, ::webrtc::JsepSessionDescription* jdesc, ::webrtc::SdpParseError* error);
-
-MCNAPI ::std::string SdpSerialize(::webrtc::JsepSessionDescription const& jdesc);
-
-MCNAPI ::std::string SdpSerializeCandidate(::webrtc::Candidate const& candidate);
-
-MCNAPI ::std::string SdpSerializeCandidate(::webrtc::IceCandidate const& candidate);
-
-MCNAPI bool
-WriteFmtpParameters(::std::map<::std::string, ::std::string> const& parameters, ::webrtc::StringBuilder* os);
-
-MCNAPI int ResolveHostname(::std::string_view hostname, int family, ::std::vector<::webrtc::IPAddress>& addresses);
-
-MCNAPI void CopySocketInformationToPacketInfo(
-    uint64                             packet_size_bytes,
-    ::webrtc::AsyncPacketSocket const& socket_from,
-    ::webrtc::PacketInfo*              info
-);
-
-MCNAPI ::std::optional<::std::string> Base64Decode(::std::string_view data, ::webrtc::Base64DecodeOptions options);
-
-MCNAPI ::std::string Base64Encode(::std::string_view data);
-
-MCNAPI uint UpdateCrc32(uint start, void const* buf, uint64 len);
-
-MCNAPI uint CreateRandomId();
-
-MCNAPI uint64 CreateRandomId64();
-
-MCNAPI uint CreateRandomNonZeroId();
-
-MCNAPI ::std::string CreateRandomString(uint64 len);
-
-#if !defined(LL_PLAT_A)
-MCNAPI bool CreateRandomString(uint64 len, char const* table, int table_size, ::std::string* str);
-#endif
-
-MCNAPI bool CreateRandomString(uint64 len, ::std::string* str);
-
-MCNAPI ::std::string CreateRandomUuid();
-
-MCNAPI void ParseFieldTrial(
-    ::std::initializer_list<::webrtc::FieldTrialParameterInterface*> fields,
-    ::std::string_view                                               trial_string
-);
-
-MCNAPI ::std::unique_ptr<::webrtc::SocketServer> CreateDefaultSocketServer();
-
-MCNAPI ::webrtc::IPAddress GetAnyIP(int family);
-
-MCNAPI int IPAddressPrecedence(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPFromAddrInfo(::addrinfo* info, ::webrtc::IPAddress* out);
-
-MCNAPI bool IPFromString(::std::string_view str, ::webrtc::IPAddress* out);
-
-MCNAPI bool IPIsAny(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPIsLinkLocal(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPIsLoopback(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPIsMacBased(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPIsPrivate(::webrtc::IPAddress const& ip);
-
-MCNAPI bool IPIsULA(::webrtc::IPAddress const& ip);
-
-MCNAPI ::webrtc::IPAddress TruncateIP(::webrtc::IPAddress const& ip, int length);
-
-MCNAPI void AlignedFree(void* mem_block);
-
-MCNAPI void* AlignedMalloc(uint64 size, uint64 alignment);
-
-MCNAPI uint64 ComputeDigest(::std::string_view alg, void const* input, uint64 in_len, void* output, uint64 out_len);
 
 MCNAPI uint64 ComputeHmac(
     ::std::string_view alg,
@@ -611,94 +225,362 @@ MCNAPI uint64 ComputeHmac(
     uint64                   out_len
 );
 
-MCNAPI bool IsFips180DigestAlgorithm(::std::string_view alg);
+MCNAPI bool ComputeStunCredentialHash(
+    ::std::string const& username,
+    ::std::string const& realm,
+    ::std::string const& password,
+    ::std::string*       hash
+);
 
-MCNAPI int GetProtocolOverhead(::std::string_view protocol);
+MCNAPI bool ConnectionRoleToString(::webrtc::ConnectionRole const& role, ::std::string* role_str);
 
-#if !defined(LL_PLAT_A)
-MCNAPI char const* inet_ntop(int af, void const* src, char* dst, int size);
-#endif
+MCNAPI void CopySocketInformationToPacketInfo(
+    uint64                             packet_size_bytes,
+    ::webrtc::AsyncPacketSocket const& socket_from,
+    ::webrtc::PacketInfo*              info
+);
 
-MCNAPI int inet_pton(int af, ::std::string_view src, void* dst);
+MCNAPI ::webrtc::Codec CreateAudioCodec(int id, ::std::string const& name, int clockrate, uint64 channels);
 
-MCNAPI ::std::string MakeNetworkKey(::std::string_view name, ::webrtc::IPAddress const& prefix, int prefix_length);
+MCNAPI ::webrtc::Codec CreateAudioCodec(::webrtc::SdpAudioFormat const& c);
 
-MCNAPI ::std::string AdapterTypeToString(::webrtc::AdapterType type);
+MCNAPI ::std::unique_ptr<::webrtc::SocketServer> CreateDefaultSocketServer();
 
-MCNAPI ::std::string TransformAlpnProtocols(::std::vector<::std::string> const& alpn_protocols);
+MCNAPI ::std::unique_ptr<::webrtc::TaskQueueFactory>
+CreateDefaultTaskQueueFactory(::webrtc::FieldTrialsView const* field_trials);
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::evp_pkey_st* MakeKey(::webrtc::KeyParams const& key_params);
+MCNAPI ::webrtc::IceCandidate* CreateIceCandidate(
+    ::std::string const&     sdp_mid,
+    int                      sdp_mline_index,
+    ::std::string const&     sdp,
+    ::webrtc::SdpParseError* error
+);
 
-MCNAPI int stream_ctrl(::bio_st* b, int cmd, int num, void* ptr);
+MCNAPI uint CreateRandomId();
 
-MCNAPI int stream_free(::bio_st* b);
+MCNAPI uint64 CreateRandomId64();
 
-MCNAPI int stream_new(::bio_st* b);
+MCNAPI uint CreateRandomNonZeroId();
 
-MCNAPI int stream_puts(::bio_st* b, char const* str);
+MCNAPI ::std::string CreateRandomString(uint64 len);
 
-MCNAPI int stream_read(::bio_st* b, char* out, int outl);
+MCNAPI bool CreateRandomString(uint64 len, ::std::string* str);
 
-MCNAPI int stream_write(::bio_st* b, char const* in, int inl);
+MCNAPI ::std::string CreateRandomUuid();
 
-MCNAPI bool IsThreadRefEqual(uint const& a, uint const& b);
-#endif
+MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface>
+CreateSessionDescription(::webrtc::SdpType type, ::std::string const& sdp);
 
-MCNAPI void SetCurrentThreadName(char const* name);
-
-MCNAPI ::webrtc::SocketAddress EmptySocketAddressWithFamily(int family);
-
-MCNAPI bool SocketAddressFromSockAddrStorage(::sockaddr_storage const& addr, ::webrtc::SocketAddress* out);
-
-#if !defined(LL_PLAT_A)
-MCNAPI
-    uint64 ToSockAddrStorageHelper(::sockaddr_storage* addr, ::webrtc::IPAddress const& ip, ushort port, int scope_id);
-#endif
-
-MCNAPI bool InitializeSSL();
-
-MCNAPI int64 ASN1TimeToSec(uchar const* s, uint64 length, bool long_format);
-
-MCNAPI bool GetSrtpKeyAndSaltLengths(int crypto_suite, int* key_length, int* salt_length);
-
-MCNAPI bool IsGcmCryptoSuite(int crypto_suite);
-
-MCNAPI ::std::string SrtpCryptoSuiteToName(int crypto_suite);
-
-MCNAPI uint64 hex_decode_with_delimiter(::webrtc::ArrayView<char> cbuffer, ::std::string_view source, char delimiter);
-
-MCNAPI ::std::string hex_encode(::std::string_view str);
-
-MCNAPI ::std::string hex_encode_with_delimiter(::std::string_view source, char delimiter);
-
-MCNAPI ::std::vector<::std::string_view> split(::std::string_view source, char delimiter);
-
-MCNAPI uint64 tokenize(::std::string_view source, char delimiter, ::std::vector<::std::string>* fields);
-
-#if !defined(LL_PLAT_A)
-MCNAPI bool tokenize_first(::std::string_view source, char delimiter, ::std::string* token, ::std::string* rest);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI bool tokenize_first(::std::string_view source, char const delimiter, ::std::string* token, ::std::string* rest);
-#endif
-
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::string ToHex(int i);
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string ToHex(int const i);
-#endif
-
-MCNAPI ::std::string StringFormat(char const* fmt, ...);
-
-MCNAPI int64 SystemTimeNanos();
+MCNAPI ::std::unique_ptr<::webrtc::SessionDescriptionInterface>
+CreateSessionDescription(::webrtc::SdpType type, ::std::string const& sdp, ::webrtc::SdpParseError* error_out);
 
 MCNAPI ::std::unique_ptr<::webrtc::TaskQueueFactory> CreateTaskQueueStdlibFactory();
 
+MCNAPI ::webrtc::Codec CreateVideoCodec(int id, ::std::string const& name);
+
+MCNAPI LL_PLATVAL_CA(uint, int) CurrentThreadId();
+
+MCNAPI LL_PLATVAL_CA(uint, int64) CurrentThreadRef();
+
+MCNAPI ::webrtc::SdpMungingType DetermineSdpMungingType(
+    ::webrtc::SessionDescriptionInterface const* sdesc,
+    ::webrtc::SessionDescriptionInterface const* last_created_desc
+);
+
+MCNAPI ::webrtc::SocketAddress EmptySocketAddressWithFamily(int family);
+
+MCNAPI void ExplicitZeroMemory(void* ptr, uint64 len);
+
+MCNAPI ::std::vector<::webrtc::Codec const*>
+FindAllMatchingCodecs(::std::vector<::webrtc::Codec> const& supported_codecs, ::webrtc::Codec const& codec);
+
+MCNAPI ::webrtc::Codec const* FindCodecById(::std::vector<::webrtc::Codec> const& codecs, int payload_type);
+
+MCNAPI ::std::optional<::webrtc::Codec> FindMatchingCodec(
+    ::std::vector<::webrtc::Codec> const& codecs1,
+    ::std::vector<::webrtc::Codec> const& codecs2,
+    ::webrtc::Codec const&                codec_to_match
+);
+
+MCNAPI ::webrtc::IPAddress GetAnyIP(int family);
+
+MCNAPI ::std::vector<::webrtc::RtpExtension>
+GetDefaultEnabledRtpHeaderExtensions(::webrtc::RtpHeaderExtensionQueryInterface const& query_interface);
+
+MCNAPI ::webrtc::ContentInfo const* GetFirstAudioContent(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI ::webrtc::AudioContentDescription const*
+GetFirstAudioContentDescription(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI ::webrtc::ContentInfo const* GetFirstDataContent(::std::vector<::webrtc::ContentInfo> const& contents);
+
+MCNAPI ::webrtc::ContentInfo const* GetFirstDataContent(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI ::webrtc::ContentInfo const*
+GetFirstMediaContent(::std::vector<::webrtc::ContentInfo> const& contents, ::webrtc::MediaType media_type);
+
+MCNAPI ::webrtc::SctpDataContentDescription const*
+GetFirstSctpDataContentDescription(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI ::webrtc::ContentInfo const* GetFirstVideoContent(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI ::webrtc::VideoContentDescription const*
+GetFirstVideoContentDescription(::webrtc::SessionDescription const* sdesc);
+
+MCNAPI int GetProtocolOverhead(::std::string_view protocol);
+
+MCNAPI bool GetRtcpType(void const* data, uint64 len, int* value);
+
+MCNAPI bool GetSrtpKeyAndSaltLengths(int crypto_suite, int* key_length, int* salt_length);
+
+MCNAPI ::std::vector<::std::string const*> GetStatsReferencedIds(::webrtc::RTCStats const& stats);
+
+MCNAPI int GetStunErrorResponseType(int req_type);
+
+MCNAPI int GetStunSuccessResponseType(int req_type);
+
+MCNAPI void H264GenerateProfileLevelIdForAnswer(
+    ::std::map<::std::string, ::std::string> const& local_supported_params,
+    ::std::map<::std::string, ::std::string> const& remote_offered_params,
+    ::std::map<::std::string, ::std::string>*       answer_params
+);
+
+MCNAPI bool H264IsSameProfile(
+    ::std::map<::std::string, ::std::string> const& params1,
+    ::std::map<::std::string, ::std::string> const& params2
+);
+
+MCNAPI ::std::optional<::std::string> H264ProfileLevelIdToString(::webrtc::H264ProfileLevelId const& profile_level_id);
+
+MCNAPI bool HasUfragSdpMunging(
+    ::webrtc::SessionDescriptionInterface const* sdesc,
+    ::webrtc::SessionDescriptionInterface const* last_created_desc
+);
+
+MCNAPI int IPAddressPrecedence(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPFromAddrInfo(::addrinfo* info, ::webrtc::IPAddress* out);
+
+MCNAPI bool IPFromString(::std::string_view str, ::webrtc::IPAddress* out);
+
+MCNAPI bool IPIsAny(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsLinkLocal(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsLoopback(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsMacBased(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsPrivate(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsULA(::webrtc::IPAddress const& ip);
+
+MCNAPI bool IPIsUnspec(::webrtc::IPAddress const& ip);
+
+MCNAPI ::std::string_view IceCandidateTypeToString(::webrtc::IceCandidateType type);
+
+MCNAPI bool IceCredentialsChanged(
+    ::std::string_view old_ufrag,
+    ::std::string_view old_pwd,
+    ::std::string_view new_ufrag,
+    ::std::string_view new_pwd
+);
+
+MCNAPI ::std::string IceSwitchReasonToString(::webrtc::IceSwitchReason reason);
+
+MCNAPI ::webrtc::RtpPacketType InferRtpPacketType(::webrtc::ArrayView<uchar const> packet);
+
+MCNAPI bool InitializeSSL();
+
+MCNAPI ::webrtc::RTCError
+InvokeSetParametersCallback(::absl::AnyInvocable<void(::webrtc::RTCError) &&>& callback, ::webrtc::RTCError error);
+
+MCNAPI bool IsAudioContent(::webrtc::ContentInfo const* content);
+
+MCNAPI bool IsDtlsClientHelloPacket(::webrtc::ArrayView<uchar const> payload);
+
+MCNAPI bool IsDtlsPacket(::webrtc::ArrayView<uchar const> payload);
+
+MCNAPI bool IsDtlsRtp(::std::string_view protocol);
+
+MCNAPI bool IsDtlsSctp(::std::string_view protocol);
+
+MCNAPI bool IsFips180DigestAlgorithm(::std::string_view alg);
+
+MCNAPI bool IsGcmCryptoSuite(int crypto_suite);
+
+MCNAPI bool IsLegalRsidName(::std::string_view name);
+
+#if !defined(LL_PLAT_A)
+MCNAPI bool IsNewerSequenceNumber(ushort, ushort);
+#endif
+
+MCNAPI bool IsOpenMessage(::webrtc::CopyOnWriteBuffer const& payload);
+
+MCNAPI bool IsPlainRtp(::std::string_view protocol);
+
+MCNAPI bool IsPlainSctp(::std::string_view protocol);
+
+MCNAPI bool IsRtcpPacket(::webrtc::ArrayView<uchar const> packet);
+
+MCNAPI bool IsRtpPacket(::webrtc::ArrayView<uchar const> packet);
+
+MCNAPI bool IsRtpProtocol(::std::string_view protocol);
+
+MCNAPI bool IsSameRtpCodec(::webrtc::Codec const& codec, ::webrtc::RtpCodec const& rtp_codec);
+
+MCNAPI bool IsSameRtpCodecIgnoringLevel(::webrtc::Codec const& codec, ::webrtc::RtpCodec const& rtp_codec);
+
+MCNAPI bool IsSctpProtocol(::std::string_view protocol);
+
+MCNAPI bool IsSdpMungingAllowed(::webrtc::SdpMungingType sdp_munging_type, ::webrtc::FieldTrialsView const& trials);
+
+MCNAPI bool IsStunErrorResponseType(int msg_type);
+
+MCNAPI bool IsStunRequestType(int msg_type);
+
+MCNAPI bool IsStunSuccessResponseType(int msg_type);
+
+#if !defined(LL_PLAT_A)
+MCNAPI bool IsThreadRefEqual(uint const&, uint const&);
+#endif
+
+MCNAPI bool IsUnsupportedContent(::webrtc::ContentInfo const* content);
+
+MCNAPI bool IsValidRtpPacketSize(::webrtc::RtpPacketType packet_type, uint64 size);
+
+MCNAPI bool IsValidRtpPayloadType(int payload_type);
+
+MCNAPI bool IsVideoContent(::webrtc::ContentInfo const* content);
+
+MCNAPI int Leb128Size(uint64 value);
+
+MCNAPI ::std::string MakeNetworkKey(::std::string_view name, ::webrtc::IPAddress const& prefix, int prefix_length);
+
+MCNAPI bool MatchesWithCodecRules(::webrtc::Codec const& left_codec, ::webrtc::Codec const& right_codec);
+
+MCNAPI bool MatchesWithReferenceAttributes(::webrtc::Codec const& codec1, ::webrtc::Codec const& codec2);
+
+MCNAPI ::std::string MediaTypeToString(::webrtc::MediaType type);
+
+MCNAPI ::webrtc::RTCError ParseAndValidateIceServersFromConfiguration(
+    ::webrtc::PeerConnectionInterface::RTCConfiguration const& configuration,
+    ::std::set<::webrtc::SocketAddress>&                       stun_servers,
+    ::std::vector<::webrtc::RelayServerConfig>&                turn_servers
+);
+
+MCNAPI bool
+ParseCandidate(::std::string_view message, ::webrtc::Candidate* candidate, ::webrtc::SdpParseError* error, bool is_raw);
+
+MCNAPI bool ParseDataChannelOpenAckMessage(::webrtc::CopyOnWriteBuffer const& payload);
+
+MCNAPI bool ParseDataChannelOpenMessage(
+    ::webrtc::CopyOnWriteBuffer const& payload,
+    ::std::string*                     label,
+    ::webrtc::DataChannelInit*         config
+);
+
+MCNAPI void ParseFieldTrial(
+    ::std::initializer_list<::webrtc::FieldTrialParameterInterface*> fields,
+    ::std::string_view                                               trial_string
+);
+
+MCNAPI bool ParseFmtpParameterSet(
+    ::std::string_view                        line_params,
+    ::std::map<::std::string, ::std::string>& codec_params,
+    ::webrtc::SdpParseError*                  error
+);
+
+MCNAPI ::webrtc::RTCError ParseIceServersOrError(
+    ::std::vector<::webrtc::PeerConnectionInterface::IceServer> const& servers,
+    ::std::set<::webrtc::SocketAddress>*                               stun_servers,
+    ::std::vector<::webrtc::RelayServerConfig>*                        turn_servers
+);
+
+MCNAPI ushort ParseRtpSequenceNumber(::webrtc::ArrayView<uchar const> rtp_packet);
+
+MCNAPI uint ParseRtpSsrc(::webrtc::ArrayView<uchar const> rtp_packet);
+
+MCNAPI ::std::optional<::webrtc::AV1Profile>
+ParseSdpForAV1Profile(::std::map<::std::string, ::std::string> const& params);
+
+MCNAPI ::std::optional<::webrtc::H264ProfileLevelId>
+ParseSdpForH264ProfileLevelId(::std::map<::std::string, ::std::string> const& params);
+
+MCNAPI ::std::optional<::webrtc::VP9Profile>
+ParseSdpForVP9Profile(::std::map<::std::string, ::std::string> const& params);
+
+MCNAPI ::webrtc::VideoCodecType PayloadStringToCodecType(::std::string const& name);
+
+MCNAPI char const* ProtoToString(::webrtc::ProtocolType proto);
+
+MCNAPI int ResolveHostname(::std::string_view hostname, int family, ::std::vector<::webrtc::IPAddress>& addresses);
+
+MCNAPI ::std::vector<uchar> RtpDescriptorAuthentication(::webrtc::RTPVideoHeader const& rtp_video_header);
+
+MCNAPI int RtpHeaderExtensionSize(
+    ::webrtc::ArrayView<::webrtc::RtpExtensionSize const> extensions,
+    ::webrtc::RtpHeaderExtensionMap const&                registered_extensions
+);
+
+MCNAPI ::std::string_view RtpPacketTypeToString(::webrtc::RtpPacketType packet_type);
+
+MCNAPI ::webrtc::RtpTransceiverDirection RtpTransceiverDirectionFromSendRecv(bool send, bool recv);
+
+MCNAPI bool RtpTransceiverDirectionHasRecv(::webrtc::RtpTransceiverDirection direction);
+
+MCNAPI bool RtpTransceiverDirectionHasSend(::webrtc::RtpTransceiverDirection direction);
+
+MCNAPI ::webrtc::RtpTransceiverDirection
+RtpTransceiverDirectionIntersection(::webrtc::RtpTransceiverDirection lhs, ::webrtc::RtpTransceiverDirection rhs);
+
+MCNAPI ::webrtc::RtpTransceiverDirection RtpTransceiverDirectionReversed(::webrtc::RtpTransceiverDirection direction);
+
+MCNAPI char const* RtpTransceiverDirectionToString(::webrtc::RtpTransceiverDirection direction);
+
+MCNAPI ::webrtc::RtpTransceiverDirection
+RtpTransceiverDirectionWithRecvSet(::webrtc::RtpTransceiverDirection direction, bool recv);
+
+#if !defined(LL_PLAT_A)
+MCNAPI ::absl::AnyInvocable<void()>
+    SafeInvocable(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>, ::absl::AnyInvocable<void()>);
+#endif
+
+MCNAPI ::std::string_view ScalabilityModeToString(::webrtc::ScalabilityMode scalability_mode);
+
+MCNAPI bool
+SdpDeserialize(::std::string_view message, ::webrtc::JsepSessionDescription* jdesc, ::webrtc::SdpParseError* error);
+
+MCNAPI ::std::string SdpSerialize(::webrtc::JsepSessionDescription const& jdesc);
+
+MCNAPI ::std::string SdpSerializeCandidate(::webrtc::Candidate const& candidate);
+
+MCNAPI ::std::string SdpSerializeCandidate(::webrtc::IceCandidate const& candidate);
+
+MCNAPI ::std::optional<::webrtc::SdpType> SdpTypeFromString(::std::string const& type_str);
+
+MCNAPI char const* SdpTypeToString(::webrtc::SdpType type);
+
+MCNAPI void SetCurrentThreadName(char const* name);
+
+MCNAPI bool SocketAddressFromSockAddrStorage(::sockaddr_storage const& addr, ::webrtc::SocketAddress* out);
+
+MCNAPI ::std::string SrtpCryptoSuiteToName(int crypto_suite);
+
+MCNAPI ::std::string StringFormat(char const* fmt, ...);
+
+MCNAPI ::std::optional<::webrtc::ConnectionRole> StringToConnectionRole(::std::string_view role_str);
+
+MCNAPI ::std::optional<::webrtc::ProtocolType> StringToProto(::std::string_view proto_name);
+
+MCNAPI ::std::string StunMethodToString(int msg_type);
+
 MCNAPI int64 SystemTimeMillis();
+
+MCNAPI int64 SystemTimeNanos();
+
+MCNAPI ::webrtc::scoped_refptr<::webrtc::RTCStatsReport>
+TakeReferencedStats(::webrtc::scoped_refptr<::webrtc::RTCStatsReport> report, ::std::vector<::std::string> const& ids);
 
 MCNAPI int64 TimeAfter(int64 elapsed);
 
@@ -715,22 +597,109 @@ MCNAPI int64 TimeUTCMillis();
 MCNAPI int64 TmToSeconds(::tm const& tm);
 
 #if !defined(LL_PLAT_A)
-MCNAPI int64 WinUwpSystemTimeNanos();
-
-MCNAPI char const* inet_ntop_v4(void const* src, char* dst, int size);
-
-MCNAPI char const* inet_ntop_v6(void const* src, char* dst, int size);
-
-MCNAPI int inet_pton_v4(char const* src, void* dst);
-
-MCNAPI int inet_pton_v6(char const* src, void* dst);
-
-MCNAPI char const* win32_inet_ntop(int af, void const* src, char* dst, int size);
-
-MCNAPI int win32_inet_pton(int af, char const* src, void* dst);
+MCNAPI ::std::string ToHex(int i);
 #endif
 
-MCNAPI void ExplicitZeroMemory(void* ptr, uint64 len);
+#if defined(LL_PLAT_A)
+MCNAPI ::std::string ToHex(int const i);
+#endif
+
+MCNAPI ::std::optional<::webrtc::RtcpFeedback> ToRtcpFeedback(::webrtc::FeedbackParam const& cricket_feedback);
+
+MCNAPI ::webrtc::RtpCapabilities ToRtpCapabilities(
+    ::std::vector<::webrtc::Codec> const&        cricket_codecs,
+    ::std::vector<::webrtc::RtpExtension> const& cricket_extensions
+);
+
+MCNAPI ::webrtc::RtpCodecCapability ToRtpCodecCapability(::webrtc::Codec const& cricket_codec);
+
+MCNAPI ::std::string ToString(::webrtc::DataRate value);
+
+MCNAPI ::std::string ToString(::webrtc::DataSize value);
+
+MCNAPI ::std::string ToString(::webrtc::TimeDelta value);
+
+MCNAPI ::std::string ToString(::webrtc::Timestamp value);
+
+MCNAPI ::std::string_view ToString(::webrtc::RTCErrorDetailType error);
+
+MCNAPI ::std::string_view ToString(::webrtc::RTCErrorType error);
+
+MCNAPI ::std::string TransformAlpnProtocols(::std::vector<::std::string> const& alpn_protocols);
+
+MCNAPI ::webrtc::IPAddress TruncateIP(::webrtc::IPAddress const& ip, int length);
+
+MCNAPI bool UnimplementedRtpParameterHasValue(::webrtc::RtpParameters const& parameters);
+
+MCNAPI uint UpdateCrc32(uint start, void const* buf, uint64 len);
+
+MCNAPI void UpdateRtpHeaderExtensionPreferencesFromSdpMunging(
+    ::webrtc::SessionDescription const* description,
+    ::webrtc::TransceiverList*          transceivers
+);
+
+MCNAPI bool VP9IsSameProfile(
+    ::std::map<::std::string, ::std::string> const& params1,
+    ::std::map<::std::string, ::std::string> const& params2
+);
+
+MCNAPI ::std::string VP9ProfileToString(::webrtc::VP9Profile profile);
+
+MCNAPI ::webrtc::RTCError VerifyCandidate(::webrtc::Candidate const& cand);
+
+#if !defined(LL_PLAT_A)
+MCNAPI int64 WinUwpSystemTimeNanos();
+#endif
+
+MCNAPI void WriteDataChannelOpenAckMessage(::webrtc::CopyOnWriteBuffer* payload);
+
+MCNAPI bool WriteDataChannelOpenMessage(
+    ::std::string const&                     label,
+    ::std::string const&                     protocol,
+    ::std::optional<::webrtc::PriorityValue> opt_priority,
+    bool                                     ordered,
+    ::std::optional<int>                     max_retransmits,
+    ::std::optional<int>                     max_retransmit_time,
+    ::webrtc::CopyOnWriteBuffer*             payload
+);
+
+MCNAPI bool
+WriteFmtpParameters(::std::map<::std::string, ::std::string> const& parameters, ::webrtc::StringBuilder* os);
+
+MCNAPI int WriteLeb128(uint64 value, uchar* buffer);
+
+MCNAPI uint64 hex_decode_with_delimiter(::webrtc::ArrayView<char> cbuffer, ::std::string_view source, char delimiter);
+
+MCNAPI ::std::string hex_encode(::std::string_view str);
+
+MCNAPI ::std::string hex_encode_with_delimiter(::std::string_view source, char delimiter);
+
+#if !defined(LL_PLAT_A)
+MCNAPI char const* inet_ntop(int, void const*, char*, int);
+#endif
+
+MCNAPI int inet_pton(int af, ::std::string_view src, void* dst);
+
+MCNAPI ::std::vector<::std::string_view> split(::std::string_view source, char delimiter);
+
+MCNAPI uint64 tokenize(::std::string_view source, char delimiter, ::std::vector<::std::string>* fields);
+
+#if !defined(LL_PLAT_A)
+MCNAPI bool tokenize_first(::std::string_view source, char delimiter, ::std::string* token, ::std::string* rest);
+#endif
+
+#if defined(LL_PLAT_A)
+MCNAPI bool tokenize_first(::std::string_view source, char const delimiter, ::std::string* token, ::std::string* rest);
+#endif
+
+#if !defined(LL_PLAT_A)
+MCNAPI char const* win32_inet_ntop(int, void const*, char*, int);
+
+MCNAPI int win32_inet_pton(int, char const*, void*);
+
+MCNAPI ::absl::AnyInvocable<void() &&>
+SafeTask(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> flag, ::absl::AnyInvocable<void() &&> task);
+#endif
 
 #if defined(LL_PLAT_A)
 MCNAPI char const* DegradationPreferenceToString(::webrtc::DegradationPreference degradation_preference);
@@ -1058,69 +1027,21 @@ MCNAPI int64 TimeNanos();
 // NOLINTBEGIN
 MCNAPI int const& BACKUP_CONNECTION_PING_INTERVAL();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CN_AUDIO();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> CN_AUDIO();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CN_DATA();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> CN_DATA();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CN_OTHER();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> CN_OTHER();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CN_VIDEO();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> CN_VIDEO();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CONNECTIONROLE_ACTIVE_STR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> CONNECTIONROLE_ACTIVE_STR();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CONNECTIONROLE_ACTPASS_STR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> CONNECTIONROLE_ACTPASS_STR();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CONNECTIONROLE_HOLDCONN_STR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> CONNECTIONROLE_HOLDCONN_STR();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> CONNECTIONROLE_PASSIVE_STR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> CONNECTIONROLE_PASSIVE_STR();
-#endif
 
 MCNAPI int const& CONNECTION_RESPONSE_TIMEOUT();
 
@@ -1142,37 +1063,13 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> DIGEST_SHA_1();
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> DIGEST_SHA_1();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> DIGEST_SHA_224();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> DIGEST_SHA_224();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> DIGEST_SHA_256();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> DIGEST_SHA_256();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> DIGEST_SHA_384();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> DIGEST_SHA_384();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> DIGEST_SHA_512();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> DIGEST_SHA_512();
-#endif
 
 MCNAPI int const& DISCARD_PORT();
 
@@ -1214,13 +1111,7 @@ MCNAPI uint64 const& ICE_UFRAG_MAX_LENGTH();
 
 MCNAPI uint64 const& ICE_UFRAG_MIN_LENGTH();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> LOCAL_TLD();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> LOCAL_TLD();
-#endif
 
 MCNAPI int const& MIN_CHECK_RECEIVING_INTERVAL();
 
@@ -1242,13 +1133,7 @@ MCNAPI int const& REGATHER_ON_FAILED_NETWORKS_INTERVAL();
 
 MCNAPI int const& SERVER_NOT_REACHABLE_ERROR();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> SSLTCP_PROTOCOL_NAME();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> SSLTCP_PROTOCOL_NAME();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI char const*& STATSREPORT_ADAPTER_TYPE_ETHERNET();
@@ -1274,93 +1159,27 @@ MCNAPI ::std::add_lvalue_reference_t<char const[16]> STATSREPORT_STUN_PORT_TYPE(
 
 MCNAPI int const& STUN_ATTR_TURN_LOGGING_ID();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_ALLOCATION_MISMATCH();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[20]> STUN_ERROR_REASON_ALLOCATION_MISMATCH();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_BAD_REQUEST();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[12]> STUN_ERROR_REASON_BAD_REQUEST();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_FORBIDDEN();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[10]> STUN_ERROR_REASON_FORBIDDEN();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_ROLE_CONFLICT();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[14]> STUN_ERROR_REASON_ROLE_CONFLICT();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_SERVER_ERROR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> STUN_ERROR_REASON_SERVER_ERROR();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_STALE_NONCE();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[12]> STUN_ERROR_REASON_STALE_NONCE();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_TRY_ALTERNATE_SERVER();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[21]> STUN_ERROR_REASON_TRY_ALTERNATE_SERVER();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_UNAUTHORIZED();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> STUN_ERROR_REASON_UNAUTHORIZED();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_UNKNOWN_ATTRIBUTE();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> STUN_ERROR_REASON_UNKNOWN_ATTRIBUTE();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_UNSUPPORTED_PROTOCOL();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[21]> STUN_ERROR_REASON_UNSUPPORTED_PROTOCOL();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> STUN_ERROR_REASON_WRONG_CREDENTIALS();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> STUN_ERROR_REASON_WRONG_CREDENTIALS();
-#endif
 
 MCNAPI int const& STUN_KEEPALIVE_INTERVAL();
 
@@ -1398,13 +1217,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> TCP_PROTOCOL_NAME();
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> TCP_PROTOCOL_NAME();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> TLS_PROTOCOL_NAME();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> TLS_PROTOCOL_NAME();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI int const& TURN_ALLOCATE_REQUEST();
@@ -1417,6 +1230,10 @@ MCNAPI ::std::add_lvalue_reference_t<char const[4]> UDP_PROTOCOL_NAME();
 #endif
 
 #if !defined(LL_PLAT_A)
+MCNAPI ::webrtc::TaskQueueBase*& current();
+
+MCNAPI ::webrtc::YieldInterface*& current_yield_policy();
+
 MCNAPI ::std::add_lvalue_reference_t<
     void (*)(char, uchar const*, char const*, uint64, int, char const**, uchar const*, uint64 const*, uchar)>
 g_add_trace_event_ptr();
@@ -1608,21 +1425,11 @@ MCNAPI ::std::add_lvalue_reference_t<char const[6]> kCandidatePrflx();
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> kCandidateRelay();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> kCandidateSrflx();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCnCodecName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[3]> kCnCodecName();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamAssociatedCodecName();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kCodecParamAssociatedCodecName();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamAssociatedPayloadType();
@@ -1632,21 +1439,9 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamAssociatedPayloadT
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kCodecParamAssociatedPayloadType();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamCbr();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kCodecParamCbr();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMaxAverageBitrate();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> kCodecParamMaxAverageBitrate();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMaxBitrate();
@@ -1664,21 +1459,9 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMaxPTime();
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> kCodecParamMaxPTime();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMaxPlaybackRate();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[16]> kCodecParamMaxPlaybackRate();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMaxQuantization();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[26]> kCodecParamMaxQuantization();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamMinBitrate();
@@ -1712,13 +1495,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamPTime();
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> kCodecParamPTime();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamPerLayerPictureLossIndication();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[23]> kCodecParamPerLayerPictureLossIndication();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamRtxTime();
@@ -1728,45 +1505,15 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamRtxTime();
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> kCodecParamRtxTime();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamSPropStereo();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> kCodecParamSPropStereo();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamStartBitrate();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[23]> kCodecParamStartBitrate();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamStereo();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> kCodecParamStereo();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamUseDtx();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> kCodecParamUseDtx();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCodecParamUseInbandFec();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> kCodecParamUseInbandFec();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kComfortNoiseCodecName();
@@ -1792,37 +1539,15 @@ MCNAPI ::std::add_lvalue_reference_t<char const[4]> kConnectionIpv4Addrtype();
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kConnectionIpv6Addrtype();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[3]> kConnectionNettype();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCsAeadAes128Gcm();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kCsAeadAes128Gcm();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCsAeadAes256Gcm();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kCsAeadAes256Gcm();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCsAesCm128HmacSha1_32();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> kCsAesCm128HmacSha1_32();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kCsAesCm128HmacSha1_80();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> kCsAesCm128HmacSha1_80();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI int const& kDefaultAcceptedQueueMs();
@@ -1890,13 +1615,9 @@ MCNAPI ::std::add_lvalue_reference_t<char const[2]> kDelimiterSpace();
 MCNAPI int const& kDeltaCounterMax();
 
 MCNAPI int const& kDisabledHandshakeTimeoutMs();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kDtmfCodecName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[16]> kDtmfCodecName();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI int const& kDtmfMaxDurationMs();
@@ -1920,31 +1641,17 @@ MCNAPI ::std::add_lvalue_reference_t<char const[45]> kFailedDueToIdentityFailed(
 MCNAPI ::std::add_lvalue_reference_t<char const[42]> kFailedDueToSessionShutdown();
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[10]> kFakeAuthTag();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kFecFrSsrcGroupSemantics();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> kFecFrSsrcGroupSemantics();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<::webrtc::RtpExtensionSize const[6]> kFecOrPaddingExtensionSizes();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kFecSsrcGroupSemantics();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kFecSsrcGroupSemantics();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kFidSsrcGroupSemantics();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kFidSsrcGroupSemantics();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kFlexfecCodecName();
@@ -1954,23 +1661,13 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kFlexfecCodecName();
 MCNAPI ::std::add_lvalue_reference_t<char const[11]> kFlexfecCodecName();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kFlexfecFmtpRepairWindow();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[14]> kFlexfecFmtpRepairWindow();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<uint64 const[3]> kFlexfecPacketMaskSizes();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kG722CodecName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kG722CodecName();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264CodecName();
@@ -1980,13 +1677,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264CodecName();
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kH264CodecName();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264FmtpLevelAsymmetryAllowed();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> kH264FmtpLevelAsymmetryAllowed();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264FmtpPacketizationMode();
@@ -2004,39 +1695,17 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264FmtpProfileLevelId();
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kH264FmtpProfileLevelId();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264FmtpSpropParameterSets();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[21]> kH264FmtpSpropParameterSets();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264FmtpSpsPpsIdrInKeyframe();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> kH264FmtpSpsPpsIdrInKeyframe();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[24]> kH264LevelAsymmetryAllowed();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264ProfileLevelConstrainedBaseline();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> kH264ProfileLevelConstrainedBaseline();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH264ProfileLevelConstrainedHigh();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[7]> kH264ProfileLevelConstrainedHigh();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265CodecName();
@@ -2046,13 +1715,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265CodecName();
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kH265CodecName();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpInteropConstraints();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[20]> kH265FmtpInteropConstraints();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpLevelId();
@@ -2062,37 +1725,13 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpLevelId();
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> kH265FmtpLevelId();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpProfileCompatibilityIndicator();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[32]> kH265FmtpProfileCompatibilityIndicator();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpProfileId();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[11]> kH265FmtpProfileId();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpProfileSpace();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[14]> kH265FmtpProfileSpace();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpTierFlag();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[10]> kH265FmtpTierFlag();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kH265FmtpTxMode();
@@ -2118,13 +1757,9 @@ MCNAPI ::webrtc::TimeDelta& kInitHoldDuration();
 MCNAPI ::std::add_lvalue_reference_t<char const[41]> kInvalidCandidates();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[29]> kInvalidSdp();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kL16CodecName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kL16CodecName();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[3]> kLineBreak();
@@ -2174,69 +1809,33 @@ MCNAPI ::webrtc::TimeDelta& kMaximumRtt();
 MCNAPI ::std::add_lvalue_reference_t<char const[2]> kMediaPortRejected();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> kMediaProtocolAvp();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolAvpf();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> kMediaProtocolAvpf();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolDtlsSavpf();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> kMediaProtocolDtlsSavpf();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolDtlsSctp();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[10]> kMediaProtocolDtlsSctp();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kMediaProtocolRtpPrefix();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> kMediaProtocolSavp();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolSavpf();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[10]> kMediaProtocolSavpf();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolSctp();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kMediaProtocolSctp();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolTcpDtlsSctp();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[14]> kMediaProtocolTcpDtlsSctp();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kMediaProtocolTcpTlsSavp();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> kMediaProtocolTcpTlsSavpf();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaProtocolUdpDtlsSctp();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[14]> kMediaProtocolUdpDtlsSctp();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kMediaProtocolUdpTlsSavp();
@@ -2252,13 +1851,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaTypeAudio();
 MCNAPI ::std::add_lvalue_reference_t<char const[6]> kMediaTypeAudio();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaTypeData();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kMediaTypeData();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kMediaTypeVideo();
@@ -2334,13 +1927,7 @@ MCNAPI ::std::add_lvalue_reference_t<char const[]> kParamValueEmpty();
 MCNAPI ::std::add_lvalue_reference_t<char const[1]> kParamValueEmpty();
 #endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kParamValueTrue();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[2]> kParamValueTrue();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kPayloadNameAv1();
@@ -2358,45 +1945,17 @@ MCNAPI ::std::add_lvalue_reference_t<char const[4]> kPayloadNameVp8();
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kPayloadNameVp9();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[3]> kPayloadType();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPcmaCodecName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kPcmaCodecName();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPcmuCodecName();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kPcmuCodecName();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPemTypeCertificate();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[12]> kPemTypeCertificate();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPemTypeEcPrivateKey();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[15]> kPemTypeEcPrivateKey();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPemTypeRsaPrivateKey();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[16]> kPemTypeRsaPrivateKey();
-#endif
 
 MCNAPI int const& kPreferredMaxPTime();
 
@@ -2418,21 +1977,11 @@ MCNAPI float const& kProcessCpuThreshold();
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[17]> kProfileLevelId();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPublicIPv4Host();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> kPublicIPv4Host();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kPublicIPv6Host();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[21]> kPublicIPv6Host();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> kReceiveDirection();
@@ -2578,13 +2127,9 @@ MCNAPI ::std::add_lvalue_reference_t<char const[2]> kSessionOriginSessionVersion
 MCNAPI ::std::add_lvalue_reference_t<char const[2]> kSessionOriginUsername();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kSessionVersion();
-
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kSimSsrcGroupSemantics();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kSimSsrcGroupSemantics();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[2]> kSimulcastPausedStream();
@@ -2696,13 +2241,7 @@ MCNAPI int const& kVideoRtpRecvBufferSize();
 
 MCNAPI int const& kVideoRtpSendBufferSize();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> kVp8CodecName();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[4]> kVp8CodecName();
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[]> kVp9CodecName();

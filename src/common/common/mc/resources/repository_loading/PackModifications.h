@@ -24,32 +24,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CurrentWorldTemplatePacks();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        CurrentWorldTemplatePacks& operator=(CurrentWorldTemplatePacks const&);
-        CurrentWorldTemplatePacks();
-#endif
-
-#if defined(LL_PLAT_A)
         CurrentWorldTemplatePacks& operator=(CurrentWorldTemplatePacks const&);
         CurrentWorldTemplatePacks();
         CurrentWorldTemplatePacks(CurrentWorldTemplatePacks const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -63,32 +52,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~DependencyError();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        DependencyError& operator=(DependencyError const&);
-        DependencyError();
-#endif
-
-#if defined(LL_PLAT_A)
         DependencyError& operator=(DependencyError const&);
         DependencyError();
         DependencyError(DependencyError const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -102,11 +80,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ReportError();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         ReportError& operator=(ReportError const&);
         ReportError();
+        ReportError(ReportError const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -122,18 +117,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PackModifications();
+
 #if defined(LL_PLAT_A)
     MCNAPI PackModifications(::RepositoryLoading::PackModifications const&);
-
-    MCNAPI ~PackModifications();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PackModifications& operator=(PackModifications const&);
     PackModifications();
+    PackModifications(PackModifications const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PackModifications& operator=(PackModifications const&);
+    PackModifications();
+#endif
     // NOLINTEND
 
 public:
@@ -147,9 +150,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

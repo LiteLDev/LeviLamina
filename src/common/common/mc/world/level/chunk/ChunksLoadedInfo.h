@@ -50,6 +50,18 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::ChunksLoadedStatus areAllChunksLoadedAndTicking(
+        ::Dimension const& dimension,
+        ::ChunkSource&     source,
+        ::Bounds const&    bounds,
+        bool               isCircleArea,
+        ::Tick             currentLevelTick,
+        bool               allowNonTickingPlayerAndTickingAreaChunks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static ::ChunksLoadedStatus areAllChunksLoadedAndTicking(
         ::Dimension const& dimension,
         ::ChunkSource&     source,
@@ -58,7 +70,22 @@ public:
         ::Tick             currentLevelTick,
         bool               allowNonTickingPlayerAndTickingAreaChunks
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::ChunksLoadedInfo calculateChunksLoadedInfo(
+        ::Dimension const& dimension,
+        ::ChunkSource&     source,
+        ::Bounds const&    bounds,
+        bool               isCircleArea,
+        ::Tick             currentLevelTick,
+        bool               allowUnloadedChunks,
+        bool               allowNonTickingPlayerAndTickingAreaChunks,
+        bool               allowPlayerChunks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static ::ChunksLoadedInfo calculateChunksLoadedInfo(
         ::Dimension const& dimension,
         ::ChunkSource&     source,
@@ -69,5 +96,6 @@ public:
         bool               allowNonTickingPlayerAndTickingAreaChunks,
         bool               allowPlayerChunks
     );
+#endif
     // NOLINTEND
 };

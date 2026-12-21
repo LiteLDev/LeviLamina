@@ -44,7 +44,7 @@ public:
     BlockChestObstructionDescription() = default;
 
 #if !defined(LL_PLAT_A)
-    explicit BlockChestObstructionDescription(::ChestObstructionRule const obstructionRule);
+    explicit BlockChestObstructionDescription(::ChestObstructionRule obstructionRule);
 #endif
     // NOLINTEND
 

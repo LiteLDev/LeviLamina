@@ -132,9 +132,9 @@ public:
 
     MCNAPI void _handleStopProfilerMessage(::ScriptDebuggerMessages::StopProfilerMessage const& profilerMessage);
 
-    MCNAPI ::std::string _sanitizeHostName(::std::string const& host) const;
-
-    MCNAPI void _sendNotification(::LogLevel logLevel, ::std::string_view message);
+#if !defined(LL_PLAT_A)
+    MCNAPI void _sendNotification(::std::string_view message);
+#endif
 
     MCNAPI bool _tryAttachRuntime(bool expectRuntime);
 
@@ -166,6 +166,10 @@ public:
     MCNAPI void update();
 
     MCNAPI void waitAutoAttach(::std::chrono::seconds waitDuration);
+
+    MCNAPI ::std::string _sanitizeHostName(::std::string const& host) const;
+
+    MCNAPI void _sendNotification(::LogLevel logLevel, ::std::string_view message);
 #endif
     // NOLINTEND
 
@@ -200,6 +204,10 @@ public:
     // NOLINTBEGIN
     MCNAPI static void
     _handleDiagnosticsSetActiveMessage(::ScriptDebuggerMessages::DiagnosticsSetActiveMessage const& payload);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string _sanitizeHostName(::std::string const& host);
+#endif
     // NOLINTEND
 
 public:

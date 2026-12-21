@@ -17,11 +17,33 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~HttpRangeResponse();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     HttpRangeResponse& operator=(HttpRangeResponse const&);
     HttpRangeResponse();
+#endif
+
+#if defined(LL_PLAT_C)
+    HttpRangeResponse& operator=(HttpRangeResponse const&);
+    HttpRangeResponse();
+    HttpRangeResponse(HttpRangeResponse const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -27,17 +27,35 @@ public:
     // NOLINTBEGIN
     virtual ~ContainerScreenValidatorBase();
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::shared_ptr<::ContainerValidationCommitObject>
+    postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::shared_ptr<::ContainerValidationCommitObject>
     postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const& item);
+#endif
 
     virtual bool isCraftingImplemented();
 
+#if !defined(LL_PLAT_A)
+    virtual ::ContainerValidationCraftResult getCraftResult(
+        ::ContainerScreenContext const&                     screenContext,
+        ::ContainerScreenValidation&                        screenValidation,
+        ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
+        uchar                                               numCrafts
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContainerValidationCraftResult getCraftResult(
         ::ContainerScreenContext const&                     screenContext,
         ::ContainerScreenValidation&                        screenValidation,
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     );
+#endif
     // NOLINTEND
 
 public:
@@ -55,17 +73,35 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
+    $postCommitItemRemoved(::ContainerEnumName containerEnumName, int slot, ::ItemStack const& item);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::shared_ptr<::ContainerValidationCommitObject>
     $postCommitItemRemoved(::ContainerEnumName const containerEnumName, int const slot, ::ItemStack const& item);
+#endif
 
     MCNAPI bool $isCraftingImplemented();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ContainerValidationCraftResult $getCraftResult(
+        ::ContainerScreenContext const&                     screenContext,
+        ::ContainerScreenValidation&                        screenValidation,
+        ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
+        uchar                                               numCrafts
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContainerValidationCraftResult $getCraftResult(
         ::ContainerScreenContext const&                     screenContext,
         ::ContainerScreenValidation&                        screenValidation,
         ::std::unique_ptr<::ContainerValidationCraftInputs> craftInputs,
         uchar const                                         numCrafts
     );
+#endif
     // NOLINTEND
 
 public:

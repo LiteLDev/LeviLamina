@@ -58,13 +58,7 @@ public:
         ::MobDescriptor const** outDescriptorMatch
     );
 
-#if !defined(LL_PLAT_A)
-    virtual ~TargetGoal() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~TargetGoal() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/shared_types/FloatRange.h"
+#include "mc/deps/shared_types/util/Reference.h"
+#endif
 #include "mc/deps/shared_types/v1_20_60/biome/components/IBiomeJsonComponent.h"
 #if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/v1_20_60/block/BlockSpecifier.h"
@@ -16,7 +20,13 @@
 #include "mc/deps/shared_types/v1_21_100/biome/components/OverworldSurfaceSettings.h"
 #include "mc/deps/shared_types/v1_21_100/biome/components/SwampSurfaceSettings.h"
 #include "mc/deps/shared_types/v1_21_100/biome/components/TheEndSurfaceSettings.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_26_30/NoiseDescriptor.h"
+#endif
 #include "mc/deps/shared_types/v1_26_30/biome/components/NoiseGradientSurfaceSettings.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_26_30/block/NoiseBlockSpecifier.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off

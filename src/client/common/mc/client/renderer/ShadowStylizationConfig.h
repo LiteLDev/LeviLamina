@@ -73,11 +73,20 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~ShadowStylizationConfigSettings();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         ShadowStylizationConfigSettings& operator=(ShadowStylizationConfigSettings const&);
         ShadowStylizationConfigSettings();
+        ShadowStylizationConfigSettings(ShadowStylizationConfigSettings const&);
 #endif
         // NOLINTEND
 
@@ -85,6 +94,14 @@ public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::SemVersion const& VERSION();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

@@ -57,13 +57,7 @@ public:
     virtual ::std::shared_ptr<::br::worldgen::StructureInstance>
     _tryGetOrLoadStructureInstanceAt(::ChunkPos const& cp, ::br::worldgen::Structure const& structure) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~ChunkViewSource() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ChunkViewSource() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

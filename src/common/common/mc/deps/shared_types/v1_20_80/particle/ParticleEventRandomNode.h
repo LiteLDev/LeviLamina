@@ -28,12 +28,10 @@ public:
     MCNAPI ParticleEventRandomNode(float weight, ::SharedTypes::v1_20_80::ParticleEventNode& event);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEventRandomNode const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_20_80::ParticleEventRandomNode&
     operator=(::SharedTypes::v1_20_80::ParticleEventRandomNode const&);
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_20_80::ParticleEventRandomNode const&) const;
     // NOLINTEND
 
 public:

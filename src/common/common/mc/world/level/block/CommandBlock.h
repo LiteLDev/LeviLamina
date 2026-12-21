@@ -64,14 +64,6 @@ public:
     MCNAPI CommandBlock(::std::string const& nameId, int id, ::CommandBlockMode mode);
 #endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool _executeChainBlock(
-        ::BlockSource&       region,
-        ::BlockPos const&    pos,
-        ::CommandBlockActor& blockActor,
-        bool                 fromTickQueue
-    ) const;
-
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
 #if defined(LL_PLAT_A)
@@ -87,6 +79,13 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void _executeChain(::BlockSource& region, ::BlockPos const& pos) const;
+
+    MCNAPI bool _executeChainBlock(
+        ::BlockSource&       region,
+        ::BlockPos const&    pos,
+        ::CommandBlockActor& blockActor,
+        bool                 fromTickQueue
+    ) const;
 #endif
     // NOLINTEND
 
@@ -109,19 +108,20 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static void _executeChain(::BlockSource& region, ::BlockPos const& pos);
+
+    MCAPI static bool _executeChainBlock(
+        ::BlockSource&       region,
+        ::BlockPos const&    pos,
+        ::CommandBlockActor& blockActor,
+        bool                 fromTickQueue
+    );
 #endif
     // NOLINTEND
 
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<int[]> mCBModeMap();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<int[3]> mCBModeMap();
-#endif
     // NOLINTEND
 
 public:

@@ -18,12 +18,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ClientboundMatchmakingStatePacketPayload(::ClientboundMatchmakingStatePacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~ClientboundMatchmakingStatePacketPayload();
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ClientboundMatchmakingStatePacketPayload(::ClientboundMatchmakingStatePacketPayload const&);
+    MCNAPI ::ClientboundMatchmakingStatePacketPayload& operator=(::ClientboundMatchmakingStatePacketPayload const&);
 #endif
     // NOLINTEND
 
@@ -50,9 +50,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ClientboundMatchmakingStatePacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

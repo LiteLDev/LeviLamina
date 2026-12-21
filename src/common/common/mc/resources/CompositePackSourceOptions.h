@@ -13,31 +13,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~CompositePackSourceOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    CompositePackSourceOptions& operator=(CompositePackSourceOptions const&);
-    CompositePackSourceOptions();
-#endif
-
-#if !defined(LL_PLAT_S)
     CompositePackSourceOptions& operator=(CompositePackSourceOptions const&);
     CompositePackSourceOptions();
     CompositePackSourceOptions(CompositePackSourceOptions const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

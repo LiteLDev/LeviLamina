@@ -65,32 +65,31 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void SetOptions(::webrtc::PeerConnectionFactoryInterface::Options const& options) = 0;
+    virtual void SetOptions(::webrtc::PeerConnectionFactoryInterface::Options const&) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::PeerConnectionInterface>>
     CreatePeerConnectionOrError(
-        ::webrtc::PeerConnectionInterface::RTCConfiguration const& configuration,
-        ::webrtc::PeerConnectionDependencies                       dependencies
+        ::webrtc::PeerConnectionInterface::RTCConfiguration const&,
+        ::webrtc::PeerConnectionDependencies
     ) = 0;
 
-    virtual ::webrtc::RtpCapabilities GetRtpSenderCapabilities(::webrtc::MediaType kind) const = 0;
+    virtual ::webrtc::RtpCapabilities GetRtpSenderCapabilities(::webrtc::MediaType) const = 0;
 
-    virtual ::webrtc::RtpCapabilities GetRtpReceiverCapabilities(::webrtc::MediaType kind) const = 0;
+    virtual ::webrtc::RtpCapabilities GetRtpReceiverCapabilities(::webrtc::MediaType) const = 0;
 
-    virtual ::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>
-    CreateLocalMediaStream(::std::string const& stream_id) = 0;
+    virtual ::webrtc::scoped_refptr<::webrtc::MediaStreamInterface> CreateLocalMediaStream(::std::string const&) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::AudioSourceInterface>
-    CreateAudioSource(::webrtc::AudioOptions const& options) = 0;
+    CreateAudioSource(::webrtc::AudioOptions const&) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>
-    CreateVideoTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackSourceInterface> source, ::std::string_view id) = 0;
+        CreateVideoTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackSourceInterface>, ::std::string_view) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>
-    CreateAudioTrack(::std::string const& id, ::webrtc::AudioSourceInterface* source) = 0;
+    CreateAudioTrack(::std::string const&, ::webrtc::AudioSourceInterface*) = 0;
 
 #if !defined(LL_PLAT_A)
-    virtual bool StartAecDump(::_iobuf* file, int64 max_size_bytes);
+    virtual bool StartAecDump(::_iobuf*, int64);
 #endif
 
 #if defined(LL_PLAT_A)

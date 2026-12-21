@@ -32,14 +32,18 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI TextureData(
-        ::ResourceLocation const&       location,
-        ::ResourceLocation const&       tintMapLocation,
-        ::mce::Color const&             tintColor,
-        ::TintMapColor const&           multiChannelTintBaseColor,
-        ::TintMapColor const&           multiChannelTintColor,
-        bool                            multiChannelTint,
-        ::cg::TextureSetLayerType const textureSetLayerType
+        ::ResourceLocation const& location,
+        ::ResourceLocation const& tintMapLocation,
+        ::mce::Color const&       tintColor,
+        ::TintMapColor const&     multiChannelTintBaseColor,
+        ::TintMapColor const&     multiChannelTintColor,
+        bool                      multiChannelTint,
+        ::cg::TextureSetLayerType textureSetLayerType
     );
+
+    MCNAPI TextureData(::TextureData const&);
+
+    MCNAPI TextureData(::TextureData&&);
 #endif
     // NOLINTEND
 
@@ -71,14 +75,18 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
-        ::ResourceLocation const&       location,
-        ::ResourceLocation const&       tintMapLocation,
-        ::mce::Color const&             tintColor,
-        ::TintMapColor const&           multiChannelTintBaseColor,
-        ::TintMapColor const&           multiChannelTintColor,
-        bool                            multiChannelTint,
-        ::cg::TextureSetLayerType const textureSetLayerType
+        ::ResourceLocation const& location,
+        ::ResourceLocation const& tintMapLocation,
+        ::mce::Color const&       tintColor,
+        ::TintMapColor const&     multiChannelTintBaseColor,
+        ::TintMapColor const&     multiChannelTintColor,
+        bool                      multiChannelTint,
+        ::cg::TextureSetLayerType textureSetLayerType
     );
+
+    MCNAPI void* $constructor(::TextureData const&);
+
+    MCNAPI void* $constructor(::TextureData&&);
 #endif
     // NOLINTEND
 };

@@ -14,10 +14,8 @@ public:
     // SharedMemoryTracker inner types define
     class SharedMemoryTrackerBase {};
 
-#if defined(LL_PLAT_C)
     template <typename T0>
     class SharedMemoryTrackerImpl {};
-#endif
 };
 
 } // namespace Core

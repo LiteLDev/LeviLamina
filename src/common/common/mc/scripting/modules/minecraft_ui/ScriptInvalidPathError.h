@@ -16,9 +16,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptInvalidPathError();
-#endif
     // NOLINTEND
 
 public:
@@ -30,23 +28,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptInvalidPathError& operator=(ScriptInvalidPathError const&);
-    ScriptInvalidPathError();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptInvalidPathError& operator=(ScriptInvalidPathError const&);
     ScriptInvalidPathError();
     ScriptInvalidPathError(ScriptInvalidPathError const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

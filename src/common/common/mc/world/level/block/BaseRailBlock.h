@@ -46,6 +46,10 @@ public:
         // NOLINTBEGIN
         MCNAPI Rail(::BlockSource& region, ::BlockPos const& pos);
 
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Rail();
+#endif
+
         MCNAPI ::std::shared_ptr<::BaseRailBlock::Rail> getRail(::BlockPos const& p);
 
         MCNAPI bool hasNeighborRail(::BlockPos const& pos);
@@ -60,14 +64,30 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         Rail& operator=(Rail const&);
         Rail();
+        Rail(Rail const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        Rail& operator=(Rail const&);
+        Rail();
+#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
         MCNAPI void* $constructor(::BlockSource& region, ::BlockPos const& pos);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 

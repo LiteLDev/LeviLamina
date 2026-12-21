@@ -22,6 +22,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~JigsawBlockData();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     JigsawBlockData() = default;
@@ -32,9 +38,9 @@ public:
         ::std::string const&,
         ::std::string const&,
         ::SharedTypes::JigsawJointType,
-        int const,
-        int const,
-        bool const
+        int,
+        int,
+        bool
     );
     // NOLINTEND
 
@@ -42,6 +48,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     JigsawBlockData& operator=(JigsawBlockData const&);
+    JigsawBlockData(JigsawBlockData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -44,13 +44,19 @@ public:
 
     MCNAPI void merge(::cereal::internal::ConstraintDescription const& other);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::cereal::internal::ConstraintDescription& operator=(::cereal::internal::ConstraintDescription const&);
+#endif
+
     MCNAPI ::cereal::internal::ConstraintDescription& operator=(::cereal::internal::ConstraintDescription&&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     ConstraintDescription& operator=(ConstraintDescription const&);
+#endif
     // NOLINTEND
 
 public:

@@ -30,7 +30,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI BiomeOverworldGenRulesData(::BiomeOverworldGenRulesData const&);
+
     MCNAPI ~BiomeOverworldGenRulesData();
+
+    MCNAPI ::BiomeOverworldGenRulesData& operator=(::BiomeOverworldGenRulesData const&);
 
     MCNAPI ::BiomeOverworldGenRulesData& operator=(::BiomeOverworldGenRulesData&&);
 
@@ -38,10 +42,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void write(::BinaryStream& stream) const;
-
-    MCNAPI BiomeOverworldGenRulesData(::BiomeOverworldGenRulesData const&);
-
-    MCNAPI ::BiomeOverworldGenRulesData& operator=(::BiomeOverworldGenRulesData const&);
 #endif
     // NOLINTEND
 
@@ -49,15 +49,6 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
     BiomeOverworldGenRulesData() = default;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    BiomeOverworldGenRulesData& operator=(BiomeOverworldGenRulesData const&);
-    BiomeOverworldGenRulesData(BiomeOverworldGenRulesData const&);
-#endif
     // NOLINTEND
 
 public:
@@ -71,9 +62,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::BiomeOverworldGenRulesData const&);
-#endif
     // NOLINTEND
 
 public:

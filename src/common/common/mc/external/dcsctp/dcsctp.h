@@ -18,15 +18,15 @@ namespace dcsctp {
 
 // functions
 // NOLINTBEGIN
-MCNAPI uint GenerateCrc32C(::webrtc::ArrayView<uchar const> data);
-
 MCNAPI ::std::string ErrorCausesToString(::dcsctp::Parameters const& parameters);
 
-MCNAPI ::std::string_view ToString(::dcsctp::ReconfigurationResponseParameter::Result result);
+MCNAPI uint GenerateCrc32C(::webrtc::ArrayView<uchar const> data);
 
 #if !defined(LL_PLAT_A)
-MCNAPI ::std::string_view ToString(::dcsctp::ErrorKind error);
+MCNAPI ::std::string_view ToString(::dcsctp::ErrorKind);
 #endif
+
+MCNAPI ::std::string_view ToString(::dcsctp::ReconfigurationResponseParameter::Result result);
 // NOLINTEND
 
 } // namespace dcsctp

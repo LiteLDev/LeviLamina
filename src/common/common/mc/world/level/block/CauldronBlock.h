@@ -95,7 +95,13 @@ public:
     virtual void neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual ::Brightness getLight(::Block const& block) const /*override*/;
 
@@ -108,8 +114,6 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CauldronBlock(::std::string const& nameId, int id);
-
-    MCNAPI void _explodeCauldronContents(::BlockSource& region, ::BlockPos const& pos, ushort) const;
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
@@ -132,6 +136,8 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
 
 #if defined(LL_PLAT_A)
+    MCNAPI void _explodeCauldronContents(::BlockSource& region, ::BlockPos const& pos, ushort) const;
+
     MCNAPI void _sendCauldronUsedEventToClient(
         ::Player const&                              player,
         short                                        itemId,
@@ -170,6 +176,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static void _explodeCauldronContents(::BlockSource& region, ::BlockPos const& pos, ushort);
+
     MCAPI static void _sendCauldronUsedEventToClient(
         ::Player const&                              player,
         short                                        itemId,
@@ -283,7 +291,13 @@ public:
 
     MCNAPI void $neighborChanged(::BlockSource& region, ::BlockPos const& pos, ::BlockPos const& neighborPos) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI ::Brightness $getLight(::Block const& block) const;
 

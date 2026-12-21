@@ -26,24 +26,20 @@ public:
     // virtual functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    virtual ::webrtc::RTCError SendData(
-        ::webrtc::StreamId                 sid,
-        ::webrtc::SendDataParams const&    params,
-        ::webrtc::CopyOnWriteBuffer const& payload
-    ) = 0;
+    virtual ::webrtc::RTCError
+    SendData(::webrtc::StreamId, ::webrtc::SendDataParams const&, ::webrtc::CopyOnWriteBuffer const&) = 0;
 
-    virtual void AddSctpDataStream(::webrtc::StreamId sid, ::webrtc::PriorityValue priority) = 0;
+    virtual void AddSctpDataStream(::webrtc::StreamId, ::webrtc::PriorityValue) = 0;
 
-    virtual void RemoveSctpDataStream(::webrtc::StreamId sid) = 0;
+    virtual void RemoveSctpDataStream(::webrtc::StreamId) = 0;
 
-    virtual void
-    OnChannelStateChanged(::webrtc::SctpDataChannel* channel, ::webrtc::DataChannelInterface::DataState state) = 0;
+    virtual void OnChannelStateChanged(::webrtc::SctpDataChannel*, ::webrtc::DataChannelInterface::DataState) = 0;
 
-    virtual uint64 buffered_amount(::webrtc::StreamId sid) const = 0;
+    virtual uint64 buffered_amount(::webrtc::StreamId) const = 0;
 
-    virtual uint64 buffered_amount_low_threshold(::webrtc::StreamId sid) const = 0;
+    virtual uint64 buffered_amount_low_threshold(::webrtc::StreamId) const = 0;
 
-    virtual void SetBufferedAmountLowThreshold(::webrtc::StreamId sid, uint64 bytes) = 0;
+    virtual void SetBufferedAmountLowThreshold(::webrtc::StreamId, uint64) = 0;
 
     virtual ~SctpDataChannelControllerInterface();
 #endif

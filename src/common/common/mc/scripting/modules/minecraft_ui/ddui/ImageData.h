@@ -19,42 +19,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ImageData(::ScriptModuleMinecraftServerUI::ImageData&&);
 
     MCNAPI ~ImageData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ImageData& operator=(ImageData const&);
-    ImageData();
-#endif
-
-#if defined(LL_PLAT_A)
     ImageData& operator=(ImageData const&);
     ImageData();
     ImageData(ImageData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ImageData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

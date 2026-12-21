@@ -67,13 +67,7 @@ public:
 
     virtual ::DataLoadHelperType getType() const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~NewUniqueIdsDataLoadHelper() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~NewUniqueIdsDataLoadHelper() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

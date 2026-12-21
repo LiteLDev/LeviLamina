@@ -36,6 +36,8 @@ public:
             ::Editor::EditorProjectStructureData> const& dataSource
     );
 
+    MCNAPI ~EditorStructureSourceDataItem();
+
     MCNAPI ::std::string getFullStructureName() const;
 
     MCNAPI ::std::string getStructureName() const;
@@ -68,6 +70,7 @@ public:
     // NOLINTBEGIN
     EditorStructureSourceDataItem& operator=(EditorStructureSourceDataItem const&);
     EditorStructureSourceDataItem();
+    EditorStructureSourceDataItem(EditorStructureSourceDataItem const&);
     // NOLINTEND
 
 public:
@@ -80,6 +83,12 @@ public:
             ::Editor::EditorLevelStructureData,
             ::Editor::EditorProjectStructureData> const& dataSource
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

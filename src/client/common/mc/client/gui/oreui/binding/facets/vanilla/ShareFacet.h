@@ -6,13 +6,9 @@
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#endif
 #include "mc/deps/core/utility/ServiceReference.h"
-#if defined(LL_PLAT_A)
 #include "mc/platform/threading/SharedLock.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -52,13 +48,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[14]> NAME();
-#endif
     // NOLINTEND
 
 public:

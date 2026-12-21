@@ -68,13 +68,7 @@ public:
     virtual ::Bedrock::Result<void>
     _read(::ReadOnlyBinaryStream& stream, ::cereal::ReflectionCtx const& reflectionCtx) /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~SettingsCommandPacket() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~SettingsCommandPacket() /*override*/;
-#endif
     // NOLINTEND
 
 public:

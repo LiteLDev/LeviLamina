@@ -14,28 +14,14 @@ namespace ngx::util {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void DefaultErrorCallback(char const* message);
+MCNAPI void log(char const*, int, char const*, char const*, ...);
 
-MCNAPI void log(char const*, int line, char const*, char const*, ...);
+MCNAPI void logva(char const*, int, char const*, char const*, ::NVSDK_NGX_Logging_Level, char*);
 
-MCNAPI void logva(
-    char const*               file,
-    int                       line,
-    char const*               func,
-    char const*               fmt,
-    ::NVSDK_NGX_Logging_Level loggingLevel,
-    char*                     args
-);
+MCNAPI void logverbose(char const*, int, char const*, char const*, ...);
 
-MCNAPI void logverbose(char const*, int line, char const*, char const*, ...);
-
-MCNAPI bool setLogFilename(
-    wchar_t const* path,
-    bool           append,
-    int            minimumlogginglevel,
-    void (*logcallback)(char const*, ::NVSDK_NGX_Logging_Level, ::NVSDK_NGX_Feature),
-    bool DisableOtherLoggingSinks
-);
+MCNAPI bool
+setLogFilename(wchar_t const*, bool, int, void (*)(char const*, ::NVSDK_NGX_Logging_Level, ::NVSDK_NGX_Feature), bool);
 // NOLINTEND
 
 // static variables

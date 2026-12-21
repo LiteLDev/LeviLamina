@@ -33,7 +33,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    explicit IntegerSequenceEncoder(int range);
+    explicit IntegerSequenceEncoder(int);
 
     IntegerSequenceEncoder(int, int, int);
     // NOLINTEND

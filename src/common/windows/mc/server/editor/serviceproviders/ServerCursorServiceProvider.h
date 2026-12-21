@@ -52,10 +52,8 @@ public:
 
     virtual ::Scripting::Result_deprecated<void> popCursorStateById(::HashedString const& identifier) = 0;
 
-    virtual ::Scripting::Result_deprecated<void> updateCursorStateById(
-        ::Editor::Cursor::CursorState const&  state,
-        ::std::optional<::HashedString> const identifier
-    ) = 0;
+    virtual ::Scripting::Result_deprecated<void>
+    updateCursorStateById(::Editor::Cursor::CursorState const& state, ::std::optional<::HashedString> identifier) = 0;
 
     virtual ::Scripting::Result_deprecated<::Editor::Cursor::CursorState>
     getCursorStateById(::std::optional<::HashedString> const& identifier) = 0;

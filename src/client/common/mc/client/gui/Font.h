@@ -102,16 +102,14 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~TextObject();
+
         MCNAPI void render(
             ::ScreenContext&                     screenContext,
             ::Font const&                        font,
             ::mce::MaterialPtr const*            optionalMat,
             ::OffscreenCaptureDescription const& offscreenCaptureDescription
         ) const;
-
-#if defined(LL_PLAT_A)
-        MCNAPI ~TextObject();
-#endif
         // NOLINTEND
 
     public:
@@ -131,9 +129,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -154,6 +150,22 @@ public:
             ::std::shared_ptr<::std::vector<::std::shared_ptr<::Font::TextObject>>>,
             ::std::less<void>>
             mEntries;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~TextObjectCache();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -312,6 +324,22 @@ public:
 
     MCNAPI explicit Font(::std::shared_ptr<::mce::TextureGroup> textureGroup);
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _chopString(
+        ::std::string&                                                                 currentLine,
+        ::std::string&                                                                 activeFormatting,
+        float&                                                                         totalHeight,
+        uint&                                                                          remainingLineCount,
+        float                                                                          maxWidth,
+        bool                                                                           showColorSymbol,
+        bool                                                                           centered,
+        float                                                                          fontSize,
+        ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> currentLineCallback,
+        int&                                                                           outRemainingCharacterCount
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _chopString(
         ::std::string&                                                                       currentLine,
         ::std::string&                                                                       activeFormatting,
@@ -324,6 +352,7 @@ public:
         ::std::function<bool(::std::string_view const&, ::std::string&, float, uint&)> const currentLineCallback,
         int&                                                                                 outRemainingCharacterCount
     );
+#endif
 
     MCNAPI int _drawWordWrap(
         ::ScreenContext&    screenContext,
@@ -453,7 +482,7 @@ public:
         ::mce::Color const& color,
         float               angle,
         float               s,
-        bool const          centered,
+        bool                centered,
         float               maxWidth,
         bool                shadow
     );

@@ -40,32 +40,21 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~Failed();
-#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-            Failed& operator=(Failed const&);
-            Failed();
-#endif
-
-#if defined(LL_PLAT_A)
             Failed& operator=(Failed const&);
             Failed();
             Failed(Failed const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
 
@@ -82,32 +71,21 @@ public:
         public:
             // member functions
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI ~Succeeded();
-#endif
             // NOLINTEND
 
         public:
             // prevent constructor by default
             // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-            Succeeded& operator=(Succeeded const&);
-            Succeeded();
-#endif
-
-#if defined(LL_PLAT_A)
             Succeeded& operator=(Succeeded const&);
             Succeeded();
             Succeeded(Succeeded const&);
-#endif
             // NOLINTEND
 
         public:
             // destructor thunk
             // NOLINTBEGIN
-#if defined(LL_PLAT_A)
             MCNAPI void $destructor();
-#endif
             // NOLINTEND
         };
     };

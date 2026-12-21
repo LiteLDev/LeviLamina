@@ -70,7 +70,7 @@ public:
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[9]> PROPERTY_CATEGORY();
 
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> TAG_DATA();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[15]> TAG_DATA();
     // NOLINTEND
 
 public:

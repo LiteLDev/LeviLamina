@@ -60,7 +60,7 @@ public:
 
     virtual ::webrtc::IceRole GetIceRole() const = 0;
 
-    virtual void SetIceRole(::webrtc::IceRole ice_role) = 0;
+    virtual void SetIceRole(::webrtc::IceRole) = 0;
 
     virtual void SetIceTiebreaker(uint64);
 
@@ -72,27 +72,27 @@ public:
 
     virtual ::webrtc::IceParameters const* remote_ice_parameters() const;
 
-    virtual void SetIceParameters(::webrtc::IceParameters const& ice_params) = 0;
+    virtual void SetIceParameters(::webrtc::IceParameters const&) = 0;
 
-    virtual void SetRemoteIceParameters(::webrtc::IceParameters const& ice_params) = 0;
+    virtual void SetRemoteIceParameters(::webrtc::IceParameters const&) = 0;
 
-    virtual void SetRemoteIceMode(::webrtc::IceMode mode) = 0;
+    virtual void SetRemoteIceMode(::webrtc::IceMode) = 0;
 
-    virtual void SetIceConfig(::webrtc::IceConfig const& config) = 0;
+    virtual void SetIceConfig(::webrtc::IceConfig const&) = 0;
 
     virtual ::webrtc::IceConfig const& config() const;
 
     virtual void MaybeStartGathering() = 0;
 
-    virtual void AddRemoteCandidate(::webrtc::Candidate const& candidate) = 0;
+    virtual void AddRemoteCandidate(::webrtc::Candidate const&) = 0;
 
-    virtual void RemoveRemoteCandidate(::webrtc::Candidate const& cand_to_remove) = 0;
+    virtual void RemoveRemoteCandidate(::webrtc::Candidate const&) = 0;
 
     virtual void RemoveAllRemoteCandidates() = 0;
 
     virtual ::webrtc::IceGatheringState gathering_state() const = 0;
 
-    virtual bool GetStats(::webrtc::IceTransportStats* ice_transport_stats) = 0;
+    virtual bool GetStats(::webrtc::IceTransportStats*) = 0;
 
     virtual ::std::optional<int> GetRttEstimate() = 0;
 

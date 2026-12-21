@@ -168,12 +168,14 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI bool _worldHasHeader(::NetworkWorldType type, int collectionIndex);
-#endif
 
-    MCNAPI bool _worldHasImage(::NetworkWorldType type, int collectionIndex);
+    MCNAPI bool _worldHasImage(int collectionIndex);
+#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI ::NetworkWorldType _getNetworkWorldTypeFromCollection(::std::string const& collectionName) const;
+
+    MCNAPI bool _worldHasImage(::NetworkWorldType type, int collectionIndex);
 #endif
     // NOLINTEND
 

@@ -59,7 +59,7 @@ public:
 
     MCNAPI bool verifyWithIncludedKey(::std::vector<::std::string> const& trustedKeys) const;
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI WebToken(::WebToken&&);
 #endif
     // NOLINTEND
@@ -107,7 +107,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::WebToken const&);
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::WebToken&&);
 #endif
     // NOLINTEND

@@ -224,13 +224,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCAPI static ::std::add_lvalue_reference_t<::mce::MaterialPtr[]> mScreenMaterials();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::mce::MaterialPtr[7]> mScreenMaterials();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::std::add_lvalue_reference_t<::mce::MaterialPtr[7]> mScreenMaterials();
 
     MCNAPI static ::std::unique_ptr<::ScreenRenderer>& singletonPtr();
     // NOLINTEND

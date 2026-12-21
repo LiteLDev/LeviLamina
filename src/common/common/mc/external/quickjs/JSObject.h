@@ -25,7 +25,7 @@ public:
     ::ll::UntypedStorage<4, 4>  mUnk762f70;
     ::ll::UntypedStorage<8, 8>  mUnkc904cf;
     ::ll::UntypedStorage<8, 8>  mUnk4138bd;
-    ::ll::UntypedStorage<8, 24> LL_PLATVAL_CA(mUnkafea1d, mUnkd9a44f);
+    ::ll::UntypedStorage<8, 24> LL_PLATVAL_CA(mUnkff5294, mUnkd9a44f);
     // NOLINTEND
 
 public:

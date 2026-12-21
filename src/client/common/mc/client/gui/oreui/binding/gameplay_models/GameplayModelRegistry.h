@@ -45,7 +45,7 @@ public:
 
     virtual void onBindingsReleased() /*override*/;
 
-    virtual void update(double time);
+    virtual void update(double time) /*override*/;
     // NOLINTEND
 
 public:

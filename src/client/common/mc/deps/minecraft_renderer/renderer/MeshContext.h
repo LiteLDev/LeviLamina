@@ -63,9 +63,9 @@ public:
         ::mce::QuadIndexBuffer&                               currentQuadIndexBuffer,
         ::mce::ClientResourcePointer<::mce::ImmediateBuffer>& immediateBuffer
     );
+#endif
 
     MCNAPI ~MeshContext();
-#endif
     // NOLINTEND
 
 public:
@@ -123,9 +123,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

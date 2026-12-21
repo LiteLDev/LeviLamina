@@ -19,6 +19,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~GameEventPair();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     GameEventPair(::std::string const&, ::GameEvent const&);
@@ -27,7 +35,23 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     GameEventPair& operator=(GameEventPair const&);
     GameEventPair();
+    GameEventPair(GameEventPair const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    GameEventPair& operator=(GameEventPair const&);
+    GameEventPair();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

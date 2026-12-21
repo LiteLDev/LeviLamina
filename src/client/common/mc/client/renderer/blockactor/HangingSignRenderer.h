@@ -8,22 +8,16 @@
 #include "mc/client/model/models/Model.h"
 #include "mc/client/model/models/SignModel.h"
 #include "mc/client/renderer/actor/ActorTextureInfo.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/renderer/actor/ActorTextureResourceLocations.h"
-#endif
 #include "mc/client/renderer/blockactor/BlockActorRenderer.h"
 #include "mc/client/renderer/blockactor/SignRenderer.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/resource/ResourceFileSystem.h"
 #include "mc/deps/core/resource/ResourceLocation.h"
-#endif
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/minecraft_renderer/renderer/TexturePtr.h"
 #include "mc/deps/minecraft_renderer/resources/MERSUniformData.h"
 #include "mc/deps/minecraft_renderer/resources/PBRTexturePtrs.h"
-#endif
 #include "mc/world/level/block/SignBlock.h"
 
 // auto generated forward declare list

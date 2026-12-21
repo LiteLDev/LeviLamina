@@ -7,18 +7,14 @@
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/SeeMoreRouteData.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MarketplaceWorldTemplateDataBindings.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/RatingDataBindings.h"
-#endif
 #include "mc/client/gui/oreui/interface/IFacet.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
 #include "mc/client/services/requests/catalog/reviews/RatingData.h"
 #include "mc/client/store/StoreCatalogCategory.h"
 #include "mc/client/world/MarketplaceWorldTemplateData.h"
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -101,13 +97,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[41]> NAME();
-#endif
     // NOLINTEND
 
 public:

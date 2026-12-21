@@ -40,7 +40,7 @@ public:
     // NOLINTBEGIN
     virtual ~PortAllocatorSession() /*override*/;
 
-    virtual void SetCandidateFilter(uint filter) = 0;
+    virtual void SetCandidateFilter(uint) = 0;
 
     virtual void StartGettingPorts() = 0;
 
@@ -56,9 +56,9 @@ public:
 
     virtual void RegatherOnFailedNetworks();
 
-    virtual void GetCandidateStatsFromReadyPorts(::std::vector<::webrtc::CandidateStats>* candidate_stats_list) const;
+    virtual void GetCandidateStatsFromReadyPorts(::std::vector<::webrtc::CandidateStats>*) const;
 
-    virtual void SetStunKeepaliveIntervalForReadyPorts(::std::optional<int> const& stun_keepalive_interval);
+    virtual void SetStunKeepaliveIntervalForReadyPorts(::std::optional<int> const&);
 
     virtual ::std::vector<::webrtc::PortInterface*> ReadyPorts() const = 0;
 
@@ -129,9 +129,9 @@ public:
 
     MCNAPI void $RegatherOnFailedNetworks();
 
-    MCNAPI void $GetCandidateStatsFromReadyPorts(::std::vector<::webrtc::CandidateStats>* candidate_stats_list) const;
+    MCNAPI void $GetCandidateStatsFromReadyPorts(::std::vector<::webrtc::CandidateStats>*) const;
 
-    MCNAPI void $SetStunKeepaliveIntervalForReadyPorts(::std::optional<int> const& stun_keepalive_interval);
+    MCNAPI void $SetStunKeepaliveIntervalForReadyPorts(::std::optional<int> const&);
 
     MCNAPI void $PruneAllPorts();
 

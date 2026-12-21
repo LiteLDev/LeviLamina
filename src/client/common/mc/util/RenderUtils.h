@@ -7,7 +7,7 @@ namespace Gameface::RenderUtils {
 // functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-MCNAPI ::std::vector<uchar> convertSingleChannelTextureDataToRGBA(::gsl::span<uchar const> const textureData);
+MCNAPI ::std::vector<uchar> convertSingleChannelTextureDataToRGBA(::gsl::span<uchar const> textureData);
 #endif
 
 #if defined(LL_PLAT_A)

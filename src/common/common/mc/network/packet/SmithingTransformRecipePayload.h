@@ -18,10 +18,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI SmithingTransformRecipePayload(::SmithingTransformRecipePayload const&);
+
     MCNAPI ~SmithingTransformRecipePayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI SmithingTransformRecipePayload(::SmithingTransformRecipePayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::SmithingTransformRecipePayload& operator=(::SmithingTransformRecipePayload const&);
+
+    MCNAPI ::SmithingTransformRecipePayload& operator=(::SmithingTransformRecipePayload&&);
 #endif
     // NOLINTEND
 
@@ -36,9 +40,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SmithingTransformRecipePayload const&);
-#endif
     // NOLINTEND
 
 public:

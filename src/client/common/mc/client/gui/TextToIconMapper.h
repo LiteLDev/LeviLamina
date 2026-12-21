@@ -46,8 +46,8 @@ public:
         ::std::string&        text,
         ::RemappingLayout*    layout,
         ::InputMode           mode,
-        bool const            swapGamepadButtonsAB,
-        bool const            swapGamepadButtonsXY,
+        bool                  swapGamepadButtonsAB,
+        bool                  swapGamepadButtonsXY,
         ::NewInteractionModel interactionModel,
         bool                  isGameTip
     );

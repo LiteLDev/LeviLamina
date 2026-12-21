@@ -18,6 +18,15 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptMeshPlacementBlockMapping(::Editor::ScriptModule::ScriptMeshPlacementBlockMapping const&);
+
+    MCNAPI ::Editor::ScriptModule::ScriptMeshPlacementBlockMapping&
+    operator=(::Editor::ScriptModule::ScriptMeshPlacementBlockMapping&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptMeshPlacementBlockMapping& operator=(ScriptMeshPlacementBlockMapping const&);
@@ -28,6 +37,12 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptMeshPlacementBlockMapping const&);
     // NOLINTEND
 };
 

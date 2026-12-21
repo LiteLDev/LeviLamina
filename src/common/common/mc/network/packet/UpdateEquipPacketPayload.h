@@ -24,6 +24,17 @@ public:
     // NOLINTBEGIN
     UpdateEquipPacketPayload() = default;
 
+#if !defined(LL_PLAT_A)
+    UpdateEquipPacketPayload(
+        ::ContainerID,
+        ::SharedTypes::Legacy::ContainerType,
+        int,
+        ::CompoundTag&&,
+        ::ActorUniqueID const&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     UpdateEquipPacketPayload(
         ::ContainerID,
         ::SharedTypes::Legacy::ContainerType,
@@ -31,6 +42,7 @@ public:
         ::CompoundTag&&,
         ::ActorUniqueID const&
     );
+#endif
 
     UpdateEquipPacketPayload(::UpdateEquipPacketPayload const&) = default;
 

@@ -242,6 +242,20 @@ public:
     MCNAPI ::ItemRenderCall&
     _rebuildItem(::BaseActorRenderContext& renderContext, ::Mob* mob, ::ItemStack const& item, int fallbackFrame);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderBannerBlockItem(
+        ::BaseActorRenderContext&           renderContext,
+        ::dragon::RenderMetadata            renderMetadata,
+        ::ItemStack const&                  item,
+        ::Actor&                            entity,
+        ::Brightness                        lightEmission,
+        ::std::optional<::glm::vec3> const& lightEmissionColor,
+        float                               frameAlpha,
+        float                               scale
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderBannerBlockItem(
         ::BaseActorRenderContext&           renderContext,
         ::dragon::RenderMetadata const      renderMetadata,
@@ -252,7 +266,20 @@ public:
         float                               frameAlpha,
         float                               scale
     ) const;
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderConduitBlockItem(
+        ::BaseActorRenderContext&           renderContext,
+        ::dragon::RenderMetadata            renderMetadata,
+        ::Actor&                            entity,
+        ::Brightness                        lightEmission,
+        ::std::optional<::glm::vec3> const& lightEmissionColor,
+        float                               frameAlpha
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderConduitBlockItem(
         ::BaseActorRenderContext&           renderContext,
         ::dragon::RenderMetadata const      renderMetadata,
@@ -261,7 +288,20 @@ public:
         ::std::optional<::glm::vec3> const& lightEmissionColor,
         float                               frameAlpha
     ) const;
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderCopperGolemStatueBlockItem(
+        ::BaseActorRenderContext& renderContext,
+        ::dragon::RenderMetadata  renderMetadata,
+        ::ItemStack const&        item,
+        ::Actor&                  entity,
+        bool                      isFirstPerson,
+        bool                      isInHandItem
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderCopperGolemStatueBlockItem(
         ::BaseActorRenderContext&      renderContext,
         ::dragon::RenderMetadata const renderMetadata,
@@ -270,7 +310,19 @@ public:
         bool const                     isFirstPerson,
         bool const                     isInHandItem
     ) const;
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderDecoratedPotBlockItem(
+        ::BaseActorRenderContext& renderContext,
+        ::dragon::RenderMetadata  renderMetadata,
+        ::ItemStack const&        item,
+        ::Actor&                  entity,
+        bool                      isFirstPerson
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderDecoratedPotBlockItem(
         ::BaseActorRenderContext&      renderContext,
         ::dragon::RenderMetadata const renderMetadata,
@@ -278,7 +330,23 @@ public:
         ::Actor&                       entity,
         bool const                     isFirstPerson
     ) const;
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _renderGlowstickBlockItem(
+        ::BaseActorRenderContext&           renderContext,
+        ::dragon::RenderMetadata            renderMetadata,
+        ::ItemStack const&                  item,
+        ::Actor&                            entity,
+        ::Brightness                        lightEmission,
+        ::std::optional<::glm::vec3> const& lightEmissionColor,
+        float                               frameAlpha,
+        ::ItemContextFlags                  itemFlags,
+        float                               scale
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _renderGlowstickBlockItem(
         ::BaseActorRenderContext&           renderContext,
         ::dragon::RenderMetadata const      renderMetadata,
@@ -290,31 +358,30 @@ public:
         ::ItemContextFlags                  itemFlags,
         float                               scale
     );
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI)
     void _renderMiniMapHand(::BaseActorRenderContext& renderContext, ::Player& player, bool inOffhand);
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)
-    void _renderPhotoMapItem(
+#if defined(LL_PLAT_C)
+    MCAPI void
+    _renderPhotoMapItem(::BaseActorRenderContext& renderContext, ::Player& player, float frameAlpha, bool isMainHand);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _renderPhotoMapItem(
         ::BaseActorRenderContext& renderContext,
         ::Player&                 player,
         float const               frameAlpha,
         bool const                isMainHand
     );
+#endif
 
     MCNAPI void _tessellateBlockItem(
         ::Tessellator&                                             tessellator,
         ::BlockTessellator&                                        t,
         ::Block const&                                             block,
         ::mce::framebuilder::FrameLightingModelCapabilities const& lightingModelCaps
-    );
-
-    MCNAPI void _transformWorldMatrixFromJson(
-        ::MatrixStack::MatrixStackRef& worldMatrix,
-        ::ItemStack const&             item,
-        bool const                     isMainHand,
-        ::ItemContextFlags             itemFlags,
-        float                          textureScale
     );
 
     MCNAPI void clearRenderObjects();
@@ -394,12 +461,23 @@ public:
     // NOLINTBEGIN
     MCNAPI static bool _areNotMatchingChemistrySticks(::ItemStack& itemBefore, ::ItemStack const& itemAfter);
 
+#if defined(LL_PLAT_C)
+    MCNAPI static ::dragon::RenderMetadata _createRenderMetadata(
+        ::BaseActorRenderContext const& renderContext,
+        ::Actor const&                  entity,
+        ::ItemStack const&              item,
+        bool                            isPaperDoll
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static ::dragon::RenderMetadata _createRenderMetadata(
         ::BaseActorRenderContext const& renderContext,
         ::Actor const&                  entity,
         ::ItemStack const&              item,
         bool const                      isPaperDoll
     );
+#endif
 
     MCNAPI static void _tessellateTextureItem(
         ::BaseActorRenderContext& renderContext,
@@ -410,6 +488,26 @@ public:
         ushort&                   heightOut,
         ushort&                   widthOut
     );
+
+#if defined(LL_PLAT_C)
+    MCNAPI static void _transformWorldMatrixFromJson(
+        ::MatrixStack::MatrixStackRef& worldMatrix,
+        ::ItemStack const&             item,
+        bool                           isMainHand,
+        ::ItemContextFlags             itemFlags,
+        float                          textureScale
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void _transformWorldMatrixFromJson(
+        ::MatrixStack::MatrixStackRef& worldMatrix,
+        ::ItemStack const&             item,
+        bool const                     isMainHand,
+        ::ItemContextFlags             itemFlags,
+        float                          textureScale
+    );
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) static bool canTessellateAsBlockItem(::ItemStack const& item);
     // NOLINTEND

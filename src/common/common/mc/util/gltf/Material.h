@@ -31,11 +31,9 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI Material();
 
-    MCNAPI ~Material();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI Material(::glTF::Material const&);
+
+    MCNAPI ~Material();
 #endif
     // NOLINTEND
 
@@ -50,14 +48,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     Material& operator=(Material const&);
-#endif
-
-#if defined(LL_PLAT_C)
-    Material& operator=(Material const&);
-    Material(Material const&);
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +56,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor();
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::glTF::Material const&);
 #endif
     // NOLINTEND

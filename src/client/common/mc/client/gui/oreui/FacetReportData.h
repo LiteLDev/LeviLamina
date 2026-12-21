@@ -40,6 +40,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData const&);
+
+    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData&&);
+
+    MCNAPI ~FacetReportData();
+
     MCNAPI ::std::string const& getAuthorXuid() const;
 
     MCNAPI ::Realms::Stories::PostStatus getDeleteStatus() const;
@@ -75,14 +81,6 @@ public:
     MCNAPI ::Realms::Stories::PostStatus getReportToXboxStatus() const;
 
     MCNAPI ::std::vector<::std::string> const& getReporterXuids() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData const&);
-
-    MCNAPI FacetReportData(::OreUI::RealmsStories::FacetReportData&&);
-
-    MCNAPI ~FacetReportData();
-#endif
     // NOLINTEND
 
 public:
@@ -100,14 +98,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    FacetReportData();
-#endif
-
-#if defined(LL_PLAT_A)
     FacetReportData& operator=(FacetReportData const&);
     FacetReportData();
-#endif
     // NOLINTEND
 
 public:
@@ -119,19 +111,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::RealmsStories::FacetReportData const&);
 
     MCNAPI void* $constructor(::OreUI::RealmsStories::FacetReportData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

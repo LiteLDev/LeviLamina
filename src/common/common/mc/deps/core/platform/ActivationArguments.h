@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI ActivationArguments(int argc, char** const argv);
+    MCNAPI ActivationArguments(int argc, char** argv);
 #endif
 
 #if !defined(LL_PLAT_A)
@@ -71,7 +71,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCNAPI void* $constructor(int argc, char** const argv);
+    MCNAPI void* $constructor(int argc, char** argv);
 #endif
     // NOLINTEND
 

@@ -33,7 +33,7 @@ public:
     MCNAPI PersistenceItem(
         ::std::string const&                     key,
         ::Core::PathBuffer<::std::string> const& path,
-        bool const                               replication,
+        bool                                     replication,
         ::cereal::ReflectionCtx&                 ctx
     );
 
@@ -67,7 +67,7 @@ public:
     MCNAPI void* $constructor(
         ::std::string const&                     key,
         ::Core::PathBuffer<::std::string> const& path,
-        bool const                               replication,
+        bool                                     replication,
         ::cereal::ReflectionCtx&                 ctx
     );
     // NOLINTEND

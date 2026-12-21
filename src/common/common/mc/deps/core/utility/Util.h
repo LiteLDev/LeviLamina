@@ -147,13 +147,7 @@ MCNAPI ::std::string toHex(::std::string_view input);
 
 MCNAPI ::Util::NumberConversionResult toIntWithMinMax(::std::string_view inputStr, int& destination, int min, int max);
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::string toLower(char const* inString);
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::string toLower(char const* const inString);
-#endif
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::string toLower(::std::string_view inString);

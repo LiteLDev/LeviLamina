@@ -16,11 +16,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI AzureIdentityConfig(::Bedrock::Services::AzureIdentityConfig const&);
 
     MCNAPI ~AzureIdentityConfig();
-#endif
     // NOLINTEND
 
 public:
@@ -33,17 +31,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI void* $constructor(::Bedrock::Services::AzureIdentityConfig const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

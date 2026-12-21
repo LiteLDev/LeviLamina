@@ -27,32 +27,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~FileDescription();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        FileDescription& operator=(FileDescription const&);
-        FileDescription();
-#endif
-
-#if defined(LL_PLAT_A)
         FileDescription& operator=(FileDescription const&);
         FileDescription();
         FileDescription(FileDescription const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

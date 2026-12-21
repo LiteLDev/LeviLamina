@@ -22,12 +22,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AuthLoadingMessages();
+
 #if defined(LL_PLAT_C)
     MCNAPI void update();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~AuthLoadingMessages();
 #endif
     // NOLINTEND
 
@@ -46,8 +44,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

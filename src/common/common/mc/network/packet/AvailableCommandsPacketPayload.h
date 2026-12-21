@@ -85,6 +85,22 @@ public:
         uint                 enumSymbol;
         ::std::vector<uchar> constraints;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ConstrainedValueData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct EnumData {
@@ -219,19 +235,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::AvailableCommandsPacketPayload::SoftEnumData const& other) const;
-
-#if defined(LL_PLAT_A)
         MCNAPI ~SoftEnumData();
-#endif
+
+        MCNAPI bool operator==(::AvailableCommandsPacketPayload::SoftEnumData const& other) const;
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -280,23 +292,15 @@ public:
     MCNAPI ::std::vector<::std::string> const& getPostfixes() const;
 
     MCNAPI ::std::vector<::AvailableCommandsPacketPayload::SoftEnumData> const& getSoftEnums() const;
+#endif
 
     MCNAPI ::AvailableCommandsPacketPayload& operator=(::AvailableCommandsPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
     // special member functions without symbols
     // NOLINTBEGIN
     AvailableCommandsPacketPayload() = default;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    AvailableCommandsPacketPayload& operator=(AvailableCommandsPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

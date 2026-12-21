@@ -29,12 +29,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptPlayerBreakingBlockEventFilter();
+
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptPlayerBreakingBlockEventFilterData const& data) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ScriptPlayerBreakingBlockEventFilter();
-#endif
     // NOLINTEND
 
 public:
@@ -46,9 +44,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

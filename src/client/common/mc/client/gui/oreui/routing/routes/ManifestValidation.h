@@ -60,6 +60,17 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _navigateToManifestValidationScreen(
+        ::SceneFactory&                                      sceneFactory,
+        ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&  sceneStack,
+        ::std::string const&                                 path,
+        ::OreUI::RouteHistoryAction                          action,
+        ::OreUI::EntryPoints::ManifestValidation::ScreenType type
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _navigateToManifestValidationScreen(
         ::SceneFactory&                                      sceneFactory,
         ::Bedrock::NotNullNonOwnerPtr<::ISceneStack> const&  sceneStack,
@@ -67,6 +78,7 @@ public:
         ::OreUI::RouteHistoryAction const                    action,
         ::OreUI::EntryPoints::ManifestValidation::ScreenType type
     ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -94,13 +106,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[20]> BASE_SCREEN_ID();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[21]> ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[29]> ROUTE_STORAGE();
     // NOLINTEND

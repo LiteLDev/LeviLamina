@@ -23,13 +23,7 @@ public:
     // NOLINTBEGIN
     virtual ::std::vector<::std::shared_ptr<::IScriptPluginSource>> const& getPluginSources() const /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~ScriptPluginPackSourceEnumerator() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~ScriptPluginPackSourceEnumerator() /*override*/;
-#endif
     // NOLINTEND
 
 public:
@@ -68,9 +62,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

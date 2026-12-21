@@ -21,24 +21,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptModalFormDataSliderOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptModalFormDataSliderOptions& operator=(ScriptModalFormDataSliderOptions const&);
-    ScriptModalFormDataSliderOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptModalFormDataSliderOptions& operator=(ScriptModalFormDataSliderOptions const&);
     ScriptModalFormDataSliderOptions();
     ScriptModalFormDataSliderOptions(ScriptModalFormDataSliderOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -50,9 +41,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

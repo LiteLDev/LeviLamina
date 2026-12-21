@@ -8,10 +8,8 @@
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/gui/oreui/resources/AllowListPath.h"
 #include "mc/client/screenshotgallery/screenshots/ShowcasedScreenshots.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/file/Path.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -90,13 +88,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
-#endif
     // NOLINTEND
 
 public:

@@ -40,16 +40,18 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit RepairableItemComponent(::SharedTypes::v1_20_50::RepairableItemComponent component);
 
+    MCNAPI ::RepairItemResult
+    handleItemRepair(::ItemStack& inputItem, ::ItemStack& materialItem, bool allowBidirectionalRepair) const;
+
+    MCNAPI bool isValidRepairItem(::ItemStackBase const& repairItem) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI int _repairItem(
         ::ItemStackBase& materialItem,
         ::ItemStackBase& resultItem,
         ::ExpressionNode repairAmountExpression
     ) const;
-
-    MCNAPI ::RepairItemResult
-    handleItemRepair(::ItemStack& inputItem, ::ItemStack& materialItem, bool allowBidirectionalRepair) const;
-
-    MCNAPI bool isValidRepairItem(::ItemStackBase const& repairItem) const;
+#endif
     // NOLINTEND
 
 public:
@@ -61,6 +63,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static int
+    _repairItem(::ItemStackBase& materialItem, ::ItemStackBase& resultItem, ::ExpressionNode repairAmountExpression);
+#endif
+
     MCNAPI static void bindType(
         ::cereal::ReflectionCtx&               ctx,
         ::std::vector<::AllExperiments> const& requiredToggles,

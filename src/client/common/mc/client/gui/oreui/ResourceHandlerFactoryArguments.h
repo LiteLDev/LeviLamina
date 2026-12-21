@@ -41,34 +41,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ResourceHandlerFactoryArguments();
-
-#if defined(LL_PLAT_A)
     MCNAPI ResourceHandlerFactoryArguments(::OreUI::ResourceHandlerFactoryArguments const&);
-#endif
+
+    MCNAPI ~ResourceHandlerFactoryArguments();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     ResourceHandlerFactoryArguments& operator=(ResourceHandlerFactoryArguments const&);
     ResourceHandlerFactoryArguments();
-    ResourceHandlerFactoryArguments(ResourceHandlerFactoryArguments const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    ResourceHandlerFactoryArguments& operator=(ResourceHandlerFactoryArguments const&);
-    ResourceHandlerFactoryArguments();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::ResourceHandlerFactoryArguments const&);
-#endif
     // NOLINTEND
 
 public:

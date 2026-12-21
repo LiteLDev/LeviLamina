@@ -36,6 +36,10 @@ public:
         ::std::string const&      violationContext
     );
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PacketViolationWarningPacketPayload();
+#endif
     // NOLINTEND
 
 public:
@@ -70,6 +74,14 @@ public:
         ::MinecraftPacketIds      violatingPacketId,
         ::std::string const&      violationContext
     );
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

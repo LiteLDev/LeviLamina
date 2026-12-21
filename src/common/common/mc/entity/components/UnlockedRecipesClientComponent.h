@@ -58,10 +58,12 @@ public:
     MCNAPI void removeAllRecipes();
 
     MCNAPI void removeRecipes(::Recipes const& recipes, ::std::vector<::std::string> const& unlockedRecipeIds);
+
+    MCNAPI ~UnlockedRecipesClientComponent();
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ~UnlockedRecipesClientComponent();
+#if defined(LL_PLAT_C)
+    MCNAPI ::UnlockedRecipesClientComponent& operator=(::UnlockedRecipesClientComponent&&);
 #endif
     // NOLINTEND
 
@@ -70,6 +72,15 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     UnlockedRecipesClientComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    UnlockedRecipesClientComponent& operator=(UnlockedRecipesClientComponent const&);
+    UnlockedRecipesClientComponent(UnlockedRecipesClientComponent const&);
 #endif
     // NOLINTEND
 
@@ -84,7 +95,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

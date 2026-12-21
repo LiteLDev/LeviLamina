@@ -34,7 +34,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    StructurePoolBlockPredicateStateMatchRandom(::Block const&, float const);
+    StructurePoolBlockPredicateStateMatchRandom(::Block const&, float);
     // NOLINTEND
 
 public:

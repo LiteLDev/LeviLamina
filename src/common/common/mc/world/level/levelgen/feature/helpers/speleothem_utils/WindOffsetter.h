@@ -42,7 +42,7 @@ public:
 #if !defined(LL_PLAT_A)
     WindOffsetter() = default;
 
-    WindOffsetter(int const originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
+    WindOffsetter(int originY, ::Random& random, ::ValueProviders::UniformFloat const& windSpeedRange);
 #endif
     // NOLINTEND
 

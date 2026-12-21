@@ -68,9 +68,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     PackResourceHandler(
-        ::ResourcePackManager const&                                   packManager,
-        ::Gameface::TemporaryTextureHolder&                            temporaryTextureHolder,
-        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> const dataDrivenUIRepository
+        ::ResourcePackManager const&                             packManager,
+        ::Gameface::TemporaryTextureHolder&                      temporaryTextureHolder,
+        ::Bedrock::NotNullNonOwnerPtr<::IDataDrivenUIRepository> dataDrivenUIRepository
     );
 #endif
     // NOLINTEND

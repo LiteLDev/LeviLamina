@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/util/MolangJsonContainer.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/util/Reference.h"
+#endif
 #include "mc/deps/shared_types/v1_20_60/biome/components/IBiomeJsonComponent.h"
 #include "mc/deps/shared_types/v1_20_60/block/BlockSpecifier.h"
 
@@ -42,6 +45,10 @@ public:
                 SurfaceMaterialAdjustmentMaterials const&
         );
 
+        MCNAPI SurfaceMaterialAdjustmentMaterials(
+            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials&&
+        );
+
         MCNAPI ~SurfaceMaterialAdjustmentMaterials();
 
 #if !defined(LL_PLAT_A)
@@ -51,19 +58,13 @@ public:
                           SurfaceMaterialAdjustmentMaterials const&);
 #endif
 
-        MCNAPI bool operator==(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
-                                   SurfaceMaterialAdjustmentMaterials const&) const;
-
-#if defined(LL_PLAT_A)
-        MCNAPI SurfaceMaterialAdjustmentMaterials(
-            ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials&&
-        );
-
         MCNAPI ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
             SurfaceMaterialAdjustmentMaterials&
             operator=(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
                           SurfaceMaterialAdjustmentMaterials&&);
-#endif
+
+        MCNAPI bool operator==(::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::
+                                   SurfaceMaterialAdjustmentMaterials const&) const;
         // NOLINTEND
 
     public:
@@ -82,11 +83,9 @@ public:
                 SurfaceMaterialAdjustmentMaterials const&
         );
 
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(
             ::SharedTypes::v1_20_60::SurfaceMaterialAdjustmentsBiomeJsonComponent::SurfaceMaterialAdjustmentMaterials&&
         );
-#endif
         // NOLINTEND
 
     public:

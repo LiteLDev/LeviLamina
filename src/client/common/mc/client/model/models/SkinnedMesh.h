@@ -66,10 +66,12 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::mce::Mesh const& getMesh() const;
-
-    MCNAPI void setMesh(::mce::Mesh&& mesh);
+#endif
 
     MCNAPI ::SkinnedMesh& operator=(::SkinnedMesh&&);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void setMesh(::mce::Mesh&& mesh);
 #endif
     // NOLINTEND
 
@@ -84,10 +86,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     SkinnedMesh& operator=(SkinnedMesh const&);
     SkinnedMesh(SkinnedMesh const&);
-#endif
     // NOLINTEND
 
 public:

@@ -3,7 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#endif
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterCollectionGroup.h"
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupDataMap.h"
+#include "mc/deps/shared_types/v1_21_20/filter_groups/FilterTestData.h"
+#endif
 #include "mc/deps/shared_types/v1_26_50/actor/ProjectileOnHitSubcomponent.h"
 
 namespace SharedTypes::v1_26_50 {
@@ -37,9 +46,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

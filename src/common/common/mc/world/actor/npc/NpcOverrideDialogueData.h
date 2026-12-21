@@ -3,36 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if !defined(LL_PLAT_C)
 #include "mc/deps/ecs/WeakEntityRef.h"
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
-#endif
-#if defined(LL_PLAT_A)
 #include "mc/server/commands/CurrentCmdVersion.h"
-#endif
-#if !defined(LL_PLAT_C)
 #include "mc/world/actor/npc/ActionContainer.h"
-#endif
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/npc/ActionValue.h"
 #include "mc/world/actor/npc/Button.h"
 #include "mc/world/actor/npc/CommandAction.h"
-#endif
 #include "mc/world/actor/npc/INpcDialogueData.h"
 #include "mc/world/actor/npc/NPCDialogueData.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/npc/StoredCommand.h"
 #include "mc/world/actor/npc/UrlAction.h"
 #include "mc/world/actor/npc/action_mode/Enum.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
-#if defined(LL_PLAT_C)
-namespace npc { struct ActionContainer; }
-#endif
 struct ActorUniqueID;
 // clang-format on
 

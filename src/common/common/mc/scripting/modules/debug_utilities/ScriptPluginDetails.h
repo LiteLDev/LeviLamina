@@ -29,6 +29,9 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::ScriptModuleDebugUtilities::ScriptPluginDetails&
     operator=(::ScriptModuleDebugUtilities::ScriptPluginDetails const&);
+
+    MCNAPI ::ScriptModuleDebugUtilities::ScriptPluginDetails&
+    operator=(::ScriptModuleDebugUtilities::ScriptPluginDetails&&);
 #endif
     // NOLINTEND
 

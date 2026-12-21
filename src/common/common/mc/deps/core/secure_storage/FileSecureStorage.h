@@ -150,8 +150,6 @@ public:
         ::FileSecureStorage::StorageSystem* storage
     );
 
-    MCNAPI ::std::string _contentKeyObfuscator(::std::string const& codedData, ::std::string const& identifier);
-
 #if !defined(LL_PLAT_A)
     MCNAPI ::SecureStorageKey _getSecureStorageKey() const;
 #endif
@@ -169,6 +167,12 @@ public:
     FileSecureStorage& operator=(FileSecureStorage const&);
     FileSecureStorage();
     FileSecureStorage(FileSecureStorage const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _contentKeyObfuscator(::std::string const& codedData, ::std::string const& identifier);
     // NOLINTEND
 
 public:

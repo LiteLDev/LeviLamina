@@ -16,6 +16,10 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~StorageInfo();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Poi::StorageInfo& operator=(::Poi::StorageInfo&&);
+#endif
     // NOLINTEND
 
 public:

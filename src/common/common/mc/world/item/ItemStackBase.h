@@ -115,7 +115,13 @@ public:
 
     virtual void reinit(::Block const& block, int count) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void reinit(::std::string_view name, int count, int auxValue) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void reinit(::std::string_view const name, int count, int auxValue) = 0;
+#endif
 
     virtual void setNull(::std::optional<::std::string> reason);
 

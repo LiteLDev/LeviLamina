@@ -60,13 +60,6 @@ public:
 
     MCNAPI ~Theme();
 
-    MCNAPI ::std::unordered_map<::HashedString, ::mce::Color>
-    _cloneThemeColorProps(::std::unordered_map<::HashedString, ::mce::Color> const colorProps);
-
-    MCNAPI ::Scripting::Error _getAttemptingToModifyBuiltInThemeError(::std::string const& themeId) const;
-
-    MCNAPI ::Scripting::Error _getThemeDoesNotExistError(::std::string const& themeId, bool isCustom) const;
-
     MCNAPI ::Scripting::Result_deprecated<void> addNewTheme(
         ::std::string const&                  id,
         ::std::optional<::std::string> const& name,
@@ -118,7 +111,14 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::unordered_map<::HashedString, ::mce::Color>
+    _cloneThemeColorProps(::std::unordered_map<::HashedString, ::mce::Color> colorProps);
+
+    MCNAPI static ::Scripting::Error _getAttemptingToModifyBuiltInThemeError(::std::string const& themeId);
+
     MCNAPI static ::std::unordered_map<::HashedString, ::Editor::Settings::ThemePalette> _getDefaultThemesMap();
+
+    MCNAPI static ::Scripting::Error _getThemeDoesNotExistError(::std::string const& themeId, bool isCustom);
 
     MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
     // NOLINTEND

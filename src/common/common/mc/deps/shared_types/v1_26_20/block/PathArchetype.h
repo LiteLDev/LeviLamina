@@ -18,10 +18,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI PathArchetype(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI PathArchetype(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype const&);
-
-    MCNAPI PathArchetype(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
 
     MCNAPI ~PathArchetype();
 
@@ -33,6 +33,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PathArchetype& operator=(PathArchetype const&);
+    PathArchetype();
+    PathArchetype(PathArchetype const&);
+#endif
+
 #if defined(LL_PLAT_A)
     PathArchetype& operator=(PathArchetype const&);
 #endif
@@ -41,10 +47,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype const&);
-
-    MCNAPI void* $constructor(::SharedTypes::v1_26_20::BlockDefinition::PathArchetype&&);
 #endif
     // NOLINTEND
 

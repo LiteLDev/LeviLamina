@@ -19,24 +19,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptMessageBoxBodyOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptMessageBoxBodyOptions& operator=(ScriptMessageBoxBodyOptions const&);
-    ScriptMessageBoxBodyOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptMessageBoxBodyOptions& operator=(ScriptMessageBoxBodyOptions const&);
     ScriptMessageBoxBodyOptions();
     ScriptMessageBoxBodyOptions(ScriptMessageBoxBodyOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -48,9 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

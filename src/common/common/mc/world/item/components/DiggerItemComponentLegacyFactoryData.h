@@ -8,6 +8,8 @@
 #endif
 #include "mc/deps/shared_types/legacy/DefinitionTrigger.h"
 #if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/ExpressionNode.h"
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
 #include "mc/world/item/components/DiggerBlockTypeInfo.h"
 #endif
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"

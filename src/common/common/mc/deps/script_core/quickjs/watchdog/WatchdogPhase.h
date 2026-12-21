@@ -23,11 +23,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~WatchdogPhase();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::Scripting::QuickJS::ContextTimings&
     addContextTimings(::Scripting::QuickJS::ContextTimings&& contextTimings);
-
-    MCNAPI ~WatchdogPhase();
 #endif
     // NOLINTEND
 
@@ -42,22 +42,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    WatchdogPhase& operator=(WatchdogPhase const&);
-#endif
-
-#if defined(LL_PLAT_A)
     WatchdogPhase& operator=(WatchdogPhase const&);
     WatchdogPhase(WatchdogPhase const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

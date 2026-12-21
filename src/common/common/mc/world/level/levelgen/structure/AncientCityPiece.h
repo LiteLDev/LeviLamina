@@ -3,45 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/util/Rotation.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 #include "mc/world/level/levelgen/structure/JigsawJunction.h"
-#endif
 #include "mc/world/level/levelgen/structure/PoolElementStructurePiece.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/structure/Projection.h"
 #include "mc/world/level/levelgen/structure/StructurePiece.h"
-#endif
 #include "mc/world/level/levelgen/v1/AdjustmentEffect.h"
 
 // auto generated forward declare list
 // clang-format off
 class Block;
-#if !defined(LL_PLAT_A)
-class BlockPos;
-#endif
 class BlockSource;
 class BlockVolume;
-#if !defined(LL_PLAT_A)
-class BoundingBox;
-#endif
 class ChunkPos;
 class Dimension;
 class JigsawStructureRegistry;
 class Random;
-#if !defined(LL_PLAT_A)
-class StructurePiece;
-#endif
 class StructurePoolElement;
-#if !defined(LL_PLAT_A)
-struct JigsawJunction;
-#endif
 // clang-format on
 
 class AncientCityPiece : public ::PoolElementStructurePiece {

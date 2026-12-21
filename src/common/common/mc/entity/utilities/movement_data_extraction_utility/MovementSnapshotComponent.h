@@ -86,7 +86,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI MovementSnapshotComponent(::MovementDataExtractionUtility::MovementSnapshotComponent&&);
 
     MCNAPI ~MovementSnapshotComponent();
@@ -99,12 +99,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     MovementSnapshotComponent& operator=(MovementSnapshotComponent const&);
     MovementSnapshotComponent();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MovementSnapshotComponent& operator=(MovementSnapshotComponent const&);
     MovementSnapshotComponent();
     MovementSnapshotComponent(MovementSnapshotComponent const&);
@@ -114,7 +114,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::MovementDataExtractionUtility::MovementSnapshotComponent&&);
 #endif
     // NOLINTEND
@@ -122,7 +122,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

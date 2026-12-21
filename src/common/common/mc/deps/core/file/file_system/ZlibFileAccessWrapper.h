@@ -26,26 +26,19 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ZlibFileAccessWrapper(::Bedrock::NotNullNonOwnerPtr<::IFileAccess> fileAccess);
 
+    MCNAPI ~ZlibFileAccessWrapper();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::zlib_filefunc64_32_def_s* getZipFunctions() const;
-
-    MCNAPI ~ZlibFileAccessWrapper();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ZlibFileAccessWrapper& operator=(ZlibFileAccessWrapper const&);
-    ZlibFileAccessWrapper();
-#endif
-
-#if defined(LL_PLAT_A)
     ZlibFileAccessWrapper& operator=(ZlibFileAccessWrapper const&);
     ZlibFileAccessWrapper();
     ZlibFileAccessWrapper(ZlibFileAccessWrapper const&);
-#endif
     // NOLINTEND
 
 public:
@@ -57,8 +50,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

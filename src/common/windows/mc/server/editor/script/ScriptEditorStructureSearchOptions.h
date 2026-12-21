@@ -17,10 +17,35 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptEditorStructureSearchOptions(::Editor::ScriptModule::ScriptEditorStructureSearchOptions const&);
+
+    MCNAPI ~ScriptEditorStructureSearchOptions();
+
+    MCNAPI ::Editor::ScriptModule::ScriptEditorStructureSearchOptions&
+    operator=(::Editor::ScriptModule::ScriptEditorStructureSearchOptions const&);
+
+    MCNAPI ::Editor::ScriptModule::ScriptEditorStructureSearchOptions&
+    operator=(::Editor::ScriptModule::ScriptEditorStructureSearchOptions&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ScriptEditorStructureSearchOptions& operator=(ScriptEditorStructureSearchOptions const&);
     ScriptEditorStructureSearchOptions();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptEditorStructureSearchOptions const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

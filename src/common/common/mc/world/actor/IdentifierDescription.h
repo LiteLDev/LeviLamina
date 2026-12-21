@@ -17,21 +17,13 @@ public:
     // NOLINTBEGIN
     virtual char const* getJsonName() const /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~IdentifierDescription() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~IdentifierDescription() /*override*/;
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

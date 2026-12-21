@@ -46,6 +46,18 @@ public:
         ::std::string mBlockName;
         int           mWeight;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~WeightedBlock();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct BlockPaletteItem {
@@ -57,6 +69,28 @@ public:
         ::std::optional<::std::string>                                 mBlockName;
         ::std::vector<::OreUI::EditorBlockPaletteFacet::WeightedBlock> mWeightedBlockList;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BlockPaletteItem();
+
+        MCNAPI ::OreUI::EditorBlockPaletteFacet::BlockPaletteItem&
+        operator=(::OreUI::EditorBlockPaletteFacet::BlockPaletteItem const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BlockPaletteItem();
+        BlockPaletteItem(BlockPaletteItem const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
     struct BlockPalette {
@@ -66,6 +100,28 @@ public:
         ::HashedString                                                      mId;
         ::std::optional<::std::string>                                      mDisplayName;
         ::std::array<::OreUI::EditorBlockPaletteFacet::BlockPaletteItem, 9> mItemList;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BlockPalette();
+
+        MCNAPI ::OreUI::EditorBlockPaletteFacet::BlockPalette&
+        operator=(::OreUI::EditorBlockPaletteFacet::BlockPalette const&);
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+        BlockPalette();
+        BlockPalette(BlockPalette const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -147,7 +203,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[27]> NAME();
     // NOLINTEND
 
 public:

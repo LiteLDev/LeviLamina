@@ -33,17 +33,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ::Scripting::ModuleResolveResult _resolveDependencyRequests(
+        ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
+            versionRequestTable
+    ) const;
+
+#if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::Scripting::ModuleDescriptor> _getDependencyChain(
         ::Scripting::ModuleDescriptor const& firstRequest,
         ::mce::UUID const                    originalRequestorUUID,
         ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
             versionRequestTable
     ) const;
-
-    MCNAPI ::Scripting::ModuleResolveResult _resolveDependencyRequests(
-        ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
-            versionRequestTable
-    ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -62,6 +64,19 @@ public:
     // NOLINTBEGIN
     DependencyResolver& operator=(DependencyResolver const&);
     DependencyResolver();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::vector<::Scripting::ModuleDescriptor> _getDependencyChain(
+        ::Scripting::ModuleDescriptor const& firstRequest,
+        ::mce::UUID                          originalRequestorUUID,
+        ::std::unordered_map<::Scripting::VersionRequestKey, ::std::vector<::Scripting::VersionRequestedBy>> const&
+            versionRequestTable
+    );
+#endif
     // NOLINTEND
 };
 

@@ -105,7 +105,13 @@ public:
     MCNAPI void _sendRemoveToast();
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _sendShowToast(bool animateIn);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _sendShowToast(bool const animateIn);
+#endif
 
     MCNAPI void _sendTTS(bool useIndication, ::std::string const& message) const;
 

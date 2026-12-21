@@ -480,7 +480,13 @@ public:
 
     virtual bool getDisablePlayerInteractions() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void setDisablePlayerInteractions(bool disable) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setDisablePlayerInteractions(bool const disable) /*override*/;
+#endif
 
     virtual ::AutomationBehaviorTreeGroup& getAutomationBehaviorTreeGroup() const /*override*/;
 
@@ -830,12 +836,19 @@ public:
         bool                                   isGlobal
     ) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void
+    playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void playSound(
         ::SharedTypes::Legacy::LevelSoundEvent type,
         ::Vec3 const&                          pos,
         float const                            volume,
         float const                            pitch
     ) /*override*/;
+#endif
 
     virtual void playSound(::PlaySoundOptions const& options) /*override*/;
 
@@ -1119,17 +1132,41 @@ public:
 
     virtual ::SavedDataStorage& getSavedData() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID uuid) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::MapItemSavedData* getMapSavedData(::ActorUniqueID const uuid) /*override*/;
+#endif
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const& instance) /*override*/;
 
     virtual ::MapItemSavedData* getMapSavedData(::CompoundTag const* instance) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void requestMapInfo(::ActorUniqueID uuid, bool forceUpdate) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::ActorUniqueID expandMapByID(::ActorUniqueID uuid, bool wasInit) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ActorUniqueID expandMapByID(::ActorUniqueID const uuid, bool wasInit) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid) /*override*/;
+#endif
 
     virtual ::MapItemSavedData& createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -1194,12 +1231,23 @@ public:
     virtual ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> tryGetVolumeEntityManagerServer() const
         /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     ) /*override*/;
+#endif
 
     virtual void
     runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem) /*override*/;
@@ -1670,7 +1718,13 @@ public:
 
     MCNAPI bool $getDisablePlayerInteractions() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setDisablePlayerInteractions(bool disable);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setDisablePlayerInteractions(bool const disable);
+#endif
 
     MCNAPI ::AutomationBehaviorTreeGroup& $getAutomationBehaviorTreeGroup() const;
 
@@ -2008,13 +2062,14 @@ public:
         bool                                   isGlobal
     );
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void $playSound(
-        ::SharedTypes::Legacy::LevelSoundEvent type,
-        ::Vec3 const&                          pos,
-        float const                            volume,
-        float const                            pitch
-    );
+#if !defined(LL_PLAT_A)
+    MCAPI void $playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float volume, float pitch);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    $playSound(::SharedTypes::Legacy::LevelSoundEvent type, ::Vec3 const& pos, float const volume, float const pitch);
+#endif
 
     MCNAPI void $playSound(::PlaySoundOptions const& options);
 
@@ -2294,17 +2349,41 @@ public:
 
     MCNAPI ::SavedDataStorage& $getSavedData();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::MapItemSavedData* $getMapSavedData(::ActorUniqueID uuid);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::MapItemSavedData* $getMapSavedData(::ActorUniqueID const uuid);
+#endif
 
     MCNAPI ::MapItemSavedData* $getMapSavedData(::CompoundTag const& instance);
 
     MCNAPI ::MapItemSavedData* $getMapSavedData(::CompoundTag const* instance);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $requestMapInfo(::ActorUniqueID uuid, bool forceUpdate);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $requestMapInfo(::ActorUniqueID const uuid, bool forceUpdate);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ActorUniqueID $expandMapByID(::ActorUniqueID uuid, bool wasInit);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ActorUniqueID $expandMapByID(::ActorUniqueID const uuid, bool wasInit);
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $copyAndLockMap(::ActorUniqueID originalMapUuid, ::ActorUniqueID newMapUuid);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $copyAndLockMap(::ActorUniqueID const originalMapUuid, ::ActorUniqueID const newMapUuid);
+#endif
 
     MCNAPI ::MapItemSavedData& $createMapSavedData(
         ::ActorUniqueID const& uuid,
@@ -2368,12 +2447,23 @@ public:
 
     MCNAPI ::Bedrock::NonOwnerPointer<::VolumeEntityManagerServer> $tryGetVolumeEntityManagerServer() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $runCommand(
+        ::HashedString const& commandStr,
+        ::CommandOrigin&      origin,
+        ::CommandOriginSystem originSystem,
+        ::CurrentCmdVersion   commandVersion
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $runCommand(
         ::HashedString const&     commandStr,
         ::CommandOrigin&          origin,
         ::CommandOriginSystem     originSystem,
         ::CurrentCmdVersion const commandVersion
     );
+#endif
 
     MCNAPI void $runCommand(::Command& command, ::CommandOrigin& origin, ::CommandOriginSystem originSystem);
 

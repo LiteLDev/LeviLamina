@@ -122,8 +122,6 @@ public:
         ::Editor::EditorStructureDBMetadata&           metaData
     );
 
-    MCNAPI ::std::string _getNamespaceFromStructurePath(::Core::Path const& path) const;
-
     MCNAPI ::std::optional<::Editor::EditorStructureSourceDataItem> const
     _parseJsonToMetadata(::std::string& jsonString, ::Editor::EditorStructureDBMetadata& metaData);
 
@@ -136,6 +134,12 @@ public:
     EditorStructureDBManagerService& operator=(EditorStructureDBManagerService const&);
     EditorStructureDBManagerService();
     EditorStructureDBManagerService(EditorStructureDBManagerService const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _getNamespaceFromStructurePath(::Core::Path const& path);
     // NOLINTEND
 
 public:

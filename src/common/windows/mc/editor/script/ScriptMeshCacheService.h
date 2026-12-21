@@ -9,9 +9,6 @@
 // clang-format off
 namespace Editor { class EditorManager; }
 namespace Editor { class ServiceProviderCollection; }
-namespace Editor { struct CoroutineStatus; }
-namespace Editor { template <typename T0, typename T1> class Task; }
-namespace Editor::Coroutine { class CoroutineTaskContext; }
 namespace Editor::Services { class TransactionManagerServiceProvider; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -54,10 +51,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ActiveCommitState();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         ActiveCommitState& operator=(ActiveCommitState const&);
         ActiveCommitState();
+        ActiveCommitState(ActiveCommitState const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -74,10 +84,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PendingRevertState();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PendingRevertState& operator=(PendingRevertState const&);
         PendingRevertState();
+        PendingRevertState(PendingRevertState const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -122,10 +145,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ActiveBatchProcess();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         ActiveBatchProcess& operator=(ActiveBatchProcess const&);
         ActiveBatchProcess();
+        ActiveBatchProcess(ActiveBatchProcess const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -140,10 +176,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~QueuedBatch();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         QueuedBatch& operator=(QueuedBatch const&);
         QueuedBatch();
+        QueuedBatch(QueuedBatch const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -177,9 +226,6 @@ public:
     MCNAPI ~ScriptMeshCacheService();
 
     MCNAPI void _cancelActivePlaceCoroutine();
-
-    MCNAPI ::Editor::Task<void, ::Editor::CoroutineStatus>
-    _createPlaceBatchProcess(::Editor::Coroutine::CoroutineTaskContext&);
 
     MCNAPI void
     _finishActiveCommit(::std::string const& requestId, bool clientSuccess, ::std::string const& clientError);

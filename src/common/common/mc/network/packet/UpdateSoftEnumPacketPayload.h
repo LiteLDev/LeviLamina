@@ -17,16 +17,32 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+    MCNAPI UpdateSoftEnumPacketPayload(::UpdateSoftEnumPacketPayload const&);
+#endif
+
     MCNAPI ~UpdateSoftEnumPacketPayload();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    UpdateSoftEnumPacketPayload& operator=(UpdateSoftEnumPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::UpdateSoftEnumPacketPayload const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

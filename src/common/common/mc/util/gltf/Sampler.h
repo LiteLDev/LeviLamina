@@ -50,6 +50,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI Sampler();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~Sampler();
+#endif
     // NOLINTEND
 
 public:
@@ -63,7 +67,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     Sampler& operator=(Sampler const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    Sampler& operator=(Sampler const&);
+    Sampler(Sampler const&);
+#endif
     // NOLINTEND
 
 public:
@@ -71,6 +82,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

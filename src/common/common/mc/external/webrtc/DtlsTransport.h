@@ -59,7 +59,7 @@ public:
     MCNAPI void UpdateInformation();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void set_info(::webrtc::DtlsTransportInformation&& info);
+    MCNAPI void set_info(::webrtc::DtlsTransportInformation&&);
 #endif
     // NOLINTEND
 

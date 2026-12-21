@@ -90,19 +90,19 @@ public:
         ::std::string const&                  name,
         int64                                 lastSaved,
         ::GameType                            gameType,
-        bool const                            isHardcore,
-        bool const                            playerHasDied,
+        bool                                  isHardcore,
+        bool                                  playerHasDied,
         int                                   time,
-        bool const                            showDaysPlayed,
+        bool                                  showDaysPlayed,
         ::SharedTypes::Legacy::Difficulty     gameDifficulty,
         ::LevelSeed64                         seed,
         int                                   npv,
         uint64                                sizeOnDisk,
-        bool const                            confirmedPlatformLockedContent,
-        bool const                            isMultiplayerEnabled,
-        bool const                            lanBroadcastIntent,
+        bool                                  confirmedPlatformLockedContent,
+        bool                                  isMultiplayerEnabled,
+        bool                                  lanBroadcastIntent,
         ::Social::GamePublishSetting          xblBroadcastIntent,
-        bool const                            commandsEnabled,
+        bool                                  commandsEnabled,
         ::EducationEditionOffer               eduOffer,
         ::GameVersion const&                  lastLoadedWithGameVersion,
         ::GameVersion const&                  minCompatibleClientVersion,
@@ -206,6 +206,8 @@ public:
     MCNAPI bool operator<(::LevelSummary const& rhs) const;
 #endif
 
+    MCNAPI ::LevelSummary& operator=(::LevelSummary const&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI bool operator==(::LevelSummary const& rhs) const;
 #endif
@@ -239,10 +241,6 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI ::LevelSummary& setName(::std::string Name);
 #endif
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ::LevelSummary& operator=(::LevelSummary const&);
-#endif
     // NOLINTEND
 
 public:
@@ -274,22 +272,14 @@ public:
         ::Core::Path const&                   path,
         ::ContentIdentity const&              premiumContentIdentity,
         ::std::string const&                  messUserId,
-        bool const                            isSingleUseWorld,
+        bool                                  isSingleUseWorld,
         ::EduSharedUriResource const&         eduSharedUriResource,
         ::Experiments const&                  experiments,
         ::BaseGameVersion const&              baseGameVersion,
         ::Editor::WorldType                   editorWorldType,
-        bool const                            uncompleteWorldFileOnDisk,
+        bool                                  uncompleteWorldFileOnDisk,
         ::std::optional<::CloudSaveLevelInfo> cloudSaveInfo
     );
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    LevelSummary& operator=(LevelSummary const&);
 #endif
     // NOLINTEND
 
@@ -347,19 +337,19 @@ public:
         ::std::string const&                  name,
         int64                                 lastSaved,
         ::GameType                            gameType,
-        bool const                            isHardcore,
-        bool const                            playerHasDied,
+        bool                                  isHardcore,
+        bool                                  playerHasDied,
         int                                   time,
-        bool const                            showDaysPlayed,
+        bool                                  showDaysPlayed,
         ::SharedTypes::Legacy::Difficulty     gameDifficulty,
         ::LevelSeed64                         seed,
         int                                   npv,
         uint64                                sizeOnDisk,
-        bool const                            confirmedPlatformLockedContent,
-        bool const                            isMultiplayerEnabled,
-        bool const                            lanBroadcastIntent,
+        bool                                  confirmedPlatformLockedContent,
+        bool                                  isMultiplayerEnabled,
+        bool                                  lanBroadcastIntent,
         ::Social::GamePublishSetting          xblBroadcastIntent,
-        bool const                            commandsEnabled,
+        bool                                  commandsEnabled,
         ::EducationEditionOffer               eduOffer,
         ::GameVersion const&                  lastLoadedWithGameVersion,
         ::GameVersion const&                  minCompatibleClientVersion,

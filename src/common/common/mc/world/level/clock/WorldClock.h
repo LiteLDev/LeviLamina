@@ -41,7 +41,7 @@ public:
 
     using OnResumeSignature = void(::std::string const&);
 
-    using OnTimeMarkerSignature = void(::std::string const&, ::Bedrock::NonOwnerPointer<::TimeMarker const> const);
+    using OnTimeMarkerSignature = void(::std::string const&, ::Bedrock::NonOwnerPointer<::TimeMarker const>);
 
     using OnTimeModifiedSignature = void(::std::string const&, int);
 #endif
@@ -82,6 +82,8 @@ public:
     MCNAPI explicit WorldClock(::WorldClockData const& data);
 #endif
 
+    MCNAPI ~WorldClock();
+
 #if defined(LL_PLAT_A)
     MCNAPI void _fireRestartEvents();
 #endif
@@ -116,12 +118,14 @@ public:
     MCNAPI int getTime() const;
 #endif
 
-#if !defined(LL_PLAT_S)
-    MCNAPI void
-    initializeLevelEventCoordinator(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
+#if defined(LL_PLAT_C)
+    MCNAPI void initializeLevelEventCoordinator(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
 #endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI void
+    initializeLevelEventCoordinator(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
+
     MCNAPI void loadState(int time, bool isPaused);
 #endif
 
@@ -159,10 +163,6 @@ public:
     MCNAPI ::Bedrock::NonOwnerPointer<::TimeMarker> const tryGetTimeMarker(uint64 timeMarkerId);
 
     MCNAPI ::Bedrock::NonOwnerPointer<::TimeMarker const> const tryGetTimeMarker(uint64 timeMarkerId) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~WorldClock();
-#endif
     // NOLINTEND
 
 public:
@@ -198,8 +198,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

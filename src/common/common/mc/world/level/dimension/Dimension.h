@@ -583,13 +583,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<float const[]> MOON_BRIGHTNESS_PER_PHASE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<float const[8]> MOON_BRIGHTNESS_PER_PHASE();
-#endif
     // NOLINTEND
 
 public:

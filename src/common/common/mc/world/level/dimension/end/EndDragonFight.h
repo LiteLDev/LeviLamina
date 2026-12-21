@@ -109,13 +109,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~EndDragonFight();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) void _createNewDragon();
 
     MCNAPI void _initializeDragon(::EnderDragon& enderDragon);
-
-#if !defined(LL_PLAT_A)
-    MCNAPI void _makeEndIslandFeature(::BlockSource& region, ::BlockPos const position);
-#endif
 
     MCNAPI ::ActorSoundIdentifier _makeSoundIdentifier() const;
 
@@ -150,8 +148,6 @@ public:
     MCNAPI void tryRespawn();
 
 #if defined(LL_PLAT_A)
-    MCNAPI ~EndDragonFight();
-
     MCNAPI bool _canSpawnNewGateway(::ChunkViewSource* source, ::BlockPos const& pos) const;
 #endif
     // NOLINTEND
@@ -173,6 +169,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static bool _canSpawnNewGateway(::ChunkViewSource* source, ::BlockPos const& pos);
+
+    MCNAPI static void _makeEndIslandFeature(::BlockSource& region, ::BlockPos position);
 #endif
 
     MCNAPI static bool _setEndGatewayBlockActorExitPosition(
@@ -187,8 +185,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

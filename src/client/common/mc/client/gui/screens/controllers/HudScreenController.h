@@ -91,17 +91,33 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+        MCNAPI Tooltip(::HudScreenController::Tooltip const&);
+#endif
+
         MCNAPI ~Tooltip();
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        Tooltip& operator=(Tooltip const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::HudScreenController::Tooltip const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -237,10 +253,6 @@ public:
 
     MCNAPI void _fireInitialControlTipsActivationEvent() const;
 
-    MCNAPI ::std::string _formatButtonList(::std::vector<::std::string> buttonList) const;
-
-    MCNAPI ::mce::Color _getBossColorValue(::BossBarColor barColor) const;
-
     MCNAPI ::std::string _getContextAttackButton() const;
 
     MCNAPI ::std::string _getContextChat() const;
@@ -315,15 +327,21 @@ public:
 
     MCNAPI ::HudScreenController::ButtonLists const getButtonLists() const;
 
-    MCNAPI ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList) const;
-
-    MCNAPI ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList) const;
-
     MCNAPI ::HudScreenController::ButtonLists const getGamepadEmoteButtonLists() const;
 
     MCNAPI ::HudScreenController::ButtonLists const getKeyboardEmoteButtonLists() const;
 
     MCNAPI void setupControlCustomizationCallbacksForOptions(::ControlOptionType controlOptionType);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _formatButtonList(::std::vector<::std::string> buttonList) const;
+
+    MCNAPI ::mce::Color _getBossColorValue(::BossBarColor barColor) const;
+
+    MCNAPI ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList) const;
+
+    MCNAPI ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList) const;
+#endif
     // NOLINTEND
 
 public:
@@ -335,7 +353,19 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _formatButtonList(::std::vector<::std::string> buttonList);
+
+    MCNAPI static ::mce::Color _getBossColorValue(::BossBarColor barColor);
+#endif
+
     MCNAPI static bool _shouldShowDefaultUseTooltip(::Block const& block);
+
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::string const getFormattedOpenChatMessage(::std::vector<::std::string> const& buttonList);
+
+    MCNAPI static ::std::string const getFormattedOpenEmoteMessage(::std::vector<::std::string> const& buttonList);
+#endif
     // NOLINTEND
 
 public:

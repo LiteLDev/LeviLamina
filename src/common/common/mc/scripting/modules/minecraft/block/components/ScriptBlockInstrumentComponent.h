@@ -42,8 +42,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ::std::optional<::Scripting::InvalidArgumentError>
-    _validateFaceOrError(::ScriptModuleMinecraft::ScriptFacing face) const;
+    MCNAPI ScriptBlockInstrumentComponent(::ScriptModuleMinecraft::ScriptBlockInstrumentComponent const&);
 #endif
 
     MCNAPI ::Scripting::Result<
@@ -68,12 +67,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockInstrumentComponent& operator=(ScriptBlockInstrumentComponent const&);
     ScriptBlockInstrumentComponent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBlockInstrumentComponent();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::Scripting::InvalidArgumentError>
+    _validateFaceOrError(::ScriptModuleMinecraft::ScriptFacing face);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI static ::Scripting::ClassBinding bind();
 
@@ -88,6 +99,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static char const*& ComponentId();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockInstrumentComponent const&);
 #endif
     // NOLINTEND
 

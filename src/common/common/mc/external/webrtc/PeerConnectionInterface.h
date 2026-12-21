@@ -169,7 +169,7 @@ public:
         // NOLINTBEGIN
         MCNAPI IceServer();
 
-        MCNAPI IceServer(::webrtc::PeerConnectionInterface::IceServer const&);
+        MCNAPI IceServer(::webrtc::PeerConnectionInterface::IceServer const& rhs);
 
         MCNAPI ~IceServer();
 
@@ -184,7 +184,7 @@ public:
         // NOLINTBEGIN
         MCNAPI void* $constructor();
 
-        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::IceServer const&);
+        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::IceServer const& rhs);
         // NOLINTEND
 
     public:
@@ -267,7 +267,7 @@ public:
         MCNAPI explicit RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfigurationType type);
 #endif
 
-        MCNAPI RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
+        MCNAPI RTCConfiguration(::webrtc::PeerConnectionInterface::RTCConfiguration const& rhs);
 
         LL_PLATVAL_CA(MCAPI, MCNAPI) ~RTCConfiguration();
 
@@ -298,7 +298,7 @@ public:
         MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfigurationType type);
 #endif
 
-        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfiguration const&);
+        MCNAPI void* $constructor(::webrtc::PeerConnectionInterface::RTCConfiguration const& rhs);
         // NOLINTEND
 
     public:
@@ -338,39 +338,37 @@ public:
 
     virtual ::webrtc::scoped_refptr<::webrtc::StreamCollectionInterface> remote_streams() = 0;
 
-    virtual bool AddStream(::webrtc::MediaStreamInterface* a1) = 0;
+    virtual bool AddStream(::webrtc::MediaStreamInterface*) = 0;
 
-    virtual void RemoveStream(::webrtc::MediaStreamInterface* a1) = 0;
+    virtual void RemoveStream(::webrtc::MediaStreamInterface*) = 0;
 
-    virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>> AddTrack(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> a1,
-        ::std::vector<::std::string> const&                          a2
-    ) = 0;
+    virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>>
+    AddTrack(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>, ::std::vector<::std::string> const&) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>> AddTrack(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> a1,
-        ::std::vector<::std::string> const&                          a2,
-        ::std::vector<::webrtc::RtpEncodingParameters> const&        a3
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::std::vector<::std::string> const&,
+        ::std::vector<::webrtc::RtpEncodingParameters> const&
     ) = 0;
 
-    virtual ::webrtc::RTCError RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface> a1);
+    virtual ::webrtc::RTCError RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>);
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> a1) = 0;
+        AddTransceiver(::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> AddTransceiver(
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> a1,
-        ::webrtc::RtpTransceiverInit const&                          a2
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::webrtc::RtpTransceiverInit const&
     ) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    AddTransceiver(::webrtc::MediaType a1) = 0;
+        AddTransceiver(::webrtc::MediaType) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>>
-    AddTransceiver(::webrtc::MediaType a1, ::webrtc::RtpTransceiverInit const& a2) = 0;
+    AddTransceiver(::webrtc::MediaType, ::webrtc::RtpTransceiverInit const&) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>
-    CreateSender(::std::string const& a1, ::std::string const& a2) = 0;
+    CreateSender(::std::string const&, ::std::string const&) = 0;
 
     virtual ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>> GetSenders() const = 0;
 
@@ -379,27 +377,27 @@ public:
     virtual ::std::vector<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> GetTransceivers() const = 0;
 
     virtual bool GetStats(
-        ::webrtc::StatsObserver*                            a1,
-        ::webrtc::MediaStreamTrackInterface*                a2,
-        ::webrtc::PeerConnectionInterface::StatsOutputLevel a3
+        ::webrtc::StatsObserver*,
+        ::webrtc::MediaStreamTrackInterface*,
+        ::webrtc::PeerConnectionInterface::StatsOutputLevel
     ) = 0;
 
-    virtual void GetStats(::webrtc::RTCStatsCollectorCallback* a1) = 0;
+    virtual void GetStats(::webrtc::RTCStatsCollectorCallback*) = 0;
 
     virtual void GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>        a1,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> a2
+        ::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     ) = 0;
 
     virtual void GetStats(
-        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>      a1,
-        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback> a2
+        ::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>,
+        ::webrtc::scoped_refptr<::webrtc::RTCStatsCollectorCallback>
     ) = 0;
 
     virtual void ClearStatsCache();
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::DataChannelInterface>>
-    CreateDataChannelOrError(::std::string const& a1, ::webrtc::DataChannelInit const* a2);
+    CreateDataChannelOrError(::std::string const&, ::webrtc::DataChannelInit const*);
 
     virtual ::webrtc::scoped_refptr<::webrtc::DataChannelInterface>
     CreateDataChannel(::std::string const& label, ::webrtc::DataChannelInit const* config);
@@ -419,60 +417,61 @@ public:
     virtual void RestartIce() = 0;
 
     virtual void CreateOffer(
-        ::webrtc::CreateSessionDescriptionObserver*                     a1,
-        ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const& a2
+        ::webrtc::CreateSessionDescriptionObserver*,
+        ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const&
     ) = 0;
 
     virtual void CreateAnswer(
-        ::webrtc::CreateSessionDescriptionObserver*                     a1,
-        ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const& a2
+        ::webrtc::CreateSessionDescriptionObserver*,
+        ::webrtc::PeerConnectionInterface::RTCOfferAnswerOptions const&
     ) = 0;
 
     virtual void SetLocalDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                a1,
-        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a2
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>
     );
 
-    virtual void SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a1);
+    virtual void SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>);
 
     virtual void
-    SetLocalDescription(::webrtc::SetSessionDescriptionObserver* a1, ::webrtc::SessionDescriptionInterface* a2) = 0;
+    SetLocalDescription(::webrtc::SetSessionDescriptionObserver*, ::webrtc::SessionDescriptionInterface*) = 0;
 
-    virtual void SetLocalDescription(::webrtc::SetSessionDescriptionObserver* a1);
+    virtual void SetLocalDescription(::webrtc::SetSessionDescriptionObserver*);
 
     virtual void SetRemoteDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                 a1,
-        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface> a2
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetRemoteDescriptionObserverInterface>
     ) = 0;
 
-    virtual void
-    SetRemoteDescription(::webrtc::SetSessionDescriptionObserver* a1, ::webrtc::SessionDescriptionInterface* a2);
+    virtual void SetRemoteDescription(::webrtc::SetSessionDescriptionObserver*, ::webrtc::SessionDescriptionInterface*);
 
-    virtual bool ShouldFireNegotiationNeededEvent(uint a1) = 0;
+    virtual bool ShouldFireNegotiationNeededEvent(uint) = 0;
 
     virtual ::webrtc::PeerConnectionInterface::RTCConfiguration GetConfiguration() = 0;
 
-    virtual ::webrtc::RTCError SetConfiguration(::webrtc::PeerConnectionInterface::RTCConfiguration const& a1) = 0;
+    virtual ::webrtc::RTCError SetConfiguration(::webrtc::PeerConnectionInterface::RTCConfiguration const&) = 0;
 
-    virtual bool AddIceCandidate(::webrtc::IceCandidate const* a1) = 0;
+    virtual bool AddIceCandidate(::webrtc::IceCandidate const*) = 0;
 
-    virtual void
-    AddIceCandidate(::std::unique_ptr<::webrtc::IceCandidate> a1, ::std::function<void(::webrtc::RTCError)> a2);
+    virtual void AddIceCandidate(
+        ::std::unique_ptr<::webrtc::IceCandidate> candidate,
+        ::std::function<void(::webrtc::RTCError)> callback
+    );
 
-    virtual bool RemoveIceCandidate(::webrtc::IceCandidate const* a1) = 0;
+    virtual bool RemoveIceCandidate(::webrtc::IceCandidate const*) = 0;
 
-    virtual bool RemoveIceCandidates(::std::vector<::webrtc::Candidate> const& a1);
+    virtual bool RemoveIceCandidates(::std::vector<::webrtc::Candidate> const& candidates);
 
-    virtual ::webrtc::RTCError SetBitrate(::webrtc::BitrateSettings const& a1) = 0;
+    virtual ::webrtc::RTCError SetBitrate(::webrtc::BitrateSettings const&) = 0;
 
-    virtual void ReconfigureBandwidthEstimation(::webrtc::BandwidthEstimationSettings const& a1) = 0;
+    virtual void ReconfigureBandwidthEstimation(::webrtc::BandwidthEstimationSettings const&) = 0;
 
-    virtual void SetAudioPlayout(bool a1) = 0;
+    virtual void SetAudioPlayout(bool) = 0;
 
-    virtual void SetAudioRecording(bool a1) = 0;
+    virtual void SetAudioRecording(bool) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::DtlsTransportInterface>
-    LookupDtlsTransportByMid(::std::string const& a1) = 0;
+    LookupDtlsTransportByMid(::std::string const&) = 0;
 
     virtual ::webrtc::scoped_refptr<::webrtc::SctpTransportInterface> GetSctpTransport() const = 0;
 
@@ -488,15 +487,15 @@ public:
 
     virtual ::std::optional<bool> can_trickle_ice_candidates() = 0;
 
-    virtual void AddAdaptationResource(::webrtc::scoped_refptr<::webrtc::Resource> a1) = 0;
+    virtual void AddAdaptationResource(::webrtc::scoped_refptr<::webrtc::Resource>) = 0;
 
-    virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> a1, int64 a2) = 0;
+    virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput>, int64) = 0;
 
-    virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput> a1) = 0;
+    virtual bool StartRtcEventLog(::std::unique_ptr<::webrtc::RtcEventLogOutput>) = 0;
 
     virtual void StopRtcEventLog() = 0;
 
-    virtual void SetDataChannelEventObserver(::std::unique_ptr<::webrtc::DataChannelEventObserverInterface> a1) = 0;
+    virtual void SetDataChannelEventObserver(::std::unique_ptr<::webrtc::DataChannelEventObserverInterface>) = 0;
 
     virtual void Close() = 0;
 
@@ -517,7 +516,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::std::string_view AsString(::webrtc::PeerConnectionInterface::SignalingState state);
+    MCNAPI static ::std::string_view AsString(::webrtc::PeerConnectionInterface::SignalingState);
 #endif
     // NOLINTEND
 
@@ -525,12 +524,12 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI ::webrtc::RTCError $RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface> a1);
+    MCNAPI ::webrtc::RTCError $RemoveTrackOrError(::webrtc::scoped_refptr<::webrtc::RtpSenderInterface>);
 
     MCNAPI void $ClearStatsCache();
 
     MCNAPI ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::DataChannelInterface>>
-    $CreateDataChannelOrError(::std::string const& a1, ::webrtc::DataChannelInit const* a2);
+    $CreateDataChannelOrError(::std::string const&, ::webrtc::DataChannelInit const*);
 #endif
 
     MCNAPI ::webrtc::scoped_refptr<::webrtc::DataChannelInterface>
@@ -538,21 +537,22 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void $SetLocalDescription(
-        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>                a1,
-        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a2
+        ::std::unique_ptr<::webrtc::SessionDescriptionInterface>,
+        ::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>
     );
 
-    MCNAPI void $SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface> a1);
+    MCNAPI void $SetLocalDescription(::webrtc::scoped_refptr<::webrtc::SetLocalDescriptionObserverInterface>);
 
-    MCNAPI void $SetLocalDescription(::webrtc::SetSessionDescriptionObserver* a1);
+    MCNAPI void $SetLocalDescription(::webrtc::SetSessionDescriptionObserver*);
 
-    MCNAPI void
-    $SetRemoteDescription(::webrtc::SetSessionDescriptionObserver* a1, ::webrtc::SessionDescriptionInterface* a2);
+    MCNAPI void $SetRemoteDescription(::webrtc::SetSessionDescriptionObserver*, ::webrtc::SessionDescriptionInterface*);
 
-    MCNAPI void
-    $AddIceCandidate(::std::unique_ptr<::webrtc::IceCandidate> a1, ::std::function<void(::webrtc::RTCError)> a2);
+    MCNAPI void $AddIceCandidate(
+        ::std::unique_ptr<::webrtc::IceCandidate> candidate,
+        ::std::function<void(::webrtc::RTCError)> callback
+    );
 
-    MCNAPI bool $RemoveIceCandidates(::std::vector<::webrtc::Candidate> const& a1);
+    MCNAPI bool $RemoveIceCandidates(::std::vector<::webrtc::Candidate> const& candidates);
 #endif
     // NOLINTEND
 

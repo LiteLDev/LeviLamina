@@ -14,11 +14,31 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI DropdownItemData(::ScriptModuleMinecraftServerUI::DropdownItemData const&);
+
+    MCNAPI DropdownItemData(::ScriptModuleMinecraftServerUI::DropdownItemData&&);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     DropdownItemData& operator=(DropdownItemData const&);
     DropdownItemData();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::DropdownItemData const&);
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::DropdownItemData&&);
 #endif
     // NOLINTEND
 };

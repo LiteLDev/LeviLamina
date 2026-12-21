@@ -22,9 +22,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI SubChunkChange(::std::shared_ptr<::LevelChunk> levelChunk, ::std::function<void(::BlockSource&)>&& change);
+#endif
 
     MCNAPI ~SubChunkChange();
-#endif
     // NOLINTEND
 
 public:
@@ -40,14 +40,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    SubChunkChange();
-#endif
-
-#if defined(LL_PLAT_A)
     SubChunkChange();
     SubChunkChange(SubChunkChange const&);
-#endif
     // NOLINTEND
 
 public:
@@ -62,8 +56,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

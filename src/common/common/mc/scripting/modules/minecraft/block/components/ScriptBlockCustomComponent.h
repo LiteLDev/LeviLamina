@@ -45,6 +45,10 @@ public:
         ::Scripting::WeakLifetimeScope const& scope
     );
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptBlockCustomComponent(::ScriptModuleMinecraft::ScriptBlockCustomComponent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -65,7 +69,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockCustomComponent& operator=(ScriptBlockCustomComponent const&);
     ScriptBlockCustomComponent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBlockCustomComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -88,6 +99,10 @@ public:
                                               parameters,
         ::Scripting::WeakLifetimeScope const& scope
     );
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockCustomComponent const&);
 #endif
     // NOLINTEND
 

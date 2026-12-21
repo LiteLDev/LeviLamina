@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/editor/AnnotationType.h"
 #include "mc/editor/network/NetworkPayload.h"
+#include "mc/server/editor/selection/INetworkPayload.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,7 +34,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual ~AnnotationMetadataPayload() /*override*/;
+    virtual ~AnnotationMetadataPayload() /*override*/ = default;
     // NOLINTEND
 
 public:

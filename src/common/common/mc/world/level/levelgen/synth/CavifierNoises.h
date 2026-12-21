@@ -36,11 +36,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI CavifierNoises(::CavifierNoises const&);
 
     MCNAPI ~CavifierNoises();
-#endif
     // NOLINTEND
 
 public:
@@ -69,14 +67,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    CavifierNoises();
-#endif
-
-#if defined(LL_PLAT_A)
     CavifierNoises& operator=(CavifierNoises const&);
     CavifierNoises();
-#endif
     // NOLINTEND
 
 public:
@@ -88,16 +80,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::CavifierNoises const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

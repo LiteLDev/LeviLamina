@@ -14,10 +14,34 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~MeshResolvedColorPlacement();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     MeshResolvedColorPlacement& operator=(MeshResolvedColorPlacement const&);
     MeshResolvedColorPlacement();
+#endif
+
+#if defined(LL_PLAT_C)
+    MeshResolvedColorPlacement& operator=(MeshResolvedColorPlacement const&);
+    MeshResolvedColorPlacement();
+    MeshResolvedColorPlacement(MeshResolvedColorPlacement const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

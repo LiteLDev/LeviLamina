@@ -72,7 +72,7 @@ public:
 
     ItemDescriptorCount(::ItemDescriptor const& descriptor, ushort stackSize);
 
-    ItemDescriptorCount(::std::string_view const item, int auxValue, ushort stackSize);
+    ItemDescriptorCount(::std::string_view item, int auxValue, ushort stackSize);
 
     ItemDescriptorCount(::ItemTag const& itemTag, ushort stackSize);
 #endif

@@ -47,7 +47,13 @@ public:
 
     virtual bool handlesPendingWrites() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void informPendingWriteSize(uint64, bool) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void informPendingWriteSize(uint64, bool const) /*override*/;
+#endif
 
     virtual uint64 estimatePendingWriteDiskSize(uint64 rawFileSize) const /*override*/;
 

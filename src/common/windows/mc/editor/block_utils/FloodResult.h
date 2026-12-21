@@ -21,10 +21,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FloodResult();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     FloodResult& operator=(FloodResult const&);
     FloodResult();
+    FloodResult(FloodResult const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

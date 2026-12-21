@@ -128,7 +128,13 @@ public:
 
     virtual void setAssociatedBlockPos(::BlockPos const& pos) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setAssociatedEntityUniqueID(::ActorUniqueID uniqueID) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID) /*override*/;
+#endif
 
     virtual void addStaticScreenVars(::Json::Value& globalVars) /*override*/;
 
@@ -197,7 +203,13 @@ public:
 
     virtual void _registerAutoPlaceOrder() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void _createItemLockNotification(::ItemLockAction action);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _createItemLockNotification(::ItemLockAction const action);
+#endif
 
     virtual ::ProgressiveTakeBarLocation
     _getProgressiveBarDirection(::std::string const& collectionName, int collectionIndex) const;
@@ -425,7 +437,13 @@ public:
 
     MCNAPI void $setAssociatedBlockPos(::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID uniqueID);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID const uniqueID);
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void $addStaticScreenVars(::Json::Value& globalVars);
 
@@ -500,7 +518,13 @@ public:
         int                  collectionIndex
     ) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $_createItemLockNotification(::ItemLockAction action);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_createItemLockNotification(::ItemLockAction const action);
+#endif
 
     MCNAPI ::ProgressiveTakeBarLocation
     $_getProgressiveBarDirection(::std::string const& collectionName, int collectionIndex) const;

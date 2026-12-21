@@ -18,17 +18,35 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+    MCNAPI AnalyticalLight(::mce::AnalyticalLight&&);
+#endif
+
     MCNAPI ~AnalyticalLight();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    AnalyticalLight& operator=(AnalyticalLight const&);
+    AnalyticalLight();
+    AnalyticalLight(AnalyticalLight const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::mce::AnalyticalLight&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

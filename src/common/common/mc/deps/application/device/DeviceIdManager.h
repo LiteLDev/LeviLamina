@@ -22,7 +22,13 @@ public:
     // NOLINTBEGIN
     virtual void initialize() = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void updateDeviceId(bool isAnonymous) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateDeviceId(bool const isAnonymous) = 0;
+#endif
 
     virtual ::std::string const& getDeviceId() const = 0;
 

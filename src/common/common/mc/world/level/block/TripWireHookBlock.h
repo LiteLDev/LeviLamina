@@ -72,6 +72,20 @@ public:
     MCNAPI TripWireHookBlock(::std::string const& nameId, int id);
 #endif
 
+#if !defined(LL_PLAT_C)
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void calculateState(::BlockSource& region, ::BlockPos const& pos, bool isBeingDestroyed, int wireSourceIdx) const;
+#endif
+
+    MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
+
+    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+
+#if defined(LL_PLAT_C)
+    MCAPI void calculateState(::BlockSource& region, ::BlockPos const& pos, int wireSourceIdx) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _emitState(
         ::BlockSource&    region,
         ::BlockPos const& pos,
@@ -80,13 +94,7 @@ public:
         bool              wasAttached,
         bool              wasPowered
     ) const;
-
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    void calculateState(::BlockSource& region, ::BlockPos const& pos, bool isBeingDestroyed, int wireSourceIdx) const;
-
-    MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
-
-    MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
+#endif
     // NOLINTEND
 
 public:
@@ -101,6 +109,21 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     TripWireHookBlock();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _emitState(
+        ::BlockSource&    region,
+        ::BlockPos const& pos,
+        bool              attached,
+        bool              powered,
+        bool              wasAttached,
+        bool              wasPowered
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -26,12 +26,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI TeleportToOwnerGoalDefinition();
-
-    MCNAPI bool operator==(::SharedTypes::v1_26_10::TeleportToOwnerGoalDefinition const&) const;
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~TeleportToOwnerGoalDefinition();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool operator==(::SharedTypes::v1_26_10::TeleportToOwnerGoalDefinition const&) const;
 #endif
     // NOLINTEND
 
@@ -60,9 +60,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

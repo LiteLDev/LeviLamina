@@ -53,6 +53,8 @@ public:
             ::Bedrock::DeviceIdErrorType::NoCacheFound,
             ::Bedrock::DeviceIdErrorType::CacheOpenFailed,
             ::Bedrock::DeviceIdErrorType::ValidationFail>> writeToCacheFolder(::Core::Path const& pathToCacheFolder);
+
+    MCNAPI ~DeviceIdRecord();
 #endif
     // NOLINTEND
 
@@ -134,6 +136,14 @@ public:
     MCNAPI void* $constructor();
 
     MCNAPI void* $constructor(::std::string const& deviceId);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

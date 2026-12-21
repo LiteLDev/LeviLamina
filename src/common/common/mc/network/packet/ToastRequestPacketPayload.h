@@ -13,8 +13,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+    MCNAPI ToastRequestPacketPayload(::ToastRequestPacketPayload const&);
+#endif
+
     MCNAPI ~ToastRequestPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ToastRequestPacketPayload& operator=(::ToastRequestPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -27,10 +33,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ToastRequestPacketPayload& operator=(ToastRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ToastRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

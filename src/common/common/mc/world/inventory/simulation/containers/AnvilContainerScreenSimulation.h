@@ -93,15 +93,19 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI ::RecipeNetId const
     _getRecipeNetIdForMapItems(::ItemStack const& inputStack, ::ItemStack const& materialStack) const;
-
-    MCNAPI ::ContainerScreenActionResult
-    _tryTransferCraft(::ContainerValidationSlotData const&, ::ContainerValidationSlotData const& dstSlot);
 #endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI ::ContainerScreenActionResult
+    _tryTransferCraft(::ContainerValidationSlotData const&, ::ContainerValidationSlotData const& dstSlot);
+
     MCNAPI void setItemName(::Bedrock::Safety::RedactableString const& itemName);
 
     MCNAPI void setItemPreview(::Bedrock::Safety::RedactableString const& itemPreview);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult _tryTransferCraft(::ContainerValidationSlotData const& dstSlot);
 #endif
     // NOLINTEND
 

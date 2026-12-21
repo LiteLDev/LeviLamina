@@ -23,11 +23,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Params();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         Params& operator=(Params const&);
         Params();
+        Params(Params const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -43,24 +60,15 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit ClientMessageDeliveryNotification(::std::string messageId);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ClientMessageDeliveryNotification();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ClientMessageDeliveryNotification& operator=(ClientMessageDeliveryNotification const&);
-    ClientMessageDeliveryNotification();
-#endif
-
-#if defined(LL_PLAT_A)
     ClientMessageDeliveryNotification& operator=(ClientMessageDeliveryNotification const&);
     ClientMessageDeliveryNotification();
     ClientMessageDeliveryNotification(ClientMessageDeliveryNotification const&);
-#endif
     // NOLINTEND
 
 public:
@@ -72,9 +80,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -4,14 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
 #include "mc/platform/threading/SpinLockImpl.h"
-#endif
 #include "mc/world/item/FertilizerType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/BlockDescriptor.h"
-#endif
 #include "mc/world/level/block/BlockType.h"
 #include "mc/world/level/block/CropBlock.h"
 #include "mc/world/level/block/CropGrowthTarget.h"

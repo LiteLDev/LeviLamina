@@ -25,33 +25,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::unique_ptr<::IScreenCapabilities> get(::std::string const& screenName) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ScreenCapabilitiesRepo();
-#endif
+
+    MCNAPI ::std::unique_ptr<::IScreenCapabilities> get(::std::string const& screenName) const;
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScreenCapabilitiesRepo& operator=(ScreenCapabilitiesRepo const&);
-    ScreenCapabilitiesRepo();
-#endif
-
-#if defined(LL_PLAT_A)
     ScreenCapabilitiesRepo& operator=(ScreenCapabilitiesRepo const&);
     ScreenCapabilitiesRepo();
     ScreenCapabilitiesRepo(ScreenCapabilitiesRepo const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

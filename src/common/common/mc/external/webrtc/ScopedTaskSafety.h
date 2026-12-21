@@ -23,7 +23,7 @@ public:
     MCNAPI ~ScopedTaskSafety();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void reset(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag> new_flag);
+    MCNAPI void reset(::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>);
 #endif
     // NOLINTEND
 

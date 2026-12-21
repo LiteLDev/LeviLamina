@@ -27,6 +27,21 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptPartyDestinationCookieResponseAfterEvent(
+        ::ScriptModuleParties::ScriptPartyDestinationCookieResponseAfterEvent const&
+    );
+
+    MCNAPI ~ScriptPartyDestinationCookieResponseAfterEvent();
+
+    MCNAPI ::ScriptModuleParties::ScriptPartyDestinationCookieResponseAfterEvent&
+    operator=(::ScriptModuleParties::ScriptPartyDestinationCookieResponseAfterEvent&&);
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptPartyDestinationCookieResponseAfterEvent(
@@ -40,6 +55,22 @@ public:
     // NOLINTBEGIN
     ScriptPartyDestinationCookieResponseAfterEvent& operator=(ScriptPartyDestinationCookieResponseAfterEvent const&);
     ScriptPartyDestinationCookieResponseAfterEvent();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleParties::ScriptPartyDestinationCookieResponseAfterEvent const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

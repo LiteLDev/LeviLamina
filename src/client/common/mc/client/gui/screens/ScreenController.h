@@ -822,7 +822,13 @@ public:
 
     virtual void setAssociatedBlockPos(::BlockPos const& pos);
 
+#if defined(LL_PLAT_C)
+    virtual void setAssociatedEntityUniqueID(::ActorUniqueID unqiueID);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
+#endif
 
     virtual void setSuspendInput(bool suspendInput);
 
@@ -1427,7 +1433,13 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedBlockPos(::BlockPos const& pos);
 
-    LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
+#if defined(LL_PLAT_C)
+    MCFOLD void $setAssociatedEntityUniqueID(::ActorUniqueID unqiueID);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void $setAssociatedEntityUniqueID(::ActorUniqueID const unqiueID);
+#endif
 
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $setSuspendInput(bool suspendInput);
 

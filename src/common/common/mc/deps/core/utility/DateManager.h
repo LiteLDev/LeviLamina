@@ -107,12 +107,23 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static int _parseTime(char const* str, uint64 const len, uint* hours, uint* minutes, uint* seconds);
+#if !defined(LL_PLAT_A)
+    MCNAPI static int _parseTime(char const* str, uint64 len, uint* hours, uint* minutes, uint* seconds);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI static int _parseTime(char const* str, uint64 const len, uint* hours, uint* minutes, uint* seconds);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static int
+    _parseTimeZone(char const* str, uint64 len, ::DateManager::TimeZoneType* type, int* hours, int* minutes);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static int
     _parseTimeZone(char const* str, uint64 const len, ::DateManager::TimeZoneType* type, int* hours, int* minutes);
 
-#if defined(LL_PLAT_A)
     MCNAPI static double daysUntilDate(int64 const now, int64 const time);
 #endif
 

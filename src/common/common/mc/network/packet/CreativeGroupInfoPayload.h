@@ -19,7 +19,11 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI CreativeGroupInfoPayload(::CreativeGroupInfoPayload const&);
+
     MCAPI ~CreativeGroupInfoPayload();
+
+    MCNAPI ::CreativeGroupInfoPayload& operator=(::CreativeGroupInfoPayload&&);
 #endif
     // NOLINTEND
 
@@ -29,6 +33,22 @@ public:
     CreativeGroupInfoPayload() = default;
 
     CreativeGroupInfoPayload(::SharedTypes::CreativeItemCategory, ::std::string, ::NetworkItemInstanceDescriptor);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    CreativeGroupInfoPayload& operator=(CreativeGroupInfoPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::CreativeGroupInfoPayload const&);
+#endif
     // NOLINTEND
 
 public:

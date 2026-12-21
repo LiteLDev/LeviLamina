@@ -78,9 +78,9 @@ public:
     MCNAPI explicit WeakReference(::webrtc::FinalRefCountedObject<::webrtc::internal::WeakReference::Flag> const* flag);
 #endif
 
-    MCNAPI WeakReference(::webrtc::internal::WeakReference const&);
+    MCNAPI WeakReference(::webrtc::internal::WeakReference const& other);
 
-    MCNAPI WeakReference(::webrtc::internal::WeakReference&&);
+    MCNAPI WeakReference(::webrtc::internal::WeakReference&& other);
 
     MCNAPI ~WeakReference();
 
@@ -108,9 +108,9 @@ public:
     MCNAPI void* $constructor(::webrtc::FinalRefCountedObject<::webrtc::internal::WeakReference::Flag> const* flag);
 #endif
 
-    MCNAPI void* $constructor(::webrtc::internal::WeakReference const&);
+    MCNAPI void* $constructor(::webrtc::internal::WeakReference const& other);
 
-    MCNAPI void* $constructor(::webrtc::internal::WeakReference&&);
+    MCNAPI void* $constructor(::webrtc::internal::WeakReference&& other);
     // NOLINTEND
 
 public:

@@ -7,10 +7,8 @@
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/AbstractArrow.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/effect/EffectDuration.h"
 #include "mc/world/effect/MobEffect.h"
-#endif
 #include "mc/world/effect/MobEffectInstance.h"
 
 // auto generated forward declare list

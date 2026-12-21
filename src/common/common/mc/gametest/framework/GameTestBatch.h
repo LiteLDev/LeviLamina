@@ -22,12 +22,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI GameTestBatch(::gametest::GameTestBatch const&);
+
+    MCNAPI GameTestBatch(::gametest::GameTestBatch&&);
+
     MCNAPI GameTestBatch(
         ::std::string                                                      name,
         ::std::vector<::std::shared_ptr<::gametest::BaseGameTestFunction>> testFunctions,
         ::std::function<void()>                                            beforeBatchFunction,
         ::std::function<void()>                                            afterBatchFunction
     );
+
+    MCNAPI ~GameTestBatch();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& getName();
@@ -37,51 +43,35 @@ public:
     MCNAPI void runAfterBatchFunction();
 
     MCNAPI void runBeforeBatchFunction();
-
-    MCNAPI GameTestBatch(::gametest::GameTestBatch const&);
-
-    MCNAPI GameTestBatch(::gametest::GameTestBatch&&);
-
-    MCNAPI ~GameTestBatch();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    GameTestBatch();
-#endif
-
-#if defined(LL_PLAT_A)
     GameTestBatch& operator=(GameTestBatch const&);
     GameTestBatch();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::gametest::GameTestBatch const&);
+
+    MCNAPI void* $constructor(::gametest::GameTestBatch&&);
+
     MCNAPI void* $constructor(
         ::std::string                                                      name,
         ::std::vector<::std::shared_ptr<::gametest::BaseGameTestFunction>> testFunctions,
         ::std::function<void()>                                            beforeBatchFunction,
         ::std::function<void()>                                            afterBatchFunction
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::gametest::GameTestBatch const&);
-
-    MCNAPI void* $constructor(::gametest::GameTestBatch&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

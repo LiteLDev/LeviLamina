@@ -11,7 +11,7 @@ MCNAPI bool isFullyQualifiedName(::std::string_view str);
 
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::add_lvalue_reference_t<char const[]> EDITOR_NAMESPACE();
+MCNAPI ::std::add_lvalue_reference_t<char const[7]> EDITOR_NAMESPACE();
 // NOLINTEND
 
 } // namespace Editor::Namespaces

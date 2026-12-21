@@ -18,9 +18,7 @@ public:
     MCAPI ChordButtonMapping(::ChordButtonMapping const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ChordButtonMapping();
-#endif
     // NOLINTEND
 
 public:
@@ -42,8 +40,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

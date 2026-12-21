@@ -21,12 +21,10 @@ public:
     // NOLINTBEGIN
     MCNAPI ComponentItemDataAll_Latest(::ComponentItemDataAll_Latest&&);
 
+    MCNAPI ~ComponentItemDataAll_Latest();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::ComponentItemDataAll_Latest& operator=(::ComponentItemDataAll_Latest const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ComponentItemDataAll_Latest();
 #endif
     // NOLINTEND
 
@@ -54,8 +52,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

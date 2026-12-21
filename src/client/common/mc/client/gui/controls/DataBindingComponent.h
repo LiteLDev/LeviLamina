@@ -3,10 +3,19 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/client/gui/ExprToken.h"
+#include "mc/client/gui/ExprTokenType.h"
+#include "mc/client/gui/LiteralType.h"
+#include "mc/client/gui/OperatorType.h"
+#endif
 #include "mc/client/gui/UiExpression.h"
 #include "mc/client/gui/controls/BindingCondition.h"
 #include "mc/client/gui/controls/BindingType.h"
 #include "mc/client/gui/controls/UIComponent.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/json/Value.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -46,35 +55,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI DataBinding(::DataBindingComponent::DataBinding const&);
 
         MCNAPI ~DataBinding();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         DataBinding& operator=(DataBinding const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::DataBindingComponent::DataBinding const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -130,9 +131,6 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void _updateCollectionBindingIndicies();
 #endif
-
-    MCNAPI void
-    _updateCustomComponentsPostBinding(::std::string_view propertyName, ::UIControl& owner, ::UiExpression expression);
 
 #if defined(LL_PLAT_C)
     MCNAPI void addCollectionBinding(
@@ -217,6 +215,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     DataBindingComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static void
+    _updateCustomComponentsPostBinding(::std::string_view propertyName, ::UIControl& owner, ::UiExpression expression);
     // NOLINTEND
 
 public:

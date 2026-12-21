@@ -16,36 +16,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI RequestHeader(::CodeBuilder::RequestHeader const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI ~RequestHeader();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI RequestHeader(::CodeBuilder::RequestHeader const&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     RequestHeader& operator=(RequestHeader const&);
     RequestHeader();
-    RequestHeader(RequestHeader const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    RequestHeader& operator=(RequestHeader const&);
-    RequestHeader();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::CodeBuilder::RequestHeader const&);
-#endif
     // NOLINTEND
 
 public:

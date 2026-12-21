@@ -28,6 +28,18 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI ~DataTracker();
+
+    MCNAPI ::OreUI::DataTracker& operator=(::OreUI::DataTracker&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    DataTracker& operator=(DataTracker const&);
+    DataTracker();
+    DataTracker(DataTracker const&);
 #endif
     // NOLINTEND
 

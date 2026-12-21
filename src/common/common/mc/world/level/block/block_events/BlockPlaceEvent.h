@@ -54,7 +54,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockPlaceEvent(::BlockSource& region, ::BlockPos const pos, ::Block const& previousBlock);
+    BlockPlaceEvent(::BlockSource& region, ::BlockPos pos, ::Block const& previousBlock);
 #endif
     // NOLINTEND
 

@@ -18,6 +18,9 @@ namespace ClientBlockPipeline { struct BlockSchematic; }
 namespace ClientBlockPipeline { struct PositionVertexAttributes; }
 namespace ClientBlockPipeline { struct QuadIndices; }
 #endif
+#if defined(LL_PLAT_C)
+namespace ClientBlockPipeline { struct TotalExtractionData; }
+#endif
 namespace ClientBlockPipeline::WorldView { class Interface; }
 // clang-format on
 
@@ -53,6 +56,8 @@ _isSolidHelper(::Block const& block, ::BlockPos const& pos, ::ClientBlockPipelin
 MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>& BLOCK_UNIT_CUBE_SCHEMATIC();
 
 MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>& BLOCK_UNIT_CUBE_SCHEMATIC_V1();
+
+MCNAPI ::ClientBlockPipeline::TotalExtractionData& perThreadExtractionData();
 #endif
 // NOLINTEND
 

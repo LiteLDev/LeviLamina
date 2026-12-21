@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
 #if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/response/EventResponseBase.h"

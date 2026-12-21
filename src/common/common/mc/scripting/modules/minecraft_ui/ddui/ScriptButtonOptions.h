@@ -23,12 +23,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptButtonOptions(::ScriptModuleMinecraftServerUI::ScriptButtonOptions const&);
 
     MCNAPI ScriptButtonOptions(::ScriptModuleMinecraftServerUI::ScriptButtonOptions&&);
 
     MCNAPI ~ScriptButtonOptions();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptButtonOptions&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptButtonOptions&&);
 #endif
     // NOLINTEND
 
@@ -48,19 +51,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptButtonOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptButtonOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

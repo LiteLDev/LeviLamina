@@ -23,7 +23,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~WorldRecoveryTelemetryEvent();
 #endif
     // NOLINTEND
@@ -31,12 +31,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     WorldRecoveryTelemetryEvent& operator=(WorldRecoveryTelemetryEvent const&);
     WorldRecoveryTelemetryEvent();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     WorldRecoveryTelemetryEvent& operator=(WorldRecoveryTelemetryEvent const&);
     WorldRecoveryTelemetryEvent();
     WorldRecoveryTelemetryEvent(WorldRecoveryTelemetryEvent const&);
@@ -46,7 +46,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

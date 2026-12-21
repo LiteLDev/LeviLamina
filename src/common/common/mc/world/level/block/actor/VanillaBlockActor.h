@@ -211,7 +211,7 @@ public:
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockActor& $getBlockActor();
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockActor const& $getBlockActor() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::BlockActor const& $getBlockActor() const;
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)::BlockPos const& $getBlockActorPosition() const;
 

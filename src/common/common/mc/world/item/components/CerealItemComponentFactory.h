@@ -114,11 +114,21 @@ public:
     MCNAPI static ::CerealItemComponentFactory* contextInstanceIfAvailable(::cereal::ReflectionCtx const& ctx);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI static void deprecateComponentStartingFromVersion(
+        ::std::string const&           name,
+        ::SemVersion                   deprecatedVersion,
+        ::cereal::ReflectionCtx const& ctx
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static void deprecateComponentStartingFromVersion(
         ::std::string const&           name,
         ::SemVersion const             deprecatedVersion,
         ::cereal::ReflectionCtx const& ctx
     );
+#endif
 
     MCNAPI static ::std::optional<::SemVersion>
     getReleasedMinFormatVersionForAnyComponent(::cereal::ReflectionCtx const& ctx);

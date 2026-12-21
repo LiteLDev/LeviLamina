@@ -48,32 +48,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~AddModifier();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        AddModifier& operator=(AddModifier const&);
-        AddModifier();
-#endif
-
-#if defined(LL_PLAT_A)
         AddModifier& operator=(AddModifier const&);
         AddModifier();
         AddModifier(AddModifier const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -88,32 +77,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~RemoveModifier();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        RemoveModifier& operator=(RemoveModifier const&);
-        RemoveModifier();
-#endif
-
-#if defined(LL_PLAT_A)
         RemoveModifier& operator=(RemoveModifier const&);
         RemoveModifier();
         RemoveModifier(RemoveModifier const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

@@ -36,7 +36,7 @@ public:
     // NOLINTBEGIN
     DataTransferServiceIdentifiersRequestResponsePayload() = default;
 
-    DataTransferServiceIdentifiersRequestResponsePayload(::mce::UUID const, ::std::vector<::HashedString> const&, bool);
+    DataTransferServiceIdentifiersRequestResponsePayload(::mce::UUID, ::std::vector<::HashedString> const&, bool);
     // NOLINTEND
 
 public:

@@ -62,13 +62,7 @@ public:
 
     virtual void appendShaderPathForGfxAPI() /*override*/;
 
-#if defined(LL_PLAT_C)
-    virtual ~RenderMaterial() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~RenderMaterial() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

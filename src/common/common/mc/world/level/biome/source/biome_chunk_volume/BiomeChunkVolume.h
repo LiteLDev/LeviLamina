@@ -24,7 +24,7 @@ calculateBlendingNeeds(::BiomeChunkVolume::BiomeSamplesContainer const& biomeDat
 
 #if !defined(LL_PLAT_A)
 MCNAPI ::std::vector<::Vec3> const
-calculateVoronoiOffsets(uint levelSeed, ::BlockPos bufferWorldOrigin, int bufferSizeXZ, int bufferSizeY);
+calculateVoronoiOffsets(uint levelSeed, ::BlockPos bufferWorldOrigin, int bufferSizeY);
 #endif
 
 MCNAPI ::std::vector<::std::unique_ptr<::SubChunkStorage<::Biome>>> makeBiomeStoragesForChunk(

@@ -20,34 +20,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~FlipbookTextureDescription();
-
-#if defined(LL_PLAT_A)
     MCNAPI FlipbookTextureDescription(::FlipbookTextureDescription const&);
-#endif
+
+    MCNAPI ~FlipbookTextureDescription();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     FlipbookTextureDescription& operator=(FlipbookTextureDescription const&);
     FlipbookTextureDescription();
-    FlipbookTextureDescription(FlipbookTextureDescription const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    FlipbookTextureDescription& operator=(FlipbookTextureDescription const&);
-    FlipbookTextureDescription();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::FlipbookTextureDescription const&);
-#endif
     // NOLINTEND
 
 public:

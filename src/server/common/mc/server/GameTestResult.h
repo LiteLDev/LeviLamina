@@ -17,13 +17,32 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI GameTestResult(::GameTestResult const&);
+
+    MCNAPI ~GameTestResult();
+
+    MCNAPI ::GameTestResult& operator=(::GameTestResult const&);
+
+    MCNAPI ::GameTestResult& operator=(::GameTestResult&&);
+
     MCNAPI bool operator==(::GameTestResult const& rhs) const;
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    GameTestResult& operator=(GameTestResult const&);
     GameTestResult();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::GameTestResult const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

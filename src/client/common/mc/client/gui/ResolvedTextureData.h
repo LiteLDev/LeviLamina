@@ -18,11 +18,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ResolvedTextureData(::UI::Resources::ResolvedTextureData const&);
+
     MCNAPI ~ResolvedTextureData();
 
 #if defined(LL_PLAT_A)
-    MCNAPI ResolvedTextureData(::UI::Resources::ResolvedTextureData const&);
-
     MCNAPI ResolvedTextureData(::UI::Resources::ResolvedTextureData&&);
 #endif
     // NOLINTEND
@@ -30,17 +30,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ResolvedTextureData& operator=(ResolvedTextureData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::UI::Resources::ResolvedTextureData const&);
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::UI::Resources::ResolvedTextureData&&);
 #endif
     // NOLINTEND

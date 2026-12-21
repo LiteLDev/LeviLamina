@@ -30,6 +30,8 @@ public:
     MCNAPI NoiseBlockSpecifier(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
 
     MCNAPI ::SharedTypes::v1_26_30::NoiseBlockSpecifier& operator=(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&);
+
+    MCNAPI ::SharedTypes::v1_26_30::NoiseBlockSpecifier& operator=(::SharedTypes::v1_26_30::NoiseBlockSpecifier&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::v1_26_30::NoiseBlockSpecifier const&) const;

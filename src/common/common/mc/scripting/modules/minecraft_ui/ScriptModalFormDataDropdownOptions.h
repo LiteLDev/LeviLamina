@@ -20,24 +20,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptModalFormDataDropdownOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptModalFormDataDropdownOptions& operator=(ScriptModalFormDataDropdownOptions const&);
-    ScriptModalFormDataDropdownOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptModalFormDataDropdownOptions& operator=(ScriptModalFormDataDropdownOptions const&);
     ScriptModalFormDataDropdownOptions();
     ScriptModalFormDataDropdownOptions(ScriptModalFormDataDropdownOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -49,9 +40,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

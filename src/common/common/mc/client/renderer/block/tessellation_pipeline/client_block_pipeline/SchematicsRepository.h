@@ -74,12 +74,11 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI SchematicsRepository();
+#endif
 
-    MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>
-    _createUnitCube(::Matrix const& postModelSpaceTransform, uchar rotX, uchar rotY, uchar rotZ, bool isV1);
-
+#if defined(LL_PLAT_C)
     MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic> _loadSchematic(
-        ::GeometryPtr const                                     geoPtr,
+        ::GeometryPtr                                           geoPtr,
         ::BlockCullingData const*                               cullingDataPtr,
         ::HashedString const&                                   cullingLayer,
         ::BlockTransformationComponent const*                   transformComponent,
@@ -91,6 +90,17 @@ public:
 #endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic> _loadSchematic(
+        ::GeometryPtr const                                     geoPtr,
+        ::BlockCullingData const*                               cullingDataPtr,
+        ::HashedString const&                                   cullingLayer,
+        ::BlockTransformationComponent const*                   transformComponent,
+        ::Matrix const&                                         preModelSpaceTransform,
+        ::Matrix const&                                         postModelSpaceTransform,
+        ::std::variant<bool, ::std::set<::HashedString>> const& lockUVs,
+        ::Experiments const*
+    );
+
     MCNAPI ::std::shared_ptr<::ClientBlockPipeline::MaterialRepository> getMaterialRepo() const;
 #endif
 
@@ -127,6 +137,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI static ::std::shared_ptr<::ClientBlockPipeline::BlockSchematic>
+    _createUnitCube(::Matrix const& postModelSpaceTransform, uchar rotX, uchar rotY, uchar rotZ, bool isV1);
+#endif
+
 #if defined(LL_PLAT_C)
     MCNAPI static bool _hasAllPartsWithinBufferLimit(
         ::Vec3 const&                 schematicMin,

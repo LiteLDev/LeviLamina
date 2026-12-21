@@ -106,7 +106,13 @@ public:
         ::BlockPos const&                                         pos
     ) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual void _addHardCodedBlockComponents(::Experiments const&) /*override*/;
 
@@ -132,7 +138,6 @@ public:
 
 #if !defined(LL_PLAT_S)
     MCNAPI void setBaseShape(::Block const& block, ::AABB& shape, bool shrink) const;
-#endif
 
     MCNAPI bool setInnerPieceShape(
         ::Block const& block,
@@ -144,6 +149,7 @@ public:
 
     MCNAPI bool
     setStepShape(::Block const& block, ::IConstBlockSource const&, ::BlockPos const&, ::AABB& shape, bool shrink) const;
+#endif
     // NOLINTEND
 
 public:
@@ -157,6 +163,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static bool setInnerPieceShape(::Block const& block, ::AABB& shape, bool shrink);
+
+    MCNAPI static bool setStepShape(::Block const& block, ::AABB& shape, bool shrink);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI static uchar stairDirectionToFacing(int stairDirection);
 #endif
@@ -253,7 +265,13 @@ public:
         ::BlockPos const&                                         pos
     ) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const&);
     // NOLINTEND

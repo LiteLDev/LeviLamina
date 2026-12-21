@@ -42,11 +42,9 @@ public:
 
     MCNAPI ~SendEventChoice();
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventChoice const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_26_60::SendEventChoice& operator=(::SharedTypes::v1_26_60::SendEventChoice&&);
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_26_60::SendEventChoice const&) const;
     // NOLINTEND
 
 public:

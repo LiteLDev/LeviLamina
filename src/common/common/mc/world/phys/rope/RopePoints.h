@@ -26,5 +26,17 @@ public:
 
     MCNAPI uint64 size() const;
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~RopePoints();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

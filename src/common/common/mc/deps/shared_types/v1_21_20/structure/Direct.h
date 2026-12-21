@@ -17,6 +17,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI Direct(::SharedTypes::v1_21_20::PoolAliases::Direct const&);
+
+    MCNAPI ::SharedTypes::v1_21_20::PoolAliases::Direct& operator=(::SharedTypes::v1_21_20::PoolAliases::Direct&&);
 #endif
     // NOLINTEND
 

@@ -21,6 +21,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI CameraAimAssistActorPriorityServerComponent();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void clearDirty();
 
@@ -43,5 +47,13 @@ public:
         ::HashedString const& actorId,
         int                   newPriority
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
     // NOLINTEND
 };

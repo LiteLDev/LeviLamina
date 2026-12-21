@@ -59,7 +59,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI AnyDataChunk(::webrtc::StrongAlias<::dcsctp::TSNTag, uint> tsn, ::dcsctp::Data data, bool immediate_ack);
+    MCNAPI AnyDataChunk(::webrtc::StrongAlias<::dcsctp::TSNTag, uint>, ::dcsctp::Data, bool);
 #endif
     // NOLINTEND
 
@@ -78,7 +78,7 @@ public:
     );
 
 #if defined(LL_PLAT_A)
-    AnyDataChunk(::webrtc::StrongAlias<::dcsctp::TSNTag, uint> tsn, ::dcsctp::Data data, bool immediate_ack);
+    AnyDataChunk(::webrtc::StrongAlias<::dcsctp::TSNTag, uint>, ::dcsctp::Data, bool);
 #endif
     // NOLINTEND
 
@@ -94,8 +94,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void*
-    $constructor(::webrtc::StrongAlias<::dcsctp::TSNTag, uint> tsn, ::dcsctp::Data data, bool immediate_ack);
+    MCNAPI void* $constructor(::webrtc::StrongAlias<::dcsctp::TSNTag, uint>, ::dcsctp::Data, bool);
 #endif
     // NOLINTEND
 

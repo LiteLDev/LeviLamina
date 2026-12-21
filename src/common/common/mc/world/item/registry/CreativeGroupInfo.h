@@ -35,6 +35,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI CreativeGroupInfo(::CreativeGroupInfo const&);
+
 #if defined(LL_PLAT_A)
     MCNAPI CreativeGroupInfo(
         ::CreativeItemRegistry*             registry,
@@ -59,8 +61,6 @@ public:
     MCNAPI ::std::vector<uint> const& getItems() const;
 
     MCNAPI ::std::string const& getName() const;
-
-    MCNAPI CreativeGroupInfo(::CreativeGroupInfo const&);
 #endif
     // NOLINTEND
 
@@ -91,19 +91,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    CreativeGroupInfo();
-#endif
-
-#if defined(LL_PLAT_A)
     CreativeGroupInfo& operator=(CreativeGroupInfo const&);
     CreativeGroupInfo();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::CreativeGroupInfo const&);
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::CreativeItemRegistry*             registry,
@@ -112,8 +108,6 @@ public:
         uint                                index,
         ::ItemInstance const&               icon
     );
-
-    MCNAPI void* $constructor(::CreativeGroupInfo const&);
 #endif
     // NOLINTEND
 

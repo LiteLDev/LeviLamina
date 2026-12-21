@@ -13,31 +13,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~FogCommandSettings();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::FogCommandSettings& operator=(::FogCommandSettings&&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    FogCommandSettings& operator=(FogCommandSettings const&);
-    FogCommandSettings();
-#endif
-
-#if defined(LL_PLAT_A)
     FogCommandSettings& operator=(FogCommandSettings const&);
     FogCommandSettings();
     FogCommandSettings(FogCommandSettings const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

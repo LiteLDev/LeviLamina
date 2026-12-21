@@ -32,6 +32,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PendingArea();
+#endif
+
     MCNAPI ::TickingAreaDescription getDescription() const;
     // NOLINTEND
 
@@ -49,5 +53,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     PendingArea();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

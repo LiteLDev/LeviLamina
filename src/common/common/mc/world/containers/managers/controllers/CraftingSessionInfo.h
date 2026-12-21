@@ -17,11 +17,33 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~CraftingSessionInfo();
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     CraftingSessionInfo& operator=(CraftingSessionInfo const&);
     CraftingSessionInfo();
+#endif
+
+#if defined(LL_PLAT_C)
+    CraftingSessionInfo& operator=(CraftingSessionInfo const&);
+    CraftingSessionInfo();
+    CraftingSessionInfo(CraftingSessionInfo const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

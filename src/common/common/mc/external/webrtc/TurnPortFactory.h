@@ -31,10 +31,8 @@ public:
     Create(::webrtc::CreateRelayPortArgs const& args, int min_port, int max_port) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual ::std::unique_ptr<::webrtc::Port> Create(
-        ::webrtc::CreateRelayPortArgs const&           args,
-        ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket
-    ) /*override*/;
+    virtual ::std::unique_ptr<::webrtc::Port>
+    Create(::webrtc::CreateRelayPortArgs const&, ::std::shared_ptr<::webrtc::AsyncPacketSocket>) /*override*/;
 #endif
     // NOLINTEND
 
@@ -57,7 +55,7 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::webrtc::Port>
-    $Create(::webrtc::CreateRelayPortArgs const& args, ::std::shared_ptr<::webrtc::AsyncPacketSocket> udp_socket);
+    $Create(::webrtc::CreateRelayPortArgs const&, ::std::shared_ptr<::webrtc::AsyncPacketSocket>);
 #endif
     // NOLINTEND
 

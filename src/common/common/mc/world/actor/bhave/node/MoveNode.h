@@ -37,8 +37,6 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI MoveNode();
 #endif
-
-    MCNAPI uchar convertDirectionStringToKeyPress(::std::string directionString);
     // NOLINTEND
 
 public:
@@ -47,6 +45,12 @@ public:
 #if !defined(LL_PLAT_A)
     MoveNode() = default;
 #endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static uchar convertDirectionStringToKeyPress(::std::string directionString);
     // NOLINTEND
 
 public:

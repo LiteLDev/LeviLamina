@@ -48,7 +48,13 @@ public:
 
     virtual void setStyleTextureInfoProvider(::IStyleTextureInfoProvider& styleTextureInfoProvider) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void load(::ResourcePackManager const& resourcePackManager, bool betaApis) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void load(::ResourcePackManager const& resourcePackManager, bool const betaApis) = 0;
+#endif
 
     virtual bool hasRootDefinition(::std::string const& identifier) const = 0;
 

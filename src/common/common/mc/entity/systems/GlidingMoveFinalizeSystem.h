@@ -7,9 +7,6 @@
 #if !defined(LL_PLAT_A)
 class StrictEntityContext;
 struct GlidingCollisionDamageComponent;
-struct GlidingTravelFlagComponent;
-struct HorizontalCollisionFlagComponent;
-struct MobFlagComponent;
 struct MoveRequestComponent;
 struct StateVectorComponent;
 #endif
@@ -18,7 +15,6 @@ struct TickingSystemWithInfo;
 #endif
 #if !defined(LL_PLAT_A)
 template <typename... T0> class EntityModifier;
-template <typename... T0> struct Include;
 #endif
 // clang-format on
 
@@ -28,7 +24,6 @@ namespace GlidingMoveFinalizeSystem {
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI void _tickCollisionDamageCalculate(
-    ::entt::type_list<::Include<::GlidingTravelFlagComponent, ::HorizontalCollisionFlagComponent, ::MobFlagComponent>>,
     ::StrictEntityContext const&                               entity,
     ::MoveRequestComponent const&                              moveRequest,
     ::StateVectorComponent const&                              stateVectorComponent,

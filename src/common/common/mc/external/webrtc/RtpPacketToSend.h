@@ -51,7 +51,7 @@ public:
 
     MCNAPI RtpPacketToSend(::webrtc::RtpHeaderExtensionMap const* extensions, uint64 capacity);
 
-    MCNAPI RtpPacketToSend(::webrtc::RtpPacketToSend const&);
+    MCNAPI RtpPacketToSend(::webrtc::RtpPacketToSend const& packet);
 
 #if defined(LL_PLAT_A)
     MCNAPI RtpPacketToSend(::webrtc::RtpPacketToSend&& packet);
@@ -59,7 +59,7 @@ public:
 
     MCNAPI ~RtpPacketToSend();
 
-    MCNAPI ::webrtc::RtpPacketToSend& operator=(::webrtc::RtpPacketToSend const&);
+    MCNAPI ::webrtc::RtpPacketToSend& operator=(::webrtc::RtpPacketToSend const& packet);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::webrtc::RtpPacketToSend& operator=(::webrtc::RtpPacketToSend&& packet);
@@ -91,7 +91,7 @@ public:
 
     MCNAPI void* $constructor(::webrtc::RtpHeaderExtensionMap const* extensions, uint64 capacity);
 
-    MCNAPI void* $constructor(::webrtc::RtpPacketToSend const&);
+    MCNAPI void* $constructor(::webrtc::RtpPacketToSend const& packet);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::webrtc::RtpPacketToSend&& packet);

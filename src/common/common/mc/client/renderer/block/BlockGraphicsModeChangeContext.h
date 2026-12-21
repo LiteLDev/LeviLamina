@@ -18,7 +18,11 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    BlockGraphicsModeChangeContext(bool, bool, bool, bool, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     BlockGraphicsModeChangeContext(bool const, bool const, bool const, bool const, bool const);
 #endif
     // NOLINTEND

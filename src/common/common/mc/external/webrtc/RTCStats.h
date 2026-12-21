@@ -51,7 +51,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    RTCStats(::std::string const& id, ::webrtc::Timestamp timestamp);
+    RTCStats(::std::string const&, ::webrtc::Timestamp);
     // NOLINTEND
 
 public:

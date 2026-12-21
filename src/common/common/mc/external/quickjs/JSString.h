@@ -13,7 +13,7 @@ public:
     uchar                      mUnk68b753 : 2;
     ::ll::UntypedStorage<4, 4> mUnka3ea50;
 #if !defined(LL_PLAT_A)
-    ::ll::UntypedStorage<2, 2> mUnk787d78;
+    ::ll::UntypedStorage<2, 2> mUnk97af51;
 #endif
 #if defined(LL_PLAT_A)
     alignas(1)::std::byte mUnkbf1a0c[];

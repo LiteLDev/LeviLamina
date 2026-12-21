@@ -18,9 +18,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ServerSoundDefinitionLoader();
-#endif
     // NOLINTEND
 
 public:
@@ -32,23 +30,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServerSoundDefinitionLoader& operator=(ServerSoundDefinitionLoader const&);
-    ServerSoundDefinitionLoader();
-#endif
-
-#if defined(LL_PLAT_A)
     ServerSoundDefinitionLoader& operator=(ServerSoundDefinitionLoader const&);
     ServerSoundDefinitionLoader();
     ServerSoundDefinitionLoader(ServerSoundDefinitionLoader const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

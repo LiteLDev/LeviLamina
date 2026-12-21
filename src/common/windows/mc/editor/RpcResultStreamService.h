@@ -14,10 +14,8 @@ namespace Editor { struct CoroutineStatus; }
 namespace Editor { template <typename T0, typename T1> class Task; }
 namespace Editor::Rpc { class RpcResultStreamCancellationToken; }
 namespace Editor::Rpc { struct RpcRejection; }
-namespace Editor::Rpc { struct RpcResultStreamBatch; }
 namespace Editor::Rpc { struct RpcResultStreamDescriptor; }
 namespace Editor::Rpc { struct RpcResultStreamPayload; }
-namespace Editor::Rpc { struct RpcResultStreamRequest; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
 // clang-format on
 
@@ -82,10 +80,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~StreamState();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         StreamState& operator=(StreamState const&);
         StreamState();
+        StreamState(StreamState const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -124,11 +135,6 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI bool _closeStream(uint64 streamId, ::Editor::Rpc::RpcResultStreamCloseReason reason);
-
-    MCNAPI ::Editor::Task<
-        ::nonstd::expected<::Editor::Rpc::RpcResultStreamBatch, ::Editor::Rpc::RpcRejection>,
-        ::Editor::CoroutineStatus>
-    read(::Editor::Rpc::RpcResultStreamRequest request);
     // NOLINTEND
 
 public:

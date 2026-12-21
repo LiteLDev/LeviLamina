@@ -53,6 +53,8 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit AddPlayerPacketPayload(::Player& p);
 
+    MCNAPI AddPlayerPacketPayload(::AddPlayerPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI AddPlayerPacketPayload(::AddPlayerPacketPayload&&);
 #endif
@@ -63,13 +65,11 @@ public:
     MCNAPI ::ItemStack getCarriedItem(::BlockPalette& blockPalette, bool isClientSide) const;
 
     MCNAPI ::PropertySyncData const& getSynchedProperties() const;
-
-    MCNAPI AddPlayerPacketPayload(::AddPlayerPacketPayload const&);
+#endif
 
     MCNAPI ::AddPlayerPacketPayload& operator=(::AddPlayerPacketPayload const&);
 
     MCNAPI ::AddPlayerPacketPayload& operator=(::AddPlayerPacketPayload&&);
-#endif
     // NOLINTEND
 
 public:
@@ -79,25 +79,14 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    AddPlayerPacketPayload& operator=(AddPlayerPacketPayload const&);
-    AddPlayerPacketPayload(AddPlayerPacketPayload const&);
-#endif
-    // NOLINTEND
-
-public:
     // constructor thunks
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::Player& p);
 
+    MCNAPI void* $constructor(::AddPlayerPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::AddPlayerPacketPayload&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::AddPlayerPacketPayload const&);
 #endif
     // NOLINTEND
 

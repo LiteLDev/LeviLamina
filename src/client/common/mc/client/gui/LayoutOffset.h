@@ -35,13 +35,23 @@ public:
 
     MCNAPI LayoutOffset(::ui::LayoutAxisType xType, float xValue, ::ui::LayoutAxisType yType, float yValue);
 
+#if defined(LL_PLAT_C)
+    MCNAPI explicit LayoutOffset(::glm::vec2 size);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI explicit LayoutOffset(::glm::vec2 const size);
+#endif
 
     MCNAPI LayoutOffset(::ui::LayoutOffset const&);
 
     MCNAPI ~LayoutOffset();
 
     MCNAPI bool operator!=(::ui::LayoutOffset const& other) const;
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ui::LayoutOffset& operator=(::ui::LayoutOffset&&);
+#endif
     // NOLINTEND
 
 public:
@@ -71,7 +81,13 @@ public:
 
     MCNAPI void* $constructor(::ui::LayoutAxisType xType, float xValue, ::ui::LayoutAxisType yType, float yValue);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glm::vec2 size);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::glm::vec2 const size);
+#endif
 
     MCNAPI void* $constructor(::ui::LayoutOffset const&);
     // NOLINTEND

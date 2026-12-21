@@ -41,9 +41,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI StandardMarketplaceItemPreviewObject(::OreUI::StandardMarketplaceItemPreviewObject&&);
-#endif
     // NOLINTEND
 
 public:
@@ -64,31 +62,21 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    StandardMarketplaceItemPreviewObject();
-#endif
-
-#if defined(LL_PLAT_A)
     StandardMarketplaceItemPreviewObject& operator=(StandardMarketplaceItemPreviewObject const&);
     StandardMarketplaceItemPreviewObject();
     StandardMarketplaceItemPreviewObject(StandardMarketplaceItemPreviewObject const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::StandardMarketplaceItemPreviewObject&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

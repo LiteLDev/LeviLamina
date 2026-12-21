@@ -46,9 +46,11 @@ public:
     // NOLINTBEGIN
     MCNAPI BreedGoal(::Mob& animal, ::std::string name, ::GoalId const& goalId);
 
-    MCNAPI bool _isCloseEnoughToBreed(::Vec3 pos1, ::Vec2 size1, ::Vec3 pos2, ::Vec2 size2) const;
-
     MCNAPI ::Mob* _moveToFreePartner() const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _isCloseEnoughToBreed(::Vec3 pos1, ::Vec2 size1, ::Vec3 pos2, ::Vec2 size2) const;
+#endif
     // NOLINTEND
 
 public:
@@ -63,6 +65,14 @@ public:
     BreedGoal& operator=(BreedGoal const&);
     BreedGoal();
     BreedGoal(BreedGoal const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _isCloseEnoughToBreed(::Vec3 pos1, ::Vec2 size1, ::Vec3 pos2, ::Vec2 size2);
+#endif
     // NOLINTEND
 
 public:

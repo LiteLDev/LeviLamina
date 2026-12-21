@@ -67,7 +67,13 @@ public:
 
     virtual uchar getMappedFace(uchar face, ::Block const& block) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual bool pushesUpFallingBlocks() const /*override*/;
 
@@ -95,13 +101,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCAPI static ::std::add_lvalue_reference_t<::BlockPos const[]> ARM_DIRECTION_OFFSETS();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::BlockPos const[6]> ARM_DIRECTION_OFFSETS();
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::add_lvalue_reference_t<::BlockPos const[6]> ARM_DIRECTION_OFFSETS();
     // NOLINTEND
 
 public:
@@ -142,7 +142,13 @@ public:
 
     MCNAPI uchar $getMappedFace(uchar face, ::Block const& block) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI bool $pushesUpFallingBlocks() const;
     // NOLINTEND

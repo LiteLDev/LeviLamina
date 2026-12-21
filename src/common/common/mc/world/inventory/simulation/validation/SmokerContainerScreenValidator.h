@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/simulation/validation/ContainerScreenValidatorBase.h"
-#endif
 #include "mc/world/inventory/simulation/validation/FurnaceContainerScreenValidator.h"
 
 class SmokerContainerScreenValidator : public ::FurnaceContainerScreenValidator {

@@ -48,7 +48,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    StructurePoolBlockPredicateBlockMatchRandom(::Block const& block, float const probability);
+    StructurePoolBlockPredicateBlockMatchRandom(::Block const& block, float probability);
 #endif
     // NOLINTEND
 

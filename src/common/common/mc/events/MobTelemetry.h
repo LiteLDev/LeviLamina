@@ -30,32 +30,25 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~MobDeathData();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::Social::Events::MobTelemetry::MobDeathData& operator=(::Social::Events::MobTelemetry::MobDeathData&&);
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        MobDeathData& operator=(MobDeathData const&);
-        MobDeathData();
-#endif
-
-#if defined(LL_PLAT_A)
         MobDeathData& operator=(MobDeathData const&);
         MobDeathData();
         MobDeathData(MobDeathData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -74,32 +67,25 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~MobItemData();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::Social::Events::MobTelemetry::MobItemData& operator=(::Social::Events::MobTelemetry::MobItemData&&);
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        MobItemData& operator=(MobItemData const&);
-        MobItemData();
-#endif
-
-#if defined(LL_PLAT_A)
         MobItemData& operator=(MobItemData const&);
         MobItemData();
         MobItemData(MobItemData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -120,32 +106,25 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~MobSpawnData();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::Social::Events::MobTelemetry::MobSpawnData& operator=(::Social::Events::MobTelemetry::MobSpawnData&&);
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        MobSpawnData& operator=(MobSpawnData const&);
-        MobSpawnData();
-#endif
-
-#if defined(LL_PLAT_A)
         MobSpawnData& operator=(MobSpawnData const&);
         MobSpawnData();
         MobSpawnData(MobSpawnData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

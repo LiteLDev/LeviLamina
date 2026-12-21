@@ -89,29 +89,29 @@ public:
 
     virtual ::XTaskQueueTestHooks* GetTestHooks() /*override*/;
 
-    virtual void SetTestHooks(::XTaskQueueTestHooks* testHooks) /*override*/;
+    virtual void SetTestHooks(::XTaskQueueTestHooks*) /*override*/;
 
-    virtual HRESULT GetPortContext(::XTaskQueuePort port, ::ITaskQueuePortContext** portContext) /*override*/;
+    virtual HRESULT GetPortContext(::XTaskQueuePort, ::ITaskQueuePortContext**) /*override*/;
 
     virtual HRESULT RegisterWaitHandle(
-        ::XTaskQueuePort port,
-        void*            waitHandle,
-        void*            callbackContext,
-        void (*callback)(void*, bool),
-        ::XTaskQueueRegistrationToken* token
+        ::XTaskQueuePort,
+        void*,
+        void*,
+        void (*)(void*, bool),
+        ::XTaskQueueRegistrationToken*
     ) /*override*/;
 
-    virtual void UnregisterWaitHandle(::XTaskQueueRegistrationToken token) /*override*/;
+    virtual void UnregisterWaitHandle(::XTaskQueueRegistrationToken) /*override*/;
 
     virtual HRESULT RegisterSubmitCallback(
-        void* context,
-        void (*callback)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
-        ::XTaskQueueRegistrationToken* token
+        void*,
+        void (*)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
+        ::XTaskQueueRegistrationToken*
     ) /*override*/;
 
-    virtual void UnregisterSubmitCallback(::XTaskQueueRegistrationToken token) /*override*/;
+    virtual void UnregisterSubmitCallback(::XTaskQueueRegistrationToken) /*override*/;
 
-    virtual HRESULT Terminate(bool wait, void* callbackContext, void (*callback)(void*)) /*override*/;
+    virtual HRESULT Terminate(bool, void*, void (*)(void*)) /*override*/;
 
     virtual void RundownObject() /*override*/;
     // NOLINTEND
@@ -121,9 +121,9 @@ public:
     // NOLINTBEGIN
     MCNAPI TaskQueueImpl();
 
-    MCNAPI int Initialize(::XTaskQueueDispatchMode workMode, ::XTaskQueueDispatchMode completionMode);
+    MCNAPI HRESULT Initialize(::XTaskQueueDispatchMode, ::XTaskQueueDispatchMode);
 
-    MCNAPI int Initialize(::XTaskQueuePortObject* workPort, ::XTaskQueuePortObject* completionPort);
+    MCNAPI HRESULT Initialize(::XTaskQueuePortObject*, ::XTaskQueuePortObject*);
     // NOLINTEND
 
 public:
@@ -136,7 +136,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void OnTerminationCallback(void* context);
+    MCNAPI static void OnTerminationCallback(void*);
     // NOLINTEND
 
 public:
@@ -152,29 +152,24 @@ public:
 
     MCNAPI ::XTaskQueueTestHooks* $GetTestHooks();
 
-    MCNAPI void $SetTestHooks(::XTaskQueueTestHooks* testHooks);
+    MCNAPI void $SetTestHooks(::XTaskQueueTestHooks*);
 
-    MCNAPI HRESULT $GetPortContext(::XTaskQueuePort port, ::ITaskQueuePortContext** portContext);
+    MCNAPI HRESULT $GetPortContext(::XTaskQueuePort, ::ITaskQueuePortContext**);
 
-    MCNAPI HRESULT $RegisterWaitHandle(
-        ::XTaskQueuePort port,
-        void*            waitHandle,
-        void*            callbackContext,
-        void (*callback)(void*, bool),
-        ::XTaskQueueRegistrationToken* token
-    );
+    MCNAPI HRESULT
+    $RegisterWaitHandle(::XTaskQueuePort, void*, void*, void (*)(void*, bool), ::XTaskQueueRegistrationToken*);
 
-    MCNAPI void $UnregisterWaitHandle(::XTaskQueueRegistrationToken token);
+    MCNAPI void $UnregisterWaitHandle(::XTaskQueueRegistrationToken);
 
     MCNAPI HRESULT $RegisterSubmitCallback(
-        void* context,
-        void (*callback)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
-        ::XTaskQueueRegistrationToken* token
+        void*,
+        void (*)(void*, ::XTaskQueueObject*, ::XTaskQueuePort),
+        ::XTaskQueueRegistrationToken*
     );
 
-    MCNAPI void $UnregisterSubmitCallback(::XTaskQueueRegistrationToken token);
+    MCNAPI void $UnregisterSubmitCallback(::XTaskQueueRegistrationToken);
 
-    MCNAPI HRESULT $Terminate(bool wait, void* callbackContext, void (*callback)(void*));
+    MCNAPI HRESULT $Terminate(bool, void*, void (*)(void*));
 
     MCNAPI void $RundownObject();
     // NOLINTEND

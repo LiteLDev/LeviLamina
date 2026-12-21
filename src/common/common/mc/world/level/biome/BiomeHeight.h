@@ -13,7 +13,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeHeight(float, float);
+#endif
+
+#if defined(LL_PLAT_A)
     BiomeHeight(float const, float const);
+#endif
     // NOLINTEND
 
 public:

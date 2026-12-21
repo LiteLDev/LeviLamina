@@ -18,6 +18,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PathElement();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     PathElement(::entt::meta_type, uint, ::std::string, ::cereal::BasicSerializerContext::ContextType);
@@ -26,8 +34,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     PathElement& operator=(PathElement const&);
     PathElement();
+    PathElement(PathElement const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    PathElement& operator=(PathElement const&);
+    PathElement();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

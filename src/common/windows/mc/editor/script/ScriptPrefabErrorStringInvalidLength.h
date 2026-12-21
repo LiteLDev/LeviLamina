@@ -20,6 +20,8 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptPrefabErrorStringInvalidLength(::std::string const& s, int len, int maxLen);
+
+    MCNAPI ~ScriptPrefabErrorStringInvalidLength();
     // NOLINTEND
 
 public:
@@ -27,12 +29,19 @@ public:
     // NOLINTBEGIN
     ScriptPrefabErrorStringInvalidLength& operator=(ScriptPrefabErrorStringInvalidLength const&);
     ScriptPrefabErrorStringInvalidLength();
+    ScriptPrefabErrorStringInvalidLength(ScriptPrefabErrorStringInvalidLength const&);
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::std::string const& s, int len, int maxLen);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

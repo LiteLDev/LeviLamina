@@ -28,6 +28,10 @@ public:
 #endif
 
     MCNAPI ~Node();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Node& operator=(::Node const&);
+#endif
     // NOLINTEND
 
 public:
@@ -40,6 +44,14 @@ public:
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onEnter,
         ::std::function<::ui::ViewRequest(uint, ::std::string const&, int)> onExit
     );
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Node(Node const&);
 #endif
     // NOLINTEND
 

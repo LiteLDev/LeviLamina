@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
@@ -17,15 +16,12 @@
 #include "mc/world/item/ItemStackBase.h"
 #include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
-#endif
 #include "mc/world/level/block/actor/ItemFrameBlockActor.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
 #include "mc/world/level/block/actor/component/IVanillaMainBlockActorComponent.h"
 #include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
 #include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
 #include "mc/world/phys/AABB.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off

@@ -87,17 +87,45 @@ public:
     virtual ~IVanillaCameraAPI();
 #endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::IVanillaCameraAPI::DamageBobParameters>
+    tryGetDamageBobParameters(::WeakRef<::EntityContext> actorRef, float frameInterpolation) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::IVanillaCameraAPI::DamageBobParameters>
     tryGetDamageBobParameters(::WeakRef<::EntityContext> const actorRef, float frameInterpolation) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::IVanillaCameraAPI::MovementBobParameters>
+    tryGetMovementBobParameters(::WeakRef<::EntityContext> actorRef, float frameInterpolation) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::IVanillaCameraAPI::MovementBobParameters>
     tryGetMovementBobParameters(::WeakRef<::EntityContext> const actorRef, float frameInterpolation) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::std::optional<::IVanillaCameraAPI::VehicleRotationInformation>
+    tryGetVehicleRotationInformation(::WeakRef<::EntityContext> actorId) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::IVanillaCameraAPI::VehicleRotationInformation>
     tryGetVehicleRotationInformation(::WeakRef<::EntityContext> const actorId) const = 0;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual ::IVanillaCameraAPI::VehicleSeatCameraOptions
+    getVehicleSeatCameraOptions(::WeakRef<::EntityContext> actorId) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::IVanillaCameraAPI::VehicleSeatCameraOptions
     getVehicleSeatCameraOptions(::WeakRef<::EntityContext> const actorId) const = 0;
+#endif
 
     virtual ::std::optional<::IVanillaCameraAPI::PortalData> tryGetPortalData() const = 0;
 

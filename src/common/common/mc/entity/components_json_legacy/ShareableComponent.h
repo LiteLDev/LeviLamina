@@ -31,13 +31,6 @@ public:
     MCNAPI ShareableComponent();
 #endif
 
-    MCNAPI bool _canPickupItem(
-        ::ItemStack const& item,
-        ::ItemStack const& carriedItem,
-        int                maxAmount,
-        bool               singularPickupOnly
-    ) const;
-
     MCNAPI bool
     _shouldReplaceItem(::ItemStack const& itemToReplace, ::ItemStack const& newItem, bool canPickupAnyItem) const;
 
@@ -75,6 +68,13 @@ public:
     ) const;
 
 #if defined(LL_PLAT_A)
+    MCNAPI bool _canPickupItem(
+        ::ItemStack const& item,
+        ::ItemStack const& carriedItem,
+        int                maxAmount,
+        bool               singularPickupOnly
+    ) const;
+
     MCNAPI bool _useLegacySurplusRules(::Level const& level) const;
 #endif
     // NOLINTEND
@@ -91,6 +91,9 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI static bool
+    _canPickupItem(::ItemStack const& item, ::ItemStack const& carriedItem, int maxAmount, bool singularPickupOnly);
+
     MCNAPI static bool _useLegacySurplusRules(::Level const& level);
 #endif
 

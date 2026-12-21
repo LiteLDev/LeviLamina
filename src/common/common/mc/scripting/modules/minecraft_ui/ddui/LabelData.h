@@ -16,32 +16,33 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~LabelData();
+#if !defined(LL_PLAT_A)
+    MCNAPI LabelData(::ScriptModuleMinecraftServerUI::LabelData&&);
 #endif
+
+    MCNAPI ~LabelData();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    LabelData& operator=(LabelData const&);
-    LabelData();
-#endif
-
-#if defined(LL_PLAT_A)
     LabelData& operator=(LabelData const&);
     LabelData();
     LabelData(LabelData const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::LabelData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -22,9 +22,7 @@ public:
 
     MCNAPI ::Editor::PackExportFileEntry& operator=(::Editor::PackExportFileEntry const&);
 
-#if defined(LL_PLAT_C)
     MCNAPI ::Editor::PackExportFileEntry& operator=(::Editor::PackExportFileEntry&&);
-#endif
     // NOLINTEND
 
 public:

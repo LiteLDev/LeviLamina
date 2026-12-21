@@ -33,13 +33,21 @@ public:
     // NOLINTBEGIN
     MCNAPI FontHandle(::FontHandle defaultFont, ::std::string const& newFontAlias);
 
+#if defined(LL_PLAT_C)
+    MCNAPI FontHandle(
+        ::std::shared_ptr<::Font>                       defaultFont,
+        uint64                                          fontId,
+        ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI FontHandle(
         ::std::shared_ptr<::Font>                       defaultFont,
         uint64 const                                    fontId,
         ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI ::Font& getFont() const;
 
     MCNAPI bool isLoaded() const;
@@ -79,11 +87,21 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::FontHandle defaultFont, ::std::string const& newFontAlias);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(
+        ::std::shared_ptr<::Font>                       defaultFont,
+        uint64                                          fontId,
+        ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::shared_ptr<::Font>                       defaultFont,
         uint64 const                                    fontId,
         ::Bedrock::NotNullNonOwnerPtr<::FontRepository> fontRepository
     );
+#endif
     // NOLINTEND
 
 public:

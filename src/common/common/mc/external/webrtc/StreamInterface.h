@@ -30,9 +30,9 @@ public:
 
     virtual ::webrtc::StreamState GetState() const = 0;
 
-    virtual ::webrtc::StreamResult Read(::webrtc::ArrayView<uchar> data, uint64& read, int& error) = 0;
+    virtual ::webrtc::StreamResult Read(::webrtc::ArrayView<uchar>, uint64&, int&) = 0;
 
-    virtual ::webrtc::StreamResult Write(::webrtc::ArrayView<uchar const> data, uint64& written, int& error) = 0;
+    virtual ::webrtc::StreamResult Write(::webrtc::ArrayView<uchar const>, uint64&, int&) = 0;
 
     virtual void Close() = 0;
 

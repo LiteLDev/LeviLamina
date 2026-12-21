@@ -16,7 +16,13 @@ public:
 
     virtual void onBindingsReleased() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void update(double time) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void update(double const time) = 0;
+#endif
     // NOLINTEND
 
 public:

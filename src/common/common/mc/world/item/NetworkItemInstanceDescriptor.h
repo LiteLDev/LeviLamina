@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemDescriptor.h"
-#endif
 #include "mc/world/item/ItemDescriptorCount.h"
 
 // auto generated forward declare list
@@ -14,9 +12,6 @@
 class BinaryStream;
 #endif
 class BlockPalette;
-#if !defined(LL_PLAT_A)
-class ItemDescriptor;
-#endif
 class ItemInstance;
 class ItemStackDescriptor;
 class ReadOnlyBinaryStream;
@@ -34,13 +29,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~NetworkItemInstanceDescriptor() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~NetworkItemInstanceDescriptor() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

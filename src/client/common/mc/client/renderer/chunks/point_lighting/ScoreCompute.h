@@ -20,37 +20,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScoreCompute(::PointLighting::UpdatePhases::ScoreCompute&&);
 
     MCNAPI ~ScoreCompute();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ScoreCompute& operator=(ScoreCompute const&);
     ScoreCompute();
     ScoreCompute(ScoreCompute const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::PointLighting::UpdatePhases::ScoreCompute&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

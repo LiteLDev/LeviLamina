@@ -146,15 +146,9 @@ MCNAPI ::cereal::ReflectionCtx const& FILTER_CONTEXT();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[19]> REGEX_MATERIAL_NAME();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> REGEX_NAMESPACE_NAME();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[10]> REGEX_NAMESPACE_NAME();
-#endif
-
 #if !defined(LL_PLAT_S)
+MCNAPI ::std::add_lvalue_reference_t<char const[10]> REGEX_NAMESPACE_NAME();
+
 MCNAPI ::std::add_lvalue_reference_t<char const[25]> REGEX_NO_MINECRAFT_NAMESPACE_NAME();
 #endif
 // NOLINTEND

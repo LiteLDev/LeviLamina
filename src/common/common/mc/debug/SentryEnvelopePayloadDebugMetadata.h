@@ -12,31 +12,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~SentryEnvelopePayloadDebugMetadata();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    SentryEnvelopePayloadDebugMetadata& operator=(SentryEnvelopePayloadDebugMetadata const&);
-    SentryEnvelopePayloadDebugMetadata();
-#endif
-
-#if defined(LL_PLAT_A)
     SentryEnvelopePayloadDebugMetadata& operator=(SentryEnvelopePayloadDebugMetadata const&);
     SentryEnvelopePayloadDebugMetadata();
     SentryEnvelopePayloadDebugMetadata(SentryEnvelopePayloadDebugMetadata const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

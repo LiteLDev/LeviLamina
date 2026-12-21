@@ -30,6 +30,8 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ~TouchTapOrHoldGlyphButtonBinding();
+
+    MCNAPI ::TouchTapOrHoldGlyphButtonBinding& operator=(::TouchTapOrHoldGlyphButtonBinding const&);
 #endif
     // NOLINTEND
 
@@ -55,7 +57,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     TouchTapOrHoldGlyphButtonBinding& operator=(TouchTapOrHoldGlyphButtonBinding const&);
+#endif
     // NOLINTEND
 
 public:

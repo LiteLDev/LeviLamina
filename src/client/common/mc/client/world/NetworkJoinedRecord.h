@@ -37,7 +37,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    NetworkJoinedRecord(::std::string const&, ::GameType, ::std::string const&, int, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     NetworkJoinedRecord(::std::string const&, ::GameType, ::std::string const&, int const, bool);
+#endif
     // NOLINTEND
 
 public:

@@ -20,42 +20,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ToggleData(::ScriptModuleMinecraftServerUI::ToggleData&&);
 
     MCNAPI ~ToggleData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ToggleData& operator=(ToggleData const&);
-    ToggleData();
-#endif
-
-#if defined(LL_PLAT_A)
     ToggleData& operator=(ToggleData const&);
     ToggleData();
     ToggleData(ToggleData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ToggleData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

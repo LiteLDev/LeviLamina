@@ -33,24 +33,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~RepositorySourceOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    RepositorySourceOptions& operator=(RepositorySourceOptions const&);
-    RepositorySourceOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     RepositorySourceOptions& operator=(RepositorySourceOptions const&);
     RepositorySourceOptions();
     RepositorySourceOptions(RepositorySourceOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -64,8 +55,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

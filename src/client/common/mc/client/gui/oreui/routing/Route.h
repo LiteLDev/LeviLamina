@@ -23,10 +23,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI Route(
-        ::std::string const&             fileName,
-        ::std::string const&             route,
-        ::OreUI::RouteMode const         mode,
-        ::OreUI::RoutePrerequisite const prerequisite
+        ::std::string const&       fileName,
+        ::std::string const&       route,
+        ::OreUI::RouteMode         mode,
+        ::OreUI::RoutePrerequisite prerequisite
     );
 #endif
     // NOLINTEND
@@ -55,10 +55,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(
-        ::std::string const&             fileName,
-        ::std::string const&             route,
-        ::OreUI::RouteMode const         mode,
-        ::OreUI::RoutePrerequisite const prerequisite
+        ::std::string const&       fileName,
+        ::std::string const&       route,
+        ::OreUI::RouteMode         mode,
+        ::OreUI::RoutePrerequisite prerequisite
     );
 #endif
     // NOLINTEND

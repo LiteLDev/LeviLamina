@@ -36,9 +36,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI WorldPlayerInfoObject(::OreUI::WorldPlayerInfoObject&&);
-#endif
     // NOLINTEND
 
 public:
@@ -50,31 +48,21 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    WorldPlayerInfoObject();
-#endif
-
-#if defined(LL_PLAT_A)
     WorldPlayerInfoObject& operator=(WorldPlayerInfoObject const&);
     WorldPlayerInfoObject();
     WorldPlayerInfoObject(WorldPlayerInfoObject const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::OreUI::WorldPlayerInfoObject&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

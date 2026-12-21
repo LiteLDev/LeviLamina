@@ -38,6 +38,10 @@ public:
     );
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI InsideBlockEventMap(::InsideBlockEventMap&&);
+#endif
+
     MCNAPI ~InsideBlockEventMap();
 
 #if defined(LL_PLAT_A)
@@ -52,7 +56,11 @@ public:
     MCNAPI bool isWatchingIfActorEnters() const;
 
     MCNAPI bool isWatchingIfActorExits() const;
+#endif
 
+    MCNAPI ::InsideBlockEventMap& operator=(::InsideBlockEventMap const&);
+
+#if defined(LL_PLAT_A)
     MCNAPI void setCurrentlyInside(bool isInside);
 
     MCNAPI void setWasInside(bool wasInside);
@@ -60,8 +68,6 @@ public:
     MCNAPI bool wasActorInsideLastTick() const;
 
     MCNAPI InsideBlockEventMap(::InsideBlockEventMap const&);
-
-    MCNAPI ::InsideBlockEventMap& operator=(::InsideBlockEventMap const&);
 #endif
     // NOLINTEND
 
@@ -83,7 +89,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     InsideBlockEventMap();
+    InsideBlockEventMap(InsideBlockEventMap const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    InsideBlockEventMap();
+#endif
     // NOLINTEND
 
 public:
@@ -98,7 +111,13 @@ public:
         ::ActorDefinitionTrigger const& enteredEvent,
         ::ActorDefinitionTrigger const& exitedEvent
     );
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::InsideBlockEventMap&&);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::InsideBlockEventMap const&);
 #endif
     // NOLINTEND

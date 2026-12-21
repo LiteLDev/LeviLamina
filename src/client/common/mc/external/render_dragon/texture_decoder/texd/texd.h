@@ -104,7 +104,7 @@ MCNAPI uint64 uncompressedImageSize(uint width, uint height, ::texd::PixelFormat
 // static variables
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[]> ktx1Identifier();
+MCNAPI ::std::add_lvalue_reference_t<uchar const[12]> ktx1Identifier();
 #endif
 // NOLINTEND
 

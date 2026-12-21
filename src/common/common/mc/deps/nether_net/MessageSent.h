@@ -17,32 +17,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~MessageSent();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MessageSent& operator=(MessageSent const&);
-    MessageSent();
-#endif
-
-#if defined(LL_PLAT_A)
     MessageSent& operator=(MessageSent const&);
     MessageSent();
     MessageSent(MessageSent const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

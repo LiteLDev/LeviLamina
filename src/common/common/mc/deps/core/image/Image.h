@@ -69,10 +69,14 @@ public:
     Image(::mce::Image&&) = default;
 
 #if !defined(LL_PLAT_A)
-    Image(uint const w, uint const h, ::mce::ImageFormat const format, ::mce::ImageUsage const usage);
+    Image(uint w, uint h, ::mce::ImageFormat format, ::mce::ImageUsage usage);
+
+    Image(uint, uint, uint, ::mce::ImageFormat, ::mce::ImageUsage);
 #endif
 
+#if defined(LL_PLAT_A)
     Image(uint const, uint const, uint const, ::mce::ImageFormat const, ::mce::ImageUsage const);
+#endif
 
 #if !defined(LL_PLAT_A)
     ~Image() = default;

@@ -83,6 +83,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI explicit DiskAccessDiagnostics(::std::chrono::nanoseconds logInterval);
+
+    MCNAPI ~DiskAccessDiagnostics();
 #endif
 
 #if defined(LL_PLAT_C)
@@ -108,8 +110,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     DiskAccessDiagnostics& operator=(DiskAccessDiagnostics const&);
     DiskAccessDiagnostics();
+    DiskAccessDiagnostics(DiskAccessDiagnostics const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    DiskAccessDiagnostics& operator=(DiskAccessDiagnostics const&);
+    DiskAccessDiagnostics();
+#endif
     // NOLINTEND
 
 public:
@@ -117,6 +127,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::chrono::nanoseconds logInterval);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -15,7 +15,7 @@ public:
     // NOLINTBEGIN
     virtual ~DefaultLocalAddressProvider() = default;
 
-    virtual bool GetDefaultLocalAddress(int family, ::webrtc::IPAddress* ipaddr) const = 0;
+    virtual bool GetDefaultLocalAddress(int, ::webrtc::IPAddress*) const = 0;
     // NOLINTEND
 };
 

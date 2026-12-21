@@ -32,26 +32,16 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
-        ::std::string const&                                pieceClass,
-        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
-        ::Random&                                           random,
-        int                                                 footX,
-        int                                                 footY,
-        int                                                 footZ,
-        int                                                 direction,
-        int                                                 depth
-    );
-
+#if !defined(LL_PLAT_A)
     MCNAPI void generateSmallDoor(
-        ::BlockSource& region,
-        ::Random&,
+        ::BlockSource&                   region,
         ::BoundingBox const&             chunkBB,
         ::StrongholdPiece::SmallDoorType doorType,
         int                              footX,
         int                              footY,
         int                              footZ
     );
+#endif
 
     MCNAPI ::StructurePiece* generateSmallDoorChildForward(
         ::SHStartPiece&                                     startPiece,
@@ -68,6 +58,18 @@ public:
         int                                                 yOff,
         int                                                 zOff
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI void generateSmallDoor(
+        ::BlockSource& region,
+        ::Random&,
+        ::BoundingBox const&             chunkBB,
+        ::StrongholdPiece::SmallDoorType doorType,
+        int                              footX,
+        int                              footY,
+        int                              footZ
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -87,6 +89,17 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
+        ::std::string const&                                pieceClass,
+        ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
+        ::Random&                                           random,
+        int                                                 footX,
+        int                                                 footY,
+        int                                                 footZ,
+        int                                                 direction,
+        int                                                 depth
+    );
+
     MCNAPI static ::StructurePiece* generateAndAddPiece(
         ::SHStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,

@@ -36,12 +36,20 @@ public:
     MCNAPI TouchTurnInteractBinding(::TouchTurnInteractBinding const&);
 
     MCNAPI ~TouchTurnInteractBinding();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::TouchTurnInteractBinding& operator=(::TouchTurnInteractBinding const&);
+
+    MCNAPI ::TouchTurnInteractBinding& operator=(::TouchTurnInteractBinding&&);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     TouchTurnInteractBinding& operator=(TouchTurnInteractBinding const&);
+#endif
     // NOLINTEND
 
 public:

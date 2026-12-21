@@ -75,6 +75,8 @@ public:
     );
 #endif
 
+    MCNAPI ~PlayerLocationSender();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _forEachClientPlayerPair(
         ::std::vector<::WeakEntityRef> const&                                                           gameplayUsers,
@@ -98,8 +100,6 @@ public:
     MCNAPI void sendPacketsHidingAllPlayers(::std::vector<::WeakEntityRef> const& gameplayUsers);
 
     MCNAPI void updatePlayersData(::std::vector<::WeakEntityRef> const& gameplayUsers);
-
-    MCNAPI ~PlayerLocationSender();
 #endif
     // NOLINTEND
 
@@ -139,8 +139,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

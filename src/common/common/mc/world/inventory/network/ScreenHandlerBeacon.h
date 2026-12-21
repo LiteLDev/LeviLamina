@@ -34,7 +34,13 @@ public:
 
     virtual ::ItemStackNetResult endRequest() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void postRequest(bool wasSuccess) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void postRequest(bool const wasSuccess) /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -58,7 +64,13 @@ public:
 
     MCNAPI ::ItemStackNetResult $endRequest();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $postRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $postRequest(bool const wasSuccess);
+#endif
     // NOLINTEND
 
 public:

@@ -24,42 +24,29 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI SliderData(::ScriptModuleMinecraftServerUI::SliderData&&);
 
     MCNAPI ~SliderData();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    SliderData& operator=(SliderData const&);
-    SliderData();
-#endif
-
-#if defined(LL_PLAT_A)
     SliderData& operator=(SliderData const&);
     SliderData();
     SliderData(SliderData const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::SliderData&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -43,23 +43,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ActorReplication();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void processReplicationForPlayers(
         ::std::vector<::WeakEntityRef> const& playerList,
         ::Level const&                        level,
         ::ChunkSource&                        chunkSource
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorReplication();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

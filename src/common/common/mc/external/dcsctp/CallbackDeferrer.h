@@ -265,16 +265,19 @@ public:
 
     MCNAPI void $OnMessageReady();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnError(::dcsctp::ErrorKind error, ::std::string_view message);
 
     MCNAPI void $OnAborted(::dcsctp::ErrorKind error, ::std::string_view message);
 
     MCNAPI void $OnConnected();
+#endif
 
     MCNAPI void $OnClosed();
 
     MCNAPI void $OnConnectionRestarted();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnStreamsResetFailed(
         ::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> outgoing_streams,
         ::std::string_view                                                              reason
@@ -287,16 +290,19 @@ public:
     MCNAPI void $OnIncomingStreamsReset(
         ::webrtc::ArrayView<::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> const> incoming_streams
     );
+#endif
 
     MCNAPI void $OnBufferedAmountLow(::webrtc::StrongAlias<::dcsctp::StreamIDTag, ushort> stream_id);
 
     MCNAPI void $OnTotalBufferedAmountLow();
 
+#if !defined(LL_PLAT_A)
     MCNAPI void $OnLifecycleMessageExpired(::dcsctp::LifecycleId lifecycle_id, bool maybe_delivered);
 
     MCNAPI void $OnLifecycleMessageFullySent(::dcsctp::LifecycleId lifecycle_id);
 
     MCNAPI void $OnLifecycleMessageDelivered(::dcsctp::LifecycleId lifecycle_id);
+#endif
 
     MCNAPI void $OnLifecycleEnd(::dcsctp::LifecycleId lifecycle_id);
     // NOLINTEND

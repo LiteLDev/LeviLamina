@@ -53,20 +53,37 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::ItemDescriptor::BaseDescriptor>
     _initFromBlockType(::BlockType const& block, ::WeakPtr<::Item>&& item) const;
+#endif
     // NOLINTEND
 
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    DeferredDescriptor(::std::string_view, int);
+#endif
+
+#if defined(LL_PLAT_A)
     DeferredDescriptor(::std::string_view const, int);
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     DeferredDescriptor();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::ItemDescriptor::BaseDescriptor>
+    _initFromBlockType(::BlockType const& block, ::WeakPtr<::Item>&& item);
+#endif
     // NOLINTEND
 
 public:

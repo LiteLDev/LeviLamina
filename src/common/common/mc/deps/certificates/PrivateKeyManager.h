@@ -19,13 +19,7 @@ public:
     // NOLINTBEGIN
     virtual bool isValid() const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~PrivateKeyManager() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~PrivateKeyManager() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

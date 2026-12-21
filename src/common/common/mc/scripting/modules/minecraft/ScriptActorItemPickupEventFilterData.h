@@ -32,6 +32,10 @@ public:
         ::ScriptModuleMinecraft::ScriptActorData actorData,
         ::std::vector<::ItemStack>               items
     );
+
+    MCNAPI ScriptActorItemPickupEventFilterData(
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorItemPickupEventFilterData const&
+    );
 #endif
 
     MCNAPI ~ScriptActorItemPickupEventFilterData();
@@ -52,7 +56,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorItemPickupEventFilterData& operator=(ScriptActorItemPickupEventFilterData const&);
     ScriptActorItemPickupEventFilterData();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorItemPickupEventFilterData();
+#endif
     // NOLINTEND
 
 public:
@@ -80,6 +91,8 @@ public:
         ::ScriptModuleMinecraft::ScriptActorData actorData,
         ::std::vector<::ItemStack>               items
     );
+
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorItemPickupEventFilterData const&);
 #endif
     // NOLINTEND
 

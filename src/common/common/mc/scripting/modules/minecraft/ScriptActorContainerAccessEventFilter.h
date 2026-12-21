@@ -29,6 +29,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptActorContainerAccessEventFilter();
+
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorContainerAccessEventFilterData const& data) const;
 
@@ -40,8 +42,6 @@ public:
     MCNAPI ScriptActorContainerAccessEventFilter(
         ::ScriptModuleMinecraft::EventFilters::ScriptActorContainerAccessEventFilter&&
     );
-
-    MCNAPI ~ScriptActorContainerAccessEventFilter();
 #endif
     // NOLINTEND
 
@@ -72,9 +72,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

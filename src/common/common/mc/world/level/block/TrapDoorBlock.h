@@ -48,7 +48,13 @@ public:
 
     virtual bool isInteractiveBlock() const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual void _addHardCodedBlockComponents(::Experiments const& experiments) /*override*/;
 
@@ -68,10 +74,6 @@ public:
 
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
-#if !defined(LL_PLAT_A)
-    MCNAPI void setOpen(::BlockSource& region, ::BlockPos const& pos, bool shouldOpen) const;
-#endif
-
     MCNAPI void toggleOpen(::BlockSource& region, ::Actor* user, ::BlockPos const& pos) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
@@ -89,6 +91,10 @@ public:
     MCNAPI static ::AABB const& _getShape(::Block const& block, ::AABB& bufferAABB, bool addBufferSpacing);
 
     MCNAPI static void _onSetupRedstoneComponent(::BlockSource& region, ::BlockPos const& pos);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static void setOpen(::BlockSource& region, ::BlockPos const& pos, bool shouldOpen);
+#endif
     // NOLINTEND
 
 public:
@@ -127,7 +133,13 @@ public:
 
     MCNAPI bool $isInteractiveBlock() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     MCNAPI void $_addHardCodedBlockComponents(::Experiments const& experiments);
 

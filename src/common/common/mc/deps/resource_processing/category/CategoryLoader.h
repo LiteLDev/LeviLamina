@@ -8,9 +8,7 @@ class BedrockLoadContext;
 class BlockDefinitionGroup;
 class PackLoadContext;
 class SemVersion;
-#if defined(LL_PLAT_A)
 class SemVersionConstant;
-#endif
 namespace BlockDefinitionLoaderTraits { struct ValidatingMergedTraits; }
 namespace BlockDefinitionValidate { struct ValidateContext; }
 namespace Core { template <typename T0> class PathBuffer; }
@@ -93,9 +91,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static ::SemVersionConstant const& currGameVers();
-#endif
     // NOLINTEND
 
 public:
@@ -166,9 +162,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static ::SemVersionConstant const& currGameVers();
-#endif
     // NOLINTEND
 };
 

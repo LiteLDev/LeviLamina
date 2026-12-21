@@ -24,7 +24,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI bool _isValidPlacement(::BlockSource& region, ::BlockPos cursor) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool _isValidPlacement(::BlockSource& region, ::BlockPos cursor);
+#endif
     // NOLINTEND
 
 public:

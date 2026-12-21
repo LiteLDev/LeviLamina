@@ -57,9 +57,9 @@ public:
         ::std::string const&                               startingPool,
         ::std::string const&                               startTarget,
         ::Vec3 const&                                      seed,
-        int const                                          depth,
-        int const                                          maxHorizontalDistanceFromCenter,
-        bool const                                         validateRegistry,
+        int                                                depth,
+        int                                                maxHorizontalDistanceFromCenter,
+        bool                                               validateRegistry,
         ::Editor::ScriptModule::ScriptClipboardItem const& clipboardItem,
         ::Scripting::ScriptObjectFactory&                  factory
     );

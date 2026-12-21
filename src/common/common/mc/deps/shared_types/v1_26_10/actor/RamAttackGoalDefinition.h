@@ -35,11 +35,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::SharedTypes::v1_26_10::RamAttackGoalDefinition const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~RamAttackGoalDefinition();
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_26_10::RamAttackGoalDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -75,9 +73,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

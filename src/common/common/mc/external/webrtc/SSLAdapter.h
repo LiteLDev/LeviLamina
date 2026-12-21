@@ -22,21 +22,21 @@ class SSLAdapter : public ::webrtc::AsyncSocketAdapter {
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void SetIgnoreBadCert(bool ignore) = 0;
+    virtual void SetIgnoreBadCert(bool) = 0;
 
-    virtual void SetAlpnProtocols(::std::vector<::std::string> const& protos) = 0;
+    virtual void SetAlpnProtocols(::std::vector<::std::string> const&) = 0;
 
-    virtual void SetEllipticCurves(::std::vector<::std::string> const& curves) = 0;
+    virtual void SetEllipticCurves(::std::vector<::std::string> const&) = 0;
 
-    virtual void SetMode(::webrtc::SSLMode mode) = 0;
+    virtual void SetMode(::webrtc::SSLMode) = 0;
 
-    virtual void SetCertVerifier(::webrtc::SSLCertificateVerifier* ssl_cert_verifier) = 0;
+    virtual void SetCertVerifier(::webrtc::SSLCertificateVerifier*) = 0;
 
-    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity> identity) = 0;
+    virtual void SetIdentity(::std::unique_ptr<::webrtc::SSLIdentity>) = 0;
 
-    virtual void SetRole(::webrtc::SSLRole role) = 0;
+    virtual void SetRole(::webrtc::SSLRole) = 0;
 
-    virtual int StartSSL(::std::string_view hostname) = 0;
+    virtual int StartSSL(::std::string_view) = 0;
 
     virtual bool IsResumedSession() = 0;
 
@@ -52,7 +52,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    explicit SSLAdapter(::webrtc::Socket* socket);
+    explicit SSLAdapter(::webrtc::Socket*);
     // NOLINTEND
 
 public:

@@ -96,6 +96,8 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) explicit FeatureRegistry(::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator);
 
+    MCNAPI ~FeatureRegistry();
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _registerFeature(::std::string const& name, ::std::unique_ptr<::IFeature> featurePtr);
 
@@ -172,10 +174,6 @@ public:
     MCNAPI void setLargeFeaturePasses(::std::vector<::std::string> largeFeaturePasses);
 
     MCNAPI void setSmallFeaturePasses(::std::vector<::std::string> smallFeaturePasses);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~FeatureRegistry();
-#endif
     // NOLINTEND
 
 public:
@@ -228,8 +226,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

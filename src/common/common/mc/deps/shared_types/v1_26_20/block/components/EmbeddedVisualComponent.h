@@ -24,6 +24,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~EmbeddedVisualComponent();
+
 #if !defined(LL_PLAT_A)
     MCFOLD bool operator==(::SharedTypes::v1_26_20::BlockDefinition::EmbeddedVisualComponent const&) const;
 #endif
@@ -32,8 +34,6 @@ public:
     MCNAPI EmbeddedVisualComponent(::SharedTypes::v1_26_20::BlockDefinition::EmbeddedVisualComponent const&);
 
     MCNAPI EmbeddedVisualComponent(::SharedTypes::v1_26_20::BlockDefinition::EmbeddedVisualComponent&&);
-
-    MCNAPI ~EmbeddedVisualComponent();
 #endif
     // NOLINTEND
 
@@ -76,9 +76,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

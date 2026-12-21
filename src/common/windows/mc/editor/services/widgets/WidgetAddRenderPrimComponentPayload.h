@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/editor/network/NetworkPayload.h"
+#include "mc/editor/services/widgets/WidgetCommonBasePayload.h"
 #include "mc/editor/services/widgets/WidgetComponentBasePayload.h"
+#include "mc/platform/UUID.h"
 #include "mc/server/editor/selection/INetworkPayload.h"
 
 // auto generated forward declare list
 // clang-format off
-class Vec3;
 namespace Editor::Network { class WidgetPrimComponentAxialSphere; }
 namespace Editor::Network { class WidgetPrimComponentBox; }
 namespace Editor::Network { class WidgetPrimComponentCone; }
@@ -21,7 +23,6 @@ namespace Editor::Network { class WidgetPrimComponentLine; }
 namespace Editor::Network { class WidgetPrimComponentPyramid; }
 namespace Editor::Network { class WidgetPrimComponentWireframeMesh; }
 namespace cereal { struct ReflectionCtx; }
-namespace mce { class UUID; }
 // clang-format on
 
 namespace Editor::Network {

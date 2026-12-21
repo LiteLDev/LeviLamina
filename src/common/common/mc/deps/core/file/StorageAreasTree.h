@@ -32,9 +32,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~TreeChild();
-#endif
         // NOLINTEND
 
     public:
@@ -46,24 +44,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        TreeChild& operator=(TreeChild const&);
-        TreeChild();
-#endif
-
-#if defined(LL_PLAT_A)
         TreeChild& operator=(TreeChild const&);
         TreeChild();
         TreeChild(TreeChild const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -76,11 +65,28 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~TreeNode();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         TreeNode& operator=(TreeNode const&);
         TreeNode();
+        TreeNode(TreeNode const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

@@ -74,8 +74,25 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    FlipbookTexture(::mce::TexturePtr, ::FlipbookTextureDescription const&, ::TextureUVCoordinateSet const&, int const);
+#if defined(LL_PLAT_C)
+    FlipbookTexture(::mce::TexturePtr, ::FlipbookTextureDescription const&, ::TextureUVCoordinateSet const&, int);
+#endif
 
+#if defined(LL_PLAT_A)
+    FlipbookTexture(::mce::TexturePtr, ::FlipbookTextureDescription const&, ::TextureUVCoordinateSet const&, int const);
+#endif
+
+#if defined(LL_PLAT_C)
+    FlipbookTexture(
+        ::std::shared_ptr<::mce::TextureGroup>,
+        ::FlipbookTextureDescription const&,
+        ::TextureUVCoordinateSet const&,
+        int,
+        ::cg::TextureSetLayerType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     FlipbookTexture(
         ::std::shared_ptr<::mce::TextureGroup>,
         ::FlipbookTextureDescription const&,
@@ -83,6 +100,7 @@ public:
         int const,
         ::cg::TextureSetLayerType
     );
+#endif
     // NOLINTEND
 
 public:

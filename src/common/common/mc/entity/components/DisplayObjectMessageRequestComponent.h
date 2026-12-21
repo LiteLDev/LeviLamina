@@ -13,16 +13,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DisplayObjectMessageRequestComponent& operator=(::DisplayObjectMessageRequestComponent&&);
+#endif
+
 #if defined(LL_PLAT_C)
     MCNAPI DisplayObjectMessageRequestComponent(::DisplayObjectMessageRequestComponent const&);
-
-    MCNAPI ::DisplayObjectMessageRequestComponent& operator=(::DisplayObjectMessageRequestComponent&&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    DisplayObjectMessageRequestComponent& operator=(DisplayObjectMessageRequestComponent const&);
+    DisplayObjectMessageRequestComponent();
+    DisplayObjectMessageRequestComponent(DisplayObjectMessageRequestComponent const&);
+#endif
+
 #if defined(LL_PLAT_C)
     DisplayObjectMessageRequestComponent& operator=(DisplayObjectMessageRequestComponent const&);
 #endif

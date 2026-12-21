@@ -67,8 +67,6 @@ public:
 
     MCNAPI ::Scripting::Error _getInvalidRegionError() const;
 
-    MCNAPI ::Scripting::Error _getLocationError(::Vec3 const& location) const;
-
     MCNAPI void _handleBoundsChange(::Bounds const&);
 
     MCNAPI ::std::string getId() const;
@@ -113,6 +111,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::Error _getLocationError(::Vec3 const& location);
+
     MCNAPI static ::Scripting::ClassBinding bindScript();
     // NOLINTEND
 

@@ -27,12 +27,10 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit WorldSettings(::Minecraft& serverData);
 
+    MCNAPI ~WorldSettings();
+
     MCNAPI ::Bedrock::PubSub::Subscription
     registerLevelChangedListener(::std::function<void(::LevelDataWrapper&)> callback);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~WorldSettings();
-#endif
     // NOLINTEND
 
 public:
@@ -50,9 +48,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

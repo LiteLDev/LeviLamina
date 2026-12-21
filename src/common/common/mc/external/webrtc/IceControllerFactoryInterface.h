@@ -22,8 +22,7 @@ public:
     virtual ~IceControllerFactoryInterface();
 #endif
 
-    virtual ::std::unique_ptr<::webrtc::IceControllerInterface>
-    Create(::webrtc::IceControllerFactoryArgs const& args) = 0;
+    virtual ::std::unique_ptr<::webrtc::IceControllerInterface> Create(::webrtc::IceControllerFactoryArgs const&) = 0;
     // NOLINTEND
 
 public:

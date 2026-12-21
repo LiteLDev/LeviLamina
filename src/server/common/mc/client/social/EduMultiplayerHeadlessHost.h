@@ -64,7 +64,7 @@ public:
     EduMultiplayerHeadlessHost(
         ::std::string const&,
         ::std::string const&,
-        int const,
+        int,
         ::brstd::move_only_function<uint64()>,
         ::brstd::move_only_function<
             void(::std::function<::std::optional<::std::string>(::UserEntityIdentifierComponent const&)>)>,

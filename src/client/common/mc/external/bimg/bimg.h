@@ -227,6 +227,8 @@ MCNAPI bool imageParse(::bimg::ImageContainer& _imageContainer, void const* _dat
 
 MCNAPI bool imageParseDds(::bimg::ImageContainer& _imageContainer, ::bx::ReaderSeekerI* _reader, ::bx::Error* _err);
 
+MCNAPI bool imageParseGnf(::bimg::ImageContainer& _imageContainer, ::bx::ReaderSeekerI* _reader, ::bx::Error* _err);
+
 MCNAPI bool imageParseKtx(::bimg::ImageContainer& _imageContainer, ::bx::ReaderSeekerI* _reader, ::bx::Error* _err);
 
 MCNAPI bool imageParsePvr3(::bimg::ImageContainer& _imageContainer, ::bx::ReaderSeekerI* _reader, ::bx::Error* _err);
@@ -249,8 +251,6 @@ MCNAPI bool isCompressed(::bimg::TextureFormat::Enum _format);
 MCNAPI bool isDepth(::bimg::TextureFormat::Enum _format);
 
 MCNAPI uint morton2d(uint _x, uint _y);
-
-MCNAPI bool imageParseGnf(::bimg::ImageContainer& _imageContainer, ::bx::ReaderSeekerI* _reader, ::bx::Error* _err);
 
 #if defined(LL_PLAT_A)
 MCNAPI ushort bc6hUnquantizeFinal(ushort _value, bool _signed);

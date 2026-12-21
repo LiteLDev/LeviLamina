@@ -17,7 +17,7 @@ namespace sidebar {
 // functions
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-MCNAPI ::std::string const& stringFromControlId(::sidebar::UIControlIdType const uiControlIdType);
+MCNAPI ::std::string const& stringFromControlId(::sidebar::UIControlIdType uiControlIdType);
 #endif
 // NOLINTEND
 

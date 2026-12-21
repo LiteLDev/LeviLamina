@@ -57,7 +57,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI void reset();
 #endif
         // NOLINTEND
@@ -88,11 +88,33 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~DBStorageAccumulator();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         DBStorageAccumulator& operator=(DBStorageAccumulator const&);
         DBStorageAccumulator();
+#endif
+
+#if defined(LL_PLAT_C)
+        DBStorageAccumulator& operator=(DBStorageAccumulator const&);
+        DBStorageAccumulator();
+        DBStorageAccumulator(DBStorageAccumulator const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

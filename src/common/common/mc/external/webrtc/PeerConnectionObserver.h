@@ -78,7 +78,6 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $OnAddStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>);
 
     MCNAPI void $OnRemoveStream(::webrtc::scoped_refptr<::webrtc::MediaStreamInterface>);
@@ -109,7 +108,6 @@ public:
     MCNAPI void $OnRemoveTrack(::webrtc::scoped_refptr<::webrtc::RtpReceiverInterface>);
 
     MCNAPI void $OnInterestingUsage(int);
-#endif
     // NOLINTEND
 };
 

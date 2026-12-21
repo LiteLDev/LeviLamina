@@ -27,19 +27,23 @@ public:
     MCNAPI explicit EditorServerModuleFactory(::Editor::ServiceProviderCollection& managerServices);
 
     MCNAPI void _addVersions(::Editor::ServiceProviderCollection& managerServices);
-
-    MCNAPI ::Scripting::ModuleBinding _generateBindings(
-        ::Editor::ServiceProviderCollection& managerServices,
-        ::Scripting::ModuleBindingBuilder&   builder,
-        bool,
-        ::std::vector<::std::string> const&
-    );
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     EditorServerModuleFactory();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Scripting::ModuleBinding _generateBindings(
+        ::Editor::ServiceProviderCollection& managerServices,
+        ::Scripting::ModuleBindingBuilder&   builder,
+        bool,
+        ::std::vector<::std::string> const&
+    );
     // NOLINTEND
 
 public:

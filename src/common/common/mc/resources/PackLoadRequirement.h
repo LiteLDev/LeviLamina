@@ -15,10 +15,8 @@ public:
     using PackLoadRequirements = ::std::
         variant<::ExperimentLoadRequirement, ::LegacyCreatorFeaturesLoadRequirement, ::BaseGamePackLoadRequirement>;
 
-#if !defined(LL_PLAT_A)
     template <typename... T0>
     struct Visitor {};
-#endif
 
 public:
     // member variables

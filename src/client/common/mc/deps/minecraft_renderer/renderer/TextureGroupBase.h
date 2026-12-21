@@ -19,12 +19,23 @@ public:
     // NOLINTBEGIN
     virtual ~TextureGroupBase() = default;
 
+#if defined(LL_PLAT_C)
+    virtual ::mce::TexturePtr getTexture(
+        ::ResourceLocation const& resourceLocation,
+        bool                      forceReload,
+        ::std::optional<uint>     optLoadOrder,
+        ::cg::TextureSetLayerType textureType
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::mce::TexturePtr getTexture(
         ::ResourceLocation const&       resourceLocation,
         bool                            forceReload,
         ::std::optional<uint>           optLoadOrder,
         ::cg::TextureSetLayerType const textureType
     ) = 0;
+#endif
     // NOLINTEND
 
 public:

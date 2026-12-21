@@ -4,17 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
-#endif
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off

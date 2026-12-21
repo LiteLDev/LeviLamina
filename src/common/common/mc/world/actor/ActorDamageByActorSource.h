@@ -52,13 +52,7 @@ public:
     virtual ::std::pair<::std::string, ::std::vector<::std::string>>
     _getDeathMessageInternal(::std::string const& deadName, ::Actor* dead) const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~ActorDamageByActorSource() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ActorDamageByActorSource() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

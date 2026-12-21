@@ -249,29 +249,11 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> JSON_NAME_FIELD();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[5]> JSON_NAME_FIELD();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> JSON_STATES_FIELD();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[7]> JSON_STATES_FIELD();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> JSON_TAGS_FIELD();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[5]> JSON_TAGS_FIELD();
-#endif
     // NOLINTEND
 
 public:

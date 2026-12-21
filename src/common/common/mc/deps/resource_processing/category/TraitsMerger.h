@@ -26,9 +26,7 @@ class PackLoadContext;
 class PackManifest;
 class PackReport;
 class SemVersion;
-#if !defined(LL_PLAT_S)
 class SemVersionConstant;
-#endif
 class SubpackInfoCollection;
 namespace BlockDefinitionLoaderTraits { struct Legacy; }
 namespace BlockDefinitionLoaderTraits { struct ValidatingModern; }
@@ -96,6 +94,14 @@ public:
         ::SharedTypes::v1_26_20::BlockDefinition::BlockDefinitionDocument,
         ::SharedTypes::v1_26_60::BlockDefinition::BlockDefinitionDocument>;
 #endif
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::SemVersionConstant const& legacyVersion();
+#endif
+    // NOLINTEND
 };
 
 template <>
@@ -125,9 +131,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static ::SemVersionConstant const& legacyVersion();
-#endif
     // NOLINTEND
 };
 
@@ -156,9 +160,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI static ::SemVersionConstant const& legacyVersion();
-#endif
     // NOLINTEND
 };
 
@@ -185,9 +187,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI static ::SemVersionConstant const& legacyVersion();
-#endif
     // NOLINTEND
 };
 #endif

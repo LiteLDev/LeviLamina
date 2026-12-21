@@ -30,27 +30,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ~ContentViews();
-
-#if defined(LL_PLAT_A)
     MCNAPI ContentViews(::ContentViews const&);
-#endif
+
+    MCNAPI ~ContentViews();
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ContentViews& operator=(ContentViews const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ContentViews const&);
-#endif
     // NOLINTEND
 
 public:

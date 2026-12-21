@@ -36,12 +36,10 @@ public:
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const&);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const& other) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting&
     operator=(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting&&);
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::MultiSelectSetting const& other) const;
     // NOLINTEND
 
 public:

@@ -281,23 +281,11 @@ public:
 
     MCNAPI ~LegacyGoalDefinition();
 
-#if !defined(LL_PLAT_C)
     MCNAPI ::LegacyGoalDefinition& operator=(::LegacyGoalDefinition const&);
-#endif
+
+    MCNAPI ::LegacyGoalDefinition& operator=(::LegacyGoalDefinition&&);
 
     MCNAPI bool parse(::ConstDeserializeDataParams const& deserializeDataParams, int priority);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ::LegacyGoalDefinition& operator=(::LegacyGoalDefinition&&);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    LegacyGoalDefinition& operator=(LegacyGoalDefinition const&);
-#endif
     // NOLINTEND
 
 public:

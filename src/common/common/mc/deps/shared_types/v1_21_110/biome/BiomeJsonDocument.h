@@ -109,14 +109,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BiomeJsonDocument();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_110::BiomeJsonDocument& operator=(::SharedTypes::v1_21_110::BiomeJsonDocument const&);
 
     MCNAPI ::SharedTypes::v1_21_110::BiomeJsonDocument& operator=(::SharedTypes::v1_21_110::BiomeJsonDocument&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~BiomeJsonDocument();
 #endif
     // NOLINTEND
 
@@ -148,9 +146,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -24,7 +24,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::DataRate operator-(::webrtc::DataRate other) const;
+    MCNAPI ::webrtc::DataRate operator-(::webrtc::DataRate) const;
 
     MCNAPI double operator/(::webrtc::DataRate other) const;
 #endif
@@ -47,7 +47,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::DataSize operator-(::webrtc::DataSize other) const;
+    MCNAPI ::webrtc::DataSize operator-(::webrtc::DataSize) const;
 #endif
     // NOLINTEND
 
@@ -73,7 +73,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::TimeDelta operator-(::webrtc::TimeDelta other) const;
+    MCNAPI ::webrtc::TimeDelta operator-(::webrtc::TimeDelta) const;
 #endif
     // NOLINTEND
 

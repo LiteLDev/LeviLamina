@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
 #include "mc/deps/core/file/File.h"
+#include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/threading/MPMCQueue.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #endif

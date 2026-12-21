@@ -18,16 +18,29 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptTransferServiceSendDataOptions();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptTransferServiceSendDataOptions& operator=(ScriptTransferServiceSendDataOptions const&);
     ScriptTransferServiceSendDataOptions();
+    ScriptTransferServiceSendDataOptions(ScriptTransferServiceSendDataOptions const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindInterface();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

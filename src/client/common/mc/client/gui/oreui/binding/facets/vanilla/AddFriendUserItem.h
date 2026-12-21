@@ -53,9 +53,7 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI ~AddFriendUserItem();
-#endif
     // NOLINTEND
 
 public:
@@ -110,9 +108,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

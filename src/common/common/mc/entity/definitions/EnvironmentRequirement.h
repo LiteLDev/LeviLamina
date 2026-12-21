@@ -19,33 +19,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void addBlockDescriptor(::BlockDescriptor const& blockDescriptor);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~EnvironmentRequirement();
-#endif
+
+    MCNAPI void addBlockDescriptor(::BlockDescriptor const& blockDescriptor);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    EnvironmentRequirement& operator=(EnvironmentRequirement const&);
-    EnvironmentRequirement();
-#endif
-
-#if defined(LL_PLAT_A)
     EnvironmentRequirement& operator=(EnvironmentRequirement const&);
     EnvironmentRequirement();
     EnvironmentRequirement(EnvironmentRequirement const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

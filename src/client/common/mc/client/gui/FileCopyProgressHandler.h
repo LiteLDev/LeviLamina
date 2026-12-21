@@ -11,6 +11,9 @@
 #include "mc/client/gui/ProgressHandlerType.h"
 #endif
 #include "mc/deps/core/file/PathBuffer.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/core/resource/ResourceFileSystem.h"
+#endif
 #include "mc/deps/core/resource/ResourceLocation.h"
 #if defined(LL_PLAT_C)
 #include "mc/deps/core/threading/TaskGroup.h"

@@ -15,10 +15,8 @@ public:
     // NOLINTBEGIN
     virtual ~SplineHelperBase() = default;
 
-    virtual ::std::optional<::std::vector<::Vec3>> calculateInterpolatedPoints(
-        ::std::vector<::Vec3> const& controlPoints,
-        int const                    maxStepsPerControlSegment
-    ) const = 0;
+    virtual ::std::optional<::std::vector<::Vec3>>
+    calculateInterpolatedPoints(::std::vector<::Vec3> const& controlPoints, int maxStepsPerControlSegment) const = 0;
     // NOLINTEND
 };
 

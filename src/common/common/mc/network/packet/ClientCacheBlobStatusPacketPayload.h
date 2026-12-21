@@ -13,14 +13,18 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ClientCacheBlobStatusPacketPayload(::ClientCacheBlobStatusPacketPayload const&);
+
+    MCNAPI ~ClientCacheBlobStatusPacketPayload();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool isEmpty() const;
 
     MCNAPI bool isFull() const;
+#endif
 
-    MCNAPI ClientCacheBlobStatusPacketPayload(::ClientCacheBlobStatusPacketPayload const&);
-
-    MCNAPI ~ClientCacheBlobStatusPacketPayload();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::ClientCacheBlobStatusPacketPayload& operator=(::ClientCacheBlobStatusPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -33,24 +37,18 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     ClientCacheBlobStatusPacketPayload& operator=(ClientCacheBlobStatusPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ClientCacheBlobStatusPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

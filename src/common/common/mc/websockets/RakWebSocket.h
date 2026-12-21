@@ -101,8 +101,6 @@ public:
     MCNAPI void _fail(::std::string const& error, ::CloseStatusCode code);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::std::string _generateBase64SHA1Key(::std::string const& key);
-
     MCNAPI void _processDataFrames(::RakNet::BitStream& newIncoming);
 #endif
 
@@ -151,6 +149,14 @@ public:
     RakWebSocket& operator=(RakWebSocket const&);
     RakWebSocket();
     RakWebSocket(RakWebSocket const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string _generateBase64SHA1Key(::std::string const& key);
+#endif
     // NOLINTEND
 
 public:

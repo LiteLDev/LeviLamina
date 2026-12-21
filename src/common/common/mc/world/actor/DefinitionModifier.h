@@ -19,10 +19,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DefinitionModifier();
+
 #if defined(LL_PLAT_A)
     MCNAPI DefinitionModifier(::DefinitionModifier const&);
-
-    MCNAPI ~DefinitionModifier();
 #endif
     // NOLINTEND
 
@@ -45,8 +45,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

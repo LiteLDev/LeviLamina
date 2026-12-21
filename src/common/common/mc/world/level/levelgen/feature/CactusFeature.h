@@ -30,7 +30,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    explicit CactusFeature(bool);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit CactusFeature(bool const);
+#endif
     // NOLINTEND
 
 public:

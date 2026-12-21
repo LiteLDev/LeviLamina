@@ -18,16 +18,29 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptValidateInstancePlacementOptions();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptValidateInstancePlacementOptions& operator=(ScriptValidateInstancePlacementOptions const&);
     ScriptValidateInstancePlacementOptions();
+    ScriptValidateInstancePlacementOptions(ScriptValidateInstancePlacementOptions const&);
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::InterfaceBinding bindScript();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

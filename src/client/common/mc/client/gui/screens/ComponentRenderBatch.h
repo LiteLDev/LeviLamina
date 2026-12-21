@@ -28,6 +28,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ComponentRenderBatch(::ComponentRenderBatch const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI explicit ComponentRenderBatch(::BatchKey&& batchKey);
 #endif
@@ -50,12 +54,23 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ComponentRenderBatch& operator=(ComponentRenderBatch const&);
     ComponentRenderBatch();
+#endif
+
+#if defined(LL_PLAT_A)
+    ComponentRenderBatch();
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::ComponentRenderBatch const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::BatchKey&& batchKey);
 #endif

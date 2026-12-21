@@ -25,6 +25,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~PlayerItemInUse();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::ItemStack const& getItemInUse() const;
 #endif
@@ -32,17 +34,11 @@ public:
 #if !defined(LL_PLAT_A)
     MCAPI int getUsedDuration(::EntityContext const& owner) const;
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~PlayerItemInUse();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -77,8 +77,15 @@ public:
         bool                              unicode
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::Core::PathBuffer<::std::string>
+    getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     virtual void switchFontsource(::Core::Path const& asciiName, ::Core::Path const& unicodeName) /*override*/;
 
@@ -105,7 +112,13 @@ public:
         bool                                   uploadOnConstruction
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string> getAsciiFontNameWithPage(uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string> getAsciiFontNameWithPage(uchar const page) const;
+#endif
     // NOLINTEND
 
 public:
@@ -178,8 +191,15 @@ public:
         bool                              unicode
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string>
+    $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string>
     $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     MCNAPI void $switchFontsource(::Core::Path const& asciiName, ::Core::Path const& unicodeName);
 

@@ -30,7 +30,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    PhotoItemSavedData(::ActorUniqueID, ::ActorUniqueID, ::std::string const&);
+#endif
+
+#if defined(LL_PLAT_A)
     PhotoItemSavedData(::ActorUniqueID const, ::ActorUniqueID const, ::std::string const&);
+#endif
     // NOLINTEND
 
 public:

@@ -35,13 +35,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~SonicBoomGoalDefinition();
+
 #if !defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_110::SonicBoomGoalDefinition&
     operator=(::SharedTypes::v1_21_110::SonicBoomGoalDefinition&&);
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~SonicBoomGoalDefinition();
 #endif
     // NOLINTEND
 
@@ -74,9 +72,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

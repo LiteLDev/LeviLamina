@@ -37,6 +37,8 @@ public:
         ::ItemStack const&                  storageItem
     );
 
+    MCNAPI ~DynamicContainerManager();
+
     MCNAPI void
     broadcastChanges(::PlayerContainerRefresher const& refresher, ::std::function<void()> contentsChangedCallback);
 
@@ -51,10 +53,6 @@ public:
 #endif
 
     MCNAPI void shareContainer(::ContainerOwner& containerOwner);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~DynamicContainerManager();
-#endif
     // NOLINTEND
 
 public:
@@ -77,8 +75,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

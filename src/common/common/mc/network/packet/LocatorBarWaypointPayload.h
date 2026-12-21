@@ -17,6 +17,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~LocatorBarWaypointPayload();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     LocatorBarWaypointPayload() = default;
@@ -26,5 +34,13 @@ public:
         ::WaypointGroup::WaypointHandle const&,
         ::ServerWaypointGroup::Action
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

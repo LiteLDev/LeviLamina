@@ -25,7 +25,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI
+    ScriptActorTamedEventFilterData(::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData const&);
+#endif
+
     MCNAPI ~ScriptActorTamedEventFilterData();
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorTamedEventFilterData& operator=(ScriptActorTamedEventFilterData const&);
+#endif
     // NOLINTEND
 
 public:
@@ -34,6 +47,14 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static ::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData
     create(::Actor const& actor, ::Actor const& tamingActor);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorTamedEventFilterData const&);
 #endif
     // NOLINTEND
 

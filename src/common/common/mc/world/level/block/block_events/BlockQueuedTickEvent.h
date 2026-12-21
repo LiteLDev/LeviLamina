@@ -54,10 +54,16 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BlockQueuedTickEvent(::BlockSource&, ::BlockPos, ::Random&);
+#endif
+
+#if defined(LL_PLAT_A)
     BlockQueuedTickEvent(::BlockSource&, ::BlockPos const, ::Random&);
+#endif
 
 #if !defined(LL_PLAT_A)
-    BlockQueuedTickEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random, bool isInstaticking);
+    BlockQueuedTickEvent(::BlockSource& region, ::BlockPos pos, ::Random& random, bool isInstaticking);
 #endif
     // NOLINTEND
 

@@ -23,6 +23,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BlockEventManager();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::unique_ptr<::BlockEvents::IBlockEventExecutor>
     _createSpecializedExecutor(::BlockEvents::EventType type) const;
@@ -37,18 +39,12 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool hasExecutor(::BlockEvents::EventType type) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~BlockEventManager();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

@@ -53,9 +53,9 @@ MCNAPI void fill3dSubChunks(
         ::Scripting::StrongTypedObjectHandle<::Editor::ScriptModule::ScriptRelativeVolumeListBlockVolume>> const&
                                                 volume,
     ::Biome const&                              biome,
-    bool const                                  includeContainedPositions,
-    bool const                                  includePositionsAbove,
-    bool const                                  includePositionsBelow,
+    bool                                        includeContainedPositions,
+    bool                                        includePositionsAbove,
+    bool                                        includePositionsBelow,
     ::brstd::function_ref<bool(::Biome const&)> perBlockCallback
 );
 // NOLINTEND

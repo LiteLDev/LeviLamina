@@ -14,10 +14,25 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~ScriptAnnotationSettings();
+
+    MCNAPI ::Editor::ScriptModule::ScriptAnnotationSettings&
+    operator=(::Editor::ScriptModule::ScriptAnnotationSettings const&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ScriptAnnotationSettings& operator=(ScriptAnnotationSettings const&);
     ScriptAnnotationSettings();
+    ScriptAnnotationSettings(ScriptAnnotationSettings const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

@@ -33,6 +33,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BiomeDefinitionData(::BiomeDefinitionData const&);
+#endif
+
     MCNAPI ~BiomeDefinitionData();
 
     MCNAPI void write(::BinaryStream& stream) const;
@@ -51,6 +55,10 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeDefinitionData& operator=(BiomeDefinitionData const&);
+#endif
+
 #if defined(LL_PLAT_A)
     BiomeDefinitionData& operator=(BiomeDefinitionData const&);
     BiomeDefinitionData(BiomeDefinitionData const&);
@@ -61,6 +69,14 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Bedrock::Result<::BiomeDefinitionData> read(::ReadOnlyBinaryStream& stream);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::BiomeDefinitionData const&);
+#endif
     // NOLINTEND
 
 public:

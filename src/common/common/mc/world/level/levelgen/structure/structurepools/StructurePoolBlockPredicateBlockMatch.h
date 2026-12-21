@@ -55,7 +55,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit StructurePoolBlockPredicateBlockMatch(::std::vector<::HashedString> const blockMatchings);
+    explicit StructurePoolBlockPredicateBlockMatch(::std::vector<::HashedString> blockMatchings);
 #endif
     // NOLINTEND
 

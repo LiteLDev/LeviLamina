@@ -24,29 +24,11 @@ MCNAPI ::gsl::span<::HashedString const> getTagsCollection();
 
 // static variables
 // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> Default();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[8]> Default();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> Tags();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[5]> Tags();
-#endif
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> WorldGen();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[10]> WorldGen();
-#endif
 // NOLINTEND
 
 } // namespace QuerySetIdentifier

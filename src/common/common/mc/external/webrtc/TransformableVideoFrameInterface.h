@@ -22,7 +22,7 @@ public:
 
     virtual ::webrtc::VideoFrameMetadata Metadata() const = 0;
 
-    virtual void SetMetadata(::webrtc::VideoFrameMetadata const& metadata) = 0;
+    virtual void SetMetadata(::webrtc::VideoFrameMetadata const&) = 0;
     // NOLINTEND
 
 public:

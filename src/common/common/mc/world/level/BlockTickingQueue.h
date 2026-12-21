@@ -82,13 +82,13 @@ public:
 
     MCNAPI void _acquireAllTicks(::BlockTickingQueue& otherChunkQueue);
 
-#if !defined(LL_PLAT_C)
-    MCNAPI void
-    _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int const tickDelay, int const priorityOffset);
+#if !defined(LL_PLAT_A)
+    MCNAPI void _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int tickDelay, int priorityOffset);
 #endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI void _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int tickDelay, int priorityOffset);
+#if defined(LL_PLAT_A)
+    MCNAPI void
+    _addToNextTickQueue(::BlockPos const& pos, ::Block const& block, int const tickDelay, int const priorityOffset);
 #endif
 
     MCNAPI void _eliminateTicksForZeroAndAbove(::BlockTickingQueue::TickDataSet& queue);
@@ -171,7 +171,13 @@ public:
 
     explicit BlockTickingQueue(::TickingQueueType);
 
+#if !defined(LL_PLAT_A)
+    BlockTickingQueue(::Tick, ::TickingQueueType);
+#endif
+
+#if defined(LL_PLAT_A)
     BlockTickingQueue(::Tick const, ::TickingQueueType);
+#endif
     // NOLINTEND
 
 public:

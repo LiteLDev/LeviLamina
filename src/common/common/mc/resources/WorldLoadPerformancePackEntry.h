@@ -24,11 +24,14 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
+    MCNAPI WorldLoadPerformancePackEntry(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
+
     MCNAPI ~WorldLoadPerformancePackEntry();
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI WorldLoadPerformancePackEntry(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
+#if defined(LL_PLAT_C)
+    MCNAPI ::Bedrock::Resources::WorldLoadPerformancePackEntry&
+    operator=(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
 #endif
     // NOLINTEND
 
@@ -41,16 +44,14 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
-    WorldLoadPerformancePackEntry& operator=(WorldLoadPerformancePackEntry const&);
     WorldLoadPerformancePackEntry();
-    WorldLoadPerformancePackEntry(WorldLoadPerformancePackEntry const&);
 #endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Bedrock::Resources::WorldLoadPerformancePackEntry const&);
 #endif
     // NOLINTEND

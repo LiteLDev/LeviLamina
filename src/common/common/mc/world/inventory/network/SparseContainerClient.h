@@ -9,15 +9,15 @@
 #include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/inventory/network/IPlayerContainerSetter.h"
 #include "mc/world/inventory/network/ISparseContainerSetListener.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #endif
 #include "mc/world/inventory/network/SparseContainer.h"
-#if !defined(LL_PLAT_S)
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
 #endif
 
 // auto generated forward declare list

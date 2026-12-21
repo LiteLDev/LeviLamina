@@ -97,11 +97,11 @@ public:
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
     virtual void setState(
-        ::OreUI::Detail::IdType const&  id,
-        ::OreUI::InvocationState const  state,
-        ::OreUI::InvocationResult const result,
-        uchar const                     progress,
-        ::std::optional<int> const      error
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
     ) /*override*/;
 
     virtual ::Bedrock::PubSub::Subscription onChange(
@@ -143,11 +143,11 @@ public:
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
     MCNAPI void $setState(
-        ::OreUI::Detail::IdType const&  id,
-        ::OreUI::InvocationState const  state,
-        ::OreUI::InvocationResult const result,
-        uchar const                     progress,
-        ::std::optional<int> const      error
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
     );
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
@@ -188,11 +188,11 @@ public:
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
     virtual void setState(
-        ::OreUI::Detail::IdType const&  id,
-        ::OreUI::InvocationState const  state,
-        ::OreUI::InvocationResult const result,
-        uchar const                     progress,
-        ::std::optional<int> const      error
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
     ) /*override*/;
 
     virtual ::Bedrock::PubSub::Subscription onChange(
@@ -234,11 +234,11 @@ public:
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
     MCNAPI void $setState(
-        ::OreUI::Detail::IdType const&  id,
-        ::OreUI::InvocationState const  state,
-        ::OreUI::InvocationResult const result,
-        uchar const                     progress,
-        ::std::optional<int> const      error
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
     );
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
@@ -277,6 +277,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -284,6 +295,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -323,6 +335,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -330,6 +353,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -372,6 +396,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -379,6 +414,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -420,6 +456,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -427,6 +474,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -469,6 +517,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -476,6 +535,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -517,6 +577,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -524,6 +595,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -566,6 +638,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -573,6 +656,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -612,6 +696,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -619,6 +714,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -663,6 +759,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -670,6 +777,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -709,6 +817,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -716,6 +835,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -758,6 +878,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -765,6 +896,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -804,6 +936,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -811,6 +954,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -853,6 +997,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -860,6 +1015,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -899,6 +1055,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -906,6 +1073,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -950,6 +1118,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -957,6 +1136,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -998,6 +1178,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1005,6 +1196,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1049,6 +1241,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1056,6 +1259,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1095,6 +1299,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1102,6 +1317,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1146,6 +1362,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1153,6 +1380,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1192,6 +1420,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1199,6 +1438,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1241,6 +1481,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1248,6 +1499,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1287,6 +1539,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1294,6 +1557,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1336,6 +1600,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1343,6 +1618,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1382,6 +1658,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1389,6 +1676,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1431,6 +1719,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1438,6 +1737,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1477,6 +1777,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1484,6 +1795,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1526,6 +1838,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1533,6 +1856,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1572,6 +1896,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1579,6 +1914,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1621,6 +1957,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1628,6 +1975,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1669,6 +2017,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1676,6 +2035,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1720,6 +2080,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1727,6 +2098,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1768,6 +2140,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1775,6 +2158,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1817,6 +2201,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1824,6 +2219,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1863,6 +2259,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1870,6 +2277,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -1912,6 +2320,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1919,6 +2338,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -1958,6 +2378,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -1965,6 +2396,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2009,6 +2441,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2016,6 +2459,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2055,6 +2499,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2062,6 +2517,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2104,6 +2560,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2111,6 +2578,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2150,6 +2618,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2157,6 +2636,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2199,6 +2679,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2206,6 +2697,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2245,6 +2737,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2252,6 +2755,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2294,6 +2798,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2301,6 +2816,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2340,6 +2856,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2347,6 +2874,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2389,6 +2917,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2396,6 +2935,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2435,6 +2975,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2442,6 +2993,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2484,6 +3036,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2491,6 +3054,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2530,6 +3094,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2537,6 +3112,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2579,6 +3155,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2586,6 +3173,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2625,6 +3213,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2632,6 +3231,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2674,6 +3274,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2681,6 +3292,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2722,6 +3334,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2729,6 +3352,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2771,6 +3395,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2778,6 +3413,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2817,6 +3453,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2824,6 +3471,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2866,6 +3514,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2873,6 +3532,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -2912,6 +3572,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2919,6 +3590,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -2961,6 +3633,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -2968,6 +3651,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3009,6 +3693,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3016,6 +3711,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3058,6 +3754,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3065,6 +3772,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3104,6 +3812,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3111,6 +3830,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3155,6 +3875,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3162,6 +3893,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3201,6 +3933,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3208,6 +3951,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3250,6 +3994,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3257,6 +4012,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3296,6 +4052,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3303,6 +4070,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3347,6 +4115,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3354,6 +4133,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3393,6 +4173,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3400,6 +4191,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3442,6 +4234,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3449,6 +4252,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3488,6 +4292,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3495,6 +4310,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3539,6 +4355,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3546,6 +4373,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3585,6 +4413,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3592,6 +4431,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3634,6 +4474,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3641,6 +4492,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3680,6 +4532,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3687,6 +4550,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3731,6 +4595,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3738,6 +4613,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3777,6 +4653,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3784,6 +4671,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3828,6 +4716,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3835,6 +4734,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3876,6 +4776,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3883,6 +4794,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -3925,6 +4837,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3932,6 +4855,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -3971,6 +4895,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -3978,6 +4913,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4020,6 +4956,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4027,6 +4974,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4066,6 +5014,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4073,6 +5032,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4115,6 +5075,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4122,6 +5093,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4161,6 +5133,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4168,6 +5151,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4210,6 +5194,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4217,6 +5212,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4256,6 +5252,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4263,6 +5270,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4305,6 +5313,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4312,6 +5331,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4353,6 +5373,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4360,6 +5391,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4402,6 +5434,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4409,6 +5452,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4448,6 +5492,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4455,6 +5510,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4499,6 +5555,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4506,6 +5573,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4547,6 +5615,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4554,6 +5633,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4596,6 +5676,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4603,6 +5694,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4642,6 +5734,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4649,6 +5752,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4693,6 +5797,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4700,6 +5815,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4739,6 +5855,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4746,6 +5873,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4788,6 +5916,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4795,6 +5934,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4836,6 +5976,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4843,6 +5994,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(
@@ -4887,6 +6039,17 @@ public:
 
     virtual void removeCallable(::OreUI::Detail::ICallable* callable) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    ) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4894,6 +6057,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     ) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription onChange(
         ::std::function<void(
@@ -4933,6 +6097,17 @@ public:
 
     MCNAPI void $removeCallable(::OreUI::Detail::ICallable* callable);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setState(
+        ::OreUI::Detail::IdType const& id,
+        ::OreUI::InvocationState       state,
+        ::OreUI::InvocationResult      result,
+        uchar                          progress,
+        ::std::optional<int>           error
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setState(
         ::OreUI::Detail::IdType const&  id,
         ::OreUI::InvocationState const  state,
@@ -4940,6 +6115,7 @@ public:
         uchar const                     progress,
         ::std::optional<int> const      error
     );
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription $onChange(
         ::std::function<void(

@@ -121,7 +121,13 @@ public:
 
     virtual uint64 length(uint64 expectedSize) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view name) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const name) = 0;
+#endif
 
     virtual ::std::string_view pushNextMember() = 0;
 

@@ -37,7 +37,7 @@ public:
 
     BufferSpan(::cg::BufferDescription const& bufferDescription, ::std::optional<uchar const*> data);
 
-    BufferSpan(uint const stride, uint const count, ::std::optional<uchar const*> data);
+    BufferSpan(uint stride, uint count, ::std::optional<uchar const*> data);
 #endif
     // NOLINTEND
 

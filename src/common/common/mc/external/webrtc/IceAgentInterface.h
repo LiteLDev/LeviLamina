@@ -30,15 +30,13 @@ public:
 
     virtual void UpdateState() = 0;
 
-    virtual void
-    ForgetLearnedStateForConnections(::webrtc::ArrayView<::webrtc::Connection const* const> connections) = 0;
+    virtual void ForgetLearnedStateForConnections(::webrtc::ArrayView<::webrtc::Connection const* const>) = 0;
 
-    virtual void SendPingRequest(::webrtc::Connection const* connection) = 0;
+    virtual void SendPingRequest(::webrtc::Connection const*) = 0;
 
-    virtual void
-    SwitchSelectedConnection(::webrtc::Connection const* new_connection, ::webrtc::IceSwitchReason reason) = 0;
+    virtual void SwitchSelectedConnection(::webrtc::Connection const*, ::webrtc::IceSwitchReason) = 0;
 
-    virtual bool PruneConnections(::webrtc::ArrayView<::webrtc::Connection const* const> connections) = 0;
+    virtual bool PruneConnections(::webrtc::ArrayView<::webrtc::Connection const* const>) = 0;
     // NOLINTEND
 };
 

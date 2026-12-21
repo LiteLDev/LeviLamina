@@ -104,6 +104,14 @@ public:
         // NOLINTBEGIN
         MCNAPI ~HorizonBlendKeyFrames();
 
+#if defined(LL_PLAT_C)
+        MCNAPI ::AtmosphericScattering::HorizonBlendKeyFrames&
+        operator=(::AtmosphericScattering::HorizonBlendKeyFrames const&);
+
+        MCNAPI ::AtmosphericScattering::HorizonBlendKeyFrames&
+        operator=(::AtmosphericScattering::HorizonBlendKeyFrames&&);
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI HorizonBlendKeyFrames(::AtmosphericScattering::HorizonBlendKeyFrames const&);
 
@@ -121,7 +129,6 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-        HorizonBlendKeyFrames& operator=(HorizonBlendKeyFrames const&);
         HorizonBlendKeyFrames(HorizonBlendKeyFrames const&);
 #endif
 
@@ -170,7 +177,6 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI AtmosphericScatteringSettingsV0(::AtmosphericScattering::AtmosphericScatteringSettingsV0 const&);
 
         MCNAPI AtmosphericScatteringSettingsV0(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
@@ -182,7 +188,6 @@ public:
 
         MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV0&
         operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
-#endif
         // NOLINTEND
 
     public:
@@ -192,29 +197,17 @@ public:
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        AtmosphericScatteringSettingsV0& operator=(AtmosphericScatteringSettingsV0 const&);
-#endif
-        // NOLINTEND
-
-    public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV0 const&);
 
         MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV0&&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -237,17 +230,15 @@ public:
         // NOLINTBEGIN
         MCNAPI AtmosphericScatteringSettingsV1(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
 
-        MCNAPI ~AtmosphericScatteringSettingsV1();
-
-#if defined(LL_PLAT_A)
         MCNAPI AtmosphericScatteringSettingsV1(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
+
+        MCNAPI ~AtmosphericScatteringSettingsV1();
 
         MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV1&
         operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
 
         MCNAPI ::AtmosphericScattering::AtmosphericScatteringSettingsV1&
         operator=(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
-#endif
         // NOLINTEND
 
     public:
@@ -257,21 +248,11 @@ public:
         // NOLINTEND
 
     public:
-        // prevent constructor by default
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        AtmosphericScatteringSettingsV1& operator=(AtmosphericScatteringSettingsV1 const&);
-#endif
-        // NOLINTEND
-
-    public:
         // constructor thunks
         // NOLINTBEGIN
         MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV1 const&);
 
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::AtmosphericScattering::AtmosphericScatteringSettingsV1&&);
-#endif
         // NOLINTEND
 
     public:
@@ -300,24 +281,15 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~AtmosphericScatteringConfigSettingsV0();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        AtmosphericScatteringConfigSettingsV0& operator=(AtmosphericScatteringConfigSettingsV0 const&);
-        AtmosphericScatteringConfigSettingsV0();
-#endif
-
-#if defined(LL_PLAT_A)
         AtmosphericScatteringConfigSettingsV0& operator=(AtmosphericScatteringConfigSettingsV0 const&);
         AtmosphericScatteringConfigSettingsV0();
         AtmosphericScatteringConfigSettingsV0(AtmosphericScatteringConfigSettingsV0 const&);
-#endif
         // NOLINTEND
 
     public:
@@ -329,9 +301,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

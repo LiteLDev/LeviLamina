@@ -123,17 +123,7 @@ public:
 
         MCNAPI ~NodePolyMesh();
 
-#if defined(LL_PLAT_A)
         MCNAPI ::Geometry::NodePolyMesh& operator=(::Geometry::NodePolyMesh const&);
-#endif
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        NodePolyMesh& operator=(NodePolyMesh const&);
-#endif
         // NOLINTEND
 
     public:
@@ -189,23 +179,13 @@ public:
             bool                 errorIfIdenticalLocatorAlreadyExists
         );
 
-#if defined(LL_PLAT_A)
         MCNAPI ::Geometry::Node& operator=(::Geometry::Node const&);
-#endif
         // NOLINTEND
 
     public:
         // special member functions without symbols
         // NOLINTBEGIN
         Node() = default;
-        // NOLINTEND
-
-    public:
-        // prevent constructor by default
-        // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        Node& operator=(Node const&);
-#endif
         // NOLINTEND
 
     public:
@@ -245,6 +225,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~Geometry();
+
     MCNAPI void
     _parseBones(::JsonValueHierarchy const& root, bool applyBindPoseRotation, ::TextureUVCoordinateSet const& uvOffset);
 
@@ -274,10 +256,6 @@ public:
 #endif
 
     MCNAPI void toJson(::Json::Value& root) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~Geometry();
-#endif
     // NOLINTEND
 
 public:
@@ -309,8 +287,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

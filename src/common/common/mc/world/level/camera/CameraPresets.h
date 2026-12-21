@@ -40,9 +40,7 @@ public:
         MCNAPI CameraList(::CameraPresets::CameraList const&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~CameraList();
-#endif
         // NOLINTEND
 
     public:
@@ -64,9 +62,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -82,14 +78,23 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ~CameraPresets();
+
+    MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
+        ::std::string const&                               fileData,
+        ::MolangVersion                                    molangVersion,
+        ::cereal::ReflectionCtx const&                     ctx,
+        ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> validator
+    );
 #endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::PuvLoadData::LoadResultWithTiming _parseAndLoadCameraPreset(
         ::std::string const&                                     fileData,
         ::MolangVersion                                          molangVersion,
         ::cereal::ReflectionCtx const&                           ctx,
         ::Bedrock::NonOwnerPointer<::LinkedAssetValidator> const validator
     );
+#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI void _storeCameraList(::CameraPresets::CameraList&& list);

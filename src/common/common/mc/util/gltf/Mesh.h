@@ -79,7 +79,13 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI Mesh();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI Mesh(::glTF::Mesh const&);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~Mesh();
 #endif
     // NOLINTEND
@@ -95,11 +101,11 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
+#if !defined(LL_PLAT_A)
     Mesh& operator=(Mesh const&);
 #endif
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
     Mesh& operator=(Mesh const&);
     Mesh(Mesh const&);
 #endif
@@ -110,6 +116,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glTF::Mesh const&);
 #endif
     // NOLINTEND
 

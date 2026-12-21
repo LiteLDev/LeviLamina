@@ -18,6 +18,9 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI Subpack(::SharedTypes::v3_0_0::PackManifestDefinition::Subpack const&);
+
+    MCNAPI ::SharedTypes::v3_0_0::PackManifestDefinition::Subpack&
+    operator=(::SharedTypes::v3_0_0::PackManifestDefinition::Subpack&&);
 #endif
     // NOLINTEND
 

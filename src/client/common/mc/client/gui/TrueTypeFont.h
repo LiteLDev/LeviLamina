@@ -40,6 +40,22 @@ public:
         int                          lineGap;
         ::std::string                resourceData;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~LoadedFontInformation();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct PageOfGlyphs {
@@ -130,8 +146,15 @@ public:
         bool                              unicode
     ) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::Core::PathBuffer<::std::string>
+    getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::PathBuffer<::std::string>
     getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     virtual void switchFontsource(::Core::Path const&, ::Core::Path const&) /*override*/;
 
@@ -151,7 +174,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    TrueTypeFont(::std::string const&, uint, uchar, ushort, ::std::shared_ptr<::mce::TextureGroup>, bool);
+#endif
+
+#if defined(LL_PLAT_A)
     TrueTypeFont(::std::string const&, uint, uchar const, ushort const, ::std::shared_ptr<::mce::TextureGroup>, bool);
+#endif
     // NOLINTEND
 
 public:
@@ -232,8 +261,15 @@ public:
         bool                              unicode
     );
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::Core::PathBuffer<::std::string>
+    $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar page) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Core::PathBuffer<::std::string>
     $getUnicodeFontNameWithPage(::Core::Path const& fontName, uchar const page) const;
+#endif
 
     MCNAPI void $switchFontsource(::Core::Path const&, ::Core::Path const&);
 

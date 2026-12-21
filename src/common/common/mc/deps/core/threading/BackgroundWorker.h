@@ -83,6 +83,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI BackgroundWorker(
+        ::std::string_view                            name,
+        ::Core::Profile::ThreadFrameType              frameType,
+        bool                                          async,
+        ::Bedrock::Threading::OSThreadPriority const& priority,
+        ::std::optional<uint64>                       coreAffinity,
+        ::std::optional<int>                          idealCore,
+        ::WorkerPool&                                 workerPool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI BackgroundWorker(
         ::std::string_view                            name,
         ::Core::Profile::ThreadFrameType              frameType,
@@ -92,6 +105,7 @@ public:
         ::std::optional<int> const                    idealCore,
         ::WorkerPool&                                 workerPool
     );
+#endif
 
     MCNAPI bool _processNextTask(::RunTaskOptions const& options);
 
@@ -143,8 +157,29 @@ public:
     // NOLINTEND
 
 public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::BackgroundWorker*& gLocalWorkerMappingSingleton();
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::std::string_view                            name,
+        ::Core::Profile::ThreadFrameType              frameType,
+        bool                                          async,
+        ::Bedrock::Threading::OSThreadPriority const& priority,
+        ::std::optional<uint64>                       coreAffinity,
+        ::std::optional<int>                          idealCore,
+        ::WorkerPool&                                 workerPool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::std::string_view                            name,
         ::Core::Profile::ThreadFrameType              frameType,
@@ -154,6 +189,7 @@ public:
         ::std::optional<int> const                    idealCore,
         ::WorkerPool&                                 workerPool
     );
+#endif
     // NOLINTEND
 
 public:

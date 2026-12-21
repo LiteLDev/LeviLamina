@@ -45,6 +45,8 @@ public:
 #if !defined(LL_PLAT_A)
     MCNAPI JSONSchemaDef(::cereal::ext::internal::JSONSchemaDef const&);
 
+    MCNAPI JSONSchemaDef(::cereal::ext::internal::JSONSchemaDef&&);
+
     MCNAPI ~JSONSchemaDef();
 
     MCNAPI ::cereal::ext::internal::JSONSchemaDef& operator=(::cereal::ext::internal::JSONSchemaDef const&);
@@ -66,6 +68,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::cereal::ext::internal::JSONSchemaDef const&);
+
+    MCNAPI void* $constructor(::cereal::ext::internal::JSONSchemaDef&&);
 #endif
     // NOLINTEND
 

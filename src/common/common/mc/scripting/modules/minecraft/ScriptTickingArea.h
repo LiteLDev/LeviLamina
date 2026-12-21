@@ -26,11 +26,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptTickingArea const& other) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptTickingArea();
-#endif
+
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptTickingArea const& other) const;
     // NOLINTEND
 
 public:
@@ -42,9 +40,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

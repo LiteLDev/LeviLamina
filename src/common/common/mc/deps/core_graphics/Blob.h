@@ -16,9 +16,9 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    MCNAPI void* getBufferPointer();
-
     MCNAPI Blob(::std::unique_ptr<uchar[]> data, uint64 size);
+
+    MCNAPI void* getBufferPointer();
 #endif
     // NOLINTEND
 
@@ -26,7 +26,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    Blob(::std::unique_ptr<uchar[]>, uint64);
+    Blob(::std::unique_ptr<uchar[]> data, uint64 size);
 #endif
     // NOLINTEND
 

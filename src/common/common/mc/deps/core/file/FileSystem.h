@@ -43,6 +43,14 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~BasicFileData();
+#endif
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         BasicFileData(::Core::PathBuffer<::std::string> const&, uint64);
@@ -51,8 +59,24 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
         BasicFileData& operator=(BasicFileData const&);
         BasicFileData();
+        BasicFileData(BasicFileData const&);
+#endif
+
+#if defined(LL_PLAT_A)
+        BasicFileData& operator=(BasicFileData const&);
+        BasicFileData();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -234,6 +258,20 @@ public:
         ::Core::FileSystemImpl*                                 transaction
     ) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Core::Result _copyFilesWithLimit(
+        ::Core::PathView                                  from,
+        ::Core::PathView                                  to,
+        ::std::vector<::Core::FileSystem::BasicFileData>& files,
+        uint64&                                           currentFileBytesWritten,
+        uint64                                            transactionLimit,
+        ::std::function<
+            ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
+            fileTransferFunction
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Core::Result _copyFilesWithLimit(
         ::Core::PathView                                  from,
         ::Core::PathView                                  to,
@@ -244,6 +282,7 @@ public:
             ::Core::Result(::Core::PathView, ::Core::PathView, ::Core::FileSystem::FileTransferProgress&)> const&
             fileTransferFunction
     ) = 0;
+#endif
 
     virtual ::Core::Result _copyFlatFile(
         ::Core::PathView                           flatFileParentDirectory,

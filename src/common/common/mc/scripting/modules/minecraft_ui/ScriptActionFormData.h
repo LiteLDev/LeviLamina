@@ -51,43 +51,30 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ButtonData(::ScriptModuleMinecraftServerUI::ScriptActionFormData::ButtonData const&);
 
         MCNAPI ~ButtonData();
 
         MCNAPI ::ScriptModuleMinecraftServerUI::ScriptActionFormData::ButtonData&
         operator=(::ScriptModuleMinecraftServerUI::ScriptActionFormData::ButtonData const&);
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        ButtonData& operator=(ButtonData const&);
         ButtonData();
-#endif
-
-#if defined(LL_PLAT_A)
-        ButtonData();
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptActionFormData::ButtonData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -102,6 +89,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptActionFormData(::ScriptModuleMinecraftServerUI::ScriptActionFormData const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptActionFormData(::ScriptModuleMinecraftServerUI::ScriptActionFormData&&);
+#endif
+
+    MCNAPI ~ScriptActionFormData();
+
     MCNAPI ::Scripting::Result<::Json::Value, ::ScriptModuleMinecraft::ScriptRawMessageError>
     _buildJson(::Player& forPlayer, ::CurrentCmdVersion commandVersion) const;
 
@@ -121,6 +116,9 @@ public:
 
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptActionFormData>
     label(::std::variant<::std::string, ::ScriptModuleMinecraft::ScriptRawMessageInterface> text);
+
+    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptActionFormData&
+    operator=(::ScriptModuleMinecraftServerUI::ScriptActionFormData&&);
 
     MCNAPI ::Scripting::Result<
         ::Scripting::Promise<
@@ -151,15 +149,6 @@ public:
 
     MCNAPI ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptActionFormData>
     titleV010(::std::string const& title);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptActionFormData(::ScriptModuleMinecraftServerUI::ScriptActionFormData const&);
-
-    MCNAPI ~ScriptActionFormData();
-
-    MCNAPI ::ScriptModuleMinecraftServerUI::ScriptActionFormData&
-    operator=(::ScriptModuleMinecraftServerUI::ScriptActionFormData&&);
-#endif
     // NOLINTEND
 
 public:
@@ -183,17 +172,17 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptActionFormData const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptActionFormData&&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

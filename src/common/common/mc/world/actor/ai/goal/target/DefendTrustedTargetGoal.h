@@ -3,23 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
-#endif
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/util/IntRange.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
-#endif
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/NearestAttackableTargetGoal.h"
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
-#endif
 #include "mc/world/level/Tick.h"
 
 // auto generated forward declare list

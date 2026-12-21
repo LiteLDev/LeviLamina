@@ -66,31 +66,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~MinecraftGameArguments();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MinecraftGameArguments& operator=(MinecraftGameArguments const&);
-    MinecraftGameArguments();
-#endif
-
-#if defined(LL_PLAT_A)
     MinecraftGameArguments& operator=(MinecraftGameArguments const&);
     MinecraftGameArguments();
     MinecraftGameArguments(MinecraftGameArguments const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

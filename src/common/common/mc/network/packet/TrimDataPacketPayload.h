@@ -22,6 +22,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::TrimMaterial> const& getTrimMaterials() const;
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::TrimDataPacketPayload& operator=(::TrimDataPacketPayload&&);
+#endif
     // NOLINTEND
 
 public:
@@ -30,6 +34,15 @@ public:
     TrimDataPacketPayload() = default;
 
     TrimDataPacketPayload(::std::vector<::TrimPattern>, ::std::vector<::TrimMaterial>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    TrimDataPacketPayload& operator=(TrimDataPacketPayload const&);
+    TrimDataPacketPayload(TrimDataPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:

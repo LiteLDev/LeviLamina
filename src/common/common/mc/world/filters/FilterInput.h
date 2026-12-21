@@ -17,6 +17,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ~FilterInput();
+
+    MCNAPI ::FilterInput& operator=(::FilterInput const&);
 #endif
     // NOLINTEND
 
@@ -40,7 +42,6 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    FilterInput& operator=(FilterInput const&);
     FilterInput();
     FilterInput(FilterInput const&);
 #endif

@@ -71,6 +71,22 @@ public:
         // NOLINTBEGIN
         ::std::string message;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Verbose();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct Warning {
@@ -78,6 +94,22 @@ public:
         // member variables
         // NOLINTBEGIN
         ::std::string message;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~Warning();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -96,6 +128,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptPluginResult(::ScriptPluginResult&&);
+
+    MCNAPI ~ScriptPluginResult();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::ScriptPluginResult::Error> const& getErrors() const;
 
@@ -109,14 +145,6 @@ public:
     MCNAPI void logError(::std::string const& error);
 
     MCNAPI void logInfo(::std::string const& info);
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~ScriptPluginResult();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptPluginResult(::ScriptPluginResult&&);
-#endif
     // NOLINTEND
 
 public:
@@ -128,30 +156,20 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptPluginResult();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptPluginResult& operator=(ScriptPluginResult const&);
     ScriptPluginResult();
     ScriptPluginResult(ScriptPluginResult const&);
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptPluginResult&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

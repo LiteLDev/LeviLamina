@@ -42,12 +42,19 @@ public:
         MCNAPI ChatMessageData(::OreUI::PlayerReportFacet::ChatMessageData const&);
 
         MCNAPI ~ChatMessageData();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::OreUI::PlayerReportFacet::ChatMessageData&
+        operator=(::OreUI::PlayerReportFacet::ChatMessageData const&);
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if defined(LL_PLAT_A)
         ChatMessageData& operator=(ChatMessageData const&);
+#endif
         // NOLINTEND
 
     public:
@@ -101,6 +108,8 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         MCNAPI DropdownOption(::std::string label, int value);
+
+        MCNAPI ~DropdownOption();
 #endif
         // NOLINTEND
 
@@ -119,6 +128,14 @@ public:
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
         MCNAPI void* $constructor(::std::string label, int value);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };
@@ -185,13 +202,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[21]> NAME();
-#endif
     // NOLINTEND
 
 public:

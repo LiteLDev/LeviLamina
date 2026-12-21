@@ -43,11 +43,18 @@ public:
 
     MCNAPI ~BedrockTexture();
 
-    MCNAPI ::std::optional<::ResourceLocationPair> const _getLayerLocation(
-        ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition,
-        ::cg::TextureSetLayerType                                            layerType
-    );
+#if defined(LL_PLAT_C)
+    MCNAPI bool _loadFromImageBuffer(
+        ::cg::TextureSetImageContainer&         imageContainer,
+        ::cg::TextureSetLayerType               textureType,
+        ::mce::TextureResourceService&          textureResourceService,
+        ::cg::TextureSetImageDescription const& setDescription,
+        ::IsMissingTexture                      isMissing,
+        ::std::string_view                      debugName
+    ) const;
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI bool _loadFromImageBuffer(
         ::cg::TextureSetImageContainer&         imageContainer,
         ::cg::TextureSetLayerType const         textureType,
@@ -57,7 +64,6 @@ public:
         ::std::string_view                      debugName
     ) const;
 
-#if defined(LL_PLAT_A)
     MCNAPI ::mce::ClientTexture const& getClientHandle(::cg::TextureSetLayerType const textureType) const;
 
     MCNAPI ::std::shared_ptr<::BedrockTextureData const> const
@@ -159,6 +165,24 @@ public:
 #endif
 
     ::BedrockTexture& operator=(::BedrockTexture&&) = default;
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::optional<::ResourceLocationPair> const _getLayerLocation(
+        ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> textureSetDefinition,
+        ::cg::TextureSetLayerType                                      layerType
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::ResourceLocationPair> const _getLayerLocation(
+        ::gsl::not_null<::std::shared_ptr<::cg::TextureSetDefinition>> const textureSetDefinition,
+        ::cg::TextureSetLayerType                                            layerType
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -20,14 +20,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ColorGradient();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v1_20_80::ColorGradient const&) const;
 
     MCNAPI ColorGradient(::SharedTypes::v1_20_80::ColorGradient const&);
 
     MCNAPI ColorGradient(::SharedTypes::v1_20_80::ColorGradient&&);
-
-    MCNAPI ~ColorGradient();
 
     MCNAPI ::SharedTypes::v1_20_80::ColorGradient& operator=(::SharedTypes::v1_20_80::ColorGradient&&);
 #endif
@@ -54,9 +54,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

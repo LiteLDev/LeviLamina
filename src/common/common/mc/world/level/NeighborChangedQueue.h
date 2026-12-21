@@ -57,7 +57,11 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI explicit NeighborChangedQueue(::LevelChunk& owningChunk);
+#endif
 
+    MCNAPI ~NeighborChangedQueue();
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Block const* _tryResolveBlock(::CompoundTag const& tag) const;
 #endif
 
@@ -90,10 +94,6 @@ public:
     MCNAPI void sendEvents(::BlockSource& region);
 
     MCNAPI ::std::vector<::NeighborChangedQueue::Record> takeFront(uint64 maxCount);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~NeighborChangedQueue();
-#endif
     // NOLINTEND
 
 public:
@@ -127,8 +127,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

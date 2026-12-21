@@ -83,6 +83,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI GameOptions(::Editor::GameOptions const&);
+
     MCNAPI ~GameOptions();
 
     MCNAPI void applyToLevelData(::LevelData& levelData) const;
@@ -91,10 +93,9 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
+    // constructor thunks
     // NOLINTBEGIN
-    GameOptions();
-    GameOptions(GameOptions const&);
+    MCNAPI void* $constructor(::Editor::GameOptions const&);
     // NOLINTEND
 
 public:

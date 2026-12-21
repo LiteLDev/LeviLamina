@@ -19,7 +19,13 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI Buffer();
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI Buffer(::glTF::Buffer const&);
+#endif
+
+#if !defined(LL_PLAT_S)
     MCNAPI ~Buffer();
 #endif
     // NOLINTEND
@@ -51,12 +57,16 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::glTF::Buffer const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

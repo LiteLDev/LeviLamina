@@ -32,14 +32,31 @@ public:
     // NOLINTBEGIN
     virtual ~MultifaceSpreader();
 
-    virtual bool _canSpreadFrom(::Block const& block, uchar const facing) const;
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadFrom(::Block const& block, uchar facing) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual bool _canSpreadFrom(::Block const& block, uchar const facing) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual bool _canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool _canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const;
+#endif
 
     virtual bool _isOtherBlockValidAsSource(::Block const& block) const;
     // NOLINTEND
@@ -177,14 +194,31 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar facing) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadFrom(::Block const& block, uchar const facing) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $_canSpreadInto(
+        ::IBlockWorldGenAPI& target,
+        ::Block const&       self,
+        ::BlockPos const&    pos,
+        uchar                placementDirection
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $_canSpreadInto(
         ::IBlockWorldGenAPI& target,
         ::Block const&       self,
         ::BlockPos const&    pos,
         uchar const          placementDirection
     ) const;
+#endif
 
     MCNAPI bool $_isOtherBlockValidAsSource(::Block const& block) const;
     // NOLINTEND

@@ -26,6 +26,8 @@ public:
 
     MCNAPI ReplicatedObjectInfo(::Editor::Network::ReplicatedObjectInfo&& other);
 
+    MCNAPI ~ReplicatedObjectInfo();
+
     MCNAPI void operator=(::Editor::Network::ReplicatedObjectInfo const& other);
     // NOLINTEND
 
@@ -53,6 +55,12 @@ public:
     MCNAPI void* $constructor(::Editor::Network::ReplicatedObjectInfo const& other);
 
     MCNAPI void* $constructor(::Editor::Network::ReplicatedObjectInfo&& other);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

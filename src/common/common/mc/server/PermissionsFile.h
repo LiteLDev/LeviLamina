@@ -30,6 +30,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI explicit PermissionsFile(::Core::Path const& filePath);
+
+    MCNAPI ~PermissionsFile();
 #endif
 
     MCNAPI void applyPlayerPermissionsFromDisk(::Player& player, ::CommandPermissionLevel opCommandPermissionLevel);
@@ -80,6 +82,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Core::Path const& filePath);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -31,8 +31,6 @@ public:
 
     MCNAPI void _cleanUp(::Mob& mob);
 
-    MCNAPI void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos const doorPos) const;
-
     MCNAPI void checkPath(::Mob& mob);
 
 #if defined(LL_PLAT_A)
@@ -40,6 +38,10 @@ public:
 #endif
 
     MCNAPI void onComponentRemoved(::EntityContext& entity);
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos const doorPos) const;
+#endif
     // NOLINTEND
 
 public:
@@ -47,6 +49,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     OpenDoorAnnotationComponent() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _tryToggleDoorState(::Block const& block, ::Mob& mob, ::BlockPos doorPos);
 #endif
     // NOLINTEND
 

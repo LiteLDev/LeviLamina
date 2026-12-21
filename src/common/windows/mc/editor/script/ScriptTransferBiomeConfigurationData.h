@@ -22,6 +22,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptTransferBiomeConfigurationData(::Editor::ScriptModule::ScriptTransferBiomeConfigurationData const&);
+
+    MCNAPI ~ScriptTransferBiomeConfigurationData();
+
+    MCNAPI ::Editor::ScriptModule::ScriptTransferBiomeConfigurationData&
+    operator=(::Editor::ScriptModule::ScriptTransferBiomeConfigurationData&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScriptTransferBiomeConfigurationData& operator=(ScriptTransferBiomeConfigurationData const&);
@@ -32,6 +43,18 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bindScript();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptTransferBiomeConfigurationData const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

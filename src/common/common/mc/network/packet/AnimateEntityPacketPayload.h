@@ -50,10 +50,14 @@ public:
     );
 #endif
 
+    MCNAPI AnimateEntityPacketPayload(::AnimateEntityPacketPayload const&);
+
     MCNAPI ~AnimateEntityPacketPayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI AnimateEntityPacketPayload(::AnimateEntityPacketPayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::AnimateEntityPacketPayload& operator=(::AnimateEntityPacketPayload const&);
+
+    MCNAPI ::AnimateEntityPacketPayload& operator=(::AnimateEntityPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -96,9 +100,9 @@ public:
         ::MolangVersion const                  stopExpressionVersion,
         ::std::string const&                   controller
     );
+#endif
 
     MCNAPI void* $constructor(::AnimateEntityPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

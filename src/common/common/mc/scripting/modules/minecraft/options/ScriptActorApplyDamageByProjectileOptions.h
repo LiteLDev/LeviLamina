@@ -20,11 +20,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptActorApplyDamageByProjectileOptions const& other) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptActorApplyDamageByProjectileOptions();
-#endif
+
+    MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptActorApplyDamageByProjectileOptions const& other) const;
     // NOLINTEND
 
 public:
@@ -36,9 +34,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

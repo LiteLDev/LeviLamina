@@ -77,9 +77,11 @@ public:
     // NOLINTBEGIN
     MCNAPI PitcherCropBlock(::std::string const& nameId, int id);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _grow(::BlockSource& region, ::BlockPos const& pos, bool instantGrowth) const;
-
     MCNAPI void randomTick(::BlockEvents::BlockRandomTickEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _grow(::BlockSource& region, ::BlockPos const& pos, bool instantGrowth) const;
+#endif
     // NOLINTEND
 
 public:
@@ -91,6 +93,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCAPI static bool _grow(::BlockSource& region, ::BlockPos const& pos, bool instantGrowth);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI static int getLastOneBlockGrowthStage();
 

@@ -75,13 +75,7 @@ public:
 
     virtual ::ActorUniqueID _generateNewID();
 
-#if !defined(LL_PLAT_A)
-    virtual ~StructureDataLoadHelper() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~StructureDataLoadHelper() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

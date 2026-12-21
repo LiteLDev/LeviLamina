@@ -109,17 +109,37 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    Material(
+        ::std::istream&,
+        ::std::unordered_map<::std::string, ::std::string> const&,
+        ::std::optional<::dragon::platform::GraphicsPlatform>
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     Material(
         ::std::istream&,
         ::std::unordered_map<::std::string, ::std::string> const&,
         ::std::optional<::dragon::platform::GraphicsPlatform> const
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    Material(
+        ::std::shared_ptr<::dragon::materials::CompiledMaterialDefinition const>,
+        ::std::unordered_map<::std::string, ::std::string> const&,
+        ::std::optional<::dragon::platform::GraphicsPlatform>
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     Material(
         ::std::shared_ptr<::dragon::materials::CompiledMaterialDefinition const> const,
         ::std::unordered_map<::std::string, ::std::string> const&,
         ::std::optional<::dragon::platform::GraphicsPlatform> const
     );
+#endif
     // NOLINTEND
 
 public:

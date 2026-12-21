@@ -8,27 +8,19 @@
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/actor/registry/SpawnGroupRegistry.h"
 #include "mc/world/actor/spawn_category/Type.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/SpawnBiomeType.h"
-#endif
 #include "mc/world/level/SpawnSettings.h"
 #include "mc/world/level/Spawner.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/chunk/EntityPredicateToken.h"
-#endif
 #include "mc/world/level/chunk/EntityType.h"
 #include "mc/world/level/chunk/EntityTypeCache.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/chunk/FinalizeMobToken.h"
 #include "mc/world/level/chunk/HeightmapToken.h"
 #include "mc/world/level/chunk/ObstructionPredicateToken.h"
 #include "mc/world/level/chunk/PlacementType.h"
 #include "mc/world/level/chunk/PlacementTypeToken.h"
-#endif
 #include "mc/world/level/chunk/SpawnPlacements.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/dimension/DimensionType.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -119,7 +111,13 @@ public:
 
     virtual void postProcessSpawnMobs(::BlockSource&, int, int, ::Random&) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void tick(::BlockSource&, ::LevelChunkVolumeData const&, ::ChunkPos) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void tick(::BlockSource&, ::LevelChunkVolumeData const&, ::ChunkPos const) /*override*/;
+#endif
 
     virtual void tickMobCount() /*override*/;
 

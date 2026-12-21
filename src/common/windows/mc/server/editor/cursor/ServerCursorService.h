@@ -90,8 +90,8 @@ public:
     virtual ::Scripting::Result_deprecated<void> popCursorStateById(::HashedString const& identifier) /*override*/;
 
     virtual ::Scripting::Result_deprecated<void> updateCursorStateById(
-        ::Editor::Cursor::CursorState const&  state,
-        ::std::optional<::HashedString> const identifier
+        ::Editor::Cursor::CursorState const& state,
+        ::std::optional<::HashedString>      identifier
     ) /*override*/;
 
     virtual ::Scripting::Result_deprecated<::Editor::Cursor::CursorState>
@@ -172,10 +172,8 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<void> $popCursorStateById(::HashedString const& identifier);
 
-    MCNAPI ::Scripting::Result_deprecated<void> $updateCursorStateById(
-        ::Editor::Cursor::CursorState const&  state,
-        ::std::optional<::HashedString> const identifier
-    );
+    MCNAPI ::Scripting::Result_deprecated<void>
+    $updateCursorStateById(::Editor::Cursor::CursorState const& state, ::std::optional<::HashedString> identifier);
 
     MCNAPI ::Scripting::Result_deprecated<::Editor::Cursor::CursorState>
     $getCursorStateById(::std::optional<::HashedString> const& identifier);

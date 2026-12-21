@@ -34,10 +34,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
-
-    MCNAPI ParticleMotionDynamicComponent(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -52,6 +52,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    ParticleMotionDynamicComponent& operator=(ParticleMotionDynamicComponent const&);
+    ParticleMotionDynamicComponent();
+    ParticleMotionDynamicComponent(ParticleMotionDynamicComponent const&);
+#endif
+
 #if defined(LL_PLAT_C)
     ParticleMotionDynamicComponent& operator=(ParticleMotionDynamicComponent const&);
 #endif
@@ -66,10 +72,10 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
+
 #if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent const&);
-
-    MCNAPI void* $constructor(::SharedTypes::v1_20_80::ParticleMotionDynamicComponent&&);
 #endif
     // NOLINTEND
 

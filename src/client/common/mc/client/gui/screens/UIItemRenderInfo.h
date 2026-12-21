@@ -22,7 +22,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit UIItemRenderInfo(uchar);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit UIItemRenderInfo(uchar const);
+#endif
     // NOLINTEND
 
 public:

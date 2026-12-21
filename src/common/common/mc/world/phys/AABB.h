@@ -61,8 +61,6 @@ public:
 
     MCNAPI ::AABB cloneAndTransformByMatrix(::Matrix const& transform) const;
 
-    MCNAPI ::AABB cloneAndTranslate(::Vec3 const& offset) const;
-
 #if defined(LL_PLAT_A)
     MCNAPI bool contains(::AABB const& bb) const;
 #endif
@@ -122,6 +120,8 @@ public:
     MCNAPI ::AABB& shrink(::Vec3 const& offset);
 
     MCNAPI ::AABB& translateCenterTo(::Vec3 const& center);
+
+    MCNAPI ::AABB cloneAndTranslate(::Vec3 const& offset) const;
 #endif
     // NOLINTEND
 
@@ -144,6 +144,10 @@ public:
 
     MCNAPI static ::ClipCollideResult
     clipCollide(::AABB const& stationary, ::AABB const& moving, ::Vec3 const& velocity);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::AABB cloneAndTranslate(::Vec3 const& offset);
+#endif
     // NOLINTEND
 
 public:

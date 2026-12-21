@@ -72,23 +72,28 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptPlayer(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
 
+    MCNAPI ScriptPlayer(::ScriptModuleMinecraft::ScriptPlayer&&);
+
     MCNAPI ScriptPlayer(
         ::ScriptModuleMinecraft::ScriptActorData const& playerData,
         ::Scripting::WeakLifetimeScope const&           scope
     );
 
-    MCNAPI ::Scripting::Result_deprecated<void> _playOrQueueMusic(
-        ::Player&                                                    player,
-        ::std::string const&                                         trackID,
-        ::std::optional<::ScriptModuleMinecraft::ScriptMusicOptions> musicOptions,
-        bool                                                         shouldQueue
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Scripting::Result_deprecated<void> _playSoundInternal(
+        ::std::string                                                      soundID,
+        ::std::optional<::ScriptModuleMinecraft::ScriptPlayerSoundOptions> soundOptions,
+        ::ServerSoundInstance const*                                       serverSoundInstance
     );
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result_deprecated<void> _playSoundInternal(
         ::std::string const                                                soundID,
         ::std::optional<::ScriptModuleMinecraft::ScriptPlayerSoundOptions> soundOptions,
         ::ServerSoundInstance const*                                       serverSoundInstance
     );
+#endif
 
     MCNAPI ::Scripting::Result<::std::optional<::std::string>, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     getChatMessagePrefix() const;
@@ -144,10 +149,6 @@ public:
     setChatNameSuffix(::std::optional<::std::string> const& suffix);
 
     MCNAPI ::Player* tryGetPlayer() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptPlayer(::ScriptModuleMinecraft::ScriptPlayer&&);
-#endif
     // NOLINTEND
 
 public:
@@ -161,6 +162,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::Result_deprecated<void> _playOrQueueMusic(
+        ::Player&                                                    player,
+        ::std::string const&                                         trackID,
+        ::std::optional<::ScriptModuleMinecraft::ScriptMusicOptions> musicOptions,
+        bool                                                         shouldQueue
+    );
+
     MCNAPI static ::Scripting::ClassBinding bind();
 
     MCNAPI static ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>
@@ -175,22 +183,18 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Player const& player, ::Scripting::WeakLifetimeScope const& scope);
 
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayer&&);
+
     MCNAPI void* $constructor(
         ::ScriptModuleMinecraft::ScriptActorData const& playerData,
         ::Scripting::WeakLifetimeScope const&           scope
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptPlayer&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

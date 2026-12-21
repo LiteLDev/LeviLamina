@@ -68,6 +68,8 @@ public:
     MCNAPI ScriptSoundDefinition(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
 
 #if !defined(LL_PLAT_A)
+    MCNAPI ScriptSoundDefinition(::ScriptModuleMinecraft::ScriptSoundDefinition&&);
+
     MCNAPI ~ScriptSoundDefinition();
 #endif
 
@@ -111,6 +113,10 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinition const&);
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinition&&);
+#endif
     // NOLINTEND
 
 public:

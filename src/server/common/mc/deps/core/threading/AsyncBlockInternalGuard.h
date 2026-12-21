@@ -19,7 +19,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit AsyncBlockInternalGuard(::XAsyncBlock* asyncBlock);
+    MCNAPI explicit AsyncBlockInternalGuard(::XAsyncBlock*);
     // NOLINTEND
 
 public:
@@ -38,6 +38,6 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::XAsyncBlock* asyncBlock);
+    MCNAPI void* $constructor(::XAsyncBlock*);
     // NOLINTEND
 };

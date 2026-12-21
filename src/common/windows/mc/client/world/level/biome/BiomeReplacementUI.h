@@ -13,9 +13,22 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~BiomeReplacementUI();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     BiomeReplacementUI& operator=(BiomeReplacementUI const&);
     BiomeReplacementUI();
+    BiomeReplacementUI(BiomeReplacementUI const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

@@ -23,6 +23,8 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~HotbarCollectionSnapshot();
+
+    MCNAPI ::Editor::HotbarCollectionSnapshot& operator=(::Editor::HotbarCollectionSnapshot&&);
     // NOLINTEND
 
 public:

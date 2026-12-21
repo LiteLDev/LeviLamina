@@ -27,10 +27,10 @@ public:
     MCNAPI NativeModuleDependency(::SharedTypes::v3_0_0::PackManifestDefinition::NativeModuleDependency const&);
 #endif
 
+    MCNAPI ~NativeModuleDependency();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::SharedTypes::v3_0_0::PackManifestDefinition::NativeModuleDependency const& other) const;
-
-    MCNAPI ~NativeModuleDependency();
 #endif
     // NOLINTEND
 
@@ -53,9 +53,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

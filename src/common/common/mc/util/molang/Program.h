@@ -43,7 +43,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> LL_PLATVAL_CA(mUnk531a06, mUnka6541e);
+    ::ll::UntypedStorage<8, 8> mUnka6541e;
     ::ll::UntypedStorage<4, 4> mUnk38ab8f;
     ::ll::UntypedStorage<1, 1> mUnkebc975;
     // NOLINTEND

@@ -21,10 +21,12 @@ public:
 
     LL_PLATVAL_CA(MCNAPI, MCAPI) ~ServerTelemetryData();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Social::Events::ServerTelemetryData& operator=(::Social::Events::ServerTelemetryData&&);
+#endif
+
 #if defined(LL_PLAT_C)
     MCNAPI ::Social::Events::ServerTelemetryData& operator=(::Social::Events::ServerTelemetryData const&);
-
-    MCNAPI ::Social::Events::ServerTelemetryData& operator=(::Social::Events::ServerTelemetryData&&);
 #endif
     // NOLINTEND
 

@@ -80,8 +80,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI AnyForwardTsnChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
 #endif
     // NOLINTEND
@@ -91,8 +91,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     AnyForwardTsnChunk(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
 #endif
     // NOLINTEND
@@ -110,8 +110,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(
-        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>              new_cumulative_tsn,
-        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream> skipped_streams
+        ::webrtc::StrongAlias<::dcsctp::TSNTag, uint>,
+        ::std::vector<::dcsctp::AnyForwardTsnChunk::SkippedStream>
     );
 #endif
     // NOLINTEND

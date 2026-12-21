@@ -70,6 +70,8 @@ public:
     MCNAPI bool operator<=(::BaseGameVersion const& rhs) const;
 #endif
 
+    MCNAPI ::BaseGameVersion& operator=(::BaseGameVersion const&);
+
     MCNAPI bool operator==(::BaseGameVersion const& rhs) const;
 
 #if defined(LL_PLAT_A)
@@ -78,8 +80,6 @@ public:
     MCNAPI bool operator>=(::BaseGameVersion const& rhs) const;
 
     MCNAPI ~BaseGameVersion();
-
-    MCNAPI ::BaseGameVersion& operator=(::BaseGameVersion const&);
 #endif
     // NOLINTEND
 
@@ -98,14 +98,6 @@ public:
     explicit BaseGameVersion(::BaseGameVersion::any_version_constructor);
 
     BaseGameVersion(ushort major, uint minor, uint patch);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    BaseGameVersion& operator=(BaseGameVersion const&);
 #endif
     // NOLINTEND
 

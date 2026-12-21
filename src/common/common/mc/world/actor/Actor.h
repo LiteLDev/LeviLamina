@@ -300,7 +300,13 @@ public:
 
     virtual float getYawSpeedInDegreesPerSecond() const;
 
+#if !defined(LL_PLAT_A)
+    virtual ::Vec3 getInterpolatedRidingOffset(float, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Vec3 getInterpolatedRidingOffset(float, int const) const;
+#endif
 
     virtual bool isFireImmune() const;
 
@@ -375,7 +381,13 @@ public:
 
     virtual void performRangedAttack(::Actor& target, float);
 
+#if !defined(LL_PLAT_A)
+    virtual void setOwner(::ActorUniqueID ownerId);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setOwner(::ActorUniqueID const ownerId);
+#endif
 
     virtual void setSitting(bool value);
 
@@ -435,7 +447,13 @@ public:
 
     virtual ::ActorUniqueID getSourceUniqueID() const;
 
+#if !defined(LL_PLAT_A)
+    virtual ::AABB getLiquidAABB(::SharedTypes::v1_26_20::MaterialType liquidType) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::AABB getLiquidAABB(::SharedTypes::v1_26_20::MaterialType const liquidType) const;
+#endif
 
     virtual void handleInsidePortal(::BlockPos const& portalPos);
 
@@ -497,7 +515,13 @@ public:
 
     virtual bool add(::ItemStack& item);
 
+#if !defined(LL_PLAT_A)
+    virtual bool drop(::ItemStack const& item, bool randomly);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool drop(::ItemStack const& item, bool const randomly);
+#endif
 
     virtual ::Interaction getInteraction(::Player& player, ::Vec3 const& location, ::HandSlot handSlot);
 
@@ -2028,7 +2052,13 @@ public:
 
     MCNAPI float $getYawSpeedInDegreesPerSecond() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Vec3 $getInterpolatedRidingOffset(float, int const) const;
+#endif
 
     MCNAPI bool $isFireImmune() const;
 
@@ -2106,7 +2136,13 @@ public:
 
     MCNAPI void $performRangedAttack(::Actor& target, float);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setOwner(::ActorUniqueID ownerId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setOwner(::ActorUniqueID const ownerId);
+#endif
 
     MCNAPI void $setSitting(bool value);
 
@@ -2166,7 +2202,13 @@ public:
 
     MCNAPI ::ActorUniqueID $getSourceUniqueID() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::AABB $getLiquidAABB(::SharedTypes::v1_26_20::MaterialType liquidType) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::AABB $getLiquidAABB(::SharedTypes::v1_26_20::MaterialType const liquidType) const;
+#endif
 
     MCNAPI void $handleInsidePortal(::BlockPos const& portalPos);
 
@@ -2229,7 +2271,13 @@ public:
 
     MCNAPI bool $add(::ItemStack& item);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $drop(::ItemStack const& item, bool const randomly);
+#if !defined(LL_PLAT_A)
+    MCAPI bool $drop(::ItemStack const& item, bool randomly);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $drop(::ItemStack const& item, bool const randomly);
+#endif
 
     LL_PLATVAL_CA(
         MCAPI,

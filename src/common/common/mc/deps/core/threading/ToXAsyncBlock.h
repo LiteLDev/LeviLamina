@@ -41,7 +41,13 @@ public:
 
     MCNAPI ::XAsyncBlock* _getAsyncBlock();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void _handleResult(HRESULT hr, ::XAsyncBlock* asyncBlock);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _handleResult(int hr, ::XAsyncBlock* asyncBlock);
+#endif
     // NOLINTEND
 
 public:

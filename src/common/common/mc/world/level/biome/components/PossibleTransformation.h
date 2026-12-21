@@ -26,16 +26,10 @@ public:
     MCNAPI PossibleTransformation(::PossibleTransformation const&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~PossibleTransformation();
-#endif
-    // NOLINTEND
 
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    PossibleTransformation& operator=(PossibleTransformation const&);
+    MCNAPI ::PossibleTransformation& operator=(::PossibleTransformation const&);
 #endif
     // NOLINTEND
 
@@ -50,8 +44,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

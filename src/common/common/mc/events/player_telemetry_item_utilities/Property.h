@@ -14,11 +14,27 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI Property(::Social::Events::PlayerTelemetryItemUtilities::Property const&);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     Property& operator=(Property const&);
     Property();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::Social::Events::PlayerTelemetryItemUtilities::Property const&);
 #endif
     // NOLINTEND
 };

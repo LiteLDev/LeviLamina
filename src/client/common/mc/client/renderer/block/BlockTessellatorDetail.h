@@ -27,7 +27,7 @@ public:
         ::BlockPos const&                                       p,
         ::gsl::span<::DeclarativeBlockTessellation::Cube const> cubes,
         ::TextureUVCoordinateSet const*                         optionalOverrideTexture,
-        ::Facing::Rotation const                                applyRotation
+        ::Facing::Rotation                                      applyRotation
     );
 #endif
 

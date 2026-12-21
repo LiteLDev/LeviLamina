@@ -78,7 +78,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockEntityFallOnEvent(::BlockSource& region, ::BlockPos const pos, ::Actor& entity, float fallDistance);
+    BlockEntityFallOnEvent(::BlockSource& region, ::BlockPos pos, ::Actor& entity, float fallDistance);
 #endif
     // NOLINTEND
 

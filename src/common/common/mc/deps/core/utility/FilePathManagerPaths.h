@@ -21,32 +21,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI ~FilePathManagerPaths();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    FilePathManagerPaths& operator=(FilePathManagerPaths const&);
-    FilePathManagerPaths();
-#endif
-
-#if !defined(LL_PLAT_S)
     FilePathManagerPaths& operator=(FilePathManagerPaths const&);
     FilePathManagerPaths();
     FilePathManagerPaths(FilePathManagerPaths const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

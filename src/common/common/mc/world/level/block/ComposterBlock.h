@@ -20,7 +20,9 @@ class HitResult;
 class IConstBlockSource;
 class ItemStack;
 class ItemStackBase;
+#if defined(LL_PLAT_A)
 class Level;
+#endif
 class Vec3;
 namespace BlockEvents { class BlockPlaceEvent; }
 namespace BlockEvents { class BlockPlayerInteractEvent; }
@@ -83,7 +85,13 @@ public:
 
     virtual int getVariant(::Block const& block) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const /*override*/;
+#endif
 
     virtual ~ComposterBlock() /*override*/ = default;
     // NOLINTEND
@@ -93,13 +101,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ComposterBlock(::std::string const& nameId, int id);
 
-    MCNAPI void _emitBoneMeal(::Level&, ::BlockSource& region, ::BlockPos const& pos) const;
-
     MCNAPI void onPlace(::BlockEvents::BlockPlaceEvent& eventData) const;
 
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _emitBoneMeal(::Level&, ::BlockSource& region, ::BlockPos const& pos) const;
+#endif
     // NOLINTEND
 
 public:
@@ -111,6 +121,10 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _emitBoneMeal(::BlockSource& region, ::BlockPos const& pos);
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::unordered_map<uint64, schar> const& _getCompostableItems();
 
 #if defined(LL_PLAT_A)
@@ -211,7 +225,13 @@ public:
 
     MCNAPI int $getVariant(::Block const& block) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
     // NOLINTEND
 
 public:

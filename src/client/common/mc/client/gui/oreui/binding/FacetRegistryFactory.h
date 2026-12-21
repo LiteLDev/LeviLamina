@@ -47,6 +47,10 @@ public:
             ::OreUI::FacetAvailability                                                          availability,
             ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> constructor
         );
+
+        MCNAPI FacetData(::OreUI::FacetRegistryFactory::FacetData const&);
+
+        MCNAPI FacetData(::OreUI::FacetRegistryFactory::FacetData&&);
 #endif
         // NOLINTEND
 
@@ -65,7 +69,14 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        FacetData& operator=(FacetData const&);
         FacetData();
+#endif
+
+#if defined(LL_PLAT_A)
+        FacetData();
+#endif
         // NOLINTEND
 
     public:
@@ -77,6 +88,10 @@ public:
             ::OreUI::FacetAvailability                                                          availability,
             ::std::function<::std::unique_ptr<::OreUI::IFacet>(::OreUI::FacetRegistryLocation)> constructor
         );
+
+        MCNAPI void* $constructor(::OreUI::FacetRegistryFactory::FacetData const&);
+
+        MCNAPI void* $constructor(::OreUI::FacetRegistryFactory::FacetData&&);
 #endif
         // NOLINTEND
     };

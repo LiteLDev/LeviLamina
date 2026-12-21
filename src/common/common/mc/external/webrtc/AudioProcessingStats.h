@@ -26,7 +26,7 @@ public:
     MCNAPI AudioProcessingStats();
 #endif
 
-    MCNAPI AudioProcessingStats(::webrtc::AudioProcessingStats const&);
+    MCNAPI AudioProcessingStats(::webrtc::AudioProcessingStats const& other);
 
     MCNAPI ~AudioProcessingStats();
     // NOLINTEND
@@ -52,7 +52,7 @@ public:
     MCNAPI void* $constructor();
 #endif
 
-    MCNAPI void* $constructor(::webrtc::AudioProcessingStats const&);
+    MCNAPI void* $constructor(::webrtc::AudioProcessingStats const& other);
     // NOLINTEND
 
 public:

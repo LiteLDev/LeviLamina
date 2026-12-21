@@ -34,6 +34,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptBlockInventoryComponent(::ScriptModuleMinecraft::ScriptBlockInventoryComponent const&);
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptBlockInventoryComponent(
@@ -48,7 +56,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptBlockInventoryComponent& operator=(ScriptBlockInventoryComponent const&);
     ScriptBlockInventoryComponent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptBlockInventoryComponent();
+#endif
     // NOLINTEND
 
 public:
@@ -68,6 +83,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI static char const*& ComponentId();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockInventoryComponent const&);
 #endif
     // NOLINTEND
 

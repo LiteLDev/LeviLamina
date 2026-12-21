@@ -18,7 +18,7 @@ public:
 
     BlockAdjacencyItem(::Editor::BlockAdjacencyItem const&) = default;
 
-    explicit BlockAdjacencyItem(uint const);
+    explicit BlockAdjacencyItem(uint);
 
     ::Editor::BlockAdjacencyItem& operator=(::Editor::BlockAdjacencyItem const&) = default;
     // NOLINTEND

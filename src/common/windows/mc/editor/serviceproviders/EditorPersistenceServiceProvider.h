@@ -48,7 +48,7 @@ public:
     ) = 0;
 
     virtual ::Scripting::Result_deprecated<void>
-    deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> const group) = 0;
+    deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> group) = 0;
 
     virtual ::std::vector<::StackRefResult<::Editor::Services::PersistenceGroup>> fetchGroups(
         ::std::optional<::std::string>                        groupNamespace,

@@ -39,7 +39,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    StructurePoolBlockPredicateLinearPosition(float const, float const, int const, int const);
+    StructurePoolBlockPredicateLinearPosition(float, float, int, int);
     // NOLINTEND
 
 public:

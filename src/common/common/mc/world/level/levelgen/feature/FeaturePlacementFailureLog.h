@@ -33,18 +33,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void logFailure(::Bedrock::StaticOptimizedString source, ::Bedrock::StaticOptimizedString message);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~FeaturePlacementFailureLog();
-#endif
+
+    MCNAPI void logFailure(::Bedrock::StaticOptimizedString source, ::Bedrock::StaticOptimizedString message);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

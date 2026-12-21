@@ -35,12 +35,10 @@ public:
 
     MCNAPI ~BiomeConditions();
 
-    MCNAPI bool operator==(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_60::Spawn::BiomeConditions&
     operator=(::SharedTypes::v1_21_60::Spawn::BiomeConditions&&);
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_21_60::Spawn::BiomeConditions const&) const;
     // NOLINTEND
 
 public:

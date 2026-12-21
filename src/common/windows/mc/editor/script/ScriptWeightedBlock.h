@@ -24,10 +24,7 @@ public:
     // NOLINTBEGIN
     ScriptWeightedBlock() = default;
 
-    ScriptWeightedBlock(
-        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType> const,
-        int const
-    );
+    ScriptWeightedBlock(::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockType>, int);
     // NOLINTEND
 
 public:

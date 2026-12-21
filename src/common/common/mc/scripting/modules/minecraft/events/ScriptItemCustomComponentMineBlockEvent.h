@@ -48,9 +48,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~IntermediateStorage();
-#endif
         // NOLINTEND
 
     public:
@@ -62,24 +60,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        IntermediateStorage& operator=(IntermediateStorage const&);
-        IntermediateStorage();
-#endif
-
-#if defined(LL_PLAT_A)
         IntermediateStorage& operator=(IntermediateStorage const&);
         IntermediateStorage();
         IntermediateStorage(IntermediateStorage const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -99,6 +88,15 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI
+    ScriptItemCustomComponentMineBlockEvent(::ScriptModuleMinecraft::ScriptItemCustomComponentMineBlockEvent const&);
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     ScriptItemCustomComponentMineBlockEvent(
@@ -110,13 +108,28 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptItemCustomComponentMineBlockEvent& operator=(ScriptItemCustomComponentMineBlockEvent const&);
     ScriptItemCustomComponentMineBlockEvent();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptItemCustomComponentMineBlockEvent();
+#endif
     // NOLINTEND
 
 public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static ::Scripting::ClassBinding bind();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptItemCustomComponentMineBlockEvent const&);
+#endif
     // NOLINTEND
 
 public:

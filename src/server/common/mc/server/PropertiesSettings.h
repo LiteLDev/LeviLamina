@@ -150,11 +150,19 @@ public:
     // member functions
     // NOLINTBEGIN
     MCAPI PropertiesSettings();
+
+    MCNAPI ~PropertiesSettings();
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
     MCAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };

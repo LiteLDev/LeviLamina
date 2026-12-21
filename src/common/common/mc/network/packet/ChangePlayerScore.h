@@ -19,8 +19,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChangePlayerScore();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::ChangePlayerScore const&) const;
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

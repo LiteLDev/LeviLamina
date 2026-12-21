@@ -55,14 +55,6 @@ public:
 
     MCNAPI ~FocusManager();
 
-    MCNAPI ::std::shared_ptr<::UIControl>
-    _findFocusContainerControlFor(::std::shared_ptr<::UIControl> forControl) const;
-
-    MCNAPI ::SweepResult _getControlAtFocusPoint(
-        ::SweepDescription const&                            desc,
-        ::std::vector<::std::shared_ptr<::UIControl>> const& controls
-    );
-
     MCNAPI ::std::shared_ptr<::UIControl> _getLastGoodFocusedControl(::std::shared_ptr<::UIControl> oldFocusedControl);
 
     MCNAPI void _setFocusControlFromIndex(int focusControlIndex, bool overrideLastFocus);
@@ -172,6 +164,25 @@ public:
     MCNAPI bool updatePendingFocusControl();
 
     MCNAPI void validateFocusControl();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::shared_ptr<::UIControl>
+    _findFocusContainerControlFor(::std::shared_ptr<::UIControl> forControl) const;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::shared_ptr<::UIControl>
+    _findFocusContainerControlFor(::std::shared_ptr<::UIControl> forControl);
+#endif
+
+    MCNAPI static ::SweepResult _getControlAtFocusPoint(
+        ::SweepDescription const&                            desc,
+        ::std::vector<::std::shared_ptr<::UIControl>> const& controls
+    );
     // NOLINTEND
 
 public:

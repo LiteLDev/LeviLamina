@@ -115,8 +115,6 @@ public:
     MCNAPI ::Scripting::Result_deprecated<::std::string>
     _ensurePack(::PackType const& packType, ::std::string const& name, ::std::string const& packDescription);
 
-    MCNAPI ::std::string _formatPackErrors(::PackSourceReport const& report) const;
-
     MCNAPI ::Scripting::Result_deprecated<::Core::PathBuffer<::std::string>>
     _resolvePackPath(::PackType const& packType, ::std::string const& name) const;
 
@@ -136,6 +134,12 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     EditorPackManagerService();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::std::string _formatPackErrors(::PackSourceReport const& report);
     // NOLINTEND
 
 public:

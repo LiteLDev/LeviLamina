@@ -37,7 +37,13 @@ public:
 
     virtual void onChunkReloaded(::ChunkSource&, ::LevelChunk& lc) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void updateLevelCullerType(::LevelCullerType newLevelCullerType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void updateLevelCullerType(::LevelCullerType const newLevelCullerType) /*override*/;
+#endif
     // NOLINTEND
 
 public:
@@ -76,7 +82,13 @@ public:
 
     MCNAPI void $onChunkReloaded(::ChunkSource&, ::LevelChunk& lc);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $updateLevelCullerType(::LevelCullerType newLevelCullerType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $updateLevelCullerType(::LevelCullerType const newLevelCullerType);
+#endif
     // NOLINTEND
 
 public:

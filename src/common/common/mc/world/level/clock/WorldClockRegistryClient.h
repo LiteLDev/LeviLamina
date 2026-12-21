@@ -66,7 +66,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
-    explicit WorldClockRegistryClient(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> const eventCoordinator);
+    explicit WorldClockRegistryClient(::Bedrock::NonOwnerPointer<::LevelEventCoordinator> eventCoordinator);
 #endif
     // NOLINTEND
 

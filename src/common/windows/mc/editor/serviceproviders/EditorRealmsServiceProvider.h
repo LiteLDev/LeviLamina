@@ -34,7 +34,7 @@ public:
 
     virtual void loadRealmsWorldSlots(::std::string const& worldId) = 0;
 
-    virtual void downloadRealmWorld(::std::string const& worldId, int const slotId) = 0;
+    virtual void downloadRealmWorld(::std::string const& worldId, int slotId) = 0;
 
     virtual void beginLoadRealmWorldList(::WeakEntityRef playerRef) = 0;
 

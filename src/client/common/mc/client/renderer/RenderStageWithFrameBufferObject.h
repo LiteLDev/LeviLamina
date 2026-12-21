@@ -29,7 +29,13 @@ public:
 
     virtual void postRender(::ScreenContext& screenContext) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void setupStage(::ScreenContext& screenContext, bool clearBuffer);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setupStage(::ScreenContext& screenContext, bool const clearBuffer);
+#endif
 
     virtual ~RenderStageWithFrameBufferObject() /*override*/ = default;
     // NOLINTEND
@@ -78,7 +84,13 @@ public:
 
     MCNAPI void $postRender(::ScreenContext& screenContext);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $setupStage(::ScreenContext& screenContext, bool clearBuffer);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setupStage(::ScreenContext& screenContext, bool const clearBuffer);
+#endif
     // NOLINTEND
 
 public:

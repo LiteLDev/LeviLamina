@@ -30,6 +30,18 @@ public:
     // NOLINTBEGIN
     ItemStackRequestHandlerSlotInfo() = default;
 
+#if !defined(LL_PLAT_A)
+    ItemStackRequestHandlerSlotInfo(
+        ::FullContainerName const&,
+        uchar,
+        uchar,
+        ::ItemStack const&,
+        ::ItemStackNetId const&,
+        ::SimpleSparseContainer&
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     ItemStackRequestHandlerSlotInfo(
         ::FullContainerName const&,
         uchar const,
@@ -38,6 +50,7 @@ public:
         ::ItemStackNetId const&,
         ::SimpleSparseContainer&
     );
+#endif
     // NOLINTEND
 
 public:

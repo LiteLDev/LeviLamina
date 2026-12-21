@@ -51,13 +51,7 @@ public:
 
     virtual void setupAnim(float time, float r, float bob, float yRot, float xRot, float scale) /*override*/;
 
-#if defined(LL_PLAT_C)
-    virtual ~EnchantingBookModel() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~EnchantingBookModel() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

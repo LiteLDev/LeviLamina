@@ -44,6 +44,8 @@ public:
         // NOLINTBEGIN
         MCNAPI Property(::JsonValidator::Property const&);
 
+        MCNAPI Property(::JsonValidator::Property&&);
+
         MCNAPI ~Property();
 
 #if defined(LL_PLAT_A)
@@ -59,32 +61,23 @@ public:
         MCNAPI ::JsonValidator::Property& description(::std::string const& description);
 #endif
 
+        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property const&);
+
+        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property&&);
+
         MCNAPI ::JsonValidator::Property& operator[](::std::string const& propName);
 
 #if defined(LL_PLAT_A)
         MCNAPI ::JsonValidator::Property& requireConditionalProperty();
 
         MCNAPI ::JsonValidator::Property& required();
-
-        MCNAPI Property(::JsonValidator::Property&&);
-
-        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property const&);
-
-        MCNAPI ::JsonValidator::Property& operator=(::JsonValidator::Property&&);
 #endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        Property& operator=(Property const&);
         Property();
-#endif
-
-#if defined(LL_PLAT_A)
-        Property();
-#endif
         // NOLINTEND
 
     public:
@@ -92,9 +85,7 @@ public:
         // NOLINTBEGIN
         MCNAPI void* $constructor(::JsonValidator::Property const&);
 
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::JsonValidator::Property&&);
-#endif
         // NOLINTEND
 
     public:

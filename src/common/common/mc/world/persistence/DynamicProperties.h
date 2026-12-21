@@ -32,17 +32,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PropertyCollection();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -55,6 +51,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~DynamicProperties();
+
     MCNAPI void clearCollection(::std::string const& collectionName);
 
     MCNAPI void deserialize(::CompoundTag const& root, ::cereal::ReflectionCtx const& ctx);
@@ -81,10 +79,6 @@ public:
     );
 
     MCNAPI void updateCollectionName(::std::string const& from, ::std::string const& to);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~DynamicProperties();
-#endif
     // NOLINTEND
 
 public:
@@ -113,8 +107,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

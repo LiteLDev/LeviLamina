@@ -116,30 +116,24 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~GameControllerMappingData();
 
         MCNAPI ::GameControllerMapper::GameControllerMappingData&
         operator=(::GameControllerMapper::GameControllerMappingData&&);
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         GameControllerMappingData& operator=(GameControllerMappingData const&);
         GameControllerMappingData();
         GameControllerMappingData(GameControllerMappingData const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

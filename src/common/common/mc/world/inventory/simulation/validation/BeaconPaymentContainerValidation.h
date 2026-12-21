@@ -17,6 +17,17 @@ public:
     // NOLINTBEGIN
     virtual ~BeaconPaymentContainerValidation() /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&          item,
+        int                             amount,
+        bool
+    ) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -24,8 +35,9 @@ public:
         int const                       amount,
         bool
     ) const /*override*/;
+#endif
 
-    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
+    virtual int getAvailableSetCount(int slot, ::ItemStackBase const& item) const /*override*/;
 
     virtual int getAllowedAddCount(::ContainerScreenContext const&, ::ItemStackBase const&) const /*override*/;
 
@@ -43,6 +55,17 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $isItemAllowedInSlot(
+        ::ContainerScreenContext const& screenContext,
+        int                             slot,
+        ::ItemStackBase const&          item,
+        int                             amount,
+        bool
+    ) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $isItemAllowedInSlot(
         ::ContainerScreenContext const& screenContext,
         int const                       slot,
@@ -50,6 +73,7 @@ public:
         int const                       amount,
         bool
     ) const;
+#endif
 
     MCNAPI int $getAvailableSetCount(int slot, ::ItemStackBase const& item) const;
 

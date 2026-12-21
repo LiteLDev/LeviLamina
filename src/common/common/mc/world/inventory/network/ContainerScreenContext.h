@@ -74,15 +74,15 @@ public:
     ContainerScreenContext() = default;
 
     ContainerScreenContext(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::BlockPos const&                          blockPos
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::BlockPos const&                    blockPos
     );
 
     ContainerScreenContext(
-        ::Player&                                  player,
-        ::SharedTypes::Legacy::ContainerType const screenContainerType,
-        ::ActorUniqueID const&                     actorId
+        ::Player&                            player,
+        ::SharedTypes::Legacy::ContainerType screenContainerType,
+        ::ActorUniqueID const&               actorId
     );
 #endif
     // NOLINTEND

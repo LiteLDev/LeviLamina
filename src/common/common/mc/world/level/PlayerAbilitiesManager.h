@@ -35,6 +35,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit PlayerAbilitiesManager(::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager);
 
+    MCNAPI ~PlayerAbilitiesManager();
+
     MCNAPI ::LayeredAbilities* getPlayerAbilities(::ActorUniqueID const& playerId);
 
 #if defined(LL_PLAT_A)
@@ -49,8 +51,6 @@ public:
     MCNAPI void setPacketSender(::PacketSender& packetSender);
 
     MCNAPI void setPlayerAbilities(::ActorUniqueID const& playerId, ::LayeredAbilities const& abilities);
-
-    MCNAPI ~PlayerAbilitiesManager();
 #endif
     // NOLINTEND
 
@@ -69,8 +69,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

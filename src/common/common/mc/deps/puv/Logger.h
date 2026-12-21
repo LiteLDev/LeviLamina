@@ -57,9 +57,7 @@ public:
         MCNAPI ParseLogEntry(::Puv::Logger::ParseLogEntry const&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~ParseLogEntry();
-#endif
         // NOLINTEND
 
     public:
@@ -93,9 +91,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -116,9 +112,7 @@ public:
         MCNAPI UpgradeLogEntry(::Puv::Logger::UpgradeLogEntry const&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~UpgradeLogEntry();
-#endif
         // NOLINTEND
 
     public:
@@ -140,9 +134,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

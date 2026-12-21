@@ -28,11 +28,24 @@ public:
 
     MCNAPI void _addVersions();
 
+#if defined(LL_PLAT_A)
     MCNAPI ::Scripting::ModuleBinding _generateBindings(
         ::Scripting::ModuleBindingBuilder&  moduleBuilder,
         bool                                allowUntagged,
         ::std::vector<::std::string> const& allowedTags
     );
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::ModuleBinding _generateBindings(
+        ::Scripting::ModuleBindingBuilder&  moduleBuilder,
+        ::std::vector<::std::string> const& allowedTags
+    );
+#endif
     // NOLINTEND
 
 public:

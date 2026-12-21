@@ -89,10 +89,6 @@ public:
         ::std::array<::persona::PieceHandle, 4> const&                                 emoteWheel
     );
 
-    MCNAPI bool _doesSerializedPieceContainFlag(::Json::Value const& serializedPiece, char const flagToCheckFor) const;
-
-    MCNAPI ::std::string _getSerializedPieceIdNoFlags(::Json::Value const& serializedPiece);
-
     MCNAPI bool _hasEmote(::std::string const& pieceId) const;
 
     MCNAPI void _preHandleSettingPiece(::SharedTypes::persona::PieceType pieceTypeBeingSet);
@@ -221,6 +217,8 @@ public:
     MCNAPI ::Json::Value toJSONObject(bool allowInvalid, bool includeUnsupported) const;
 
 #if defined(LL_PLAT_A)
+    MCNAPI bool _doesSerializedPieceContainFlag(::Json::Value const& serializedPiece, char const flagToCheckFor) const;
+
     MCNAPI bool _isSerializedPieceEmpty(::Json::Value const& serializedPiece) const;
 #endif
     // NOLINTEND
@@ -234,6 +232,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool _doesSerializedPieceContainFlag(::Json::Value const& serializedPiece, char flagToCheckFor);
+#endif
+
+    MCNAPI static ::std::string _getSerializedPieceIdNoFlags(::Json::Value const& serializedPiece);
+
 #if defined(LL_PLAT_C)
     MCNAPI static bool _isSerializedPieceEmpty(::Json::Value const& serializedPiece);
 #endif

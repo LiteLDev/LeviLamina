@@ -23,6 +23,10 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI ExcludedPath(::Core::PathBuffer<::std::string> path, bool copyLooseFile);
 #endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~ExcludedPath();
+#endif
     // NOLINTEND
 
 public:
@@ -36,8 +40,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     ExcludedPath& operator=(ExcludedPath const&);
     ExcludedPath();
+#endif
+
+#if defined(LL_PLAT_C)
+    ExcludedPath& operator=(ExcludedPath const&);
+    ExcludedPath();
+    ExcludedPath(ExcludedPath const&);
+#endif
     // NOLINTEND
 
 public:
@@ -45,6 +57,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Core::PathBuffer<::std::string> path, bool copyLooseFile);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

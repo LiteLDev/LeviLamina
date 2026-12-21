@@ -28,6 +28,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TrimPatternRegistry();
+
     MCNAPI bool doesPatternExist(::HashedString const& patternId) const;
 
     MCNAPI ::std::vector<::TrimPattern> getAllEntries() const;
@@ -43,17 +45,11 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void initializeServer(::ItemRegistryRef itemRegistry);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TrimPatternRegistry();
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -198,22 +198,15 @@ public:
 
     MCNAPI bool _loadChunkFromDB(::LevelChunk& lc, ::LevelChunk& generatedChunk, ::ChunkViewSource& neighborhood);
 
-    MCNAPI void _saveBlendData(
-        ::LevelStorageWriteBatch& batch,
-        ::std::string_view        prefix,
-        ::std::string&            buffer,
-        ::PersistentBlendData     data
-    ) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI void
+    _serializeChunk(::LevelChunk& lc, ::LevelStorageWriteBatch& batch, bool markEntitiesProcesedOnChunkDiscard);
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI void
     _serializeChunk(::LevelChunk& lc, ::LevelStorageWriteBatch& batch, bool const markEntitiesProcesedOnChunkDiscard);
-
-    MCNAPI void _serializeEntities(
-        ::LevelChunk&             lc,
-        ::LevelStorageWriteBatch& batch,
-        ::std::string&            buffer,
-        bool                      markEntitiesProcesedOnChunkDiscard
-    );
+#endif
 
     MCNAPI ::std::string _upgradeActorStorage(::ChunkKey chunkKey, ::std::string_view& legacyActorData);
 
@@ -221,6 +214,15 @@ public:
 
 #if defined(LL_PLAT_S)
     MCNAPI void freeCaches();
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void _saveBlendData(
+        ::LevelStorageWriteBatch& batch,
+        ::std::string_view        prefix,
+        ::std::string&            buffer,
+        ::PersistentBlendData     data
+    ) const;
 #endif
     // NOLINTEND
 
@@ -250,7 +252,21 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::vector<::std::string> _deserializeChunkActorStorageKeys(::IDataInput& digestStream);
+
+    MCNAPI static void _saveBlendData(
+        ::LevelStorageWriteBatch& batch,
+        ::std::string_view        prefix,
+        ::std::string&            buffer,
+        ::PersistentBlendData     data
+    );
 #endif
+
+    MCNAPI static void _serializeEntities(
+        ::LevelChunk&             lc,
+        ::LevelStorageWriteBatch& batch,
+        ::std::string&            buffer,
+        bool                      markEntitiesProcesedOnChunkDiscard
+    );
 
     MCNAPI static void
     _writeActorDigest(::LevelStorageWriteBatch& batch, ::ChunkKey const& chunkKey, ::std::string const& digestBuffer);
@@ -260,6 +276,16 @@ public:
         ::std::string const&                                      storageKeyDigestBuffer,
         ::std::function<bool(::std::string_view, ::std::string&)> loadDataCallback
     );
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::LevelStorageWriteBatch& threadBatch();
+
+    MCNAPI static ::std::string& threadBuffer();
+#endif
     // NOLINTEND
 
 public:

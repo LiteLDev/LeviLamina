@@ -3,16 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
 #include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
 #endif
 #include "mc/world/actor/DefinitionTrigger.h"
 #include "mc/world/item/components/ItemComponent.h"
@@ -40,6 +39,30 @@ public:
         // NOLINTBEGIN
         ::BlockDescriptor   filter;
         ::DefinitionTrigger onDig;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI DiggerBlockDefinitionTrigger(::LegacyOnDigTriggerItemComponent::DiggerBlockDefinitionTrigger const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        DiggerBlockDefinitionTrigger& operator=(DiggerBlockDefinitionTrigger const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::LegacyOnDigTriggerItemComponent::DiggerBlockDefinitionTrigger const&);
+#endif
         // NOLINTEND
     };
 

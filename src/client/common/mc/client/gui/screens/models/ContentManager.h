@@ -107,7 +107,13 @@ public:
     virtual ::ContentSource*
     loadContentForLevel(::std::string const& levelId, ::mce::UUID const& premiumTemplateId) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::ContentSource* loadContentForRealm(int64 realmId) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ContentSource* loadContentForRealm(int64 const realmId) /*override*/;
+#endif
 
     virtual ::std::unique_ptr<::ContentSource> loadContentForRealmsWorld(
         ::Realms::RealmId                       realmId,
@@ -208,7 +214,13 @@ public:
 
     virtual void onLevelDeleted(::std::string const& levelId) /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual void onRealmsReset(::Realms::RealmId realmsId) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onRealmsReset(::Realms::RealmId const realmsId) /*override*/;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription
     subscribeToSourcesReloadedAsyncCompleted(::std::function<void()>&& onSourcesReloadedAsyncCallback) /*override*/;
@@ -335,7 +347,13 @@ public:
 
     MCNAPI ::ContentSource* $loadContentForLevel(::std::string const& levelId, ::mce::UUID const& premiumTemplateId);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContentSource* $loadContentForRealm(int64 realmId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ContentSource* $loadContentForRealm(int64 const realmId);
+#endif
 
     MCNAPI ::std::unique_ptr<::ContentSource>
     $loadContentForRealmsWorld(::Realms::RealmId realmId, ::std::vector<::Realms::Content> const& servicePackData);
@@ -426,7 +444,13 @@ public:
 
     MCNAPI void $onLevelDeleted(::std::string const& levelId);
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $onRealmsReset(::Realms::RealmId realmsId);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $onRealmsReset(::Realms::RealmId const realmsId);
+#endif
 
     MCNAPI ::Bedrock::PubSub::Subscription
     $subscribeToSourcesReloadedAsyncCompleted(::std::function<void()>&& onSourcesReloadedAsyncCallback);

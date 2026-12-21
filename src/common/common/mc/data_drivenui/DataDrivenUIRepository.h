@@ -90,7 +90,13 @@ public:
 
     virtual void onJsonResourcesChanged(::ResourcePackManager& resourcePackManager) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void load(::ResourcePackManager const& resourcePackManager, bool betaApis) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void load(::ResourcePackManager const& resourcePackManager, bool const betaApis) /*override*/;
+#endif
 
     virtual bool hasRootDefinition(::std::string const& identifier) const /*override*/;
 
@@ -176,7 +182,19 @@ public:
     );
 
     MCNAPI void _loadAllDataDrivenUIData(::ResourcePackManager const& resourcePackManager);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUICompositionData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUICompositionData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -184,7 +202,19 @@ public:
         ::PuvLoadData::TelemetryEventData& eventData,
         ::mce::UUID const                  packId
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUIRootData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUIRootData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -192,7 +222,19 @@ public:
         ::PuvLoadData::TelemetryEventData& eventData,
         ::mce::UUID const                  packId
     );
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool _parseAndLoadUIStyleData(
+        char const*                        filenameStr,
+        ::std::string const&               fileData,
+        bool                               isBuiltinPack,
+        ::PuvLoadData::TelemetryEventData& eventData,
+        ::mce::UUID                        packId
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool _parseAndLoadUIStyleData(
         char const*                        filenameStr,
         ::std::string const&               fileData,
@@ -254,9 +296,17 @@ public:
     MCNAPI void $onActiveResourcePacksChanged(::ResourcePackManager&);
 
     MCNAPI void $onJsonResourcesChanged(::ResourcePackManager& resourcePackManager);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void $load(::ResourcePackManager const& resourcePackManager, bool betaApis);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $load(::ResourcePackManager const& resourcePackManager, bool const betaApis);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI bool $hasRootDefinition(::std::string const& identifier) const;
 
     MCNAPI ::std::vector<::std::variant<

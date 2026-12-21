@@ -21,7 +21,7 @@ public:
     virtual ~SocketFactory() = default;
 #endif
 
-    virtual ::webrtc::Socket* CreateSocket(int family, int type) = 0;
+    virtual ::webrtc::Socket* CreateSocket(int, int) = 0;
     // NOLINTEND
 
 public:

@@ -37,6 +37,8 @@ public:
     );
 
     MCNAPI ~ContextKeyBinding();
+
+    MCNAPI ContextKeyBinding(::Editor::Input::ContextKeyBinding const&);
 #endif
     // NOLINTEND
 
@@ -62,16 +64,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
     ContextKeyBinding& operator=(ContextKeyBinding const&);
     ContextKeyBinding();
-#endif
-
-#if defined(LL_PLAT_C)
-    ContextKeyBinding& operator=(ContextKeyBinding const&);
-    ContextKeyBinding();
-    ContextKeyBinding(ContextKeyBinding const&);
-#endif
     // NOLINTEND
 
 public:
@@ -83,6 +77,8 @@ public:
         ::Editor::Input::BindingInfo const&                                                                 info,
         ::std::function<void(::Editor::Input::KeyBinding const&, ::Editor::Input::KeyBinding const&, bool)> modifiedFn
     );
+
+    MCNAPI void* $constructor(::Editor::Input::ContextKeyBinding const&);
 #endif
     // NOLINTEND
 

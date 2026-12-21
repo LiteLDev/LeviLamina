@@ -56,7 +56,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI) explicit SkeletonHeadModel(::GeometryPtr const source);
+#if defined(LL_PLAT_C)
+    MCAPI explicit SkeletonHeadModel(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI explicit SkeletonHeadModel(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:
@@ -70,7 +76,13 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    LL_PLATVAL_SC(MCNAPI, MCAPI) void* $constructor(::GeometryPtr const source);
+#if defined(LL_PLAT_C)
+    MCAPI void* $constructor(::GeometryPtr source);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GeometryPtr const source);
+#endif
     // NOLINTEND
 
 public:

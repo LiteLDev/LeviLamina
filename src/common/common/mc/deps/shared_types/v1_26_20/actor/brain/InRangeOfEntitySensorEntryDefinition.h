@@ -35,6 +35,10 @@ public:
         ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&
     );
 
+    MCNAPI InRangeOfEntitySensorEntryDefinition(
+        ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&
+    );
+
     MCNAPI ~InRangeOfEntitySensorEntryDefinition();
 
 #if !defined(LL_PLAT_A)
@@ -47,12 +51,6 @@ public:
 
     MCNAPI bool
     operator==(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI InRangeOfEntitySensorEntryDefinition(
-        ::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&
-    );
-#endif
     // NOLINTEND
 
 public:
@@ -95,9 +93,7 @@ public:
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_20::Brain::MemorySensors::InRangeOfEntitySensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

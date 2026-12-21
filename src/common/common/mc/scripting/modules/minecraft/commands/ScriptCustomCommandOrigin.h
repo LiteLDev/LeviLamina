@@ -25,16 +25,24 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptCustomCommandOrigin(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
 
+    MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandOrigin&
+    operator=(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
+
+#if defined(LL_PLAT_A)
     MCNAPI ScriptCustomCommandOrigin(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
 
     MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandOrigin&
     operator=(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
+#endif
+    // NOLINTEND
 
-    MCNAPI ::ScriptModuleMinecraft::ScriptCustomCommandOrigin&
-    operator=(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCustomCommandOrigin& operator=(ScriptCustomCommandOrigin const&);
 #endif
     // NOLINTEND
 
@@ -47,9 +55,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomCommandOrigin const&);
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptCustomCommandOrigin&&);
 #endif
     // NOLINTEND

@@ -29,16 +29,22 @@ public:
     // NOLINTBEGIN
     MCNAPI ~PackCollection();
 
+    MCNAPI ::World::PackCollection& operator=(::World::PackCollection&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI ::World::PackCollection& operator=(::World::PackCollection const&);
-
-    MCNAPI ::World::PackCollection& operator=(::World::PackCollection&&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PackCollection& operator=(PackCollection const&);
+    PackCollection();
+    PackCollection(PackCollection const&);
+#endif
+
 #if defined(LL_PLAT_A)
     PackCollection();
     PackCollection(PackCollection const&);

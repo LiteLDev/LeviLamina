@@ -58,9 +58,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~CommitOperation();
-#endif
         // NOLINTEND
 
     public:
@@ -78,9 +76,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -131,9 +127,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~PendingWriteResult();
-#endif
         // NOLINTEND
 
     public:
@@ -147,9 +141,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -290,8 +282,6 @@ public:
 
     MCNAPI ::TaskResult _flushWriteCacheToLevelDB();
 
-    MCNAPI ::std::string _getTelemetryMessage(::leveldb::Status const& status) const;
-
     MCNAPI ::DBStorage::PendingWriteResult
     _readPendingWrite(::std::string const& key, ::DBHelpers::Category category) const;
 
@@ -300,12 +290,24 @@ public:
 #endif
 
     MCNAPI bool tryRepair(::Core::Path const& path) const;
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string _getTelemetryMessage(::leveldb::Status const& status) const;
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     DBStorage();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::string _getTelemetryMessage(::leveldb::Status const& status);
+#endif
     // NOLINTEND
 
 public:

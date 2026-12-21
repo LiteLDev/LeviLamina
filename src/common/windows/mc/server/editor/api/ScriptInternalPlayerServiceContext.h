@@ -48,6 +48,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptInternalPlayerServiceContext(::Editor::ScriptModule::ScriptInternalPlayerServiceContext const&);
+
     MCNAPI ScriptInternalPlayerServiceContext(
         ::Editor::ServiceProviderCollection&  playerServices,
         ::Scripting::WeakLifetimeScope const& scope
@@ -61,7 +63,6 @@ public:
     // NOLINTBEGIN
     ScriptInternalPlayerServiceContext& operator=(ScriptInternalPlayerServiceContext const&);
     ScriptInternalPlayerServiceContext();
-    ScriptInternalPlayerServiceContext(ScriptInternalPlayerServiceContext const&);
     // NOLINTEND
 
 public:
@@ -73,6 +74,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptInternalPlayerServiceContext const&);
+
     MCNAPI void*
     $constructor(::Editor::ServiceProviderCollection& playerServices, ::Scripting::WeakLifetimeScope const& scope);
     // NOLINTEND

@@ -20,9 +20,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~ActorUpgradeEndedEvent();
+#if !defined(LL_PLAT_A)
+    MCNAPI ActorUpgradeEndedEvent(::ActorUpgradeEndedEvent const&);
 #endif
+
+    MCNAPI ~ActorUpgradeEndedEvent();
     // NOLINTEND
 
 public:
@@ -41,10 +43,16 @@ public:
     // NOLINTEND
 
 public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ActorUpgradeEndedEvent const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

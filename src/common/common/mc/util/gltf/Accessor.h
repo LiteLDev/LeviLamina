@@ -40,11 +40,9 @@ public:
 #endif
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ~Accessor();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI Accessor(::glTF::Accessor const&);
+
+    MCNAPI ~Accessor();
 #endif
     // NOLINTEND
 
@@ -59,14 +57,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_C)
     Accessor& operator=(Accessor const&);
-#endif
-
-#if defined(LL_PLAT_C)
-    Accessor& operator=(Accessor const&);
-    Accessor(Accessor const&);
-#endif
     // NOLINTEND
 
 public:
@@ -82,7 +73,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::glTF::Accessor const&);
 #endif
     // NOLINTEND

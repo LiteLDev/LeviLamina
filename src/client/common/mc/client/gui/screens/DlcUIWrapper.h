@@ -68,7 +68,7 @@ public:
     MCNAPI void _checkForCopiedPremiumWorldTemplate(::std::shared_ptr<::DlcValidationState> dlcState);
 
 #if defined(LL_PLAT_C)
-    MCNAPI bool _continueAllowed(::std::shared_ptr<::DlcValidationState> const dlcState) const;
+    MCNAPI bool _continueAllowed(::std::shared_ptr<::DlcValidationState> dlcState) const;
 #endif
 
     MCNAPI void _showDlcMissingContentKeyModal();

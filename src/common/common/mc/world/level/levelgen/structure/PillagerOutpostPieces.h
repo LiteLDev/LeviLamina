@@ -3,30 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
-#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
 #include "mc/util/Mirror.h"
-#endif
 #include "mc/util/Rotation.h"
 #include "mc/world/level/BlockPos.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 #include "mc/world/level/levelgen/structure/LegacyStructureSettings.h"
 #include "mc/world/level/levelgen/structure/Projection.h"
 #include "mc/world/level/levelgen/structure/StructurePiece.h"
-#endif
 #include "mc/world/level/levelgen/structure/TemplateStructurePiece.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockSource;
-#if !defined(LL_PLAT_A)
-class BoundingBox;
-#endif
 class Dimension;
 class LevelChunk;
 class Random;

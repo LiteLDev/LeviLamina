@@ -101,13 +101,13 @@ public:
 
     MCNAPI void _filePicker(::StructureEditorScreenController::FilePickerType op);
 
-    MCNAPI ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent) const;
-
     MCNAPI void _initiateFileGeneration();
 
     MCNAPI void _setSeedFromString();
 
 #if defined(LL_PLAT_A)
+    MCNAPI ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent) const;
+
     MCNAPI float _getTextEditValueAsFloat(::TextEditScreenEventData& textEditEvent) const;
 
     MCNAPI int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent) const;
@@ -124,6 +124,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
+    MCNAPI static ::std::string _getTextEditValue(::TextEditScreenEventData& textEditEvent);
+
     MCNAPI static float _getTextEditValueAsFloat(::TextEditScreenEventData& textEditEvent);
 
     MCNAPI static int _getTextEditValueAsInt(::TextEditScreenEventData& textEditEvent);

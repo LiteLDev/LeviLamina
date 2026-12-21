@@ -110,7 +110,7 @@ MCNAPI ::Json::Value generatePropertiesDocumentation(
 
 MCNAPI void generateVanillaDataDocumentation(
     ::Core::Path const&                                                              docsFolder,
-    ::ItemRegistryRef const                                                          itemRegistry,
+    ::ItemRegistryRef                                                                itemRegistry,
     ::std::unordered_map<::std::string, ::std::unique_ptr<::ActorDefinition>> const& actorDefinitionList,
     ::CameraPresets const&                                                           presets,
     ::BiomeRegistry const&                                                           biomes
@@ -126,10 +126,9 @@ MCNAPI ::CreatorMetadataUtils::ServerMetadataOutputPaths getServerMetadataPaths(
 #if defined(LL_PLAT_S)
 MCNAPI ::std::string scriptingVersionToString(::Scripting::Version const& version);
 
-MCNAPI void sortJsonElementsByName(::Json::Value& jsonArray, bool const removeDuplicates);
+MCNAPI void sortJsonElementsByName(::Json::Value& jsonArray, bool removeDuplicates);
 
 MCNAPI bool validateVariantResolution(
-    ::Scripting::ModuleBinding const&       moduleToBind,
     ::entt::meta_type const&                variantType,
     ::Scripting::ModuleBindingBundle const& loadedModules,
     ::std::string const&                    bindingName

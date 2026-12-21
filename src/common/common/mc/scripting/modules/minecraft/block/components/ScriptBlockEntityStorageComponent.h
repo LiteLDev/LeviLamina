@@ -38,8 +38,23 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+        MCNAPI EntityStorageInfo(::ScriptModuleMinecraft::ScriptBlockEntityStorageComponent::EntityStorageInfo const&);
+#endif
+
         MCNAPI ~EntityStorageInfo();
+
+#if !defined(LL_PLAT_A)
+        MCNAPI ::ScriptModuleMinecraft::ScriptBlockEntityStorageComponent::EntityStorageInfo&
+        operator=(::ScriptModuleMinecraft::ScriptBlockEntityStorageComponent::EntityStorageInfo&&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        EntityStorageInfo& operator=(EntityStorageInfo const&);
 #endif
         // NOLINTEND
 
@@ -50,11 +65,17 @@ public:
         // NOLINTEND
 
     public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptBlockEntityStorageComponent::EntityStorageInfo const&);
+#endif
+        // NOLINTEND
+
+    public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

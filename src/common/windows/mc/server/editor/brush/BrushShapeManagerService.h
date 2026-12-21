@@ -84,7 +84,7 @@ public:
     virtual void
     beginPainting(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback) /*override*/;
 
-    virtual void endPainting(bool const cancelled) /*override*/;
+    virtual void endPainting(bool cancelled) /*override*/;
 
     virtual void singlePaint(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback) /*override*/;
 
@@ -94,23 +94,23 @@ public:
 
     virtual ::Vec3 getBrushShapeOffset() const /*override*/;
 
-    virtual void setTerrainStrength(int const terrainStrength) /*override*/;
+    virtual void setTerrainStrength(int terrainStrength) /*override*/;
 
     virtual void setFlattenMode(::Editor::Brush::BrushFlattenMode flattenMode) /*override*/;
 
-    virtual void setFlattenSmoothing(int const flattenSmoothing) /*override*/;
+    virtual void setFlattenSmoothing(int flattenSmoothing) /*override*/;
 
-    virtual void setFloorBlockOverride(bool const floorBlockOverride) /*override*/;
+    virtual void setFloorBlockOverride(bool floorBlockOverride) /*override*/;
 
     virtual void setElevationMode(::Editor::Brush::BrushElevationMode elevationMode) /*override*/;
 
-    virtual void setElevationFalloff(int const elevationFalloff) /*override*/;
+    virtual void setElevationFalloff(int elevationFalloff) /*override*/;
 
-    virtual void setElevationSampleLayers(int const elevationSampleLayers) /*override*/;
+    virtual void setElevationSampleLayers(int elevationSampleLayers) /*override*/;
 
-    virtual void setElevationBrushRadius(int const elevationBrushRadius) /*override*/;
+    virtual void setElevationBrushRadius(int elevationBrushRadius) /*override*/;
 
-    virtual void setBrushShapeVisible(bool const visible) /*override*/;
+    virtual void setBrushShapeVisible(bool visible) /*override*/;
 
     virtual bool isBusy() /*override*/;
 
@@ -119,7 +119,7 @@ public:
 
     virtual ::Editor::Brush::DirectionalPlacementMode getDirectionalPlacementMode() const /*override*/;
 
-    virtual void setInverseEraseMode(bool const inverseErase) /*override*/;
+    virtual void setInverseEraseMode(bool inverseErase) /*override*/;
 
     virtual bool getInverseEraseMode() const /*override*/;
 
@@ -136,7 +136,7 @@ public:
 
     virtual void clearBlockStateOverrides() /*override*/;
 
-    virtual void setBlockFacePlacementBasedOnCamera(bool const enable) /*override*/;
+    virtual void setBlockFacePlacementBasedOnCamera(bool enable) /*override*/;
 
     virtual void setPendingTransaction(::WeakRef<::Editor::Transactions::PendingTransaction> transaction) /*override*/;
     // NOLINTEND
@@ -190,7 +190,7 @@ public:
 
     MCNAPI void $beginPainting(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback);
 
-    MCNAPI void $endPainting(bool const cancelled);
+    MCNAPI void $endPainting(bool cancelled);
 
     MCNAPI void $singlePaint(::std::function<void(::Editor::Brush::BrushPaintCompletionState)> fnCallback);
 
@@ -200,23 +200,23 @@ public:
 
     MCNAPI ::Vec3 $getBrushShapeOffset() const;
 
-    MCNAPI void $setTerrainStrength(int const terrainStrength);
+    MCNAPI void $setTerrainStrength(int terrainStrength);
 
     MCNAPI void $setFlattenMode(::Editor::Brush::BrushFlattenMode flattenMode);
 
-    MCNAPI void $setFlattenSmoothing(int const flattenSmoothing);
+    MCNAPI void $setFlattenSmoothing(int flattenSmoothing);
 
-    MCNAPI void $setFloorBlockOverride(bool const floorBlockOverride);
+    MCNAPI void $setFloorBlockOverride(bool floorBlockOverride);
 
     MCNAPI void $setElevationMode(::Editor::Brush::BrushElevationMode elevationMode);
 
-    MCNAPI void $setElevationFalloff(int const elevationFalloff);
+    MCNAPI void $setElevationFalloff(int elevationFalloff);
 
-    MCNAPI void $setElevationSampleLayers(int const elevationSampleLayers);
+    MCNAPI void $setElevationSampleLayers(int elevationSampleLayers);
 
-    MCNAPI void $setElevationBrushRadius(int const elevationBrushRadius);
+    MCNAPI void $setElevationBrushRadius(int elevationBrushRadius);
 
-    MCNAPI void $setBrushShapeVisible(bool const visible);
+    MCNAPI void $setBrushShapeVisible(bool visible);
 
     MCNAPI bool $isBusy();
 
@@ -224,7 +224,7 @@ public:
 
     MCNAPI ::Editor::Brush::DirectionalPlacementMode $getDirectionalPlacementMode() const;
 
-    MCNAPI void $setInverseEraseMode(bool const inverseErase);
+    MCNAPI void $setInverseEraseMode(bool inverseErase);
 
     MCNAPI bool $getInverseEraseMode() const;
 
@@ -241,7 +241,7 @@ public:
 
     MCNAPI void $clearBlockStateOverrides();
 
-    MCNAPI void $setBlockFacePlacementBasedOnCamera(bool const enable);
+    MCNAPI void $setBlockFacePlacementBasedOnCamera(bool enable);
 
     MCNAPI void $setPendingTransaction(::WeakRef<::Editor::Transactions::PendingTransaction> transaction);
     // NOLINTEND

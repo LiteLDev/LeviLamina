@@ -27,4 +27,20 @@ public:
     ::std::optional<::std::chrono::milliseconds> mTimeToAccept;
     ::std::optional<::std::chrono::milliseconds> mTimeToDeliver;
     // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~MessagePerformance();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
 };

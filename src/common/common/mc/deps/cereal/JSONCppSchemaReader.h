@@ -4,20 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/cereal/JSONCppSchemaReaderBase.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/cereal/schema/SchemaReader.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#endif
 #include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
 #include "mc/deps/json/Value.h"
 #include "mc/deps/json/ValueConstIterator.h"
 #include "mc/deps/json/ValueIteratorBase.h"
-#endif
-
-// auto generated forward declare list
-// clang-format off
-#if !defined(LL_PLAT_A)
-namespace Json { class Value; }
-#endif
-// clang-format on
 
 namespace cereal {
 

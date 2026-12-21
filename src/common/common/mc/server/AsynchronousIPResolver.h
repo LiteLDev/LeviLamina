@@ -23,6 +23,8 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit AsynchronousIPResolver(::std::string url);
 
+    MCNAPI ~AsynchronousIPResolver();
+
     MCNAPI void _resolveIfNeeded();
 
 #if defined(LL_PLAT_A)
@@ -36,25 +38,14 @@ public:
 #if defined(LL_PLAT_C)
     MCNAPI ::AsynchronousIPResolver& operator=(::AsynchronousIPResolver&&);
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~AsynchronousIPResolver();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    AsynchronousIPResolver& operator=(AsynchronousIPResolver const&);
-    AsynchronousIPResolver();
-#endif
-
-#if !defined(LL_PLAT_S)
     AsynchronousIPResolver& operator=(AsynchronousIPResolver const&);
     AsynchronousIPResolver();
     AsynchronousIPResolver(AsynchronousIPResolver const&);
-#endif
     // NOLINTEND
 
 public:
@@ -66,8 +57,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

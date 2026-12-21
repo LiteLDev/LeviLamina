@@ -21,8 +21,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~BiomeDefinitionListPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::BiomeDefinitionListPacketPayload& operator=(::BiomeDefinitionListPacketPayload const&);
+
+    MCNAPI ::BiomeDefinitionListPacketPayload& operator=(::BiomeDefinitionListPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -33,10 +37,16 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    BiomeDefinitionListPacketPayload(BiomeDefinitionListPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

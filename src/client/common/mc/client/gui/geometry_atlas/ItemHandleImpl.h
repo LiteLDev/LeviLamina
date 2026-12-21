@@ -5,19 +5,14 @@
 // auto generated inclusion list
 #include "mc/client/gui/geometry_atlas/IItemHandle.h"
 #include "mc/client/gui/geometry_atlas/ItemHandleData.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
 #include "mc/deps/core/utility/PropertyBag.h"
 #include "mc/deps/json/Value.h"
 #include "mc/platform/brstd/move_only_function.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 class InventoryItemRenderer;
-#if defined(LL_PLAT_C)
-class PropertyBag;
-#endif
 namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 

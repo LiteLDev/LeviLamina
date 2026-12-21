@@ -39,11 +39,18 @@ public:
     // NOLINTBEGIN
     virtual ~CraftHandlerBase();
 
+#if !defined(LL_PLAT_A)
+    virtual ::ItemStackNetResult
+    handleConsumedItem(::FullContainerName const& openContainerNetId, uchar slot, ::ItemStack const& consumedItem);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::ItemStackNetResult handleConsumedItem(
         ::FullContainerName const& openContainerNetId,
         uchar const                slot,
         ::ItemStack const&         consumedItem
     );
+#endif
 
     virtual ::ItemStackNetResult preHandleAction(::ItemStackRequestActionType requestActionType);
 
@@ -51,7 +58,13 @@ public:
 
     virtual ::ItemStackNetResult _handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual void _postCraftRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _postCraftRequest(bool const wasSuccess);
+#endif
 
     virtual ::Recipes const* _getLevelRecipes() const;
     // NOLINTEND
@@ -119,17 +132,30 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemStackNetResult $handleConsumedItem(
+#if !defined(LL_PLAT_A)
+    MCAPI ::ItemStackNetResult
+    $handleConsumedItem(::FullContainerName const& openContainerNetId, uchar slot, ::ItemStack const& consumedItem);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::ItemStackNetResult $handleConsumedItem(
         ::FullContainerName const& openContainerNetId,
         uchar const                slot,
         ::ItemStack const&         consumedItem
     );
+#endif
 
     MCNAPI ::ItemStackNetResult $preHandleAction(::ItemStackRequestActionType requestActionType);
 
     MCNAPI void $endRequestBatch();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $_postCraftRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_postCraftRequest(bool const wasSuccess);
+#endif
 
     MCNAPI ::Recipes const* $_getLevelRecipes() const;
     // NOLINTEND

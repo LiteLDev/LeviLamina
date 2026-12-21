@@ -25,6 +25,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ChunkGenerationManager();
+#endif
+
     MCNAPI void addServerChunksToPacket(
         ::NetworkIdentifier const&           player,
         ::SubClientId                        clientId,
@@ -37,5 +41,13 @@ public:
 
     MCNAPI void
     queueChunkGenerationRequest(::NetworkIdentifier const& player, ::SubClientId clientId, ::ChunkPos const& pos);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

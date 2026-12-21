@@ -16,6 +16,8 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI CoroutineStatus(::Editor::CoroutineStatus const&);
+
+    MCNAPI ~CoroutineStatus();
     // NOLINTEND
 
 public:
@@ -29,6 +31,12 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::CoroutineStatus const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

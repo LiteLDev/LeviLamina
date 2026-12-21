@@ -18,6 +18,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI ReplacePage(::BookEditAction::ReplacePage const&);
+
+    MCNAPI ::BookEditAction::ReplacePage& operator=(::BookEditAction::ReplacePage&&);
 #endif
 
 #if defined(LL_PLAT_A)

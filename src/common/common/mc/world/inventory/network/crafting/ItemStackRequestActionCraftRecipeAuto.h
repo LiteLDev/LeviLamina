@@ -70,13 +70,13 @@ public:
     ItemStackRequestActionCraftRecipeAuto() = default;
 
 #if !defined(LL_PLAT_A)
-    ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar const numCrafts);
+    ItemStackRequestActionCraftRecipeAuto(::RecipeNetId const& recipeNetId, uchar numCrafts);
 #endif
 
 #if defined(LL_PLAT_S)
     ItemStackRequestActionCraftRecipeAuto(
         ::RecipeNetId const&                     recipeNetId,
-        uchar const                              numCrafts,
+        uchar                                    numCrafts,
         ::std::vector<::RecipeIngredient> const& ingredients
     );
 #endif

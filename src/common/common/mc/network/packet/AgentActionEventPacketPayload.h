@@ -28,9 +28,7 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~AgentActionEventPacketPayload();
-#endif
     // NOLINTEND
 
 public:
@@ -60,8 +58,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -79,11 +79,11 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI bool operator==(::SubChunkPacketPayload::SubChunkPacketData const&) const;
-
-#if defined(LL_PLAT_C)
-        MCAPI ~SubChunkPacketData();
+#if !defined(LL_PLAT_A)
+        LL_PLATVAL_AS(MCAPI, MCNAPI) ~SubChunkPacketData();
 #endif
+
+        MCNAPI bool operator==(::SubChunkPacketPayload::SubChunkPacketData const&) const;
         // NOLINTEND
 
     public:
@@ -93,17 +93,26 @@ public:
 
         explicit SubChunkPacketData(::SubChunkPacketPayload::SubChunkPosOffset const&);
 
+#if !defined(LL_PLAT_A)
+        SubChunkPacketData(
+            ::SubChunkPacketPayload::SubChunkPosOffset const&,
+            ::SubChunkPacketPayload::SubChunkRequestResult
+        );
+#endif
+
+#if defined(LL_PLAT_A)
         SubChunkPacketData(
             ::SubChunkPacketPayload::SubChunkPosOffset const&,
             ::SubChunkPacketPayload::SubChunkRequestResult const
         );
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        MCFOLD void $destructor();
+#if !defined(LL_PLAT_A)
+        LL_PLATVAL_AS(MCFOLD, MCNAPI) void $destructor();
 #endif
         // NOLINTEND
     };

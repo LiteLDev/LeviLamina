@@ -78,7 +78,7 @@ public:
     ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING() = default;
 
 #if defined(LL_PLAT_S)
-    explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance const craftResult);
+    explicit ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(::ItemInstance craftResult);
 
     ItemStackRequestActionCraftResults_DEPRECATEDASKTYLAING(
         ::std::vector<::ItemInstance> const& craftResults,

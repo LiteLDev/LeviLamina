@@ -8,7 +8,6 @@
 class StrictEntityContext;
 struct ActorRotationComponent;
 struct LocalMoveVelocityComponent;
-struct MobTravelComponent;
 struct PassengerComponent;
 struct PassengerYRotLimitComponent;
 #endif
@@ -28,7 +27,6 @@ namespace DesiredMoveDirectionSystem {
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI void doPassengerTick(
-    ::entt::type_list<::Include<::MobTravelComponent>>,
     ::ActorRotationComponent const& vehicleRotation,
     ::VehicleInputIntentComponent&  vehicleInputIntentComponent,
     ::ViewT<

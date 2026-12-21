@@ -45,6 +45,18 @@ public:
         virtual bool
         onNewOutgoingConnection(::NetworkIdentifier const& id, ::std::shared_ptr<::NetworkPeer>&& peer) = 0;
 
+#if !defined(LL_PLAT_A)
+        virtual void onConnectionClosed(
+            ::NetworkIdentifier const&         id,
+            ::Connection::DisconnectFailReason discoReason,
+            ::std::string const&               messageFromServer,
+            ::std::string const&               messageBodyOverride,
+            bool                               skipDisconnectMessage,
+            ::Json::Value const&               sessionSummary
+        ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
         virtual void onConnectionClosed(
             ::NetworkIdentifier const&               id,
             ::Connection::DisconnectFailReason const discoReason,
@@ -53,6 +65,7 @@ public:
             bool                                     skipDisconnectMessage,
             ::Json::Value const&                     sessionSummary
         ) = 0;
+#endif
         // NOLINTEND
 
     public:

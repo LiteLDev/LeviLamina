@@ -47,6 +47,10 @@ public:
         ::DimensionHeightRange const&      dimensionHeightRange
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ~SpawnClimateFinder();
+#endif
+
     MCNAPI int64 _calculateClimateMinFitness(::BlockPos pos) const;
 
     MCNAPI ::SpawnClimateFinder::ResultDetails _findSpawnPositionDetailedResult() const;
@@ -59,8 +63,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     SpawnClimateFinder& operator=(SpawnClimateFinder const&);
     SpawnClimateFinder();
+    SpawnClimateFinder(SpawnClimateFinder const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    SpawnClimateFinder& operator=(SpawnClimateFinder const&);
+    SpawnClimateFinder();
+#endif
     // NOLINTEND
 
 public:
@@ -71,5 +83,13 @@ public:
         ::OverworldNoises3d const&         noiseSampler,
         ::DimensionHeightRange const&      dimensionHeightRange
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

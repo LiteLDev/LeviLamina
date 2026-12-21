@@ -24,7 +24,7 @@ public:
     // NOLINTBEGIN
     MCNAPI PacketInfo();
 
-    MCNAPI PacketInfo(::webrtc::PacketInfo const&);
+    MCNAPI PacketInfo(::webrtc::PacketInfo const& info);
 
     MCNAPI ~PacketInfo();
     // NOLINTEND
@@ -40,7 +40,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::PacketInfo const&);
+    MCNAPI void* $constructor(::webrtc::PacketInfo const& info);
     // NOLINTEND
 
 public:

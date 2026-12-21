@@ -27,11 +27,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool _load(::Json::Value const& root, ::LevelData const& levelData);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~FlatWorldOptions();
-#endif
+
+    MCNAPI bool _load(::Json::Value const& root, ::LevelData const& levelData);
     // NOLINTEND
 
 public:
@@ -55,8 +53,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

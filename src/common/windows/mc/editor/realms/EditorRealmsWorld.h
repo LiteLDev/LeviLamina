@@ -19,6 +19,10 @@ public:
     MCNAPI EditorRealmsWorld(::Editor::Services::EditorRealmsWorld const&);
 
     MCNAPI ::Editor::Services::EditorRealmsWorld& operator=(::Editor::Services::EditorRealmsWorld&&);
+
+#if defined(LL_PLAT_C)
+    MCNAPI ~EditorRealmsWorld();
+#endif
     // NOLINTEND
 
 public:
@@ -39,6 +43,14 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::Editor::Services::EditorRealmsWorld const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

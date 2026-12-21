@@ -19,7 +19,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCAPI RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+    MCAPI RouteAction(::std::string const& route, ::OreUI::RouteHistoryAction action);
 
     MCAPI ~RouteAction();
 #endif
@@ -43,7 +43,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-    MCFOLD void* $constructor(::std::string const& route, ::OreUI::RouteHistoryAction const action);
+    MCFOLD void* $constructor(::std::string const& route, ::OreUI::RouteHistoryAction action);
 #endif
     // NOLINTEND
 

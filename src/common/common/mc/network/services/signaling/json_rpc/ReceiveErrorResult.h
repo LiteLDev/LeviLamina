@@ -17,32 +17,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ReceiveErrorResult();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ReceiveErrorResult& operator=(ReceiveErrorResult const&);
-    ReceiveErrorResult();
-#endif
-
-#if defined(LL_PLAT_A)
     ReceiveErrorResult& operator=(ReceiveErrorResult const&);
     ReceiveErrorResult();
     ReceiveErrorResult(ReceiveErrorResult const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

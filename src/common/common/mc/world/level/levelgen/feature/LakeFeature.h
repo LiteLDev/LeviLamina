@@ -33,11 +33,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI LakeFeature(
+        ::HashedString                                                       fluidBlock,
+        ::HashedString                                                       barrierBlock,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI LakeFeature(
         ::HashedString const                                                 fluidBlock,
         ::HashedString                                                       barrierBlock,
         ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
     );
+#endif
     // NOLINTEND
 
 public:
@@ -49,11 +59,21 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::HashedString                                                       fluidBlock,
+        ::HashedString                                                       barrierBlock,
+        ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::HashedString const                                                 fluidBlock,
         ::HashedString                                                       barrierBlock,
         ::std::vector<::std::reference_wrapper<::HashedString const>> const& prohibitedBlocks
     );
+#endif
     // NOLINTEND
 
 public:

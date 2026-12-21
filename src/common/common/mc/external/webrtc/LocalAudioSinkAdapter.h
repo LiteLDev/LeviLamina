@@ -42,14 +42,7 @@ public:
     ) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual void OnData(
-        void const*            audio_data,
-        int                    bits_per_sample,
-        int                    sample_rate,
-        uint64                 number_of_channels,
-        uint64                 number_of_frames,
-        ::std::optional<int64> absolute_capture_timestamp_ms
-    ) /*override*/;
+    virtual void OnData(void const*, int, int, uint64, uint64, ::std::optional<int64>) /*override*/;
 #endif
 
     virtual int NumPreferredChannels() const /*override*/;
@@ -119,14 +112,7 @@ public:
     );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void $OnData(
-        void const*            audio_data,
-        int                    bits_per_sample,
-        int                    sample_rate,
-        uint64                 number_of_channels,
-        uint64                 number_of_frames,
-        ::std::optional<int64> absolute_capture_timestamp_ms
-    );
+    MCNAPI void $OnData(void const*, int, int, uint64, uint64, ::std::optional<int64>);
 #endif
 
     MCNAPI int $NumPreferredChannels() const;

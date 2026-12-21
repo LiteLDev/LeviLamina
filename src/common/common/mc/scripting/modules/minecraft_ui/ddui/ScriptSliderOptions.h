@@ -25,7 +25,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptSliderOptions(::ScriptModuleMinecraftServerUI::ScriptSliderOptions const&);
 
     MCNAPI ScriptSliderOptions(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
@@ -34,7 +33,6 @@ public:
 
     MCNAPI ::ScriptModuleMinecraftServerUI::ScriptSliderOptions&
     operator=(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
-#endif
     // NOLINTEND
 
 public:
@@ -53,19 +51,15 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptSliderOptions const&);
 
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptSliderOptions&&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

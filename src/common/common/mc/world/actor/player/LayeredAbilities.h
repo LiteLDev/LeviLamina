@@ -37,6 +37,8 @@ public:
     MCNAPI LayeredAbilities(::LayeredAbilities const& other);
 #endif
 
+    LL_PLATVAL_SC(MCNAPI, MCAPI) ~LayeredAbilities();
+
 #if !defined(LL_PLAT_S)
     MCNAPI void addSaveData(::CompoundTag& parentTag) const;
 
@@ -104,10 +106,6 @@ public:
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void setPlayerPermissions(::PlayerPermissionLevel permissions);
-
-#if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI) ~LayeredAbilities();
-#endif
     // NOLINTEND
 
 public:
@@ -147,8 +145,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     LL_PLATVAL_SC(MCNAPI, MCFOLD) void $destructor();
-#endif
     // NOLINTEND
 };

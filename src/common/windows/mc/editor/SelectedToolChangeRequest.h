@@ -14,10 +14,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~SelectedToolChangeRequest();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     SelectedToolChangeRequest& operator=(SelectedToolChangeRequest const&);
     SelectedToolChangeRequest();
+    SelectedToolChangeRequest(SelectedToolChangeRequest const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

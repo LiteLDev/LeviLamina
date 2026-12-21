@@ -23,16 +23,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ManagedPointLight();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::PointLighting::ManagedPointLight& operator=(::PointLighting::ManagedPointLight&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ManagedPointLight(::PointLighting::ManagedPointLight const&);
-
-    MCNAPI ~ManagedPointLight();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ManagedPointLight& operator=(ManagedPointLight const&);
+    ManagedPointLight();
+    ManagedPointLight(ManagedPointLight const&);
+#endif
+
 #if defined(LL_PLAT_A)
     ManagedPointLight& operator=(ManagedPointLight const&);
 #endif
@@ -49,9 +59,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

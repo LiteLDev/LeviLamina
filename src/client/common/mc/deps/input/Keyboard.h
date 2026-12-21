@@ -42,13 +42,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) static ::std::array<::std::string_view, 256>& _shortKeyNames();
 
-#if defined(LL_PLAT_C)
-    MCAPI static ::std::add_lvalue_reference_t<int[]> _states();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<int[256]> _states();
-#endif
+    LL_PLATVAL_SC(MCNAPI, MCAPI) static ::std::add_lvalue_reference_t<int[256]> _states();
 
     MCNAPI static int& _textIndex();
 

@@ -23,11 +23,18 @@
 #endif
 #include "mc/server/commands/CommandPosition.h"
 #include "mc/server/commands/CommandPositionFloat.h"
+#if !defined(LL_PLAT_A)
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#endif
 #include "mc/server/commands/CommandSelector.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandSelectorBase.h"
 #endif
 #include "mc/server/commands/RelativeFloat.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 #include "mc/world/level/dimension/DimensionType.h"
 
 // auto generated forward declare list
@@ -206,6 +213,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     MCNAPI ::std::optional<::ScoreInfo> _getScoreFromSelectorOnObjective(
         ::Scoreboard const&               scoreboard,
         ::CommandSelector<::Actor> const& selector,
@@ -213,6 +221,7 @@ public:
         ::CommandOrigin const&            origin,
         ::CommandOutput&                  output
     ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -224,6 +233,16 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::optional<::ScoreInfo> _getScoreFromSelectorOnObjective(
+        ::Scoreboard const&               scoreboard,
+        ::CommandSelector<::Actor> const& selector,
+        ::std::string const&              objectiveName,
+        ::CommandOrigin const&            origin,
+        ::CommandOutput&                  output
+    );
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI) static void setup(::CommandRegistry& registry, int newExecuteStartVersion);
     // NOLINTEND
 

@@ -82,13 +82,6 @@ public:
 
     MCNAPI void _makeScrollBarVisible();
 
-    MCNAPI void _setContentOffset(
-        ::LayoutComponent& layout,
-        ::glm::vec2        offset,
-        ::glm::vec2 const& scrollContentSize,
-        ::glm::vec2 const& scrollViewPortSize
-    );
-
     MCNAPI ::ui::AnimationStatus _updateDynamicsAndScrollPosition(::mce::TimeStep const& timeStep);
 
     MCNAPI void _updateScroll(::glm::vec2 const& delta, bool updateScrollBoxLayout);
@@ -159,6 +152,17 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     ScrollViewComponent();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static void _setContentOffset(
+        ::LayoutComponent& layout,
+        ::glm::vec2        offset,
+        ::glm::vec2 const& scrollContentSize,
+        ::glm::vec2 const& scrollViewPortSize
+    );
     // NOLINTEND
 
 public:

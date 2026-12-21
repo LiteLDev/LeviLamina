@@ -38,6 +38,8 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+        MCNAPI AuthorAndMessage(::TextPacketPayload::AuthorAndMessage const&);
+
         MCAPI ::TextPacketPayload::AuthorAndMessage& operator=(::TextPacketPayload::AuthorAndMessage&&);
 #endif
 
@@ -51,8 +53,14 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         AuthorAndMessage& operator=(AuthorAndMessage const&);
-        AuthorAndMessage();
-        AuthorAndMessage(AuthorAndMessage const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::TextPacketPayload::AuthorAndMessage const&);
 #endif
         // NOLINTEND
     };
@@ -69,7 +77,27 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI MessageAndParams(::TextPacketPayload::MessageAndParams const&);
+#endif
+
         MCNAPI bool operator==(::TextPacketPayload::MessageAndParams const& other) const;
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MessageAndParams& operator=(MessageAndParams const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::TextPacketPayload::MessageAndParams const&);
+#endif
         // NOLINTEND
     };
 
@@ -99,6 +127,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    LL_PLATVAL_CA(MCAPI, MCNAPI) TextPacketPayload(::TextPacketPayload const&);
+
 #if !defined(LL_PLAT_A)
     MCAPI ~TextPacketPayload();
 #endif
@@ -113,23 +143,9 @@ public:
     MCNAPI ::TextPacketType getType() const;
 #endif
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::TextPacketPayload& operator=(::TextPacketPayload const&);
+
     MCNAPI ::TextPacketPayload& operator=(::TextPacketPayload&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI TextPacketPayload(::TextPacketPayload const&);
-
-    MCNAPI ::TextPacketPayload& operator=(::TextPacketPayload const&);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TextPacketPayload& operator=(TextPacketPayload const&);
-    TextPacketPayload();
-    TextPacketPayload(TextPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:
@@ -252,9 +268,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::TextPacketPayload const&);
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::TextPacketPayload const&);
     // NOLINTEND
 
 public:

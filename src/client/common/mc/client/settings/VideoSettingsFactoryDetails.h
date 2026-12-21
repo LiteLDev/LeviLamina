@@ -35,6 +35,34 @@ MCNAPI ::std::optional<::std::unique_ptr<::std::variant<
     ::Settings::BannerComponent>>>
 createFrameRate(::std::string_view id, ::Settings::RegistryBuilder::IBuilderContext& context, ::OptionID optionId);
 
+#if defined(LL_PLAT_C)
+MCNAPI ::std::optional<::std::unique_ptr<::std::variant<
+    ::Settings::BooleanComponent,
+    ::Settings::NumberComponent<int>,
+    ::Settings::NumberComponent<float>,
+    ::Settings::OptionComponent,
+    ::Settings::StringComponent,
+    ::Settings::ActionComponent,
+    ::Settings::TextComponent,
+    ::Settings::GroupInfoComponent,
+    ::Settings::BannerComponent>>>
+createGraphicsModeGroup(
+    ::std::string_view id,
+    ::GraphicsMode     graphicsMode,
+    ::std::variant<
+        ::Settings::BooleanComponent,
+        ::Settings::NumberComponent<int>,
+        ::Settings::NumberComponent<float>,
+        ::Settings::OptionComponent,
+        ::Settings::StringComponent,
+        ::Settings::ActionComponent,
+        ::Settings::TextComponent,
+        ::Settings::GroupInfoComponent,
+        ::Settings::BannerComponent>& graphicsModeSettingsValue
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::std::optional<::std::unique_ptr<::std::variant<
     ::Settings::BooleanComponent,
     ::Settings::NumberComponent<int>,
@@ -60,6 +88,7 @@ createGraphicsModeGroup(
         ::Settings::GroupInfoComponent,
         ::Settings::BannerComponent>& graphicsModeSettingsValue
 );
+#endif
 // NOLINTEND
 
 } // namespace Settings::VideoSettingsFactoryDetails

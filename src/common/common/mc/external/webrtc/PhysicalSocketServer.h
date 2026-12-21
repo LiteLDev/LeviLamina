@@ -43,7 +43,7 @@ public:
     virtual ::webrtc::Socket* CreateSocket(int family, int type) /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual ::webrtc::Socket* WrapSocket(uint64 s);
+    virtual ::webrtc::Socket* WrapSocket(uint64);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -116,7 +116,7 @@ public:
     MCNAPI ::webrtc::Socket* $CreateSocket(int family, int type);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::Socket* $WrapSocket(uint64 s);
+    MCNAPI ::webrtc::Socket* $WrapSocket(uint64);
 #endif
 
 #if defined(LL_PLAT_A)

@@ -54,12 +54,12 @@ public:
 
     MCNAPI ~TradeItem();
 
+    MCNAPI ::SharedTypes::v1_21_30::TradeItem& operator=(::SharedTypes::v1_21_30::TradeItem&&);
+
     MCNAPI bool operator==(::SharedTypes::v1_21_30::TradeItem const&) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SharedTypes::v1_21_30::TradeItem& operator=(::SharedTypes::v1_21_30::TradeItem const&);
-
-    MCNAPI ::SharedTypes::v1_21_30::TradeItem& operator=(::SharedTypes::v1_21_30::TradeItem&&);
 #endif
     // NOLINTEND
 

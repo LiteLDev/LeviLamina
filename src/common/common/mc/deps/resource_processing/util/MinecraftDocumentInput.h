@@ -76,6 +76,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI MinecraftDocumentInput(::Bedrock::Resources::MinecraftDocumentInput&&);
+
     MCNAPI
     MinecraftDocumentInput(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
@@ -115,8 +117,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& payloadMemberName() const;
-
-    MCNAPI MinecraftDocumentInput(::Bedrock::Resources::MinecraftDocumentInput&&);
 #endif
     // NOLINTEND
 
@@ -131,6 +131,8 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+    MCNAPI void* $constructor(::Bedrock::Resources::MinecraftDocumentInput&&);
+
     MCNAPI void* $constructor(::std::string_view payloadKey, ::SemVersion const& minModernVersion, ::std::string data);
 
 #if !defined(LL_PLAT_A)
@@ -162,10 +164,6 @@ public:
         ::SemVersion const& minModernVersion,
         ::std::string       data
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::Bedrock::Resources::MinecraftDocumentInput&&);
-#endif
     // NOLINTEND
 
 public:

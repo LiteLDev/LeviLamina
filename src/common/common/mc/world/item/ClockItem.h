@@ -27,7 +27,13 @@ public:
     virtual ::ResolvedItemIconInfo
     getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual int getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual int getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool const) const;
+#endif
 
     virtual ~ClockItem() /*override*/ = default;
     // NOLINTEND
@@ -70,7 +76,13 @@ public:
     MCNAPI ::ResolvedItemIconInfo
     $getIconInfo(::ItemStackBase const& item, int newAnimationFrame, bool inInventoryPane) const;
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool const) const;
+#if !defined(LL_PLAT_A)
+    MCAPI int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI int $getAnimationFrameFor(::Mob* holder, bool, ::ItemStack const*, bool const) const;
+#endif
     // NOLINTEND
 
 public:

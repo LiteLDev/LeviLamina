@@ -48,26 +48,23 @@ public:
     virtual ::std::vector<::webrtc::CandidateStats> GetPooledCandidateStats() const = 0;
 
     virtual ::std::map<::std::string, ::webrtc::TransportStats>
-    GetTransportStatsByNames(::std::set<::std::string> const& transport_names) = 0;
+    GetTransportStatsByNames(::std::set<::std::string> const&) = 0;
 
     virtual ::webrtc::Call::Stats GetCallStats() = 0;
 
     virtual ::std::optional<::webrtc::AudioDeviceModule::Stats> GetAudioDeviceStats() = 0;
 
-    virtual bool GetLocalCertificate(
-        ::std::string const&                               transport_name,
-        ::webrtc::scoped_refptr<::webrtc::RTCCertificate>* certificate
-    ) = 0;
+    virtual bool GetLocalCertificate(::std::string const&, ::webrtc::scoped_refptr<::webrtc::RTCCertificate>*) = 0;
 
-    virtual ::std::unique_ptr<::webrtc::SSLCertChain> GetRemoteSSLCertChain(::std::string const& transport_name) = 0;
+    virtual ::std::unique_ptr<::webrtc::SSLCertChain> GetRemoteSSLCertChain(::std::string const&) = 0;
 
-    virtual bool IceRestartPending(::std::string const& content_name) const = 0;
+    virtual bool IceRestartPending(::std::string const&) const = 0;
 
-    virtual bool GetSslRole(::std::string const& content_name, ::webrtc::SSLRole* role) = 0;
+    virtual bool GetSslRole(::std::string const&, ::webrtc::SSLRole*) = 0;
 
     virtual void NoteDataAddedEvent();
 
-    virtual void OnSctpDataChannelStateChanged(int channel_id, ::webrtc::DataChannelInterface::DataState state);
+    virtual void OnSctpDataChannelStateChanged(int, ::webrtc::DataChannelInterface::DataState);
 
 #if !defined(LL_PLAT_A)
     virtual ~PeerConnectionInternal() /*override*/ = default;

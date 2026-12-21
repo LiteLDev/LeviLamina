@@ -26,7 +26,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool operator==(::webrtc::RtcpParameters const& o) const;
+    MCNAPI bool operator==(::webrtc::RtcpParameters const&) const;
 #endif
     // NOLINTEND
 

@@ -26,13 +26,7 @@ public:
     // NOLINTBEGIN
     virtual ::HashedString const& getIdentifier() const /*override*/;
 
-#if !defined(LL_PLAT_C)
     virtual ~EmitterLifetimeExpressionComponent() /*override*/ = default;
-#endif
-
-#if defined(LL_PLAT_C)
-    virtual ~EmitterLifetimeExpressionComponent() /*override*/;
-#endif
     // NOLINTEND
 
 public:

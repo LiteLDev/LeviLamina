@@ -25,17 +25,17 @@ public:
 
     virtual ::std::vector<::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>> GetVideoTracks() = 0;
 
-    virtual ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> FindAudioTrack(::std::string const& a1) = 0;
+    virtual ::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> FindAudioTrack(::std::string const&) = 0;
 
-    virtual ::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> FindVideoTrack(::std::string const& a1) = 0;
+    virtual ::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> FindVideoTrack(::std::string const&) = 0;
 
-    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> a1);
+    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 
-    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
+    virtual bool AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>);
 
-    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> a1);
+    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 
-    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
+    virtual bool RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>);
 
 #if !defined(LL_PLAT_A)
     virtual ~MediaStreamInterface() /*override*/;
@@ -57,13 +57,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> a1);
+    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 
-    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
+    MCNAPI bool $AddTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>);
 
-    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface> a1);
+    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::AudioTrackInterface>);
 
-    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface> a1);
+    MCNAPI bool $RemoveTrack(::webrtc::scoped_refptr<::webrtc::VideoTrackInterface>);
     // NOLINTEND
 };
 

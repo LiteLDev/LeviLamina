@@ -23,6 +23,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+    MCNAPI WebKey(::WebKey const&);
+
     MCNAPI ~WebKey();
 #endif
 
@@ -38,16 +40,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
     WebKey& operator=(WebKey const&);
     WebKey();
-    WebKey(WebKey const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    WebKey& operator=(WebKey const&);
-    WebKey();
-#endif
     // NOLINTEND
 
 public:
@@ -56,6 +50,14 @@ public:
     MCNAPI static ::Bedrock::Result<::WebKey> fromRawPublicKey(::std::string const& publicKey);
 
     MCNAPI static ::Bedrock::Result<::WebKey> parse(::Json::Value const& jwk);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::WebKey const&);
+#endif
     // NOLINTEND
 
 public:

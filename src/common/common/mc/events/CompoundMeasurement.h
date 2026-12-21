@@ -67,7 +67,15 @@ public:
 
     MCNAPI ::std::vector<::Social::Events::Property> getAsDynamicPropertyVector() const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Social::Events::CompoundMeasurement& operator=(::Social::Events::CompoundMeasurement&&);
+#endif
+
     MCNAPI void updateMeasurements(::Social::Events::CompoundMeasurement const& other);
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Social::Events::CompoundMeasurement& operator=(::Social::Events::CompoundMeasurement const&);
+#endif
     // NOLINTEND
 
 public:
@@ -103,7 +111,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     CompoundMeasurement& operator=(CompoundMeasurement const&);
 #endif
 

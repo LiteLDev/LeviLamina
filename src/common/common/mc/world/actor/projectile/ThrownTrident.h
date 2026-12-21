@@ -7,15 +7,11 @@
 #include "mc/world/actor/ActorInitializationMethod.h"
 #include "mc/world/actor/projectile/AbstractArrow.h"
 #include "mc/world/actor/projectile/PredictableProjectile.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ItemStack.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemStackBase.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off

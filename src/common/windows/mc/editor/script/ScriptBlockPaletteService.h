@@ -33,7 +33,7 @@ public:
 
     MCNAPI ::Scripting::Result_deprecated<void> setPaletteItem(
         ::std::string const&                                                                  paletteId,
-        int const                                                                             index,
+        int                                                                                   index,
         ::Scripting::StrongTypedObjectHandle<::Editor::ScriptModule::ScriptIBlockPaletteItem> item
     ) const;
 

@@ -12,8 +12,6 @@ class Vec3;
 #endif
 #if !defined(LL_PLAT_A)
 struct BlockPosTrackerComponent;
-struct InterpolateMovementNeededComponent;
-struct OnGroundFlagComponent;
 struct StandOnOtherBlockFlagComponent;
 struct StandOnSpeedAlteringBlockFlagComponent;
 #endif
@@ -22,7 +20,6 @@ struct TickingSystemWithInfo;
 struct VehicleInputIntentComponent;
 template <typename T0> class Optional;
 template <typename... T0> class EntityModifier;
-template <typename... T0> struct Include;
 #endif
 // clang-format on
 
@@ -36,7 +33,6 @@ MCNAPI ::TickingSystemWithInfo createSpeedAlteringBlockStandOnSystem();
 
 #if !defined(LL_PLAT_A)
 MCNAPI void tickNotifierFilter(
-    ::entt::type_list<::Include<::InterpolateMovementNeededComponent, ::OnGroundFlagComponent>>,
     ::StrictEntityContext const&                           strictEntityContext,
     ::BlockPosTrackerComponent const&                      tracker,
     ::Optional<::VehicleInputIntentComponent const> const& vehicleInputIntent,

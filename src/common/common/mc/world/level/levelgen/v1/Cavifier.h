@@ -19,7 +19,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Cavifier(::CavifierNoises const&, float, float);
+#endif
+
+#if defined(LL_PLAT_A)
     Cavifier(::CavifierNoises const&, float const, float const);
+#endif
 
     ~Cavifier() = default;
     // NOLINTEND

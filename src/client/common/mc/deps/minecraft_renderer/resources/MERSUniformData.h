@@ -17,6 +17,12 @@ public:
     // NOLINTBEGIN
     MERSUniformData() = default;
 
+#if defined(LL_PLAT_C)
+    MERSUniformData(float, float, float, float);
+#endif
+
+#if defined(LL_PLAT_A)
     MERSUniformData(float const, float const, float const, float const);
+#endif
     // NOLINTEND
 };

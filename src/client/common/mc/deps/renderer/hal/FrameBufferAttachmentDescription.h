@@ -42,9 +42,13 @@ public:
 
 #if defined(LL_PLAT_C)
     explicit FrameBufferAttachmentDescription(::mce::TextureDescription const& other);
+
+    FrameBufferAttachmentDescription(uint, uint);
 #endif
 
+#if defined(LL_PLAT_A)
     FrameBufferAttachmentDescription(uint const, uint const);
+#endif
 
     ::mce::FrameBufferAttachmentDescription& operator=(::mce::FrameBufferAttachmentDescription const&) = default;
     // NOLINTEND

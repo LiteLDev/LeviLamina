@@ -15,6 +15,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~PersistenceQueryGroupOptions();
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     PersistenceQueryGroupOptions() = default;
@@ -24,6 +30,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     PersistenceQueryGroupOptions& operator=(PersistenceQueryGroupOptions const&);
+    PersistenceQueryGroupOptions(PersistenceQueryGroupOptions const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

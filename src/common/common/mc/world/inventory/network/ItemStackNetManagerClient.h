@@ -14,15 +14,20 @@
 #include "mc/world/inventory/ContainerWeakRef.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/HistoricPredictionData.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #endif
 #include "mc/world/inventory/network/ItemStackNetManagerBase.h"
 #if !defined(LL_PLAT_S)
 #include "mc/world/inventory/network/ItemStackRequestScreen.h"
 #endif
 #include "mc/world/inventory/network/TypedClientNetId.h"
+#if defined(LL_PLAT_S)
+#include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
 #endif
 
 // auto generated forward declare list
@@ -224,9 +229,7 @@ public:
 
         MCNAPI ::ItemStackNetManagerClient::ClientScreenData&
         operator=(::ItemStackNetManagerClient::ClientScreenData&&);
-#endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~ClientScreenData();
 #endif
         // NOLINTEND
@@ -262,7 +265,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND

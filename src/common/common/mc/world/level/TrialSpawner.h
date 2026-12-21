@@ -53,6 +53,22 @@ public:
         bool                           haveTrialOmen;
         ::std::vector<::ActorUniqueID> foundPlayers;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~PlayerScanResult();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct WeightedItemStack {
@@ -65,9 +81,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~WeightedItemStack();
-#endif
         // NOLINTEND
 
     public:
@@ -85,9 +99,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -153,14 +165,24 @@ public:
     MCNAPI ::std::optional<::Vec3>
     _getPositionToSpawnItemSpawner(::BlockSource& region, ::std::vector<::ActorUniqueID> const& eligibleActorIds) const;
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool _hasLineOfSight(::BlockSource const& region, ::Vec3 from, ::Vec3 to, float maxRange) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool
     _hasLineOfSight(::BlockSource const& region, ::Vec3 const from, ::Vec3 const to, float const maxRange) const;
+#endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void _sendSmallFlame(::BlockSource& region, ::Vec3 center);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _sendSmallFlame(::BlockSource& region, ::Vec3 const center);
+#endif
 
     MCNAPI void _setUpdated(::BlockSource& region);
-
-    MCNAPI void _spawnItemSpawner(::BlockSource& region, ::Vec3 pos, ::ItemStack const& itemToSpawn);
 
     MCNAPI ::std::optional<::ActorUniqueID> _spawnMob(::BlockSource& region, ::BlockPos blockActorPos);
 
@@ -240,6 +262,8 @@ public:
 #if defined(LL_PLAT_A)
     MCNAPI static ::std::unique_ptr<::Tag> _saveConfig(::TrialSpawnerConfig& config);
 #endif
+
+    MCNAPI static void _spawnItemSpawner(::BlockSource& region, ::Vec3 pos, ::ItemStack const& itemToSpawn);
 
 #if defined(LL_PLAT_C)
     MCNAPI static void addSpawnParticles(::Level& level, ::Vec3 pos, bool isOminous);

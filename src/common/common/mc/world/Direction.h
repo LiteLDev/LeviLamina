@@ -37,57 +37,21 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[]> DIRECTION_COUNTER_CLOCKWISE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[4]> DIRECTION_COUNTER_CLOCKWISE();
-#endif
 
     MCNAPI static ::std::array<uchar, 4> const& DIRECTION_FACING();
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[]> DIRECTION_OPPOSITE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[4]> DIRECTION_OPPOSITE();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[]> FACING_DIRECTION();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<::Direction::Type const[6]> FACING_DIRECTION();
-#endif
 
     MCNAPI static ::std::unordered_map<::std::string, ::Direction::Type> const& FROM_STRING_MAP();
 
-#if !defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<uchar const[][6]> RELATIVE_DIRECTION_FACING();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<uchar const[4][6]> RELATIVE_DIRECTION_FACING();
-#endif
 
-#if !defined(LL_PLAT_A)
-    MCAPI static ::std::add_lvalue_reference_t<int const[]> STEP_X();
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::add_lvalue_reference_t<int const[4]> STEP_X();
 
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<int const[4]> STEP_X();
-#endif
-
-#if !defined(LL_PLAT_A)
-    MCAPI static ::std::add_lvalue_reference_t<int const[]> STEP_Z();
-#endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static ::std::add_lvalue_reference_t<int const[4]> STEP_Z();
-#endif
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static ::std::add_lvalue_reference_t<int const[4]> STEP_Z();
 
     MCNAPI static ::std::unordered_map<uint, ::std::string> const& TO_STRING_MAP();
     // NOLINTEND

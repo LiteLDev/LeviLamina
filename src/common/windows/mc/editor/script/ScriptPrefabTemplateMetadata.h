@@ -31,7 +31,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ScriptPrefabTemplateMetadata(::Editor::ScriptModule::ScriptPrefabTemplateMetadata const&);
+
     MCNAPI explicit ScriptPrefabTemplateMetadata(::WeakRef<::Editor::Prefabs::PrefabDBTemplate const> templateRef);
+
+    MCNAPI ~ScriptPrefabTemplateMetadata();
+
+    MCNAPI ::Editor::ScriptModule::ScriptPrefabTemplateMetadata&
+    operator=(::Editor::ScriptModule::ScriptPrefabTemplateMetadata const&);
+
+    MCNAPI ::Editor::ScriptModule::ScriptPrefabTemplateMetadata&
+    operator=(::Editor::ScriptModule::ScriptPrefabTemplateMetadata&&);
     // NOLINTEND
 
 public:
@@ -41,15 +51,17 @@ public:
     // NOLINTEND
 
 public:
-    // prevent constructor by default
+    // constructor thunks
     // NOLINTBEGIN
-    ScriptPrefabTemplateMetadata& operator=(ScriptPrefabTemplateMetadata const&);
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptPrefabTemplateMetadata const&);
+
+    MCNAPI void* $constructor(::WeakRef<::Editor::Prefabs::PrefabDBTemplate const> templateRef);
     // NOLINTEND
 
 public:
-    // constructor thunks
+    // destructor thunk
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::WeakRef<::Editor::Prefabs::PrefabDBTemplate const> templateRef);
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

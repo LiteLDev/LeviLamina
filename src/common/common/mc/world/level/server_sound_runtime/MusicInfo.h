@@ -18,32 +18,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~MusicInfo();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MusicInfo& operator=(MusicInfo const&);
-    MusicInfo();
-#endif
-
-#if defined(LL_PLAT_A)
     MusicInfo& operator=(MusicInfo const&);
     MusicInfo();
     MusicInfo(MusicInfo const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

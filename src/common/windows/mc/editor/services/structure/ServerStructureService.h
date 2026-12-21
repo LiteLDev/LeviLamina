@@ -62,10 +62,8 @@ public:
         ::std::string const&                     structureName
     ) /*override*/;
 
-    virtual ::std::vector<::Editor::EditorStructureDBMetadata> queryDB(
-        ::Editor::EditorStructureMetadataQueryParams const& params,
-        bool const                                          reprocessLevelStructures
-    ) /*override*/;
+    virtual ::std::vector<::Editor::EditorStructureDBMetadata>
+    queryDB(::Editor::EditorStructureMetadataQueryParams const& params, bool reprocessLevelStructures) /*override*/;
 
     virtual ::Editor::EditorStructureMetadataDeleteEditResult const
     editStructureMetadata(::Editor::EditorStructureMetadataEditParams& params) /*override*/;
@@ -154,7 +152,7 @@ public:
     );
 
     MCNAPI ::std::vector<::Editor::EditorStructureDBMetadata>
-    $queryDB(::Editor::EditorStructureMetadataQueryParams const& params, bool const reprocessLevelStructures);
+    $queryDB(::Editor::EditorStructureMetadataQueryParams const& params, bool reprocessLevelStructures);
 
     MCNAPI ::Editor::EditorStructureMetadataDeleteEditResult const
     $editStructureMetadata(::Editor::EditorStructureMetadataEditParams& params);

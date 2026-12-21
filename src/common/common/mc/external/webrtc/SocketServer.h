@@ -25,7 +25,7 @@ public:
     // NOLINTBEGIN
     virtual void SetMessageQueue(::webrtc::Thread*);
 
-    virtual bool Wait(::webrtc::TimeDelta max_wait_duration, bool process_io) = 0;
+    virtual bool Wait(::webrtc::TimeDelta, bool) = 0;
 
     virtual void WakeUp() = 0;
 

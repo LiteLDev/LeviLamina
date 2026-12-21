@@ -33,12 +33,23 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    QueryInformation(
+        ::OreUI::Debug::QueryInformation::QueryType,
+        ::OreUI::Detail::IdType,
+        ::OreUI::ECapabilities,
+        ::OreUI::Detail::IQuery*
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     QueryInformation(
         ::OreUI::Debug::QueryInformation::QueryType const,
         ::OreUI::Detail::IdType const,
         ::OreUI::ECapabilities const,
         ::OreUI::Detail::IQuery*
     );
+#endif
     // NOLINTEND
 
 public:

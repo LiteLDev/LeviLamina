@@ -21,29 +21,26 @@ public:
     // NOLINTBEGIN
     virtual ~ActiveIceControllerInterface() = default;
 
-    virtual void SetIceConfig(::webrtc::IceConfig const& config) = 0;
+    virtual void SetIceConfig(::webrtc::IceConfig const&) = 0;
 
-    virtual void OnConnectionAdded(::webrtc::Connection const* connection) = 0;
+    virtual void OnConnectionAdded(::webrtc::Connection const*) = 0;
 
-    virtual void OnConnectionSwitched(::webrtc::Connection const* connection) = 0;
+    virtual void OnConnectionSwitched(::webrtc::Connection const*) = 0;
 
-    virtual void OnConnectionDestroyed(::webrtc::Connection const* connection) = 0;
+    virtual void OnConnectionDestroyed(::webrtc::Connection const*) = 0;
 
-    virtual void OnConnectionPinged(::webrtc::Connection const* connection) = 0;
+    virtual void OnConnectionPinged(::webrtc::Connection const*) = 0;
 
-    virtual void OnConnectionUpdated(::webrtc::Connection const* connection) = 0;
+    virtual void OnConnectionUpdated(::webrtc::Connection const*) = 0;
 
-    virtual bool GetUseCandidateAttribute(
-        ::webrtc::Connection const* connection,
-        ::webrtc::NominationMode    mode,
-        ::webrtc::IceMode           remote_ice_mode
-    ) const = 0;
+    virtual bool
+    GetUseCandidateAttribute(::webrtc::Connection const*, ::webrtc::NominationMode, ::webrtc::IceMode) const = 0;
 
-    virtual void OnSortAndSwitchRequest(::webrtc::IceSwitchReason reason) = 0;
+    virtual void OnSortAndSwitchRequest(::webrtc::IceSwitchReason) = 0;
 
-    virtual void OnImmediateSortAndSwitchRequest(::webrtc::IceSwitchReason reason) = 0;
+    virtual void OnImmediateSortAndSwitchRequest(::webrtc::IceSwitchReason) = 0;
 
-    virtual bool OnImmediateSwitchRequest(::webrtc::IceSwitchReason reason, ::webrtc::Connection const* selected) = 0;
+    virtual bool OnImmediateSwitchRequest(::webrtc::IceSwitchReason, ::webrtc::Connection const*) = 0;
 
     virtual ::webrtc::Connection const* FindNextPingableConnection() = 0;
     // NOLINTEND

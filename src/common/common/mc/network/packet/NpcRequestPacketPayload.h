@@ -50,6 +50,12 @@ public:
     MCNAPI NpcRequestPacketPayload(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
 #endif
 
+#if !defined(LL_PLAT_A)
+    MCNAPI NpcRequestPacketPayload(::NpcRequestPacketPayload const&);
+#endif
+
+    MCNAPI ~NpcRequestPacketPayload();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& getInteractText() const;
 
@@ -58,8 +64,10 @@ public:
     MCNAPI ::std::string const& getSceneName() const;
 
     MCNAPI int getSkin() const;
+#endif
 
-    MCNAPI ~NpcRequestPacketPayload();
+#if !defined(LL_PLAT_A)
+    MCNAPI ::NpcRequestPacketPayload& operator=(::NpcRequestPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -88,6 +96,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    NpcRequestPacketPayload& operator=(NpcRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // static functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -110,13 +126,15 @@ public:
 
     MCNAPI void* $constructor(::ActorRuntimeID id, int actionIndex, ::std::string const& sceneName);
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::NpcRequestPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

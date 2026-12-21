@@ -67,6 +67,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ActorSkeletalAnimation();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::BoneAnimation& addBoneAnimation(::std::string const& name);
 
@@ -83,8 +85,6 @@ public:
     MCNAPI ::std::vector<::ActorSoundEffectEvent> const& getSoundEffectEvents() const;
 
     MCNAPI ::AnimationLoopMode loopMode() const;
-
-    MCNAPI ~ActorSkeletalAnimation();
 #endif
     // NOLINTEND
 
@@ -103,8 +103,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

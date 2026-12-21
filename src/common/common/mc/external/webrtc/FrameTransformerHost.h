@@ -19,7 +19,7 @@ public:
 #if !defined(LL_PLAT_A)
     virtual ~FrameTransformerHost();
 
-    virtual void SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface> a1) = 0;
+    virtual void SetFrameTransformer(::webrtc::scoped_refptr<::webrtc::FrameTransformerInterface>) = 0;
 #endif
     // NOLINTEND
 

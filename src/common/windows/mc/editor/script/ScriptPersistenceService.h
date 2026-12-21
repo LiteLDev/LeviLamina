@@ -40,22 +40,20 @@ public:
     MCNAPI ::Scripting::WeakTypedObjectHandle<::Editor::ScriptModule::ScriptPersistenceGroup>
     _createScriptPersistenceGroup(::WeakRef<::Editor::Services::PersistenceGroup> groupRef);
 
-    MCNAPI bool _validateNamespace(::Scripting::ContextConfig const& contextConfig, ::std::string namespacedName);
-
     MCNAPI ::Scripting::Result_deprecated<
         ::Scripting::WeakTypedObjectHandle<::Editor::ScriptModule::ScriptPersistenceGroup>>
     createGroup(
-        ::Scripting::ContextConfig const&                         contextConfig,
-        ::std::string const&                                      namespacedName,
-        ::Editor::Services::PersistenceGroupCreationOptions const options
+        ::Scripting::ContextConfig const&                   contextConfig,
+        ::std::string const&                                namespacedName,
+        ::Editor::Services::PersistenceGroupCreationOptions options
     );
 
     MCNAPI ::Scripting::Result_deprecated<
         ::Scripting::WeakTypedObjectHandle<::Editor::ScriptModule::ScriptPersistenceGroup>>
     getOrCreateGroup(
-        ::Scripting::ContextConfig const&                         contextConfig,
-        ::std::string const&                                      namespacedName,
-        ::Editor::Services::PersistenceGroupCreationOptions const options
+        ::Scripting::ContextConfig const&                   contextConfig,
+        ::std::string const&                                namespacedName,
+        ::Editor::Services::PersistenceGroupCreationOptions options
     );
     // NOLINTEND
 
@@ -84,6 +82,9 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static bool
+    _validateNamespace(::Scripting::ContextConfig const& contextConfig, ::std::string namespacedName);
+
     MCNAPI static ::Scripting::ClassBinding bindScript();
 
     MCNAPI static ::Scripting::InterfaceBinding bindScriptPersistenceGroupCreationOptions();

@@ -27,8 +27,15 @@ public:
 
     virtual ::PersonaCharacter& getCharacter(::persona::PersonaCharacterHandle const& handle) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::PersonaPiece const&
+    getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PersonaPiece const&
     getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const = 0;
+#endif
 
     virtual ::persona::PieceHandle getPieceHandle(::std::string const& pieceId) const = 0;
 

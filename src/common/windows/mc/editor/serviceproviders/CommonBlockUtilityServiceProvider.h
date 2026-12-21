@@ -39,7 +39,7 @@ public:
     virtual bool isAreaLoaded(::AABB const& aabb) const = 0;
 
     virtual ::Editor::RelativeVolumeListBlockVolume trimVolumeToFitContents(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume,
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume,
         bool                                      retainMarqueeAfterTrimming,
         bool                                      ignoreLiquid,
         bool                                      ignoreNoCollision,
@@ -47,12 +47,11 @@ public:
     ) = 0;
 
     virtual ::Editor::RelativeVolumeListBlockVolume findObscuredBlocksWithinVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume
     ) = 0;
 
-    virtual ::Editor::RelativeVolumeListBlockVolume shrinkWrapVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const
-    ) = 0;
+    virtual ::Editor::RelativeVolumeListBlockVolume
+        shrinkWrapVolume(::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*>) = 0;
 
     virtual bool isLocationInsideDimensionBounds(
         ::std::variant<
@@ -60,16 +59,16 @@ public:
             ::Editor::RelativeVolumeListBlockVolume const*,
             ::Vec3 const*,
             ::BoundingBox const*,
-            ::BlockPos const*> const test
+            ::BlockPos const*> test
     ) = 0;
 
     virtual ::Editor::RelativeVolumeListBlockVolume getContiguousSelection(
-        int const                                            size,
+        int                                                  size,
         ::Facing::Name const&                                selectionDirection,
         ::Vec3 const&                                        startingLocation,
-        bool const                                           isFace,
-        int const                                            fullSelectionToleranceLevel,
-        bool const                                           checkForAdjacentFaceBlocks,
+        bool                                                 isFace,
+        int                                                  fullSelectionToleranceLevel,
+        bool                                                 checkForAdjacentFaceBlocks,
         ::Editor::BlockUtils::ContiguousSelectionType const& contiguousSelectionType,
         ::std::vector<::std::string> const&                  contiguousSelectionBlockList
     ) const = 0;
@@ -94,8 +93,8 @@ public:
     virtual ::AABB getBoundForContiguousSelection(
         ::Vec3 const&         initialLocation,
         ::Facing::Name const& selectionDirection,
-        int const             size,
-        bool const            isFace
+        int                   size,
+        bool                  isFace
     ) const = 0;
 
     virtual bool isBlockExposedInDirection(

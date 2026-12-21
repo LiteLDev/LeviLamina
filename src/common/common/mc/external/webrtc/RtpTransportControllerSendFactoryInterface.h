@@ -23,7 +23,7 @@ public:
 #endif
 
     virtual ::std::unique_ptr<::webrtc::RtpTransportControllerSendInterface>
-    Create(::webrtc::RtpTransportConfig const& config) = 0;
+    Create(::webrtc::RtpTransportConfig const&) = 0;
     // NOLINTEND
 
 public:

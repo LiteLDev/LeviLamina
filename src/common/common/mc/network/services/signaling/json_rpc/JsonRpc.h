@@ -18,10 +18,6 @@ makeErroredSendResult(::std::error_code error);
 
 // static variables
 // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-MCNAPI ::std::string const& CANCEL_REQUEST_VALUE();
-#endif
-
 MCNAPI ::std::string const& ERROR_CODE_KEY();
 
 MCNAPI ::std::string const& ERROR_KEY();
@@ -39,6 +35,10 @@ MCNAPI ::std::string const& METHOD_KEY();
 MCNAPI ::std::string const& PARAMS_KEY();
 
 MCNAPI ::std::string const& RESULT_KEY();
+
+#if defined(LL_PLAT_A)
+MCNAPI ::std::string const& CANCEL_REQUEST_VALUE();
+#endif
 // NOLINTEND
 
 } // namespace JsonRpc

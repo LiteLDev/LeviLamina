@@ -20,6 +20,10 @@ public:
 
 #if !defined(LL_PLAT_A)
     MCNAPI ~Finalize();
+
+    MCNAPI ::BookEditAction::Finalize& operator=(::BookEditAction::Finalize const&);
+
+    MCNAPI ::BookEditAction::Finalize& operator=(::BookEditAction::Finalize&&);
 #endif
 
     MCNAPI bool operator==(::BookEditAction::Finalize const&) const;
@@ -28,7 +32,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_A)
     Finalize& operator=(Finalize const&);
+#endif
     // NOLINTEND
 
 public:

@@ -457,11 +457,29 @@ public:
 
     virtual ::std::optional<uint64> getFirstSceneIndexOfSceneType(::ui::SceneType sceneType) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual bool popScreensBackTo(::ui::SceneType sceneType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popScreensBackTo(::ui::SceneType const sceneType) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool popScreensBackToFirstInstanceOf(::ui::SceneType sceneType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popScreensBackToFirstInstanceOf(::ui::SceneType const sceneType) /*override*/;
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual bool popTopScreensOfType(::ui::SceneType sceneType) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool popTopScreensOfType(::ui::SceneType const sceneType) /*override*/;
+#endif
 
     virtual bool update() /*override*/;
 
@@ -701,11 +719,29 @@ public:
 
     MCNAPI ::std::optional<uint64> $getFirstSceneIndexOfSceneType(::ui::SceneType sceneType) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $popScreensBackTo(::ui::SceneType sceneType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $popScreensBackTo(::ui::SceneType const sceneType);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $popScreensBackToFirstInstanceOf(::ui::SceneType sceneType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $popScreensBackToFirstInstanceOf(::ui::SceneType const sceneType);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $popTopScreensOfType(::ui::SceneType sceneType);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $popTopScreensOfType(::ui::SceneType const sceneType);
+#endif
 
     MCNAPI bool $update();
 

@@ -3,23 +3,29 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
 #include "mc/deps/core/islands/SignalReceiver.h"
+#endif
+#if defined(LL_PLAT_C)
+#include "mc/deps/core/signal/SignalPublisher.h"
 #endif
 #if !defined(LL_PLAT_S)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #endif
-#if defined(LL_PLAT_A)
-#include "mc/deps/input/IKeyboardProxy.h"
+#if defined(LL_PLAT_C)
+#include "mc/deps/core/utility/pub_sub/DeferredSubscriptionHub.h"
+#include "mc/deps/core/utility/pub_sub/RawSubscription.h"
+#include "mc/deps/core/utility/pub_sub/SubscriptionBase.h"
 #endif
 #if !defined(LL_PLAT_S)
+#include "mc/deps/input/IKeyboardProxy.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/KeyboardEventProcessor.h"
 #include "mc/deps/input/TextBoxSelection.h"
 #include "mc/deps/input/TextEditContext.h"
+#include "mc/deps/input/TextRange.h"
 #endif
 #if defined(LL_PLAT_A)
-#include "mc/deps/input/TextRange.h"
 #include "mc/deps/input/interface/IGamefaceTextInputProxy.h"
 #endif
 
@@ -27,14 +33,12 @@
 // clang-format off
 #if defined(LL_PLAT_C)
 class IGamefaceTextInputProxy;
-class IKeyboardProxy;
 #endif
 #if !defined(LL_PLAT_S)
 class ITextBoxController;
 #endif
 #if defined(LL_PLAT_C)
 namespace ApplicationSignal { class ClipboardPaste; }
-namespace Bedrock { class SignalReceiver; }
 #endif
 // clang-format on
 
@@ -144,14 +148,30 @@ public:
     virtual void imeConfirmComposition(::std::string const& utf8Text);
 
     virtual void imeEndComposition();
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void onTextEditComponentGainedFocus(::std::string_view currentText, int maxLength);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void onTextEditComponentGainedFocus(::std::string_view const currentText, int maxLength);
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void onTextEditComponentLostFocus();
+#endif
 
+#if defined(LL_PLAT_C)
+    virtual void onShowKeyboard(::std::string_view currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     onShowKeyboard(::std::string_view const currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
+#endif
 
+#if !defined(LL_PLAT_S)
     virtual void onHideKeyboard();
 
     virtual void onAppFocusLost();
@@ -166,7 +186,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
-    virtual ~HIDController() /*override*/;
+    virtual ~HIDController() /*override*/ = default;
 #endif
     // NOLINTEND
 
@@ -240,12 +260,11 @@ public:
 
     MCNAPI void $imeEndComposition();
 
-    MCNAPI void $onTextEditComponentGainedFocus(::std::string_view const currentText, int maxLength);
+    MCNAPI void $onTextEditComponentGainedFocus(::std::string_view currentText, int maxLength);
 
     MCNAPI void $onTextEditComponentLostFocus();
 
-    MCNAPI void
-    $onShowKeyboard(::std::string_view const currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
+    MCNAPI void $onShowKeyboard(::std::string_view currentText, int maxLength, bool isMultiline, ::InputMode inputMode);
 
     MCNAPI void $onHideKeyboard();
 

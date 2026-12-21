@@ -30,13 +30,7 @@ public:
     // NOLINTBEGIN
     virtual bool update(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) = 0;
 
-#if defined(LL_PLAT_C)
-    virtual ~HoverRenderer() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~HoverRenderer() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -44,10 +38,10 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI HoverRenderer();
-#endif
 
     MCNAPI ::glm::vec2
     _getNewCursorPosition(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene) const;
+#endif
     // NOLINTEND
 
 public:
@@ -55,6 +49,15 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     HoverRenderer() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::glm::vec2
+    _getNewCursorPosition(::IClientInstance& client, ::UIControl& owner, ::UIScene const& scene);
 #endif
     // NOLINTEND
 

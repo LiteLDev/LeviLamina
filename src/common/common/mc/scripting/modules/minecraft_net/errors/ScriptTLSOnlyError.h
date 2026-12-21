@@ -26,6 +26,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI explicit ScriptTLSOnlyError(::std::string uri);
+
+    MCNAPI ~ScriptTLSOnlyError();
 #endif
     // NOLINTEND
 
@@ -40,8 +42,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     ScriptTLSOnlyError& operator=(ScriptTLSOnlyError const&);
     ScriptTLSOnlyError();
+    ScriptTLSOnlyError(ScriptTLSOnlyError const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptTLSOnlyError& operator=(ScriptTLSOnlyError const&);
+    ScriptTLSOnlyError();
+#endif
     // NOLINTEND
 
 public:
@@ -57,6 +67,14 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::std::string uri);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

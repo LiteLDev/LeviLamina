@@ -20,24 +20,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ServerAudioContent();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ServerAudioContent& operator=(ServerAudioContent const&);
-    ServerAudioContent();
-#endif
-
-#if defined(LL_PLAT_A)
     ServerAudioContent& operator=(ServerAudioContent const&);
     ServerAudioContent();
     ServerAudioContent(ServerAudioContent const&);
-#endif
     // NOLINTEND
 
 public:
@@ -49,9 +40,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

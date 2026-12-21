@@ -21,6 +21,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI Herd(::SharedTypes::Legacy::Spawn::Herd const&);
+
+    MCNAPI ::SharedTypes::Legacy::Spawn::Herd& operator=(::SharedTypes::Legacy::Spawn::Herd&&);
 #endif
 
     MCNAPI bool operator==(::SharedTypes::Legacy::Spawn::Herd const&) const;

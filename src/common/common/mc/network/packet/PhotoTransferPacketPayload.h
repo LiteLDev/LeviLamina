@@ -34,10 +34,14 @@ public:
     MCNAPI explicit PhotoTransferPacketPayload(::std::string const& photoName);
 #endif
 
+    MCNAPI PhotoTransferPacketPayload(::PhotoTransferPacketPayload const&);
+
     MCNAPI ~PhotoTransferPacketPayload();
 
-#if defined(LL_PLAT_A)
-    MCNAPI PhotoTransferPacketPayload(::PhotoTransferPacketPayload const&);
+#if !defined(LL_PLAT_A)
+    MCNAPI ::PhotoTransferPacketPayload& operator=(::PhotoTransferPacketPayload const&);
+
+    MCNAPI ::PhotoTransferPacketPayload& operator=(::PhotoTransferPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -76,9 +80,7 @@ public:
     MCNAPI void* $constructor(::std::string const& photoName);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::PhotoTransferPacketPayload const&);
-#endif
     // NOLINTEND
 
 public:

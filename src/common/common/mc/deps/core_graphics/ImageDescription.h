@@ -77,13 +77,13 @@ public:
     explicit ImageDescription(::mce::Image const& image);
 
     ImageDescription(
-        uint const                 width,
-        uint const                 height,
-        ::mce::TextureFormat const format,
-        ::cg::ColorSpace const     colorSpace,
-        ::cg::ImageType            imageType,
-        uint const                 arraySizeOrDepth,
-        ::mce::AlphaUsage          alphaUsage
+        uint                 width,
+        uint                 height,
+        ::mce::TextureFormat format,
+        ::cg::ColorSpace     colorSpace,
+        ::cg::ImageType      imageType,
+        uint                 arraySizeOrDepth,
+        ::mce::AlphaUsage    alphaUsage
     );
 #endif
 

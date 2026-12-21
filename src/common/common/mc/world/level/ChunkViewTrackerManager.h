@@ -30,13 +30,11 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> gameplayUserManager
     );
 
+    MCNAPI ~ChunkViewTrackerManager();
+
     MCNAPI void addChunkViewTracker(::std::weak_ptr<::ChunkViewSource> chunkViewSource);
 
     MCNAPI void onChunkReload(::Bounds const& bound);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ChunkViewTrackerManager();
-#endif
     // NOLINTEND
 
 public:
@@ -57,8 +55,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

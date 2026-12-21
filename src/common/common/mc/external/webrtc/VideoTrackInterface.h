@@ -30,18 +30,16 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual void AddOrUpdateSink(
-        ::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* a1,
-        ::webrtc::VideoSinkWants const&                     a2
-    ) /*override*/;
+    virtual void
+    AddOrUpdateSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*, ::webrtc::VideoSinkWants const&) /*override*/;
 
-    virtual void RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* a1) /*override*/;
+    virtual void RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*) /*override*/;
 
     virtual ::webrtc::VideoTrackSourceInterface* GetSource() const = 0;
 
     virtual ::webrtc::VideoTrackInterface::ContentHint content_hint() const;
 
-    virtual void set_content_hint(::webrtc::VideoTrackInterface::ContentHint a1);
+    virtual void set_content_hint(::webrtc::VideoTrackInterface::ContentHint);
 
     virtual ~VideoTrackInterface() /*override*/;
     // NOLINTEND
@@ -55,14 +53,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI void
-    $AddOrUpdateSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* a1, ::webrtc::VideoSinkWants const& a2);
+    MCNAPI void $AddOrUpdateSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*, ::webrtc::VideoSinkWants const&);
 
-    MCNAPI void $RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>* a1);
+    MCNAPI void $RemoveSink(::webrtc::VideoSinkInterface<::webrtc::VideoFrame>*);
 
     MCNAPI ::webrtc::VideoTrackInterface::ContentHint $content_hint() const;
 
-    MCNAPI void $set_content_hint(::webrtc::VideoTrackInterface::ContentHint a1);
+    MCNAPI void $set_content_hint(::webrtc::VideoTrackInterface::ContentHint);
     // NOLINTEND
 
 public:

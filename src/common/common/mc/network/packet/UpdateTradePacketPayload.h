@@ -29,9 +29,7 @@ public:
     // NOLINTBEGIN
     MCNAPI UpdateTradePacketPayload(::UpdateTradePacketPayload const& other);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~UpdateTradePacketPayload();
-#endif
     // NOLINTEND
 
 public:
@@ -39,6 +37,22 @@ public:
     // NOLINTBEGIN
     UpdateTradePacketPayload() = default;
 
+#if !defined(LL_PLAT_A)
+    UpdateTradePacketPayload(
+        ::ContainerID,
+        ::SharedTypes::Legacy::ContainerType,
+        int,
+        ::std::string const&,
+        ::CompoundTag&&,
+        ::ActorUniqueID const&,
+        ::ActorUniqueID const&,
+        int,
+        bool,
+        bool
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     UpdateTradePacketPayload(
         ::ContainerID,
         ::SharedTypes::Legacy::ContainerType,
@@ -51,6 +65,7 @@ public:
         bool,
         bool
     );
+#endif
 
     UpdateTradePacketPayload(::UpdateTradePacketPayload&&) = default;
 
@@ -68,8 +83,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

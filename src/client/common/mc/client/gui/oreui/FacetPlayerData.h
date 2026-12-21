@@ -28,6 +28,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FacetPlayerData();
+
     MCNAPI ::Realms::Stories::FetchStatus getFetchProfileStatus() const;
 
     MCNAPI ::std::string const& getGamerTag() const;
@@ -49,10 +51,6 @@ public:
     MCNAPI ::Realms::PlayerRole getRealmsRole() const;
 
     MCNAPI ::std::string const& getXuid() const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~FacetPlayerData();
-#endif
     // NOLINTEND
 
 public:
@@ -80,9 +78,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

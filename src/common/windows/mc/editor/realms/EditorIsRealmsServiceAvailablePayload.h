@@ -27,7 +27,7 @@ public:
     // NOLINTBEGIN
     EditorIsRealmsServiceAvailablePayload() = default;
 
-    explicit EditorIsRealmsServiceAvailablePayload(::Editor::Services::EditorRealmsServiceAvailability const);
+    explicit EditorIsRealmsServiceAvailablePayload(::Editor::Services::EditorRealmsServiceAvailability);
     // NOLINTEND
 
 public:

@@ -68,6 +68,8 @@ public:
     );
 #endif
 
+    MCNAPI ~RenderMeshFallbackDescription();
+
 #if defined(LL_PLAT_A)
     MCNAPI RenderMeshFallbackDescription(
         ::mce::MeshContext&                          context,
@@ -86,24 +88,15 @@ public:
         ::dragon::RenderMetadata const&              renderMetadata,
         ::std::pair<::glm::vec3, ::glm::vec3> const& boundingVolume
     );
-
-    MCNAPI ~RenderMeshFallbackDescription();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    RenderMeshFallbackDescription& operator=(RenderMeshFallbackDescription const&);
-    RenderMeshFallbackDescription();
-#endif
-
-#if defined(LL_PLAT_A)
     RenderMeshFallbackDescription& operator=(RenderMeshFallbackDescription const&);
     RenderMeshFallbackDescription();
     RenderMeshFallbackDescription(RenderMeshFallbackDescription const&);
-#endif
     // NOLINTEND
 
 public:
@@ -153,9 +146,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

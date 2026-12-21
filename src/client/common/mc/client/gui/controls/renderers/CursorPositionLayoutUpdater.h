@@ -3,13 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/components/NinePatchLayer.h"
-#endif
 #include "mc/client/gui/controls/renderers/HoverRenderer.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off

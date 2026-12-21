@@ -114,6 +114,22 @@ public:
         // NOLINTBEGIN
         ::std::string mEventName;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~ActorDefinition();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct BellUsed {
@@ -150,6 +166,22 @@ public:
         // NOLINTBEGIN
         ::std::string mRuntimeAction;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~CodeBuilderRuntimeAction();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
+        // NOLINTEND
     };
 
     struct CodeBuilderScoreboard {
@@ -158,6 +190,22 @@ public:
         // NOLINTBEGIN
         ::std::string mObjectiveName;
         int           mScore;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~CodeBuilderScoreboard();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -215,6 +263,22 @@ public:
         int           mDamageSource;
         int           mTraderTier;
         ::std::string mTraderName;
+        // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI ~MobKilled();
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void $destructor();
+#endif
         // NOLINTEND
     };
 
@@ -296,14 +360,18 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
+        MCNAPI SlashCommand(::LegacyTelemetryEventPacketPayload::SlashCommand const&);
+#endif
+
+        MCNAPI ~SlashCommand();
+
+#if !defined(LL_PLAT_A)
         MCNAPI ::LegacyTelemetryEventPacketPayload::SlashCommand&
         operator=(::LegacyTelemetryEventPacketPayload::SlashCommand&&);
 #endif
 
 #if defined(LL_PLAT_A)
         MCNAPI bool operator==(::LegacyTelemetryEventPacketPayload::SlashCommand const&) const;
-
-        MCNAPI ~SlashCommand();
 #endif
         // NOLINTEND
 
@@ -312,17 +380,21 @@ public:
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
         SlashCommand& operator=(SlashCommand const&);
-        SlashCommand();
-        SlashCommand(SlashCommand const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        MCNAPI void* $constructor(::LegacyTelemetryEventPacketPayload::SlashCommand const&);
 #endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

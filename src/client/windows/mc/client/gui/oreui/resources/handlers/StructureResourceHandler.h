@@ -50,6 +50,18 @@ public:
         ::OreUI::StructureResourceHandler::FetchRequestState                   mRequestState;
         ::Gameface::ResourceHandlerStatus                                      mStatus;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ThumbnailRequest();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
+        // NOLINTEND
     };
 
 public:

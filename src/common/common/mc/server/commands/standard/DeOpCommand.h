@@ -4,15 +4,22 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
 #include "mc/server/commands/Command.h"
 #include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
 #endif
 #include "mc/server/commands/CommandSelector.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandSelectorBase.h"
 #endif
 #include "mc/server/commands/ServerCommand.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off

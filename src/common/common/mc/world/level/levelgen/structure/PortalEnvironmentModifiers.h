@@ -19,6 +19,12 @@ public:
     // NOLINTBEGIN
     PortalEnvironmentModifiers() = default;
 
+#if !defined(LL_PLAT_A)
+    PortalEnvironmentModifiers(bool, bool, bool, bool, bool, float);
+#endif
+
+#if defined(LL_PLAT_A)
     PortalEnvironmentModifiers(bool const, bool const, bool const, bool const, bool const, float);
+#endif
     // NOLINTEND
 };

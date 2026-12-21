@@ -169,13 +169,6 @@ public:
         bool                                                                   safeTeleport
     );
 
-    MCNAPI ::std::optional<::Scripting::Error> _validateDynamicProperty_V010(
-        ::Actor&                                                          self,
-        ::std::string const&                                              key,
-        ::std::variant<double, float, bool, ::std::string, ::Vec3> const* value,
-        ::std::string const&                                              functionName
-    );
-
     MCNAPI ::Scripting::Result<
         ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptMobEffectInstance>>,
         ::ScriptModuleMinecraft::ScriptInvalidActorError,
@@ -563,8 +556,15 @@ public:
     MCNAPI ::Scripting::Result<void, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setNameplateRenderDistance(::Actor& self, float renderDistanceMax);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidActorError>
+    setOnFire(::Actor& self, int seconds, bool useEffects);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Scripting::Result<bool, ::ScriptModuleMinecraft::ScriptInvalidActorError>
     setOnFire(::Actor& self, int const seconds, bool useEffects);
+#endif
 
     MCNAPI ::Scripting::Result<
         void,
@@ -672,6 +672,13 @@ public:
             ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptEffectType>> const& effect
     );
 #endif
+
+    MCNAPI static ::std::optional<::Scripting::Error> _validateDynamicProperty_V010(
+        ::Actor&                                                          self,
+        ::std::string const&                                              key,
+        ::std::variant<double, float, bool, ::std::string, ::Vec3> const* value,
+        ::std::string const&                                              functionName
+    );
 
     MCNAPI static ::Scripting::ClassBinding
     bind(::std::shared_ptr<::ScriptModuleMinecraft::ScriptActorComponents> const& actorComponents);

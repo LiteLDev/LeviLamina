@@ -27,6 +27,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI WorldSeedModel(::WorldSeedModel const&);
+
     MCNAPI WorldSeedModel(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
 
     MCNAPI ~WorldSeedModel();
@@ -43,33 +45,21 @@ public:
         ::Core::Path const&                                               fullpath,
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> const& resourceAllowList
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI WorldSeedModel(::WorldSeedModel const&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    WorldSeedModel();
-#endif
-
-#if defined(LL_PLAT_A)
     WorldSeedModel& operator=(WorldSeedModel const&);
     WorldSeedModel();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::WorldSeedModel const&);
-#endif
+
+    MCNAPI void* $constructor(::std::string const& productId, ::std::string const& title, ::std::string const& seed);
     // NOLINTEND
 
 public:

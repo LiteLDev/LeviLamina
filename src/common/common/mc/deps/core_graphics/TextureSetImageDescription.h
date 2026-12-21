@@ -63,10 +63,19 @@ public:
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        LayerInfoVar(
+            ::cg::TextureSetLayerType const&,
+            ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color>
+        );
+#endif
+
+#if defined(LL_PLAT_A)
         LayerInfoVar(
             ::cg::TextureSetLayerType const&,
             ::std::variant<::cg::ImageDescription, ::ColorChannel, ::mce::Color> const
         );
+#endif
 
 #if !defined(LL_PLAT_A)
         ::cg::TextureSetImageDescription::LayerInfoVar&
@@ -130,7 +139,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_S)
-    explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> const textureSet);
+    explicit TextureSetImageDescription(::gsl::not_null<::cg::TextureSetDefinition const*> textureSet);
 
     explicit TextureSetImageDescription(::cg::ImageDescription const& imageDesc);
 #endif

@@ -3,14 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/certificates/identity/ServerSupportedAuthenticationTypes.h"
 #include "mc/deps/core/http/HeaderCollection.h"
-#endif
 #include "mc/deps/core/http/Response.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/http/Status.h"
-#endif
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/threading/AsyncBase.h"
 #include "mc/deps/core/threading/AsyncStatus.h"
@@ -18,33 +14,23 @@
 #include "mc/deps/core/threading/IAsyncInfo.h"
 #include "mc/deps/core/threading/IAsyncResult.h"
 #include "mc/deps/nether_net/ESessionError.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/nether_net/NetworkID.h"
-#endif
 #include "mc/deps/nether_net/StunRelayServer.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/nether_net/p2p/NetworkID.h"
 #include "mc/deps/nether_net/realms/NetworkID.h"
 #include "mc/deps/raknet/RakNetGUID.h"
 #include "mc/deps/raknet/SystemAddress.h"
-#endif
 #include "mc/network/AsyncJoinAllow.h"
 #include "mc/network/AsyncJoinDeny.h"
-#if defined(LL_PLAT_A)
 #include "mc/network/AsyncJoinDenyReason.h"
 #include "mc/network/ConnectionType.h"
 #include "mc/network/Nonce.h"
-#endif
 #include "mc/network/PingedCompatibleServer.h"
-#if defined(LL_PLAT_A)
 #include "mc/network/TransportLayer.h"
-#endif
 #include "mc/network/services/CachedAsyncRetry.h"
-#if defined(LL_PLAT_A)
 #include "mc/platform/UUID.h"
 #include "mc/util/NewType.h"
 #include "mc/world/level/GameType.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -56,11 +42,9 @@ namespace Bedrock::Threading::AsyncResult { template <typename T0> struct Result
 #endif
 namespace NetherNet { struct HttpResponse; }
 struct XAsyncBlock;
-#if defined(LL_PLAT_A)
 struct sockaddr_in6;
 struct sockaddr_in;
 struct sockaddr_storage;
-#endif
 // clang-format on
 
 namespace Bedrock::Threading {
@@ -237,7 +221,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND
@@ -730,13 +714,7 @@ public:
 
     virtual void _cancel();
 
-#if !defined(LL_PLAT_A)
-    virtual ~AsyncResultBase() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~AsyncResultBase() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -1051,9 +1029,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1152,9 +1128,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1249,9 +1223,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -1529,9 +1501,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -227,7 +227,13 @@ public:
 
     virtual int getWorldCount(::WorldType worldType, ::NetworkWorldType networkType) const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int index) const /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::LocalWorldInfo const* getLocalWorldAtIndex(int const index) const /*override*/;
+#endif
 
     virtual ::LocalWorldInfo const* getLocalWorldById(::std::string const& id) const /*override*/;
 
@@ -273,15 +279,19 @@ public:
     MCNAPI void _sortLocalWorlds(::std::vector<::LocalWorldInfo>& worldList);
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _sortRealmsWorlds(::std::string currentUserXUID, ::std::vector<::Realms::World>& worlds);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _sortRealmsWorlds(::std::string const currentUserXUID, ::std::vector<::Realms::World>& worlds);
+#endif
 
     MCNAPI void _start3PNetworkWorld(::NetworkWorldInfo& world);
 
     MCNAPI void _startFriendNetworkWorld(::NetworkWorldInfo const& world);
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void _startRemoteNetworkWorld(::NetworkWorldInfo const& world);
-
-    MCNAPI bool areExternalAndRemoteServerSame(::ExternalServer& externalServer, ::PingedCompatibleServer remoteServer);
 
 #if defined(LL_PLAT_A)
     MCNAPI void cancelImportCallbackToken();
@@ -512,6 +522,13 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static bool
+    areExternalAndRemoteServerSame(::ExternalServer& externalServer, ::PingedCompatibleServer remoteServer);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::MinecraftScreenModelContext context);
@@ -530,7 +547,13 @@ public:
     // NOLINTBEGIN
     MCNAPI int $getWorldCount(::WorldType worldType, ::NetworkWorldType networkType) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::LocalWorldInfo const* $getLocalWorldAtIndex(int index) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::LocalWorldInfo const* $getLocalWorldAtIndex(int const index) const;
+#endif
 
     MCNAPI ::LocalWorldInfo const* $getLocalWorldById(::std::string const& id) const;
 

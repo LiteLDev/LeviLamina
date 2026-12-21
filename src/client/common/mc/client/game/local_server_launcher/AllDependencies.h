@@ -83,6 +83,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~AllDependencies();
+
 #if defined(LL_PLAT_A)
     MCNAPI operator ::LocalServerLauncher::GameDependencies() &&;
 
@@ -90,33 +92,20 @@ public:
 #endif
 
     MCNAPI operator ::LocalServerLauncher::Impl::ServerDependencies() &&;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~AllDependencies();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    AllDependencies& operator=(AllDependencies const&);
-    AllDependencies();
-#endif
-
-#if defined(LL_PLAT_A)
     AllDependencies& operator=(AllDependencies const&);
     AllDependencies();
     AllDependencies(AllDependencies const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

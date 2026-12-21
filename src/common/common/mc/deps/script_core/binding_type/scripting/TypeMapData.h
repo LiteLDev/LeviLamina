@@ -28,11 +28,9 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI ~Mapping();
-
-#if defined(LL_PLAT_A)
         MCNAPI Mapping(::Scripting::TypeMapData::Mapping const&);
-#endif
+
+        MCNAPI ~Mapping();
         // NOLINTEND
 
     public:
@@ -44,22 +42,13 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
         Mapping& operator=(Mapping const&);
-        Mapping(Mapping const&);
-#endif
-
-#if defined(LL_PLAT_A)
-        Mapping& operator=(Mapping const&);
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::Scripting::TypeMapData::Mapping const&);
-#endif
         // NOLINTEND
 
     public:

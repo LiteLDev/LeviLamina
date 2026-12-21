@@ -42,6 +42,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~CIDRContainer();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     CIDRContainer(int, ::std::vector<uint64>);
@@ -50,8 +58,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     CIDRContainer& operator=(CIDRContainer const&);
     CIDRContainer();
+#endif
+
+#if defined(LL_PLAT_C)
+    CIDRContainer& operator=(CIDRContainer const&);
+    CIDRContainer();
+    CIDRContainer(CIDRContainer const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 
@@ -90,6 +114,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~CIDRContainer();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     CIDRContainer(int, ::std::vector<uint64>);
@@ -98,8 +130,24 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     CIDRContainer& operator=(CIDRContainer const&);
     CIDRContainer();
+#endif
+
+#if defined(LL_PLAT_C)
+    CIDRContainer& operator=(CIDRContainer const&);
+    CIDRContainer();
+    CIDRContainer(CIDRContainer const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

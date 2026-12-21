@@ -17,12 +17,12 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI JsonRpcNotificationBase(::JsonRpc::JsonRpcNotificationBase const&);
-
-    MCNAPI ::JsonRpc::JsonRpcNotificationBase& operator=(::JsonRpc::JsonRpcNotificationBase&&);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~JsonRpcNotificationBase();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::JsonRpc::JsonRpcNotificationBase& operator=(::JsonRpc::JsonRpcNotificationBase&&);
 #endif
     // NOLINTEND
 
@@ -52,9 +52,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

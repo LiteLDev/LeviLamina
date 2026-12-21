@@ -70,6 +70,8 @@ public:
     MCNAPI Blob();
 
     MCNAPI Blob(::mce::Blob&& rhs);
+
+    MCNAPI Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -110,8 +112,6 @@ public:
     MCNAPI ::std::unique_ptr<uchar[], ::mce::Blob::Deleter> release();
 
     MCNAPI uint64 size() const;
-
-    MCNAPI Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
 #endif
     // NOLINTEND
 
@@ -127,13 +127,13 @@ public:
 #if !defined(LL_PLAT_A)
     Blob(::mce::Blob&& rhs) = default;
 
-    Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&&, uint64 const);
+    Blob(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 size);
 #endif
 
 #if defined(LL_PLAT_S)
-    explicit Blob(uint64 const size);
+    explicit Blob(uint64 size);
 
-    Blob(uchar const* const ptr, uint64 const size);
+    Blob(uchar const* const ptr, uint64 size);
 #endif
 
 #if !defined(LL_PLAT_A)
@@ -160,6 +160,8 @@ public:
     MCNAPI void* $constructor();
 
     MCNAPI void* $constructor(::mce::Blob&& rhs);
+
+    MCNAPI void* $constructor(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
 #endif
 
 #if defined(LL_PLAT_C)
@@ -176,8 +178,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(uchar const* const ptr, uint64 const size);
-
-    MCNAPI void* $constructor(::std::unique_ptr<uchar[], ::mce::Blob::Deleter>&& ptr, uint64 const size);
 #endif
     // NOLINTEND
 

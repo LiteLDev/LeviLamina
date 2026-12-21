@@ -156,6 +156,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI Enchant(
+        ::Enchant::Type            type,
+        ::Enchant::Frequency       frequency,
+        ::std::string_view         stringId,
+        ::std::string_view         scriptStringId,
+        ::std::string_view         description,
+        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
+        int                        primarySlots,
+        int                        secondarySlots
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI Enchant(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
@@ -166,6 +180,7 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
+#endif
 
     MCNAPI ::std::string getDescriptionId() const;
 
@@ -183,6 +198,19 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Enchant(
+        ::Enchant::Type,
+        ::Enchant::Frequency,
+        ::std::string_view,
+        ::std::string_view,
+        ::Enchant::VillagerTrading,
+        int,
+        int
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     Enchant(
         ::Enchant::Type,
         ::Enchant::Frequency,
@@ -192,6 +220,7 @@ public:
         int,
         int
     );
+#endif
     // NOLINTEND
 
 public:
@@ -246,6 +275,20 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(
+        ::Enchant::Type            type,
+        ::Enchant::Frequency       frequency,
+        ::std::string_view         stringId,
+        ::std::string_view         scriptStringId,
+        ::std::string_view         description,
+        ::Enchant::VillagerTrading isAvailableForVillagerTraining,
+        int                        primarySlots,
+        int                        secondarySlots
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::Enchant::Type            type,
         ::Enchant::Frequency       frequency,
@@ -256,6 +299,7 @@ public:
         int                        primarySlots,
         int                        secondarySlots
     );
+#endif
     // NOLINTEND
 
 public:

@@ -53,17 +53,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~FacetInboxCategoryData();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -105,7 +101,6 @@ public:
         // NOLINTBEGIN
         MCNAPI explicit InboxMessageData(::Invites::Invite const& invite);
 
-#if defined(LL_PLAT_A)
         MCNAPI InboxMessageData(::OreUI::InboxFacet::InboxMessageData const&);
 
         MCNAPI InboxMessageData(::OreUI::InboxFacet::InboxMessageData&&);
@@ -113,31 +108,35 @@ public:
         MCNAPI ~InboxMessageData();
 
         MCNAPI ::OreUI::InboxFacet::InboxMessageData& operator=(::OreUI::InboxFacet::InboxMessageData&&);
-#endif
         // NOLINTEND
 
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        InboxMessageData(
+            ::MessageData const&,
+            ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
+            ::Bedrock::NonOwnerPointer<::DateManager const>,
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance>
+        );
+#endif
+
+#if defined(LL_PLAT_A)
         InboxMessageData(
             ::MessageData const&,
             ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>,
             ::Bedrock::NonOwnerPointer<::DateManager const>,
             ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const
         );
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-        InboxMessageData();
-#endif
-
-#if defined(LL_PLAT_A)
         InboxMessageData& operator=(InboxMessageData const&);
         InboxMessageData();
-#endif
         // NOLINTEND
 
     public:
@@ -145,19 +144,15 @@ public:
         // NOLINTBEGIN
         MCNAPI void* $constructor(::Invites::Invite const& invite);
 
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor(::OreUI::InboxFacet::InboxMessageData const&);
 
         MCNAPI void* $constructor(::OreUI::InboxFacet::InboxMessageData&&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -263,13 +258,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[14]> NAME();
-#endif
     // NOLINTEND
 
 public:

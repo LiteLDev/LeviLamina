@@ -104,13 +104,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ToFloatFunction<::TerrainShaper::Point> buildErosionJaggednessSpline(
-        float const jaggednessFactorAtPeakRidgeAndErosionIndex0,
-        float const jaggednessFactorAtPeakRidgeAndErosionIndex1,
-        float const jaggednessFactorAtHighRidgeAndErosionIndex0,
-        float const jaggednessFactorAtHighRidgeAndErosionIndex1
+#if !defined(LL_PLAT_A)
+    MCAPI static ::ToFloatFunction<::TerrainShaper::Point> buildErosionJaggednessSpline(
+        float jaggednessFactorAtPeakRidgeAndErosionIndex1,
+        float jaggednessFactorAtHighRidgeAndErosionIndex0,
+        float jaggednessFactorAtHighRidgeAndErosionIndex1
     );
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static ::ToFloatFunction<::TerrainShaper::Point> buildErosionOffsetSpline(
@@ -130,14 +130,24 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) static ::TerrainShaper buildOverworld();
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ToFloatFunction<::TerrainShaper::Point> buildRidgeJaggednessSpline(
-        float const jaggednessFactorAtPeakRidge,
-        float const jaggednessFactorAtHighRidge
-    );
+#if !defined(LL_PLAT_A)
+    MCAPI static ::ToFloatFunction<::TerrainShaper::Point>
+    buildRidgeJaggednessSpline(float jaggednessFactorAtPeakRidge, float jaggednessFactorAtHighRidge);
+#endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    static ::ToFloatFunction<::TerrainShaper::Point> buildWeirdnessJaggednessSpline(float const jaggednessFactor);
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ToFloatFunction<::TerrainShaper::Point>
+    buildRidgeJaggednessSpline(float const jaggednessFactorAtPeakRidge, float const jaggednessFactorAtHighRidge);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCAPI static ::ToFloatFunction<::TerrainShaper::Point> buildWeirdnessJaggednessSpline(float jaggednessFactor);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ToFloatFunction<::TerrainShaper::Point>
+    buildWeirdnessJaggednessSpline(float const jaggednessFactor);
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static ::ToFloatFunction<::TerrainShaper::Point> getErosionFactor(float baseValue, bool shatteredTerrain);
@@ -152,6 +162,15 @@ public:
         float                peaks,
         float                minValleySteepness
     );
+
+#if defined(LL_PLAT_A)
+    MCNAPI static ::ToFloatFunction<::TerrainShaper::Point> buildErosionJaggednessSpline(
+        float const jaggednessFactorAtPeakRidgeAndErosionIndex0,
+        float const jaggednessFactorAtPeakRidgeAndErosionIndex1,
+        float const jaggednessFactorAtHighRidgeAndErosionIndex0,
+        float const jaggednessFactorAtHighRidgeAndErosionIndex1
+    );
+#endif
     // NOLINTEND
 
 public:

@@ -25,6 +25,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptActorItemDropEventFilterData(
+        ::ScriptModuleMinecraft::EventFilters::ScriptActorItemDropEventFilterData const&
+    );
+#endif
+
     MCNAPI ~ScriptActorItemDropEventFilterData();
     // NOLINTEND
 
@@ -41,7 +47,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptActorItemDropEventFilterData& operator=(ScriptActorItemDropEventFilterData const&);
     ScriptActorItemDropEventFilterData();
+#endif
+
+#if defined(LL_PLAT_A)
+    ScriptActorItemDropEventFilterData();
+#endif
     // NOLINTEND
 
 public:
@@ -52,6 +65,14 @@ public:
         ::ScriptModuleMinecraft::ScriptActorData                actorData,
         ::std::vector<::ScriptModuleMinecraft::ScriptActorData> items
     );
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptActorItemDropEventFilterData const&);
+#endif
     // NOLINTEND
 
 public:

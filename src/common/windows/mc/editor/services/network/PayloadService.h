@@ -68,10 +68,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~CachedPacket();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         CachedPacket& operator=(CachedPacket const&);
         CachedPacket();
+        CachedPacket(CachedPacket const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -138,10 +151,23 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~PayloadInfo();
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
         PayloadInfo& operator=(PayloadInfo const&);
         PayloadInfo();
+        PayloadInfo(PayloadInfo const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -271,9 +297,9 @@ public:
     _loadReceivedPayload(::EditorNetworkPacket const& packet);
 
     MCNAPI ::Scripting::Result_deprecated<::EditorNetworkPacket> _populatePacket(
-        ::Editor::Network::INetworkPayload*                 payload,
-        ::Editor::Network::PayloadService::SendTarget const target,
-        ::Editor::Network::PayloadMetrics*                  metrics
+        ::Editor::Network::INetworkPayload*           payload,
+        ::Editor::Network::PayloadService::SendTarget target,
+        ::Editor::Network::PayloadMetrics*            metrics
     );
 
     MCNAPI void _pump();

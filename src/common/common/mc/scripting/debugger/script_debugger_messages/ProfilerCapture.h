@@ -4,10 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/scripting/debugger/script_debugger_messages/EventEnvelope.h"
-#if defined(LL_PLAT_A)
 #include "mc/scripting/debugger/script_debugger_messages/INetworkPayload.h"
 #include "mc/scripting/debugger/script_debugger_messages/NetworkPayload.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -29,13 +27,7 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    virtual ~ProfilerCapture() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ProfilerCapture() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

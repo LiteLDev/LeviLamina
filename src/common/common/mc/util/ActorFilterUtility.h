@@ -16,8 +16,15 @@ namespace ActorFilterUtility {
 
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI ::std::vector<::ItemStack const*>
+getItemsInEquipmentSlots(::Mob const& mob, ::EquipmentLocation equipmentSlot, ::HandSlot handSlot);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::std::vector<::ItemStack const*>
 getItemsInEquipmentSlots(::Mob const& mob, ::EquipmentLocation const equipmentSlot, ::HandSlot const handSlot);
+#endif
 // NOLINTEND
 
 } // namespace ActorFilterUtility

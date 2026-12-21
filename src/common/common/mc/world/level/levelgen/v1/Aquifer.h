@@ -47,7 +47,13 @@ public:
         // NOLINTBEGIN
         FluidSample() = default;
 
+#if !defined(LL_PLAT_A)
+        FluidSample(::BlockPos, int, ::Aquifer::FluidSample::FluidType);
+#endif
+
+#if defined(LL_PLAT_A)
         FluidSample(::BlockPos const, int, ::Aquifer::FluidSample::FluidType);
+#endif
         // NOLINTEND
     };
 
@@ -107,6 +113,19 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    Aquifer(
+        ::ChunkPos const&,
+        ::AquiferNoises const&,
+        ::OverworldNoises3d const&,
+        ::SurfaceLevelCache const&,
+        int,
+        int,
+        int
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     Aquifer(
         ::ChunkPos const&,
         ::AquiferNoises const&,
@@ -116,6 +135,7 @@ public:
         int const,
         int const
     );
+#endif
     // NOLINTEND
 
 public:

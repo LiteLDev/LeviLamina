@@ -51,13 +51,7 @@ public:
 
     virtual void _initializeComponent(::ComponentItem& owner) /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~EntityPlacerItemComponent() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~EntityPlacerItemComponent() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

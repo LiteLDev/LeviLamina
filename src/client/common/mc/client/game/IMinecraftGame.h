@@ -671,7 +671,13 @@ public:
 
     virtual void setMusicCommandVolumeMultiplier(float volumeMultiplier) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual float calculateScreenSizeToResolutionScalar(int width, int height) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual float calculateScreenSizeToResolutionScalar(int const width, int const height) const = 0;
+#endif
 
     virtual ::Bedrock::NotNullNonOwnerPtr<::GlobalResourcesCrashRecovery const>
     GetGlobalResourcesCrashRecovery() const = 0;

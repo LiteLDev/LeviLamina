@@ -21,7 +21,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI ~FileReference();
 #endif
     // NOLINTEND
@@ -29,12 +29,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    FileReference& operator=(FileReference const&);
-    FileReference();
-#endif
-
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     FileReference& operator=(FileReference const&);
     FileReference();
     FileReference(FileReference const&);
@@ -52,7 +47,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

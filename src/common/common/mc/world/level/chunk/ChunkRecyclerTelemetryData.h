@@ -68,6 +68,30 @@ public:
         ::ChunkRecyclerTelemetryData::TimeAccumulator mTimeAccumulator;
         ::std::function<bool(int64)>                  isInRangeInclusive;
         // NOLINTEND
+
+    public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+        MCNAPI BucketContext(::ChunkRecyclerTelemetryData::BucketContext const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // prevent constructor by default
+        // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+        BucketContext& operator=(BucketContext const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+        MCNAPI void* $constructor(::ChunkRecyclerTelemetryData::BucketContext const&);
+#endif
+        // NOLINTEND
     };
 
     struct ChunkData {

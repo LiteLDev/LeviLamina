@@ -51,7 +51,11 @@ public:
         int const  chargeDecayRate,
         int const  additionalDecayRate
     );
+#endif
 
+    MCNAPI ~SculkSpreader();
+
+#if defined(LL_PLAT_A)
     MCNAPI void addCursors(::BlockPos const& pos, int charge);
 
     MCNAPI void clearCursors();
@@ -87,8 +91,6 @@ public:
         ::Random&            random,
         bool const           spreadVeins
     );
-
-    MCNAPI ~SculkSpreader();
 #endif
     // NOLINTEND
 
@@ -121,8 +123,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

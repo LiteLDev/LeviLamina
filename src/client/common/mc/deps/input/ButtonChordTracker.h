@@ -94,6 +94,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI ~ButtonChordTracker();
+#endif
+
     MCNAPI void
     _raiseLongestChordSequences(::ButtonChordTracker::TrackerMappingAndState& trackerData, int controllerId);
 
@@ -113,6 +117,21 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     ButtonChordTracker();
+    ButtonChordTracker(ButtonChordTracker const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    ButtonChordTracker();
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

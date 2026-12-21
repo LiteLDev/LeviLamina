@@ -52,6 +52,8 @@ public:
         bool                useLegacyMaxDistance,
         bool                allowConcurrentStreaming
     );
+
+    MCNAPI SoundItem(::SoundItem const&);
 #endif
 
 #if !defined(LL_PLAT_S)
@@ -120,6 +122,10 @@ public:
     SoundItem();
 #endif
 
+#if defined(LL_PLAT_C)
+    SoundItem& operator=(SoundItem const&);
+#endif
+
 #if defined(LL_PLAT_A)
     SoundItem(SoundItem const&);
 #endif
@@ -142,6 +148,8 @@ public:
         bool                useLegacyMaxDistance,
         bool                allowConcurrentStreaming
     );
+
+    MCNAPI void* $constructor(::SoundItem const&);
 #endif
     // NOLINTEND
 

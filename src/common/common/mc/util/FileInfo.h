@@ -24,6 +24,10 @@ public:
 #endif
 
     MCNAPI ~FileInfo();
+
+#if defined(LL_PLAT_C)
+    MCNAPI FileInfo(::FileInfo const&);
+#endif
     // NOLINTEND
 
 public:
@@ -37,9 +41,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     FileInfo& operator=(FileInfo const&);
     FileInfo();
     FileInfo(FileInfo const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    FileInfo& operator=(FileInfo const&);
+    FileInfo();
+#endif
     // NOLINTEND
 
 public:
@@ -47,6 +58,10 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI void* $constructor(::Core::Path _filePath, int _fileSize, ::std::string _fileHash);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::FileInfo const&);
 #endif
     // NOLINTEND
 

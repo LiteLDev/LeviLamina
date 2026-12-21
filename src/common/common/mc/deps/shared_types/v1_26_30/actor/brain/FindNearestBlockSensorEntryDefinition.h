@@ -33,6 +33,10 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestBlockSensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&
+    );
+
     MCNAPI ~FindNearestBlockSensorEntryDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&
@@ -42,10 +46,6 @@ public:
     operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI FindNearestBlockSensorEntryDefinition(
-        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&
-    );
-
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&);
 #endif
@@ -79,9 +79,7 @@ public:
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestBlockSensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

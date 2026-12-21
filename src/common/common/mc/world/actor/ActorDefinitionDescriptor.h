@@ -164,28 +164,17 @@ public:
     MCNAPI bool hasNavigationSubComponent();
 #endif
 
-    MCNAPI ::ActorDefinitionDescriptor& subtract(::ActorDefinitionDescriptor const& rhs);
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor&&);
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor const&);
-#endif
+
+    MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor&&);
+
+    MCNAPI ::ActorDefinitionDescriptor& subtract(::ActorDefinitionDescriptor const& rhs);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ActorDefinitionDescriptor& operator=(ActorDefinitionDescriptor const&);
     ActorDefinitionDescriptor(ActorDefinitionDescriptor const&);
-#endif
-
-#if defined(LL_PLAT_A)
-    ActorDefinitionDescriptor(ActorDefinitionDescriptor const&);
-#endif
     // NOLINTEND
 
 public:

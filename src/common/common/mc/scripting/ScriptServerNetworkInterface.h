@@ -62,10 +62,10 @@ public:
         ::ServerNetworkSystem&                             networkSystem,
         ::Bedrock::NonOwnerPointer<::ServerNetworkHandler> networkHandler
     );
-#endif
 
     MCNAPI ::Scripting::Result<::UserEntityIdentifierComponent const*, ::Scripting::EngineError>
     _getNetIdentity(::Player const& player) const;
+#endif
     // NOLINTEND
 
 public:
@@ -85,6 +85,15 @@ public:
     ScriptServerNetworkInterface& operator=(ScriptServerNetworkInterface const&);
     ScriptServerNetworkInterface();
     ScriptServerNetworkInterface(ScriptServerNetworkInterface const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Scripting::Result<::UserEntityIdentifierComponent const*, ::Scripting::EngineError>
+    _getNetIdentity(::Player const& player);
+#endif
     // NOLINTEND
 
 public:

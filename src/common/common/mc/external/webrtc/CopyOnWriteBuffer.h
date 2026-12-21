@@ -59,7 +59,7 @@ public:
     MCNAPI void UnshareAndEnsureCapacity(uint64 new_capacity);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::CopyOnWriteBuffer& operator=(::webrtc::CopyOnWriteBuffer&& buf);
+    MCNAPI ::webrtc::CopyOnWriteBuffer& operator=(::webrtc::CopyOnWriteBuffer&&);
 #endif
 
     MCNAPI bool operator==(::webrtc::CopyOnWriteBuffer const& buf) const;
@@ -75,7 +75,7 @@ public:
     ::webrtc::CopyOnWriteBuffer& operator=(::webrtc::CopyOnWriteBuffer const&) = default;
 
 #if defined(LL_PLAT_A)
-    ::webrtc::CopyOnWriteBuffer& operator=(::webrtc::CopyOnWriteBuffer&& buf) = default;
+    ::webrtc::CopyOnWriteBuffer& operator=(::webrtc::CopyOnWriteBuffer&&) = default;
 #endif
     // NOLINTEND
 

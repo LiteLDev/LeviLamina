@@ -26,13 +26,7 @@ public:
 
     virtual uint64 _getMaxCurveNodesAllowed();
 
-#if !defined(LL_PLAT_A)
-    virtual ~ParticleCurveSimpleBase() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ParticleCurveSimpleBase() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

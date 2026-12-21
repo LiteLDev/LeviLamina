@@ -74,9 +74,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void _bumpCharge(::BlockSource& region, ::BlockPos const& pos, ::Player* source, short const delta);
+#if !defined(LL_PLAT_A)
+    MCNAPI static void _bumpCharge(::BlockSource& region, ::BlockPos const& pos, ::Player* source, short delta);
+#endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI static void _bumpCharge(::BlockSource& region, ::BlockPos const& pos, ::Player* source, short const delta);
+
     MCNAPI static bool addItem(
         ::Container&       fromContainer,
         int                slot,

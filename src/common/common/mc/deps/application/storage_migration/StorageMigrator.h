@@ -45,7 +45,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~MigrationProgress();
 #endif
         // NOLINTEND
@@ -53,12 +53,12 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         MigrationProgress& operator=(MigrationProgress const&);
         MigrationProgress();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MigrationProgress& operator=(MigrationProgress const&);
         MigrationProgress();
         MigrationProgress(MigrationProgress const&);
@@ -68,7 +68,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND

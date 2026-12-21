@@ -23,10 +23,35 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ScriptTextAnnotationSettings(::Editor::ScriptModule::ScriptTextAnnotationSettings const&);
+
+    MCNAPI ~ScriptTextAnnotationSettings();
+
+    MCNAPI ::Editor::ScriptModule::ScriptTextAnnotationSettings&
+    operator=(::Editor::ScriptModule::ScriptTextAnnotationSettings const&);
+
+    MCNAPI ::Editor::ScriptModule::ScriptTextAnnotationSettings&
+    operator=(::Editor::ScriptModule::ScriptTextAnnotationSettings&&);
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
-    ScriptTextAnnotationSettings& operator=(ScriptTextAnnotationSettings const&);
     ScriptTextAnnotationSettings();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptTextAnnotationSettings const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

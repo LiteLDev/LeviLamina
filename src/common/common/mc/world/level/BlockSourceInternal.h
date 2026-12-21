@@ -14,7 +14,13 @@ namespace BlockSourceInternal {
 
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI bool entityHasAbility(::Actor const& entity, ::AbilitiesIndex ability);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI bool entityHasAbility(::Actor const& entity, ::AbilitiesIndex const ability);
+#endif
 // NOLINTEND
 
 } // namespace BlockSourceInternal

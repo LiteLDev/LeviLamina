@@ -44,11 +44,9 @@ public:
     MCNAPI JumpAroundTargetGoalDefinition(::SharedTypes::v1_26_20::JumpAroundTargetGoalDefinition const&);
 #endif
 
-    MCNAPI bool operator==(::SharedTypes::v1_26_20::JumpAroundTargetGoalDefinition const&) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~JumpAroundTargetGoalDefinition();
-#endif
+
+    MCNAPI bool operator==(::SharedTypes::v1_26_20::JumpAroundTargetGoalDefinition const&) const;
     // NOLINTEND
 
 public:
@@ -104,9 +102,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

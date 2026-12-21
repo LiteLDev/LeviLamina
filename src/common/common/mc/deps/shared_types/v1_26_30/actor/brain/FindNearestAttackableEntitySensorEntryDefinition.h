@@ -42,6 +42,10 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&
     );
 
+    MCNAPI FindNearestAttackableEntitySensorEntryDefinition(
+        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&
+    );
+
     MCNAPI ~FindNearestAttackableEntitySensorEntryDefinition();
 
     MCNAPI bool operator==(
@@ -49,10 +53,6 @@ public:
     ) const;
 
 #if defined(LL_PLAT_A)
-    MCNAPI FindNearestAttackableEntitySensorEntryDefinition(
-        ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&
-    );
-
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&);
 
@@ -127,10 +127,8 @@ public:
         ::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition const&
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void*
     $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::FindNearestAttackableEntitySensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

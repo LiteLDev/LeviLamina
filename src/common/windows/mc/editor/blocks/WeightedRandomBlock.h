@@ -23,7 +23,7 @@ public:
     // NOLINTBEGIN
     WeightedRandomBlock() = default;
 
-    WeightedRandomBlock(::Block const*, int const);
+    WeightedRandomBlock(::Block const*, int);
     // NOLINTEND
 
 public:

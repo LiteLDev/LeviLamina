@@ -29,14 +29,23 @@ MCNAPI void checkAttachToEntity(
     ::MinecraftCamera::CameraAttachToEntityComponent attachToEntityComp,
     ::ICameraAPI const&                              cameraAPI
 );
+
+MCNAPI void doDefaultAttach(
+    ::MinecraftCamera::CameraLookAtPositionComponent&   lookAtPosComp,
+    ::MinecraftCamera::CameraAdjustedPositionComponent& adjPosComp,
+    ::ICameraAPI const&                                 cameraAPI,
+    float                                               frameInterpolation
+);
 #endif
 
+#if defined(LL_PLAT_A)
 MCNAPI void doDefaultAttach(
     ::MinecraftCamera::CameraLookAtPositionComponent&   lookAtPosComp,
     ::MinecraftCamera::CameraAdjustedPositionComponent& adjPosComp,
     ::ICameraAPI const&                                 cameraAPI,
     float const                                         frameInterpolation
 );
+#endif
 
 MCNAPI void doSpecifiedAttach(
     ::MinecraftCamera::CameraLookAtPositionComponent&   lookAtPosComp,

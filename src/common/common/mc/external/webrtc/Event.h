@@ -37,7 +37,7 @@ public:
 
     MCNAPI void Set();
 
-    MCNAPI bool Wait(::webrtc::TimeDelta give_up_after, ::webrtc::TimeDelta);
+    MCNAPI bool Wait(::webrtc::TimeDelta give_up_after, ::webrtc::TimeDelta warn_after);
     // NOLINTEND
 
 public:

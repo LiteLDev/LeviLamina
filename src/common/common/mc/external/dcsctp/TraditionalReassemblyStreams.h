@@ -54,10 +54,10 @@ public:
         MCNAPI uint64 AssembleMessage(
             ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
                 ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> start,
+                ::dcsctp::Data>>>>,
             ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
                 ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> end
+                ::dcsctp::Data>>>>
         );
 #endif
 
@@ -114,10 +114,7 @@ public:
         // member functions
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI OrderedStream(
-            ::dcsctp::TraditionalReassemblyStreams*         parent,
-            ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> next_ssn
-        );
+        MCNAPI OrderedStream(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
 #endif
 
         MCNAPI int
@@ -144,10 +141,7 @@ public:
         // special member functions without symbols
         // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-        OrderedStream(
-            ::dcsctp::TraditionalReassemblyStreams*         parent,
-            ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> next_ssn
-        );
+        OrderedStream(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
 #endif
         // NOLINTEND
 
@@ -162,10 +156,8 @@ public:
         // constructor thunks
         // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-        MCNAPI void* $constructor(
-            ::dcsctp::TraditionalReassemblyStreams*         parent,
-            ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort> next_ssn
-        );
+        MCNAPI void*
+        $constructor(::dcsctp::TraditionalReassemblyStreams*, ::webrtc::StrongAlias<::dcsctp::SSNTag, ushort>);
 #endif
         // NOLINTEND
     };
@@ -191,7 +183,7 @@ public:
         MCNAPI uint64 TryToAssembleMessage(
             ::std::_Tree_iterator<::std::_Tree_val<::std::_Tree_simple_types<::std::pair<
                 ::dcsctp::UnwrappedSequenceNumber<::webrtc::StrongAlias<::dcsctp::TSNTag, uint>> const,
-                ::dcsctp::Data>>>> iter
+                ::dcsctp::Data>>>>
         );
 #endif
 

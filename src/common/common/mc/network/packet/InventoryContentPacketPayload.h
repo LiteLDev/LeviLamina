@@ -29,6 +29,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~InventoryContentPacketPayload();
 
+#if !defined(LL_PLAT_A)
+    MCNAPI ::InventoryContentPacketPayload& operator=(::InventoryContentPacketPayload&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI InventoryContentPacketPayload(::InventoryContentPacketPayload const&);
 #endif
@@ -45,6 +49,11 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    InventoryContentPacketPayload& operator=(InventoryContentPacketPayload const&);
+    InventoryContentPacketPayload(InventoryContentPacketPayload const&);
+#endif
+
 #if defined(LL_PLAT_A)
     InventoryContentPacketPayload& operator=(InventoryContentPacketPayload const&);
 #endif

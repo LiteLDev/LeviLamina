@@ -37,12 +37,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::shared_ptr<::ClientBlockPipeline::Material const> _lookupMaterialInfo(
-        ::ClientBlockPipeline::BlockSchematic const& blockSchematic,
-        ::BlockMaterialInstancesComponent const&     materialInstance,
-        ::std::string const&                         materialInstanceName
-    );
-
     MCNAPI void bake(
         ::ClientBlockPipeline::BlockSchematic const& blockSchematic,
         ::BlockMaterialInstancesComponent const&     materialInstance
@@ -68,6 +62,12 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::std::shared_ptr<::ClientBlockPipeline::Material const> _lookupMaterialInfo(
+        ::ClientBlockPipeline::BlockSchematic const& blockSchematic,
+        ::BlockMaterialInstancesComponent const&     materialInstance,
+        ::std::string const&                         materialInstanceName
+    );
+
 #if defined(LL_PLAT_A)
     MCNAPI static void bake(
         ::BlockBakedMaterialDataComponent&           bakedMaterialData,

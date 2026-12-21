@@ -34,6 +34,8 @@ public:
 #if defined(LL_PLAT_S)
     MCNAPI explicit BakeTool(::Bedrock::Resources::BakeConfig config);
 
+    MCNAPI ~BakeTool();
+
     MCNAPI int bake();
 
     MCNAPI int bakeBrpak();
@@ -48,13 +50,6 @@ public:
     copyManifestWithVersionStamp(::Core::PathView sourcePath, ::Core::PathView destPath, ::SemVersionConstant version);
 
     MCNAPI ::Bedrock::Result<void> copyRegularFile(::Core::PathView sourcePath, ::Core::PathView destPath);
-
-    MCNAPI ::std::vector<::Core::Path> gatherFilesRecursively(
-        ::Core::PathView                                                            srcPath,
-        ::Core::PathView                                                            dstPath,
-        ::Core::PathView                                                            dstArchivePath,
-        ::std::function<void(::Core::PathView, ::Core::PathView, ::Core::PathView)> processDirectoryFunc
-    );
 
     MCNAPI int
     optimizeFilesInFolder(::Core::PathView srcPath, ::Core::PathView dstPath, ::Core::PathView dstArchivePath);
@@ -73,13 +68,6 @@ public:
     MCNAPI void outputLog() const;
 
     MCNAPI int packageBrpakSinglePack(::Core::PathView packRoot, ::Core::PathView destPath);
-
-    MCNAPI void processFilesInFolder(
-        ::Core::PathView                                                            packRoot,
-        ::Core::PathView                                                            destPath,
-        ::Core::PathView                                                            archivesRoot,
-        ::std::function<void(::Core::PathView, ::Core::PathView, ::Core::PathView)> processDirectoryFunc
-    );
 
     MCNAPI void processSubPacks(
         ::Core::PathView                                          packRoot,
@@ -112,8 +100,36 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_S)
     BakeTool& operator=(BakeTool const&);
     BakeTool();
+    BakeTool(BakeTool const&);
+#endif
+
+#if !defined(LL_PLAT_S)
+    BakeTool& operator=(BakeTool const&);
+    BakeTool();
+#endif
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI static ::std::vector<::Core::Path> gatherFilesRecursively(
+        ::Core::PathView                                                            srcPath,
+        ::Core::PathView                                                            dstPath,
+        ::Core::PathView                                                            dstArchivePath,
+        ::std::function<void(::Core::PathView, ::Core::PathView, ::Core::PathView)> processDirectoryFunc
+    );
+
+    MCNAPI static void processFilesInFolder(
+        ::Core::PathView                                                            packRoot,
+        ::Core::PathView                                                            destPath,
+        ::Core::PathView                                                            archivesRoot,
+        ::std::function<void(::Core::PathView, ::Core::PathView, ::Core::PathView)> processDirectoryFunc
+    );
+#endif
     // NOLINTEND
 
 public:
@@ -131,6 +147,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Bedrock::Resources::BakeConfig config);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_S)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

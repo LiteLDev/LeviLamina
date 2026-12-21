@@ -32,6 +32,8 @@ public:
     MCNAPI SessionInfo();
 #endif
 
+    MCNAPI ~SessionInfo();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::std::string const& getBranchId() const;
 
@@ -52,8 +54,6 @@ public:
     MCNAPI ::std::string const& getSessionId() const;
 
     MCNAPI ::std::map<::std::string, ::std::string>& getTags();
-
-    MCNAPI ~SessionInfo();
 #endif
     // NOLINTEND
 
@@ -68,14 +68,8 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    SessionInfo& operator=(SessionInfo const&);
-#endif
-
-#if defined(LL_PLAT_A)
     SessionInfo& operator=(SessionInfo const&);
     SessionInfo(SessionInfo const&);
-#endif
     // NOLINTEND
 
 public:
@@ -89,9 +83,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

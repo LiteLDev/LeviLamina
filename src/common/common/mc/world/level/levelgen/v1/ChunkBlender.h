@@ -42,7 +42,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ChunkBlender(::ChunkPos, ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>>&&, short);
+#endif
+
+#if defined(LL_PLAT_A)
     ChunkBlender(::ChunkPos const, ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>>&&, short const);
+#endif
 
     ~ChunkBlender() = default;
     // NOLINTEND

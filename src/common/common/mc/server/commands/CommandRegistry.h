@@ -281,9 +281,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~ChainedSubcommand();
-#endif
         // NOLINTEND
 
     public:
@@ -335,9 +333,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -366,9 +362,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Enum();
-#endif
         // NOLINTEND
 
     public:
@@ -420,9 +414,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -453,7 +445,7 @@ public:
         // NOLINTBEGIN
         MCNAPI ~RegistryState();
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI RegistryState(::CommandRegistry::RegistryState const&);
 #endif
         // NOLINTEND
@@ -461,7 +453,7 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         RegistryState& operator=(RegistryState const&);
 #endif
         // NOLINTEND
@@ -469,7 +461,7 @@ public:
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void* $constructor(::CommandRegistry::RegistryState const&);
 #endif
         // NOLINTEND
@@ -996,7 +988,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~SemanticInfo();
 #endif
         // NOLINTEND
@@ -1004,7 +996,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND
@@ -1091,17 +1083,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ParseTable();
-#endif
         // NOLINTEND
 
     public:
         // constructor thunks
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void* $constructor();
-#endif
         // NOLINTEND
     };
 
@@ -1350,7 +1338,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string describe(::CommandRegistry::Symbol symbol) const;
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_A)
     MCNAPI ::std::string describe(
         ::CommandRegistry::Signature const& command,
         ::std::string const&                alias,
@@ -1359,9 +1347,7 @@ public:
         uint*                               start,
         uint*                               length
     ) const;
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI bool enabledInEditor(::std::string const& nameIn) const;
 #endif
 
@@ -1413,8 +1399,6 @@ public:
 #if defined(LL_PLAT_A)
     MCAPI uint64 getEnumData(::CommandRegistry::ParseToken const& token) const;
 #endif
-
-    MCNAPI ::InvertableFilter<::std::string> getInvertableFilter(::CommandRegistry::ParseToken const& token) const;
 
 #if !defined(LL_PLAT_S)
     MCNAPI ::CommandSyntaxInformation getOverloadSyntaxInformation(
@@ -1537,6 +1521,16 @@ public:
 
     MCAPI ::std::string symbolToString(::CommandRegistry::Symbol symbol) const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI ::std::string describe(
+        ::std::string const&               alias,
+        ::CommandRegistry::Overload const& overload,
+        uint                               highlight,
+        uint*                              start,
+        uint*                              length
+    ) const;
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ::CommandRegistry::Symbol _addChainedSubcommandValuesInternal(
         ::std::string const&                                   name,
@@ -1595,6 +1589,8 @@ public:
             ::std::vector<::std::string>&
         ) const
     );
+
+    MCNAPI ::InvertableFilter<::std::string> getInvertableFilter(::CommandRegistry::ParseToken const& token) const;
 #endif
     // NOLINTEND
 
@@ -1636,6 +1632,10 @@ public:
         ::CommandRegistry::Symbol      symbol,
         ::CommandRegistry::Symbol      boundSymbol
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::InvertableFilter<::std::string> getInvertableFilter(::CommandRegistry::ParseToken const& token);
+#endif
 
     MCNAPI static ::CommandRegistry::ParseToken*
     kill(::CommandRegistry::ParseToken& parent, ::CommandRegistry::Symbol symbol);

@@ -25,9 +25,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~TransactionFrameSourceTarget();
-#endif
     // NOLINTEND
 
 public:
@@ -39,16 +37,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TransactionFrameSourceTarget& operator=(TransactionFrameSourceTarget const&);
-    TransactionFrameSourceTarget();
-#endif
-
-#if defined(LL_PLAT_A)
     TransactionFrameSourceTarget& operator=(TransactionFrameSourceTarget const&);
     TransactionFrameSourceTarget();
     TransactionFrameSourceTarget(TransactionFrameSourceTarget const&);
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

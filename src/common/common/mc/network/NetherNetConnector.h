@@ -97,32 +97,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~NewIncomingConnectionEvent();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        NewIncomingConnectionEvent& operator=(NewIncomingConnectionEvent const&);
-        NewIncomingConnectionEvent();
-#endif
-
-#if defined(LL_PLAT_A)
         NewIncomingConnectionEvent& operator=(NewIncomingConnectionEvent const&);
         NewIncomingConnectionEvent();
         NewIncomingConnectionEvent(NewIncomingConnectionEvent const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -136,7 +125,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI ~NewOutgoingConnectionEvent();
 #endif
         // NOLINTEND
@@ -144,12 +133,12 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         NewOutgoingConnectionEvent& operator=(NewOutgoingConnectionEvent const&);
         NewOutgoingConnectionEvent();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         NewOutgoingConnectionEvent& operator=(NewOutgoingConnectionEvent const&);
         NewOutgoingConnectionEvent();
         NewOutgoingConnectionEvent(NewOutgoingConnectionEvent const&);
@@ -159,7 +148,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND

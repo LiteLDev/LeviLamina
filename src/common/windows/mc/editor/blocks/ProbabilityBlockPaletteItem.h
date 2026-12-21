@@ -15,34 +15,26 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ProbabilityBlockPaletteItem();
+
     MCNAPI ::Editor::ProbabilityBlockPaletteItem& operator=(::Editor::ProbabilityBlockPaletteItem const&);
 
 #if defined(LL_PLAT_C)
     MCNAPI bool operator==(::Editor::ProbabilityBlockPaletteItem const& other) const;
-
-    MCNAPI ~ProbabilityBlockPaletteItem();
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    ProbabilityBlockPaletteItem();
-#endif
-
-#if defined(LL_PLAT_C)
     ProbabilityBlockPaletteItem();
     ProbabilityBlockPaletteItem(ProbabilityBlockPaletteItem const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

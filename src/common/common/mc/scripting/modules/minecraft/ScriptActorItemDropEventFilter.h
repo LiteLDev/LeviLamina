@@ -29,11 +29,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorItemDropEventFilterData const& data);
-
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptActorItemDropEventFilter();
-#endif
+
+    MCNAPI bool shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptActorItemDropEventFilterData const& data);
     // NOLINTEND
 
 public:
@@ -45,9 +43,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

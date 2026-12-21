@@ -25,10 +25,22 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptPacketEventFilter(::ScriptModuleMinecraftNet::EventFilters::ScriptPacketEventFilter const&);
+
+    MCNAPI ~ScriptPacketEventFilter();
+
+    MCNAPI ::ScriptModuleMinecraftNet::EventFilters::ScriptPacketEventFilter&
+    operator=(::ScriptModuleMinecraftNet::EventFilters::ScriptPacketEventFilter const&);
+#endif
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    ScriptPacketEventFilter& operator=(ScriptPacketEventFilter const&);
     ScriptPacketEventFilter();
 #endif
     // NOLINTEND
@@ -38,6 +50,22 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI static ::Scripting::InterfaceBinding bind();
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftNet::EventFilters::ScriptPacketEventFilter const&);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

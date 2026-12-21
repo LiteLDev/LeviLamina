@@ -29,6 +29,12 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ::Editor::Network::RpcCallPayload& operator=(::Editor::Network::RpcCallPayload const&);
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     RpcCallPayload() = default;
@@ -37,7 +43,6 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    RpcCallPayload& operator=(RpcCallPayload const&);
     RpcCallPayload(RpcCallPayload const&);
     // NOLINTEND
 

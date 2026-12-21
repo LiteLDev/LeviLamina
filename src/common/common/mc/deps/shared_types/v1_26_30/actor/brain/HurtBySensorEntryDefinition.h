@@ -31,6 +31,8 @@ public:
     MCNAPI
     HurtBySensorEntryDefinition(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
 
+    MCNAPI HurtBySensorEntryDefinition(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
+
     MCNAPI ~HurtBySensorEntryDefinition();
 
     MCNAPI ::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&
@@ -40,10 +42,6 @@ public:
     operator=(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
 
     MCNAPI bool operator==(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI HurtBySensorEntryDefinition(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:
@@ -75,9 +73,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_26_30::Brain::MemorySensors::HurtBySensorEntryDefinition&&);
-#endif
     // NOLINTEND
 
 public:

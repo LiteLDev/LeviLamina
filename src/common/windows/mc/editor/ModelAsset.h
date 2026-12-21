@@ -19,6 +19,8 @@ public:
     // member functions
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
+    MCNAPI ModelAsset(::Editor::Mesh::ModelAsset&&);
+
     MCNAPI ~ModelAsset();
 #endif
     // NOLINTEND
@@ -35,6 +37,14 @@ public:
     ModelAsset& operator=(ModelAsset const&);
     ModelAsset();
     ModelAsset(ModelAsset const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Editor::Mesh::ModelAsset&&);
 #endif
     // NOLINTEND
 

@@ -18,7 +18,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI HistoricPredictionData(int slot, ::ItemStack&& item);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~HistoricPredictionData();
 #endif
     // NOLINTEND
@@ -48,7 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

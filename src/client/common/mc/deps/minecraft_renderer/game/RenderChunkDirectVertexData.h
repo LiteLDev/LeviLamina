@@ -32,7 +32,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    explicit RenderChunkDirectVertexData(::std::optional<::dragon::RenderMetadata>);
+#endif
+
+#if defined(LL_PLAT_A)
     explicit RenderChunkDirectVertexData(::std::optional<::dragon::RenderMetadata> const);
+#endif
     // NOLINTEND
 
 public:

@@ -103,11 +103,25 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI explicit Trade2ContainerManagerController(::std::weak_ptr<::Trade2ContainerManagerModel> pModel);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _consumeIngredients(uchar numCrafts);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _consumeIngredients(uchar const numCrafts);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void _consumeMaterials(int amount, ::ContainerEnumName ingredientContainerEnumName);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _consumeMaterials(int amount, ::ContainerEnumName const ingredientContainerEnumName);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void _createResult(bool shouldPlayAudio);
 
     MCNAPI bool _handleTransferTrade(::SlotData const& srcSlot, ::SlotData const& dstSlot);

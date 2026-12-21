@@ -14,17 +14,13 @@
 #include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
 #include "mc/world/actor/ActorTerrainInterlockData.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ClockSpriteCalculator.h"
 #include "mc/world/item/CompassSpriteCalculator.h"
 #include "mc/world/item/ItemStack.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/item/ItemStackBase.h"
-#endif
 #include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"

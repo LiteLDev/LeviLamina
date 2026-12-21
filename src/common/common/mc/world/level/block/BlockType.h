@@ -626,7 +626,13 @@ public:
         ::HandSlot        handSlot
     ) const;
 
+#if !defined(LL_PLAT_A)
+    virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     virtual void
     destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;
@@ -1404,8 +1410,13 @@ public:
         ::HandSlot        handSlot
     ) const;
 
-    LL_PLATVAL_CA(MCFOLD, MCNAPI)
-    bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#if !defined(LL_PLAT_A)
+    MCFOLD bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion version) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool $breaksFallingBlocks(::Block const& block, ::BaseGameVersion const version) const;
+#endif
 
     LL_PLATVAL_CA(MCFOLD, MCNAPI)
     void $destroy(::BlockSource& region, ::BlockPos const& pos, ::Block const& block, ::Actor* entitySource) const;

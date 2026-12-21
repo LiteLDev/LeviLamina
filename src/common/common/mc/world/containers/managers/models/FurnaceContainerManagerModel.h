@@ -99,12 +99,16 @@ public:
     MCNAPI ::std::vector<::ItemInstance> getUnlockedRecipeIngredientsForResult(::ItemInstance const& item) const;
 
     MCNAPI bool isFinished(::std::string& outputName, int& outputId, int& outputAuxValue);
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::IngredientSearchInfo searchIngredientInContainers(
         ::ItemInstance const&                   itemInstance,
         ::std::vector<::ContainerModel*> const& containers
     ) const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void setIsFiltering(bool smeltableFilterOn);
 
     MCNAPI void setSearchString(::std::string const& searchString);
@@ -123,6 +127,17 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     FurnaceContainerManagerModel();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::IngredientSearchInfo searchIngredientInContainers(
+        ::ItemInstance const&                   itemInstance,
+        ::std::vector<::ContainerModel*> const& containers
+    );
+#endif
     // NOLINTEND
 
 public:

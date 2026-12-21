@@ -33,15 +33,15 @@ public:
     CreateUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) = 0;
 
     virtual ::std::shared_ptr<::webrtc::AsyncPacketSocket>
-    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort min_port, ushort max_port) = 0;
+    CreateGlobalUdpSocket(::webrtc::SocketAddress const& address, ushort minPort, ushort maxPort) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncListenSocket>
-    CreateServerTcpSocket(::webrtc::SocketAddress const& local_address, ushort min_port, ushort max_port, int opts) = 0;
+    CreateServerTcpSocket(::webrtc::SocketAddress const&, ushort, ushort, int) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncPacketSocket> CreateClientTcpSocket(
-        ::webrtc::SocketAddress const&          local_address,
-        ::webrtc::SocketAddress const&          remote_address,
-        ::webrtc::PacketSocketTcpOptions const& tcp_options
+        ::webrtc::SocketAddress const&,
+        ::webrtc::SocketAddress const&,
+        ::webrtc::PacketSocketTcpOptions const&
     ) = 0;
 
     virtual ::std::unique_ptr<::webrtc::AsyncDnsResolverInterface> CreateAsyncDnsResolver() = 0;

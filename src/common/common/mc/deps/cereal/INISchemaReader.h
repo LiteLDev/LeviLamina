@@ -93,7 +93,13 @@ public:
 
     virtual uint64 length(uint64) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const) /*override*/;
+#endif
 
     virtual ::std::string_view pushNextMember() /*override*/;
 

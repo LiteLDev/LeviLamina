@@ -144,12 +144,23 @@ public:
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityPresent(::ActorDefinitionIdentifier const& actorIdentifier, ::BlockPos const& pos, bool isPresent) = 0;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
+        ::ActorDefinitionIdentifier const& actorIdentifier,
+        ::BlockPos const&                  pos,
+        float                              distance,
+        bool                               isPresent
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::optional<::gametest::GameTestError> assertEntityPresent(
         ::ActorDefinitionIdentifier const& actorIdentifier,
         ::BlockPos const&                  pos,
         float const                        distance,
         bool                               isPresent
     ) = 0;
+#endif
 
     virtual ::std::optional<::gametest::GameTestError>
     assertEntityInstancePresent(::Actor const* actor, ::BlockPos const& pos, bool expectedPresent) = 0;

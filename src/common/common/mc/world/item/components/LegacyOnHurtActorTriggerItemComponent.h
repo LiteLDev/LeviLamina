@@ -5,9 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
 #include "mc/util/molang/ExpressionNode.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/molang/IComplexExpression.h"
 #endif
 #include "mc/world/actor/DefinitionTrigger.h"
 #include "mc/world/item/components/ItemComponent.h"

@@ -41,12 +41,10 @@ public:
         ::std::function<void(::Puv::LoadResult<::ComponentItemDataAll_Latest>&)> validatorFn
     );
 
+    MCNAPI ~ComponentItemDataLoader();
+
     MCNAPI ::Puv::LoadResult<::ComponentItemDataAll_Latest>
     load(::Json::Value const& input, ::SemVersion const& documentVersion) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~ComponentItemDataLoader();
-#endif
     // NOLINTEND
 
 public:
@@ -69,8 +67,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

@@ -3,6 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/util/AnimationMode.h"
+#include "mc/util/Mirror.h"
+#include "mc/util/Rotation.h"
+#endif
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/chunk/IRequestAction.h"
 #include "mc/world/level/dimension/DimensionType.h"
@@ -77,7 +84,7 @@ public:
 #if !defined(LL_PLAT_A)
     StructureAnimationAction(
         ::std::unique_ptr<::StructureAnimationData> structureAnimationData,
-        ::DimensionType const                       dimensionType
+        ::DimensionType                             dimensionType
     );
 #endif
     // NOLINTEND

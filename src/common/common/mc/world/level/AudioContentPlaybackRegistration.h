@@ -14,31 +14,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~AudioContentPlaybackRegistration();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    AudioContentPlaybackRegistration& operator=(AudioContentPlaybackRegistration const&);
-    AudioContentPlaybackRegistration();
-#endif
-
-#if defined(LL_PLAT_A)
     AudioContentPlaybackRegistration& operator=(AudioContentPlaybackRegistration const&);
     AudioContentPlaybackRegistration();
     AudioContentPlaybackRegistration(AudioContentPlaybackRegistration const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

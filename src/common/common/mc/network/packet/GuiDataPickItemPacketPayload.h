@@ -14,8 +14,14 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_A)
+    MCNAPI GuiDataPickItemPacketPayload(::GuiDataPickItemPacketPayload const&);
+#endif
+
     MCNAPI ~GuiDataPickItemPacketPayload();
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ::GuiDataPickItemPacketPayload& operator=(::GuiDataPickItemPacketPayload&&);
 #endif
     // NOLINTEND
 
@@ -28,10 +34,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    GuiDataPickItemPacketPayload& operator=(GuiDataPickItemPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::GuiDataPickItemPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

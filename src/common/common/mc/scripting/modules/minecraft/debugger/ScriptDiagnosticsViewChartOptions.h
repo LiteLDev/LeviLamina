@@ -31,6 +31,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~ScriptDiagnosticsViewChartOptions();
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::ScriptModuleDebugUtilities::ScriptDiagnosticsViewChartOptions const& other) const;
 #endif
@@ -42,6 +46,14 @@ public:
     MCNAPI static ::Scripting::InterfaceBinding bind();
 
     MCNAPI static ::Scripting::EnumBinding bindTypeEnum();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

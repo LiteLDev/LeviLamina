@@ -8,11 +8,9 @@
 class ActorOwnerComponent;
 class StrictEntityContext;
 struct ActorDataFlagComponent;
-struct ActorTickedComponent;
 struct ClientLeashedRopeTickComponent;
 struct SynchedActorDataComponent;
 template <typename... T0> class EntityModifier;
-template <typename... T0> struct Include;
 #endif
 // clang-format on
 
@@ -22,10 +20,8 @@ namespace TickLeashedRopeSimulationSystem {
 // NOLINTBEGIN
 #if defined(LL_PLAT_C)
 MCNAPI void tickEntity(
-    ::entt::type_list<::Include<::ActorTickedComponent const>>,
-    ::StrictEntityContext const&    context,
-    ::ActorDataFlagComponent const& actorDataFlagComponent,
-    ::ClientLeashedRopeTickComponent const&,
+    ::StrictEntityContext const&                              context,
+    ::ActorDataFlagComponent const&                           actorDataFlagComponent,
     ::SynchedActorDataComponent const&                        synchedActorDataComponent,
     ::ActorOwnerComponent&                                    actorOwnerComponent,
     ::EntityModifier<::ClientLeashedRopeTickComponent> const& ropeTickModifier

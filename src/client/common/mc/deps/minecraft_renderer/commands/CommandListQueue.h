@@ -36,6 +36,8 @@ public:
     );
 #endif
 
+    MCNAPI ~CommandListQueue();
+
 #if defined(LL_PLAT_A)
     MCNAPI void generateAndQueue(::std::function<void(::CommandListTaskContext&)> func);
 #endif
@@ -57,8 +59,6 @@ public:
         ::WorkerPool*                                             renderingPool,
         ::gsl::span<::std::reference_wrapper<::WorkerPool>> const helperPools
     );
-
-    MCNAPI ~CommandListQueue();
 #endif
     // NOLINTEND
 
@@ -93,8 +93,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

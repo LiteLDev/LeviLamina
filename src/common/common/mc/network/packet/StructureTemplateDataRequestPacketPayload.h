@@ -29,9 +29,11 @@ public:
     );
 #endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI ~StructureTemplateDataRequestPacketPayload();
+#if !defined(LL_PLAT_A)
+    MCNAPI StructureTemplateDataRequestPacketPayload(::StructureTemplateDataRequestPacketPayload const&);
 #endif
+
+    MCNAPI ~StructureTemplateDataRequestPacketPayload();
     // NOLINTEND
 
 public:
@@ -50,6 +52,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    StructureTemplateDataRequestPacketPayload& operator=(StructureTemplateDataRequestPacketPayload const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
@@ -60,13 +70,15 @@ public:
         ::StructureTemplateRequestOperation requestOperation
     );
 #endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::StructureTemplateDataRequestPacketPayload const&);
+#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

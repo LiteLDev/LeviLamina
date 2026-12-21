@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
-#endif
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"

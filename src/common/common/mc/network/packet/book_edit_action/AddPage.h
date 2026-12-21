@@ -18,6 +18,8 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
     MCNAPI AddPage(::BookEditAction::AddPage const&);
+
+    MCNAPI ::BookEditAction::AddPage& operator=(::BookEditAction::AddPage&&);
 #endif
 
 #if defined(LL_PLAT_A)

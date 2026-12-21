@@ -23,26 +23,17 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::string injectIntoSdp(::std::string const& sdp) const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~IdentityAssertion();
-#endif
+
+    MCNAPI ::std::string injectIntoSdp(::std::string const& sdp) const;
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    IdentityAssertion& operator=(IdentityAssertion const&);
-    IdentityAssertion();
-#endif
-
-#if defined(LL_PLAT_A)
     IdentityAssertion& operator=(IdentityAssertion const&);
     IdentityAssertion();
     IdentityAssertion(IdentityAssertion const&);
-#endif
     // NOLINTEND
 
 public:
@@ -59,9 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

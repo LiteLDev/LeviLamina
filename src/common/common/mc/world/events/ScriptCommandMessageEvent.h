@@ -35,6 +35,8 @@ public:
         ::std::optional<::BlockObject>   blockObject,
         ::std::optional<::ActorUniqueID> initiatorId
     );
+
+    MCNAPI ScriptCommandMessageEvent(::ScriptCommandMessageEvent const&);
 #endif
 
     MCNAPI ~ScriptCommandMessageEvent();
@@ -58,9 +60,16 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    ScriptCommandMessageEvent& operator=(ScriptCommandMessageEvent const&);
+    ScriptCommandMessageEvent();
+#endif
+
+#if defined(LL_PLAT_A)
     ScriptCommandMessageEvent& operator=(ScriptCommandMessageEvent const&);
     ScriptCommandMessageEvent();
     ScriptCommandMessageEvent(ScriptCommandMessageEvent const&);
+#endif
     // NOLINTEND
 
 public:
@@ -75,6 +84,8 @@ public:
         ::std::optional<::BlockObject>   blockObject,
         ::std::optional<::ActorUniqueID> initiatorId
     );
+
+    MCNAPI void* $constructor(::ScriptCommandMessageEvent const&);
 #endif
     // NOLINTEND
 

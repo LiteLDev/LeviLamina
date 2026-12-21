@@ -276,6 +276,17 @@ public:
 
     virtual ::Core::FilePathManager& getFilePathManager() const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void navigateToDeleteAreaProgressScreen(
+        ::std::string_view     screenName,
+        ::std::chrono::seconds secondsBeforeUserCanCancel,
+        ::std::chrono::seconds secondsBeforeClientShouldCancel,
+        ::std::vector<::std::tuple<::Core::PathBuffer<::Core::BasicStackString<char, 1024>>, ::std::string>> paths,
+        ::std::function<void()> completeCallback
+    ) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void navigateToDeleteAreaProgressScreen(
         ::std::string_view           screenName,
         ::std::chrono::seconds const secondsBeforeUserCanCancel,
@@ -283,6 +294,7 @@ public:
         ::std::vector<::std::tuple<::Core::PathBuffer<::Core::BasicStackString<char, 1024>>, ::std::string>> paths,
         ::std::function<void()> completeCallback
     ) const = 0;
+#endif
 
     virtual ::Bedrock::PubSub::Subscription registerToContentItemCollectionReload(
         ::StorageManager::ContentType                   type,

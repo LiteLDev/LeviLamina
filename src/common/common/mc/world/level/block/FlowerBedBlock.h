@@ -97,7 +97,13 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static bool tryGrow(::BlockSource& region, ::BlockPos pos);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool tryGrow(::BlockSource& region, ::BlockPos const pos);
+#endif
     // NOLINTEND
 
 public:

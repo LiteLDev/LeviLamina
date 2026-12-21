@@ -53,17 +53,13 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~NewAnimation();
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -100,12 +96,13 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
     MCNAPI void _addNextAnimation(
         ::UIAnim&                                               anim,
         ::std::map<::std::string, ::std::shared_ptr<::UIAnim>>& animationNames,
-        ::std::shared_ptr<::UIAnim> const&                      firstAnim,
         ::UIControlFactory&                                     factory
     );
+#endif
 
     MCNAPI ::ui::AnimationStatus _animationTick(::mce::TimeStep const& timeStep);
 
@@ -132,6 +129,13 @@ public:
     MCNAPI bool isEventListener() const;
 
     MCNAPI void updateProperties();
+
+    MCNAPI void _addNextAnimation(
+        ::UIAnim&                                               anim,
+        ::std::map<::std::string, ::std::shared_ptr<::UIAnim>>& animationNames,
+        ::std::shared_ptr<::UIAnim> const&                      firstAnim,
+        ::UIControlFactory&                                     factory
+    );
 #endif
     // NOLINTEND
 

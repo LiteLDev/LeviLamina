@@ -43,9 +43,7 @@ public:
     LL_PLATVAL_CA(MCAPI, MCNAPI) void translate(float x, float y, float z);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void translate(::glm::vec3 const& t);
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ::Matrix& operator=(::Matrix const&);
 #endif
     // NOLINTEND

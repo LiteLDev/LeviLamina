@@ -4,11 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/scripting/debugger/script_debugger_messages/EventEnvelope.h"
-#if defined(LL_PLAT_A)
 #include "mc/scripting/debugger/script_debugger_messages/INetworkPayload.h"
 #include "mc/scripting/debugger/script_debugger_messages/NetworkPayload.h"
 #include "mc/scripting/diagnostics/DebuggerStat.h"
-#endif
 #include "mc/scripting/diagnostics/DebuggerStatEvent.h"
 
 // auto generated forward declare list
@@ -70,9 +68,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

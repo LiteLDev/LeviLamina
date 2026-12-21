@@ -74,12 +74,12 @@ public:
         ::MinEngineVersion const& geometryDataMinEngineVersion,
         ::std::string const&      animationData,
         ::std::string const&      capeId,
-        bool const                isTrustedSkin,
-        bool const                isPremium,
-        bool const                isPersona,
-        bool const                isPersonaCapeOnClassicSkin,
+        bool                      isTrustedSkin,
+        bool                      isPremium,
+        bool                      isPersona,
+        bool                      isPersonaCapeOnClassicSkin,
         bool                      isPrimaryUser,
-        bool const                overridesPlayerAppearance
+        bool                      overridesPlayerAppearance
     );
 #endif
 
@@ -334,12 +334,12 @@ public:
         ::MinEngineVersion const& geometryDataMinEngineVersion,
         ::std::string const&      animationData,
         ::std::string const&      capeId,
-        bool const                isTrustedSkin,
-        bool const                isPremium,
-        bool const                isPersona,
-        bool const                isPersonaCapeOnClassicSkin,
+        bool                      isTrustedSkin,
+        bool                      isPremium,
+        bool                      isPersona,
+        bool                      isPersonaCapeOnClassicSkin,
         bool                      isPrimaryUser,
-        bool const                overridesPlayerAppearance
+        bool                      overridesPlayerAppearance
     );
 #endif
 

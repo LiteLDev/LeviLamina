@@ -27,6 +27,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptSoundDefinitionFilter(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
 
+    MCNAPI ScriptSoundDefinitionFilter(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
+
     MCNAPI ~ScriptSoundDefinitionFilter();
 
 #if !defined(LL_PLAT_A)
@@ -36,10 +38,6 @@ public:
 
     MCNAPI ::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&
     operator=(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptSoundDefinitionFilter(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
-#endif
     // NOLINTEND
 
 public:
@@ -61,9 +59,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::ScriptSoundDefinitionFilter&&);
-#endif
     // NOLINTEND
 
 public:

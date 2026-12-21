@@ -156,13 +156,37 @@ public:
 
     virtual bool handleSwap(::SlotData const& slotA, ::SlotData const& slotB);
 
+#if !defined(LL_PLAT_A)
+    virtual bool handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool handleDestroy(::SelectedSlotInfo const& selected, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool handleDestroy(::SelectedSlotInfo const& selected, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool handleDestroy(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool handleDestroy(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual bool handleConsume(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool handleConsume(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
     virtual bool handleAddToStack(::SlotData const& dstSlot, ::SlotData const& srcSlot, ::ItemTakeType type);
 
@@ -351,14 +375,20 @@ public:
     _transferAll(::ItemTransferType const transferType, ::SlotData const& dstSlot, ::SlotData const& srcSlot);
 #endif
 
-#if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    bool _transferSpecial(
+#if defined(LL_PLAT_C)
+    MCAPI bool
+    _transferSpecial(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount, ::ItemSpecialLocation location);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool _transferSpecial(
         ::SlotData const&          srcSlot,
         ::ItemTransferAmount const transferAmount,
         ::ItemSpecialLocation      location
     );
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ::ItemStackRequestScope _tryBeginItemStackRequest(::ContainerManagerModel const* managerModel);
 
     MCNAPI void
@@ -559,15 +589,41 @@ public:
     );
 
     MCNAPI bool $handleSwap(::SlotData const& slotA, ::SlotData const& slotB);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $handleDrop(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $handleDestroy(::SelectedSlotInfo const& selected, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $handleDestroy(::SelectedSlotInfo const& selected, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $handleDestroy(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $handleDestroy(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $handleConsume(::SlotData const& srcSlot, ::ItemTransferAmount transferAmount);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $handleConsume(::SlotData const& srcSlot, ::ItemTransferAmount const transferAmount);
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI bool $handleAddToStack(::SlotData const& dstSlot, ::SlotData const& srcSlot, ::ItemTakeType type);
 
     MCNAPI void $closeContainers();

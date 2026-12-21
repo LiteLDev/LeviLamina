@@ -114,6 +114,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ComponentItemComponentData(::SharedTypes::v1_21_90::ComponentItemComponentData const&);
 
+    MCNAPI ComponentItemComponentData(::SharedTypes::v1_21_90::ComponentItemComponentData&&);
+
     MCNAPI ~ComponentItemComponentData();
 
     MCNAPI ::std::shared_ptr<::cereal::DynamicValue>
@@ -129,10 +131,6 @@ public:
 
     MCNAPI void
     setCustomComponent(::std::shared_ptr<::cereal::DynamicValue> data, ::cereal::SerializerContext const& context);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ComponentItemComponentData(::SharedTypes::v1_21_90::ComponentItemComponentData&&);
-#endif
     // NOLINTEND
 
 public:
@@ -146,9 +144,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::SharedTypes::v1_21_90::ComponentItemComponentData const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::SharedTypes::v1_21_90::ComponentItemComponentData&&);
-#endif
     // NOLINTEND
 
 public:

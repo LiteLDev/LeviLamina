@@ -61,6 +61,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~StorageManagementViews();
+
 #if defined(LL_PLAT_C)
     MCNAPI ::std::vector<::std::shared_ptr<::ContentItem const>> getAndExpandSelectedItems() const;
 #endif
@@ -68,10 +70,6 @@ public:
     MCNAPI ::ContentItemCollection& getSelectedView();
 
     MCNAPI ::std::array<::gsl::not_null<::std::shared_ptr<::StorageManagementViews::ContentTab>>, 6> getTabs();
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~StorageManagementViews();
-#endif
     // NOLINTEND
 
 public:
@@ -92,8 +90,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

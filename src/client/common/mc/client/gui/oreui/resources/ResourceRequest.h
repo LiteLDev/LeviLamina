@@ -32,7 +32,15 @@ public:
 
     MCNAPI explicit ResourceRequest(::cohtml::IAsyncResourceRequest const& request);
 
+#if defined(LL_PLAT_C)
+    MCNAPI ResourceRequest(::Gameface::ResourceRequest const&);
+#endif
+
     MCNAPI ~ResourceRequest();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::Gameface::ResourceRequest& operator=(::Gameface::ResourceRequest&&);
+#endif
     // NOLINTEND
 
 public:
@@ -44,6 +52,14 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ResourceRequest& operator=(ResourceRequest const&);
+#endif
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
@@ -51,6 +67,10 @@ public:
 #endif
 
     MCNAPI void* $constructor(::cohtml::IAsyncResourceRequest const& request);
+
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::Gameface::ResourceRequest const&);
+#endif
     // NOLINTEND
 
 public:

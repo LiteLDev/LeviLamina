@@ -35,6 +35,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ScriptForm(::ScriptModuleMinecraftServerUI::ScriptForm const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI ScriptForm(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> scriptPlayer,
@@ -47,8 +51,6 @@ public:
         ::ScriptModuleMinecraft::ScriptInvalidActorError,
         ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityError,
         ::Scripting::EngineError> close();
-
-    MCNAPI ::Scripting::Result<uint, ::Scripting::EngineError> generateId(::Scripting::DependencyLocator& locator);
 
     MCNAPI ::nonstd::expected<
         ::std::reference_wrapper<::Bedrock::DDUI::DataStoreSyncServer>,
@@ -95,8 +97,19 @@ public:
     // NOLINTEND
 
 public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Scripting::Result<uint, ::Scripting::EngineError>
+    generateId(::Scripting::DependencyLocator& locator);
+    // NOLINTEND
+
+public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptForm const&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(
         ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> scriptPlayer,

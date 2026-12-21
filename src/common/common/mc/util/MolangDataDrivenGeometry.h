@@ -23,9 +23,7 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI MolangDataDrivenGeometry(::std::shared_ptr<::DataDrivenGeometry> geometry, ::HashedString const& name);
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~MolangDataDrivenGeometry();
 #endif
     // NOLINTEND
@@ -63,7 +61,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

@@ -11,7 +11,7 @@ namespace Editor::BlockAdjacencyConstants {
 
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::add_lvalue_reference_t<::BlockPos const[]> Offsets();
+MCNAPI ::std::add_lvalue_reference_t<::BlockPos const[27]> Offsets();
 // NOLINTEND
 
 } // namespace Editor::BlockAdjacencyConstants

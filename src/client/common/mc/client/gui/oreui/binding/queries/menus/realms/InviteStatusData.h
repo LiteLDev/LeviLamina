@@ -25,7 +25,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    InviteStatusData(::std::string, ::Realms::PlayerInviteStatus const&);
+#endif
+
+#if defined(LL_PLAT_A)
     InviteStatusData(::std::string const, ::Realms::PlayerInviteStatus const&);
+#endif
     // NOLINTEND
 
 public:
@@ -37,9 +43,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

@@ -14,6 +14,18 @@ namespace mce::MeshGenUtil {
 // NOLINTBEGIN
 MCNAPI ::mce::VertexLayout findVertexLayout(::mce::MeshData const& data, bool splitStream);
 
+#if defined(LL_PLAT_C)
+MCNAPI void generateOldStyleRenderChunk(
+    ::mce::MeshData const&     data,
+    ::mce::VertexLayout const& format,
+    uint64                     vertexCount,
+    uint64                     indexSegmentSize,
+    uint                       indexSize,
+    ::std::vector<uchar>&      dataOut
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void generateOldStyleRenderChunk(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -22,7 +34,20 @@ MCNAPI void generateOldStyleRenderChunk(
     uint const                 indexSize,
     ::std::vector<uchar>&      dataOut
 );
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI void generateOldStyleTintedUIElement(
+    ::mce::MeshData const&     data,
+    ::mce::VertexLayout const& format,
+    uint64                     vertexCount,
+    uint64                     indexSegmentSize,
+    uint                       indexSize,
+    ::std::vector<uchar>&      dataOut
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void generateOldStyleTintedUIElement(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -31,7 +56,20 @@ MCNAPI void generateOldStyleTintedUIElement(
     uint const                 indexSize,
     ::std::vector<uchar>&      dataOut
 );
+#endif
 
+#if defined(LL_PLAT_C)
+MCNAPI void generateOldStyleUIElement(
+    ::mce::MeshData const&     data,
+    ::mce::VertexLayout const& format,
+    uint64                     vertexCount,
+    uint64                     indexSegmentSize,
+    uint                       indexSize,
+    ::std::vector<uchar>&      dataOut
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void generateOldStyleUIElement(
     ::mce::MeshData const&     data,
     ::mce::VertexLayout const& format,
@@ -40,6 +78,7 @@ MCNAPI void generateOldStyleUIElement(
     uint const                 indexSize,
     ::std::vector<uchar>&      dataOut
 );
+#endif
 
 #if defined(LL_PLAT_C)
 MCAPI void generateOldStyleVertexBufferData(

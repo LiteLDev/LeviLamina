@@ -275,7 +275,11 @@ public:
     MCNAPI bool isTexturepacksRequired() const;
 
     MCNAPI bool isWorldTemplateOptionLocked() const;
+#endif
 
+    MCNAPI ::LevelSettings& operator=(::LevelSettings&&);
+
+#if defined(LL_PLAT_A)
     MCNAPI ::LevelSettings& setBaseGameVersion(::BaseGameVersion const& baseGameVersion);
 
     MCNAPI ::LevelSettings& setBiomeOverride(::std::string const& biomeName);
@@ -339,10 +343,6 @@ public:
     MCNAPI bool shouldOverrideSavedSettings() const;
 
     MCNAPI bool useMsaGamertagsOnly() const;
-#endif
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ::LevelSettings& operator=(::LevelSettings&&);
 #endif
     // NOLINTEND
 

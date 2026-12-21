@@ -24,9 +24,7 @@ public:
     MCNAPI explicit EventMessage(::Util::CodeBuilder::Event const& event);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~EventMessage();
-#endif
     // NOLINTEND
 
 public:
@@ -42,16 +40,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    EventMessage& operator=(EventMessage const&);
-    EventMessage();
-#endif
-
-#if defined(LL_PLAT_A)
     EventMessage& operator=(EventMessage const&);
     EventMessage();
     EventMessage(EventMessage const&);
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

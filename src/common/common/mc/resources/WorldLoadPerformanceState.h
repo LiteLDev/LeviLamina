@@ -105,9 +105,7 @@ public:
         uint64                           processUsedInB,
         bool                             hasLocalPlayer
     );
-#endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~WorldLoadPerformanceState();
 #endif
     // NOLINTEND
@@ -115,12 +113,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     WorldLoadPerformanceState& operator=(WorldLoadPerformanceState const&);
     WorldLoadPerformanceState();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     WorldLoadPerformanceState& operator=(WorldLoadPerformanceState const&);
     WorldLoadPerformanceState();
     WorldLoadPerformanceState(WorldLoadPerformanceState const&);
@@ -138,7 +136,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

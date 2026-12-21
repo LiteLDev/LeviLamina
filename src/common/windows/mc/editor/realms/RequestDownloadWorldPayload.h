@@ -27,7 +27,7 @@ public:
     // NOLINTBEGIN
     RequestDownloadWorldPayload() = default;
 
-    RequestDownloadWorldPayload(::std::string const&, int const);
+    RequestDownloadWorldPayload(::std::string const&, int);
     // NOLINTEND
 
 public:

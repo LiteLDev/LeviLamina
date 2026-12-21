@@ -41,10 +41,17 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~StructureMetadata();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     StructureMetadata& operator=(StructureMetadata const&);
     StructureMetadata();
+    StructureMetadata(StructureMetadata const&);
     // NOLINTEND
 
 public:
@@ -60,6 +67,12 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

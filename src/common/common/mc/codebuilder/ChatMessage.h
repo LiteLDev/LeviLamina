@@ -17,32 +17,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ChatMessage();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ChatMessage& operator=(ChatMessage const&);
-    ChatMessage();
-#endif
-
-#if defined(LL_PLAT_A)
     ChatMessage& operator=(ChatMessage const&);
     ChatMessage();
     ChatMessage(ChatMessage const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

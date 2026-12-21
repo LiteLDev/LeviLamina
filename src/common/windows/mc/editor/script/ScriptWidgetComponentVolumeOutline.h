@@ -101,7 +101,7 @@ public:
 
     MCNAPI void _handleVolumeChangeEvent(
         ::Editor::RelativeVolumeListBlockVolume const&,
-        ::Editor::RelativeVolumeListBlockVolumeAction const action,
+        ::Editor::RelativeVolumeListBlockVolumeAction action,
         ::std::variant<
             ::Vec3 const,
             ::std::vector<::Vec3> const,

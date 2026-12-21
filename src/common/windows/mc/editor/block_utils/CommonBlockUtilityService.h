@@ -61,7 +61,7 @@ public:
     virtual bool isAreaLoaded(::AABB const& aabb) const /*override*/;
 
     virtual ::Editor::RelativeVolumeListBlockVolume trimVolumeToFitContents(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume,
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume,
         bool                                      retainMarqueeAfterTrimming,
         bool                                      ignoreLiquid,
         bool                                      ignoreNoCollision,
@@ -69,11 +69,11 @@ public:
     ) /*override*/;
 
     virtual ::Editor::RelativeVolumeListBlockVolume findObscuredBlocksWithinVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume
     ) /*override*/;
 
     virtual ::Editor::RelativeVolumeListBlockVolume shrinkWrapVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*>
     ) /*override*/;
 
     virtual bool isLocationInsideDimensionBounds(
@@ -82,7 +82,7 @@ public:
             ::Editor::RelativeVolumeListBlockVolume const*,
             ::Vec3 const*,
             ::BoundingBox const*,
-            ::BlockPos const*> const test
+            ::BlockPos const*> test
     ) /*override*/;
 
     virtual ::Vec3 getDimensionMinLocation() const /*override*/;
@@ -94,12 +94,12 @@ public:
     virtual bool isHighPriorityFillBlock(::Block const& block, ::BlockPos const& location) const /*override*/;
 
     virtual ::Editor::RelativeVolumeListBlockVolume getContiguousSelection(
-        int const                                            size,
+        int                                                  size,
         ::Facing::Name const&                                selectionDirection,
         ::Vec3 const&                                        startingLocation,
-        bool const                                           isFace,
-        int const                                            fullSelectionToleranceLevel,
-        bool const                                           checkForAdjacentFaceBlocks,
+        bool                                                 isFace,
+        int                                                  fullSelectionToleranceLevel,
+        bool                                                 checkForAdjacentFaceBlocks,
         ::Editor::BlockUtils::ContiguousSelectionType const& contiguousSelectionType,
         ::std::vector<::std::string> const&                  contiguousSelectionBlockList
     ) const /*override*/;
@@ -122,8 +122,8 @@ public:
     virtual ::AABB getBoundForContiguousSelection(
         ::Vec3 const&         initialLocation,
         ::Facing::Name const& selectionDirection,
-        int const             size,
-        bool const            isFace
+        int                   size,
+        bool                  isFace
     ) const /*override*/;
 
     virtual bool isBlockExposedInDirection(
@@ -188,7 +188,7 @@ public:
     MCNAPI bool $isAreaLoaded(::AABB const& aabb) const;
 
     MCNAPI ::Editor::RelativeVolumeListBlockVolume $trimVolumeToFitContents(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume,
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume,
         bool                                      retainMarqueeAfterTrimming,
         bool                                      ignoreLiquid,
         bool                                      ignoreNoCollision,
@@ -196,11 +196,11 @@ public:
     );
 
     MCNAPI ::Editor::RelativeVolumeListBlockVolume $findObscuredBlocksWithinVolume(
-        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const inVolume
+        ::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> inVolume
     );
 
     MCNAPI ::Editor::RelativeVolumeListBlockVolume
-    $shrinkWrapVolume(::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*> const);
+        $shrinkWrapVolume(::std::variant<::BlockVolumeBase const*, ::Editor::RelativeVolumeListBlockVolume const*>);
 
     MCNAPI bool $isLocationInsideDimensionBounds(
         ::std::variant<
@@ -208,7 +208,7 @@ public:
             ::Editor::RelativeVolumeListBlockVolume const*,
             ::Vec3 const*,
             ::BoundingBox const*,
-            ::BlockPos const*> const test
+            ::BlockPos const*> test
     );
 
     MCNAPI ::Vec3 $getDimensionMinLocation() const;
@@ -220,12 +220,12 @@ public:
     MCNAPI bool $isHighPriorityFillBlock(::Block const& block, ::BlockPos const& location) const;
 
     MCNAPI ::Editor::RelativeVolumeListBlockVolume $getContiguousSelection(
-        int const                                            size,
+        int                                                  size,
         ::Facing::Name const&                                selectionDirection,
         ::Vec3 const&                                        startingLocation,
-        bool const                                           isFace,
-        int const                                            fullSelectionToleranceLevel,
-        bool const                                           checkForAdjacentFaceBlocks,
+        bool                                                 isFace,
+        int                                                  fullSelectionToleranceLevel,
+        bool                                                 checkForAdjacentFaceBlocks,
         ::Editor::BlockUtils::ContiguousSelectionType const& contiguousSelectionType,
         ::std::vector<::std::string> const&                  contiguousSelectionBlockList
     ) const;
@@ -242,8 +242,8 @@ public:
     MCNAPI ::AABB $getBoundForContiguousSelection(
         ::Vec3 const&         initialLocation,
         ::Facing::Name const& selectionDirection,
-        int const             size,
-        bool const            isFace
+        int                   size,
+        bool                  isFace
     ) const;
 
     MCNAPI bool $isBlockExposedInDirection(

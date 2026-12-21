@@ -47,11 +47,6 @@ public:
         ::ResourcePackManager&                                  resourcePackManager
     );
 
-    MCNAPI ::std::vector<::UI::Resources::ResolvedPropertyData> _evaluateProperties(
-        ::UIResolvedDef const&              resolvedDef,
-        ::std::vector<::std::string> const& propertiesToResolve
-    ) const;
-
     MCNAPI ::std::vector<::UI::Resources::ResolvedTextureData>
     _evaluateTextures(::UIResolvedDef const& resolvedDef, ::std::vector<::std::string> const& texturesToResolve) const;
 
@@ -65,6 +60,13 @@ public:
 
     MCNAPI ::std::vector<::UI::Resources::ResolvedDefinition>
     resolveDefinitions(::std::vector<::UI::Resources::DefinitionPropertyNames> const& definitionsToResolve);
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::vector<::UI::Resources::ResolvedPropertyData> _evaluateProperties(
+        ::UIResolvedDef const&              resolvedDef,
+        ::std::vector<::std::string> const& propertiesToResolve
+    ) const;
+#endif
     // NOLINTEND
 
 public:
@@ -83,6 +85,15 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     ResourcePackResolver();
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static ::std::vector<::UI::Resources::ResolvedPropertyData>
+    _evaluateProperties(::UIResolvedDef const& resolvedDef, ::std::vector<::std::string> const& propertiesToResolve);
+#endif
     // NOLINTEND
 
 public:

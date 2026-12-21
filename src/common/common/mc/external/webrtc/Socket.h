@@ -113,9 +113,9 @@ public:
 
     virtual ::webrtc::SocketAddress GetRemoteAddress() const = 0;
 
-    virtual int Bind(::webrtc::SocketAddress const& addr) = 0;
+    virtual int Bind(::webrtc::SocketAddress const&) = 0;
 
-    virtual int Connect(::webrtc::SocketAddress const& addr) = 0;
+    virtual int Connect(::webrtc::SocketAddress const&) = 0;
 
     virtual int Send(void const* pv, uint64 cb) = 0;
 
@@ -127,21 +127,21 @@ public:
 
     virtual int RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer);
 
-    virtual int Listen(int backlog) = 0;
+    virtual int Listen(int) = 0;
 
-    virtual ::webrtc::Socket* Accept(::webrtc::SocketAddress* paddr) = 0;
+    virtual ::webrtc::Socket* Accept(::webrtc::SocketAddress*) = 0;
 
     virtual int Close() = 0;
 
     virtual int GetError() const = 0;
 
-    virtual void SetError(int error) = 0;
+    virtual void SetError(int) = 0;
 
     virtual ::webrtc::Socket::ConnState GetState() const = 0;
 
-    virtual int GetOption(::webrtc::Socket::Option opt, int* value) = 0;
+    virtual int GetOption(::webrtc::Socket::Option, int*) = 0;
 
-    virtual int SetOption(::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::Socket::Option, int) = 0;
     // NOLINTEND
 
 public:
@@ -163,7 +163,9 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     MCNAPI int $RecvFrom(void* pv, uint64 cb, ::webrtc::SocketAddress* paddr, int64* timestamp);
+#endif
 
     MCNAPI int $RecvFrom(::webrtc::Socket::ReceiveBuffer& buffer);
     // NOLINTEND

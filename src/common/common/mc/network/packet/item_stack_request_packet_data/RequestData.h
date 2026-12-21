@@ -67,9 +67,11 @@ public:
     // NOLINTBEGIN
     MCNAPI bool operator==(::ItemStackRequestPacketData::RequestData const&) const;
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~RequestData();
+#endif
 
+#if defined(LL_PLAT_A)
     MCNAPI ::ItemStackRequestPacketData::RequestData& operator=(::ItemStackRequestPacketData::RequestData&&);
 #endif
     // NOLINTEND
@@ -87,7 +89,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

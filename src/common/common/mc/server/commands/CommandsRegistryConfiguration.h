@@ -44,7 +44,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_C)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

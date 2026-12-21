@@ -46,13 +46,13 @@ public:
 
     virtual ::std::string session_id() const = 0;
 
-    virtual bool NeedsIceRestart(::std::string const& content_name) const = 0;
+    virtual bool NeedsIceRestart(::std::string const&) const = 0;
 
     virtual ::std::optional<::std::string> sctp_mid() const = 0;
 
     virtual ::webrtc::PeerConnectionInterface::RTCConfiguration const* configuration() const = 0;
 
-    virtual void ReportSdpBundleUsage(::webrtc::SessionDescriptionInterface const& remote_description) = 0;
+    virtual void ReportSdpBundleUsage(::webrtc::SessionDescriptionInterface const&) = 0;
 
     virtual ::webrtc::PeerConnectionMessageHandler* message_handler() = 0;
 
@@ -76,45 +76,45 @@ public:
 
     virtual ::webrtc::LegacyStatsCollector* legacy_stats() = 0;
 
-    virtual void RunWithObserver(::absl::AnyInvocable<void(::webrtc::PeerConnectionObserver*) &&> task) = 0;
+    virtual void RunWithObserver(::absl::AnyInvocable<void(::webrtc::PeerConnectionObserver*) &&>) = 0;
 
     virtual ::std::optional<::webrtc::SSLRole> GetSctpSslRole_n() = 0;
 
     virtual ::webrtc::PeerConnectionInterface::IceConnectionState ice_connection_state_internal() = 0;
 
-    virtual void SetIceConnectionState(::webrtc::PeerConnectionInterface::IceConnectionState new_state) = 0;
+    virtual void SetIceConnectionState(::webrtc::PeerConnectionInterface::IceConnectionState) = 0;
 
-    virtual void NoteUsageEvent(::webrtc::UsageEvent event) = 0;
+    virtual void NoteUsageEvent(::webrtc::UsageEvent) = 0;
 
     virtual bool IsClosed() const = 0;
 
     virtual bool IsUnifiedPlan() const = 0;
 
     virtual bool ValidateBundleSettings(
-        ::webrtc::SessionDescription const*                             desc,
-        ::std::map<::std::string, ::webrtc::ContentGroup const*> const& bundle_groups_by_mid
+        ::webrtc::SessionDescription const*,
+        ::std::map<::std::string, ::webrtc::ContentGroup const*> const&
     ) = 0;
 
     virtual ::webrtc::RTCErrorOr<::webrtc::scoped_refptr<::webrtc::RtpTransceiverInterface>> AddTransceiver(
-        ::webrtc::MediaType                                          media_type,
-        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface> track,
-        ::webrtc::RtpTransceiverInit const&                          init,
-        bool                                                         update_negotiation_needed
+        ::webrtc::MediaType,
+        ::webrtc::scoped_refptr<::webrtc::MediaStreamTrackInterface>,
+        ::webrtc::RtpTransceiverInit const&,
+        bool
     ) = 0;
 
-    virtual ::webrtc::RTCError StartSctpTransport(::webrtc::SctpOptions const& options) = 0;
+    virtual ::webrtc::RTCError StartSctpTransport(::webrtc::SctpOptions const&) = 0;
 
     virtual void StartSctpTransport(int local_port, int remote_port, int max_message_size);
 
-    virtual void AddRemoteCandidate(::std::string_view mid, ::webrtc::Candidate const& candidate) = 0;
+    virtual void AddRemoteCandidate(::std::string_view, ::webrtc::Candidate const&) = 0;
 
     virtual ::webrtc::Call* call_ptr() = 0;
 
     virtual bool SrtpRequired() const = 0;
 
-    virtual bool CreateDataChannelTransport(::std::string_view mid) = 0;
+    virtual bool CreateDataChannelTransport(::std::string_view) = 0;
 
-    virtual void DestroyDataChannelTransport(::webrtc::RTCError error) = 0;
+    virtual void DestroyDataChannelTransport(::webrtc::RTCError) = 0;
 
     virtual ::webrtc::FieldTrialsView const& trials() const = 0;
 

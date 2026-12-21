@@ -50,7 +50,13 @@ public:
 
     virtual char const* getInitialValueKey() const;
 
+#if defined(LL_PLAT_C)
+    virtual bool tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     virtual void updateProperties(::UIAnimationComponent& animComponent);
 
@@ -64,6 +70,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI UIAnim(::UIAnim const&);
+
     MCNAPI UIAnim(::ui::AnimationType animType, ::UIResolvedDef const& def);
 
 #if defined(LL_PLAT_C)
@@ -78,32 +86,22 @@ public:
     MCNAPI bool hasEndEventId(uint id) const;
 
     MCNAPI bool hasPlayEventId(uint playEventId) const;
-
-    MCNAPI UIAnim(::UIAnim const&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    UIAnim();
-#endif
-
-#if defined(LL_PLAT_A)
     UIAnim& operator=(UIAnim const&);
     UIAnim();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::ui::AnimationType animType, ::UIResolvedDef const& def);
-
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::UIAnim const&);
-#endif
+
+    MCNAPI void* $constructor(::ui::AnimationType animType, ::UIResolvedDef const& def);
     // NOLINTEND
 
 public:
@@ -119,7 +117,13 @@ public:
 
     MCNAPI char const* $getInitialValueKey() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     MCNAPI void $updateProperties(::UIAnimationComponent& animComponent);
 

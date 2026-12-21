@@ -71,18 +71,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Editor::Services::PersistenceGroupMetadata _createMetadata(
-        ::std::string const&                 namespacedName,
-        ::Editor::Services::PersistenceScope scope,
-        ::std::optional<int>                 version
-    );
-
     MCNAPI void _dispatchGroupToClients(
         ::Editor::Services::PersistenceGroupChangeAction action,
         ::Editor::Services::PersistenceGroupMetadata     groupMetadata
     );
-
-    MCNAPI ::std::string _getGroupItemKey(::std::string groupVersionName, ::Editor::Services::PersistenceScope scope);
 
     MCNAPI void _handleGroupItemChange(
         ::std::string                                          key,
@@ -106,6 +98,19 @@ public:
     EditorServerPersistenceService& operator=(EditorServerPersistenceService const&);
     EditorServerPersistenceService();
     EditorServerPersistenceService(EditorServerPersistenceService const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Editor::Services::PersistenceGroupMetadata _createMetadata(
+        ::std::string const&                 namespacedName,
+        ::Editor::Services::PersistenceScope scope,
+        ::std::optional<int>                 version
+    );
+
+    MCNAPI static ::std::string
+    _getGroupItemKey(::std::string groupVersionName, ::Editor::Services::PersistenceScope scope);
     // NOLINTEND
 
 public:

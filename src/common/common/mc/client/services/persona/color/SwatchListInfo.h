@@ -42,7 +42,9 @@ public:
     MCNAPI ::persona::color::Swatch const& operator[](uint64 const index) const;
 
     MCNAPI uint64 size() const;
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI ~SwatchListInfo();
 #endif
     // NOLINTEND
@@ -60,11 +62,11 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     SwatchListInfo& operator=(SwatchListInfo const&);
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     SwatchListInfo& operator=(SwatchListInfo const&);
     SwatchListInfo(SwatchListInfo const&);
 #endif
@@ -81,7 +83,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

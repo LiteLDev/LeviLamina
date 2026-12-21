@@ -107,10 +107,9 @@ public:
     MCNAPI void _hurtEntities(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
 
     MCNAPI void _knockBack(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
-#endif
 
-    MCNAPI ::std::unique_ptr<::Path>
-    _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType const completionType);
+    MCNAPI ::std::unique_ptr<::Path> _reconstructPath(::PathfinderNode& to, ::PathCompletionType completionType);
+#endif
 
 #if defined(LL_PLAT_A)
     MCNAPI void dieNaturally();
@@ -167,6 +166,9 @@ public:
     MCNAPI void _hurtEntities(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
 
     MCNAPI void _knockBack(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
+
+    MCNAPI ::std::unique_ptr<::Path>
+    _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType const completionType);
 #endif
     // NOLINTEND
 

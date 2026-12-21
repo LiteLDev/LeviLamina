@@ -80,24 +80,17 @@ public:
         ::dragon::RenderMetadata const&     renderMetadata,
         bool const                          isDitheringEnabled
     );
+#endif
 
     MCNAPI ~RenderItemInHandDescription();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    RenderItemInHandDescription& operator=(RenderItemInHandDescription const&);
-    RenderItemInHandDescription();
-#endif
-
-#if defined(LL_PLAT_A)
     RenderItemInHandDescription& operator=(RenderItemInHandDescription const&);
     RenderItemInHandDescription();
     RenderItemInHandDescription(RenderItemInHandDescription const&);
-#endif
     // NOLINTEND
 
 public:
@@ -137,9 +130,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

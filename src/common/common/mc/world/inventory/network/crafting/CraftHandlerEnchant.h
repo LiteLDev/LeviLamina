@@ -30,7 +30,13 @@ public:
     virtual ::ItemStackNetResult
     _handleCraftAction(::ItemStackRequestActionCraftBase const& requestAction) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void _postCraftRequest(bool wasSuccess) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void _postCraftRequest(bool const wasSuccess) /*override*/;
+#endif
 
     virtual void endRequestBatch() /*override*/;
     // NOLINTEND
@@ -74,7 +80,13 @@ public:
         ::ItemStackRequestActionCraftBase const& requestAction
     );
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $_postCraftRequest(bool wasSuccess);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $_postCraftRequest(bool const wasSuccess);
+#endif
 
     MCNAPI void $endRequestBatch();
     // NOLINTEND

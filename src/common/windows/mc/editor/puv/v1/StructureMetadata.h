@@ -41,15 +41,23 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI StructureMetadata(::Editor::Structures::PUVLoader::v1::StructureMetadata const&);
+
+    MCNAPI StructureMetadata(::Editor::Structures::PUVLoader::v1::StructureMetadata&&);
+
     MCNAPI ~StructureMetadata();
+
+    MCNAPI ::Editor::Structures::PUVLoader::v1::StructureMetadata&
+    operator=(::Editor::Structures::PUVLoader::v1::StructureMetadata const&);
+
+    MCNAPI ::Editor::Structures::PUVLoader::v1::StructureMetadata&
+    operator=(::Editor::Structures::PUVLoader::v1::StructureMetadata&&);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-    StructureMetadata& operator=(StructureMetadata const&);
     StructureMetadata();
-    StructureMetadata(StructureMetadata const&);
     // NOLINTEND
 
 public:
@@ -65,6 +73,14 @@ public:
     // static variables
     // NOLINTBEGIN
     MCNAPI static ::SemVersionConstant const& VERSION();
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor(::Editor::Structures::PUVLoader::v1::StructureMetadata const&);
+
+    MCNAPI void* $constructor(::Editor::Structures::PUVLoader::v1::StructureMetadata&&);
     // NOLINTEND
 
 public:

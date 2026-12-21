@@ -23,9 +23,11 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI ~EntitySubsensorDescriptor();
+#if !defined(LL_PLAT_A)
+    MCNAPI EntitySubsensorDescriptor(::EntitySubsensorDescriptor const&);
 #endif
+
+    MCNAPI ~EntitySubsensorDescriptor();
     // NOLINTEND
 
 public:
@@ -35,10 +37,24 @@ public:
     // NOLINTEND
 
 public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    EntitySubsensorDescriptor& operator=(EntitySubsensorDescriptor const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void* $constructor(::EntitySubsensorDescriptor const&);
+#endif
+    // NOLINTEND
+
+public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

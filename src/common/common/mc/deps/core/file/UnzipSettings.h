@@ -36,7 +36,7 @@ public:
 
     MCNAPI ~UnzipSettings();
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI UnzipSettings(::Core::ZipUtils::UnzipSettings const&);
 #endif
     // NOLINTEND
@@ -52,7 +52,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     UnzipSettings& operator=(UnzipSettings const&);
 #endif
     // NOLINTEND
@@ -62,7 +62,9 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor();
+#endif
 
+#if !defined(LL_PLAT_S)
     MCNAPI void* $constructor(::Core::ZipUtils::UnzipSettings const&);
 #endif
     // NOLINTEND

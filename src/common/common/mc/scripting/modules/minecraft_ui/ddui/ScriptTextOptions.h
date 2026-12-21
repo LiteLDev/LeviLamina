@@ -21,12 +21,12 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ScriptTextOptions(::ScriptModuleMinecraftServerUI::ScriptTextOptions const&);
 
-    MCNAPI ScriptTextOptions(::ScriptModuleMinecraftServerUI::ScriptTextOptions&&);
-
     MCNAPI ~ScriptTextOptions();
+
+#if defined(LL_PLAT_A)
+    MCNAPI ScriptTextOptions(::ScriptModuleMinecraftServerUI::ScriptTextOptions&&);
 #endif
     // NOLINTEND
 
@@ -46,9 +46,9 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptTextOptions const&);
 
+#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraftServerUI::ScriptTextOptions&&);
 #endif
     // NOLINTEND
@@ -56,9 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

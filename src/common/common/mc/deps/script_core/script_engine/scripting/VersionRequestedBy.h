@@ -35,13 +35,25 @@ public:
         bool                          explicitRequest_,
         bool                          promotion_
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI ~VersionRequestedBy();
+#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
     VersionRequestedBy& operator=(VersionRequestedBy const&);
     VersionRequestedBy();
+    VersionRequestedBy(VersionRequestedBy const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    VersionRequestedBy& operator=(VersionRequestedBy const&);
+    VersionRequestedBy();
+#endif
     // NOLINTEND
 
 public:
@@ -56,6 +68,14 @@ public:
         bool                          explicitRequest_,
         bool                          promotion_
     );
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };
 

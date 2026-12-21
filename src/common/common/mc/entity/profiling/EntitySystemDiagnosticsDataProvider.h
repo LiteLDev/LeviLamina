@@ -34,14 +34,14 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
+    MCNAPI EntitySystemDiagnosticsDataProvider(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider&&);
+
     MCNAPI ~EntitySystemDiagnosticsDataProvider();
 #endif
 
 #if defined(LL_PLAT_A)
     MCNAPI
     EntitySystemDiagnosticsDataProvider(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider const&);
-
-    MCNAPI EntitySystemDiagnosticsDataProvider(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider&&);
 #endif
     // NOLINTEND
 
@@ -87,10 +87,12 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_S)
+    MCNAPI void* $constructor(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider&&);
+#endif
+
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider const&);
-
-    MCNAPI void* $constructor(::ECS::Profiling::Diagnostics::EntitySystemDiagnosticsDataProvider&&);
 #endif
     // NOLINTEND
 

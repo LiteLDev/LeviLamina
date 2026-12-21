@@ -22,7 +22,7 @@ public:
     // NOLINTBEGIN
     MCNAPI RtpParameters();
 
-    MCNAPI RtpParameters(::webrtc::RtpParameters const&);
+    MCNAPI RtpParameters(::webrtc::RtpParameters const& rhs);
 
     MCNAPI ~RtpParameters();
 
@@ -34,7 +34,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor();
 
-    MCNAPI void* $constructor(::webrtc::RtpParameters const&);
+    MCNAPI void* $constructor(::webrtc::RtpParameters const& rhs);
     // NOLINTEND
 
 public:

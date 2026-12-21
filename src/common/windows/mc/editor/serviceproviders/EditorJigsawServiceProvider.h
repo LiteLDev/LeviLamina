@@ -48,8 +48,8 @@ public:
         ::std::string const&                               startTarget,
         ::BlockPos const&                                  seed,
         int                                                depth,
-        int const                                          maxHorizontalDistanceFromCenter,
-        bool const                                         validateRegistry,
+        int                                                maxHorizontalDistanceFromCenter,
+        bool                                               validateRegistry,
         ::Editor::ScriptModule::ScriptClipboardItem const& clipboardItem,
         ::WeakEntityRef                                    playerRef
     ) = 0;

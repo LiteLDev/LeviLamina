@@ -16,7 +16,13 @@ public:
     // NOLINTBEGIN
     UIScreenContext(::UIScreenContext const&) = default;
 
+#if defined(LL_PLAT_C)
+    UIScreenContext(int, int, float);
+#endif
+
+#if defined(LL_PLAT_A)
     UIScreenContext(int const, int const, float const);
+#endif
 
     ~UIScreenContext() = default;
     // NOLINTEND

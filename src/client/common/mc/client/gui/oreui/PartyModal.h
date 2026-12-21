@@ -23,13 +23,9 @@ MCNAPI ::std::string composeRouteForModal(::OreUI::EntryPoints::PartyModal::Moda
 // NOLINTBEGIN
 MCNAPI ::std::add_lvalue_reference_t<char const[30]> INVITE_PARTY_TO_REALM_TAB();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[13]> ROUTE();
 
+#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[15]> DECLINE_TRAVEL_TAB();
 
 MCNAPI ::std::add_lvalue_reference_t<char const[9]> REALM_ID_PARAM();

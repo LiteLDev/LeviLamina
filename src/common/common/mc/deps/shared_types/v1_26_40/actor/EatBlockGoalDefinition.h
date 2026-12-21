@@ -34,6 +34,11 @@ public:
 
         MCNAPI ~EatAndReplaceBlockPair();
 
+#if !defined(LL_PLAT_A)
+        MCNAPI ::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair&
+        operator=(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair&&);
+#endif
+
 #if defined(LL_PLAT_A)
         MCNAPI bool operator==(::SharedTypes::v1_26_40::EatBlockGoalDefinition::EatAndReplaceBlockPair const&) const;
 #endif

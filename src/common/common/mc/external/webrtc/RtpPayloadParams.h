@@ -42,7 +42,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI RtpPayloadParams(::webrtc::RtpPayloadParams const&);
+    MCNAPI RtpPayloadParams(::webrtc::RtpPayloadParams const& other);
 
     MCNAPI RtpPayloadParams(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);
 
@@ -123,7 +123,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::webrtc::RtpPayloadParams const&);
+    MCNAPI void* $constructor(::webrtc::RtpPayloadParams const& other);
 
     MCNAPI void*
     $constructor(uint ssrc, ::webrtc::RtpPayloadState const* state, ::webrtc::FieldTrialsView const& trials);

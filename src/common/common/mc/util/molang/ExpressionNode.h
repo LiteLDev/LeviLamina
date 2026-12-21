@@ -232,7 +232,7 @@ public:
     ExpressionNode(char const*, ::SemVersion const&);
 
 #if defined(LL_PLAT_S)
-    ExpressionNode(char const* expression, ::MolangVersion const molangVersion);
+    ExpressionNode(char const* expression, ::MolangVersion molangVersion);
 #endif
 
 #if !defined(LL_PLAT_A)

@@ -65,18 +65,18 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::Actor* getEntity() const;
 
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HitResult& operator=(::HitResult&&);
+
 #if defined(LL_PLAT_A)
     MCNAPI void setIsHitLiquid(bool isHit, ::HitResult const& liquidHit);
 #endif
 
 #if !defined(LL_PLAT_S)
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::HitResult& operator=(::HitResult&&);
+    MCNAPI ::HitResult& operator=(::HitResult const&);
 #endif
 
 #if defined(LL_PLAT_A)
     MCNAPI ~HitResult();
-
-    MCNAPI ::HitResult& operator=(::HitResult const&);
 #endif
     // NOLINTEND
 
@@ -117,12 +117,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if defined(LL_PLAT_S)
     HitResult& operator=(HitResult const&);
     HitResult(HitResult const&);
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     HitResult(HitResult const&);
 #endif
     // NOLINTEND

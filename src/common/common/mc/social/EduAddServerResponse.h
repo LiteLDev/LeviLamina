@@ -14,7 +14,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~EduAddServerResponse();
 #endif
     // NOLINTEND
@@ -22,12 +22,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     EduAddServerResponse& operator=(EduAddServerResponse const&);
     EduAddServerResponse();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     EduAddServerResponse& operator=(EduAddServerResponse const&);
     EduAddServerResponse();
     EduAddServerResponse(EduAddServerResponse const&);
@@ -37,7 +37,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

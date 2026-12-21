@@ -29,24 +29,15 @@ public:
         ::ScriptModuleMinecraftServerUI::ScriptFormVisibilityErrorReason reason
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptFormVisibilityError();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptFormVisibilityError& operator=(ScriptFormVisibilityError const&);
-    ScriptFormVisibilityError();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptFormVisibilityError& operator=(ScriptFormVisibilityError const&);
     ScriptFormVisibilityError();
     ScriptFormVisibilityError(ScriptFormVisibilityError const&);
-#endif
     // NOLINTEND
 
 public:
@@ -65,9 +56,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

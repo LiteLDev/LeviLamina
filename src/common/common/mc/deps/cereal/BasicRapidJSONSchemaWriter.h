@@ -5,6 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/SchemaRWType.h"
 #include "mc/deps/cereal/schema/SchemaWriter.h"
+#if !defined(LL_PLAT_A)
+#include "mc/deps/cereal/schema/SerializationTraits.h"
+#include "mc/deps/cereal/schema/SerializationTraitsSupport.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -76,7 +80,13 @@ public:
 
     virtual bool write(double value) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual bool write(::std::string_view value) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool write(::std::string_view const value) /*override*/;
+#endif
 
 #if !defined(LL_PLAT_A)
     virtual bool write(::gsl::span<uchar const> view) /*override*/;
@@ -90,9 +100,21 @@ public:
 
     virtual void writeAdditionalData(uint) /*override*/;
 
-    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#if !defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view) /*override*/;
+#endif
 
+#if defined(LL_PLAT_A)
+    virtual void writeAdditionalData(::std::string_view const) /*override*/;
+#endif
+
+#if !defined(LL_PLAT_A)
+    virtual bool pushMember(::std::string_view value) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool pushMember(::std::string_view const value) /*override*/;
+#endif
 
     virtual void popMember() /*override*/;
 
@@ -102,13 +124,7 @@ public:
 
     virtual void close() /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~BasicRapidJSONSchemaWriter() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~BasicRapidJSONSchemaWriter() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:
@@ -156,7 +172,13 @@ public:
 
     MCNAPI bool $write(double value);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $write(::std::string_view value);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $write(::std::string_view const value);
+#endif
 
 #if !defined(LL_PLAT_A)
     MCNAPI bool $write(::gsl::span<uchar const> view);
@@ -170,9 +192,21 @@ public:
 
     MCNAPI void $writeAdditionalData(uint);
 
-    MCNAPI void $writeAdditionalData(::std::string_view const);
+#if !defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view);
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI void $writeAdditionalData(::std::string_view const);
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI bool $pushMember(::std::string_view value);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $pushMember(::std::string_view const value);
+#endif
 
     MCNAPI void $popMember();
 

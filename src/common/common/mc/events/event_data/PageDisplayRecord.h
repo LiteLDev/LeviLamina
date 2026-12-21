@@ -25,7 +25,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~PageDisplayRecord();
 #endif
     // NOLINTEND
@@ -41,11 +41,7 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    PageDisplayRecord& operator=(PageDisplayRecord const&);
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     PageDisplayRecord& operator=(PageDisplayRecord const&);
     PageDisplayRecord(PageDisplayRecord const&);
 #endif
@@ -54,7 +50,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

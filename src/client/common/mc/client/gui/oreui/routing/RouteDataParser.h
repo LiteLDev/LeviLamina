@@ -33,6 +33,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI RouteDataParser(::OreUI::RouteDataParser const&);
+#endif
+
     MCNAPI RouteDataParser(
         ::ResourcePackManager const&                             packManager,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&      fileAccess,
@@ -54,14 +58,25 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    RouteDataParser& operator=(RouteDataParser const&);
+    RouteDataParser();
+#endif
+
+#if defined(LL_PLAT_A)
     RouteDataParser& operator=(RouteDataParser const&);
     RouteDataParser();
     RouteDataParser(RouteDataParser const&);
+#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::OreUI::RouteDataParser const&);
+#endif
+
     MCNAPI void* $constructor(
         ::ResourcePackManager const&                             packManager,
         ::Bedrock::NotNullNonOwnerPtr<::IFileAccess> const&      fileAccess,

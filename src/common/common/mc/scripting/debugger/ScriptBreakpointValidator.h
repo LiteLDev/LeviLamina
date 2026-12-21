@@ -23,7 +23,7 @@ public:
     // NOLINTBEGIN
     virtual ~ScriptBreakpointValidator() /*override*/;
 
-    virtual bool validatePath(::std::string_view sourcePath);
+    virtual bool validatePath(::std::string_view sourcePath) /*override*/;
     // NOLINTEND
 
 public:

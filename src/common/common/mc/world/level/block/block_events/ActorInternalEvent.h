@@ -3,12 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/world/level/BlockPos.h"
+#endif
 #include "mc/world/level/block/block_events/BlockEventBase.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+#if defined(LL_PLAT_A)
 class BlockPos;
+#endif
 class BlockSource;
 // clang-format on
 
@@ -27,13 +32,7 @@ public:
     // NOLINTBEGIN
     virtual ::BlockSource const& getBlockSource() const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~ActorInternalEvent() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~ActorInternalEvent() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

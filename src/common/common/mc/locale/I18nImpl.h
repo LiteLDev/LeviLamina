@@ -120,13 +120,29 @@ public:
 
     virtual void chooseLanguage(::std::string const& code) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::string
+    get(::std::string const&                    id,
+        ::std::vector<::std::string> const&     params,
+        ::std::shared_ptr<::Localization const> locale) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const&                          id,
         ::std::vector<::std::string> const&           params,
         ::std::shared_ptr<::Localization const> const locale) /*override*/;
+#endif
 
+#if !defined(LL_PLAT_A)
+    virtual ::std::string
+    get(::std::string const& langString, ::std::shared_ptr<::Localization const> locale) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string
     get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale) /*override*/;
+#endif
 
     virtual ::std::string getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key) /*override*/;
 
@@ -166,8 +182,6 @@ public:
 
     MCNAPI ::std::shared_ptr<::ImmutableLocalization> _findLocaleFor(::std::string const& code);
 
-    MCNAPI ::std::string _generatePackKeyPrefix(::PackManifest const& manifest);
-
     MCNAPI ::std::string& _getLocaleCodeFor(::std::string const& code);
 
     MCNAPI ::gsl::not_null<::std::shared_ptr<::ImmutableLocalization>>
@@ -182,6 +196,8 @@ public:
     // static functions
     // NOLINTBEGIN
     MCNAPI static void _findAvailableLanguages(::Json::Value const& root, ::std::vector<::std::string>& destination);
+
+    MCNAPI static ::std::string _generatePackKeyPrefix(::PackManifest const& manifest);
     // NOLINTEND
 
 public:
@@ -193,9 +209,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -251,16 +265,29 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $chooseLanguage(::std::string const& code);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
+#if !defined(LL_PLAT_A)
+    MCAPI ::std::string $get(
+        ::std::string const&                    id,
+        ::std::vector<::std::string> const&     params,
+        ::std::shared_ptr<::Localization const> locale
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string $get(
         ::std::string const&                          id,
         ::std::vector<::std::string> const&           params,
         ::std::shared_ptr<::Localization const> const locale
     );
+#endif
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string $get(
-        ::std::string const&                          langString,
-        ::std::shared_ptr<::Localization const> const locale
-    );
+#if !defined(LL_PLAT_A)
+    MCAPI ::std::string $get(::std::string const& langString, ::std::shared_ptr<::Localization const> locale);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::std::string $get(::std::string const& langString, ::std::shared_ptr<::Localization const> const locale);
+#endif
 
     MCNAPI ::std::string $getPackKeywordValue(::PackManifest const& manifest, ::std::string const& key);
 

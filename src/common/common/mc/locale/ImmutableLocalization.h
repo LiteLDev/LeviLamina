@@ -37,9 +37,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~Copy();
-#endif
         // NOLINTEND
 
     public:
@@ -51,24 +49,15 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        Copy& operator=(Copy const&);
-        Copy();
-#endif
-
-#if defined(LL_PLAT_A)
         Copy& operator=(Copy const&);
         Copy();
         Copy(Copy const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

@@ -22,7 +22,6 @@ namespace VanillaBlockDrops::Drop {
 #if !defined(LL_PLAT_A)
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
 customWhenSilkTouchOrToolOtherwise(
-    ::HashedString const& toolItemId,
     ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
         dropStrategy,
     ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
@@ -39,7 +38,6 @@ customWhenSilkTouchOtherwise(
 
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
 customWhenToolOtherwise(
-    ::HashedString const& toolItemId,
     ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
         dropStrategy,
     ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
@@ -59,18 +57,10 @@ self(
 );
 
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
-selfWhenSilkTouchOrTool(::HashedString const& toolItemId, ::std::vector<::BlockState const*> statesToKeep);
-#endif
+selfWhenSilkTouchOrTool(::std::vector<::BlockState const*> statesToKeep);
 
-#if defined(LL_PLAT_A)
-MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
-selfWhenSilkTouchOrTool(::HashedString const& toolItemId, ::std::vector<::BlockState const*> statesToKeep);
-#endif
-
-#if !defined(LL_PLAT_A)
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
 selfWhenSilkTouchOrToolOtherwise(
-    ::HashedString const& toolItemId,
     ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
         otherDropStrategy
 );
@@ -123,6 +113,9 @@ self(
 
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
 selfWhenSilkTouch(::std::vector<::BlockState const*> statesToKeep);
+
+MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
+selfWhenSilkTouchOrTool(::HashedString const& toolItemId, ::std::vector<::BlockState const*> statesToKeep);
 
 MCNAPI ::brstd::move_only_function<::ResourceDrops(::Block const&, ::IRandom&, ::ResourceDropsContext const&) const>
 selfWhenSilkTouchOrToolOtherwise(

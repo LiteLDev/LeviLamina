@@ -33,7 +33,7 @@ public:
     virtual ~SocketDispatcher() /*override*/;
 
 #if !defined(LL_PLAT_A)
-    virtual bool Create(int family, int type) /*override*/;
+    virtual bool Create(int, int) /*override*/;
 #endif
 
     virtual bool Create(int type);
@@ -135,7 +135,7 @@ public:
     // virtual function thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI bool $Create(int family, int type);
+    MCNAPI bool $Create(int, int);
 #endif
 
     MCNAPI bool $Create(int type);

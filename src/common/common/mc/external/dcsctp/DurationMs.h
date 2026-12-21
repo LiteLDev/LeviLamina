@@ -18,7 +18,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI explicit DurationMs(::webrtc::TimeDelta v);
+    MCNAPI explicit DurationMs(::webrtc::TimeDelta);
 #endif
     // NOLINTEND
 
@@ -26,7 +26,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
-    explicit DurationMs(::webrtc::TimeDelta v);
+    explicit DurationMs(::webrtc::TimeDelta);
 #endif
 
     explicit DurationMs(int const&);
@@ -42,7 +42,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::webrtc::TimeDelta v);
+    MCNAPI void* $constructor(::webrtc::TimeDelta);
 #endif
     // NOLINTEND
 };

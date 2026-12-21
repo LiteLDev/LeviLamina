@@ -33,9 +33,21 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~BlockInfo();
+        // NOLINTEND
+
+    public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::std::add_lvalue_reference_t<char const[16]> NAME();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -47,9 +59,21 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~EntityInfo();
+        // NOLINTEND
+
+    public:
         // static variables
         // NOLINTBEGIN
         MCNAPI static ::std::add_lvalue_reference_t<char const[17]> NAME();
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -106,7 +130,7 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> NAME();
+    MCNAPI static ::std::add_lvalue_reference_t<char const[31]> NAME();
     // NOLINTEND
 
 public:

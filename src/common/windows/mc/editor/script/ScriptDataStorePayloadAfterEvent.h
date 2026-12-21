@@ -21,6 +21,11 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ScriptDataStorePayloadAfterEvent(::std::string const& dataTag, ::std::string const& payload);
+
+    MCNAPI ScriptDataStorePayloadAfterEvent(::Editor::ScriptModule::ScriptDataStorePayloadAfterEvent const&);
+
+    MCNAPI ::Editor::ScriptModule::ScriptDataStorePayloadAfterEvent&
+    operator=(::Editor::ScriptModule::ScriptDataStorePayloadAfterEvent&&);
     // NOLINTEND
 
 public:
@@ -40,6 +45,8 @@ public:
     // constructor thunks
     // NOLINTBEGIN
     MCNAPI void* $constructor(::std::string const& dataTag, ::std::string const& payload);
+
+    MCNAPI void* $constructor(::Editor::ScriptModule::ScriptDataStorePayloadAfterEvent const&);
     // NOLINTEND
 };
 

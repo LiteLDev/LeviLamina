@@ -13,10 +13,23 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~FileDataContainer();
+    // NOLINTEND
+
+public:
     // prevent constructor by default
     // NOLINTBEGIN
     FileDataContainer& operator=(FileDataContainer const&);
     FileDataContainer();
+    FileDataContainer(FileDataContainer const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
 

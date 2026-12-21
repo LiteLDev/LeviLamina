@@ -48,32 +48,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~JigsawPlacer();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    JigsawPlacer& operator=(JigsawPlacer const&);
-    JigsawPlacer();
-#endif
-
-#if defined(LL_PLAT_A)
     JigsawPlacer& operator=(JigsawPlacer const&);
     JigsawPlacer();
     JigsawPlacer(JigsawPlacer const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

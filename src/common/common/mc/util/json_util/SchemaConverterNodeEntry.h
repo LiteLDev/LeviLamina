@@ -23,7 +23,13 @@ public:
     // NOLINTBEGIN
     SchemaConverterNodeEntry(::std::string const&, ::Json::Value&);
 
+#if !defined(LL_PLAT_A)
+    SchemaConverterNodeEntry(uint64, ::Json::Value&);
+#endif
+
+#if defined(LL_PLAT_A)
     SchemaConverterNodeEntry(uint64 const, ::Json::Value&);
+#endif
     // NOLINTEND
 
 public:

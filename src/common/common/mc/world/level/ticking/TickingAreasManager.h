@@ -93,6 +93,8 @@ public:
     MCNAPI
     TickingAreasManager(::Bedrock::NonOwnerPointer<::LevelStorage> levelStorage, ::TickingAreaLimitPolicy limitPolicy);
 
+    MCNAPI ~TickingAreasManager();
+
     MCNAPI ::AddTickingAreaStatus _addArea(
         ::DimensionType                       dimensionId,
         ::std::string const&                  name,
@@ -209,10 +211,6 @@ public:
 #endif
 
     MCNAPI void update(::Level& level, ::LevelStorage& levelStorage);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TickingAreasManager();
-#endif
     // NOLINTEND
 
 public:
@@ -242,8 +240,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

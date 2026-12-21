@@ -93,12 +93,23 @@ public:
         ::std::function<void(::std::string const&)> callback
     ) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::SkinHandle createAStartingPersona(
+        ::persona::ProfileType                      profileType,
+        ::std::string const&                        playFabId,
+        uint                                        defaultAppearanceIndex,
+        ::std::function<void(::std::string const&)> callback
+    ) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
         ::std::string const&                        playFabId,
         uint const                                  defaultAppearanceIndex,
         ::std::function<void(::std::string const&)> callback
     ) = 0;
+#endif
 
     virtual ::SkinHandle createAStartingPersona(
         ::persona::ProfileType                      profileType,
@@ -115,8 +126,15 @@ public:
 
     virtual bool isAppearanceDefault(::PersonaAppearance const& appearance) const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::PersonaPiece const&
+    getPieceFromClassicSkin(::std::string const& skinSerializedName, bool reportFailure) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PersonaPiece const&
     getPieceFromClassicSkin(::std::string const& skinSerializedName, bool const reportFailure) const = 0;
+#endif
 
     virtual void saveOfflinePersonaCatalogCache() = 0;
 
@@ -144,15 +162,28 @@ public:
 
     virtual void createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData) = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::PersonaAppearance const getSplitscreenAppearance(::std::string const& xuid, int controllerID) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::PersonaAppearance const getSplitscreenAppearance(::std::string const& xuid, int const controllerID) = 0;
+#endif
 
     virtual void
     saveSplitscreenAppearanceData(::std::string const& xuid, int splitscreenID, ::Json::Value&& appearanceData) = 0;
 
     virtual void loadDefaultCharactersIfNeeded() = 0;
 
+#if defined(LL_PLAT_C)
+    virtual void
+    addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string playfabId) = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void
     addToOfflinePersonaCatalogMap(::persona::PieceOfferWrapper const& personaOffer, ::std::string const playfabId) = 0;
+#endif
 
     virtual ::std::vector<::std::string> const
     getAllPiecesFromOfflineMapForPlayfabId(::std::string const& playfabId) const = 0;

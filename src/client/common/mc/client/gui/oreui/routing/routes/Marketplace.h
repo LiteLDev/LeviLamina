@@ -53,33 +53,15 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::std::add_lvalue_reference_t<char const[23]> INVENTORY_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[13]> ROUTE();
-#endif
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> SEARCH_ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[26]> SEARCH_ROUTE();
-#endif
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[46]> SKIN_MISSING_MARIO_MASHUP_MODAL_ROUTE();
 
     MCNAPI static ::std::add_lvalue_reference_t<char const[19]> STORE_ROUTE();
 
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> WISHLIST_ROUTE();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[28]> WISHLIST_ROUTE();
-#endif
     // NOLINTEND
 
 public:

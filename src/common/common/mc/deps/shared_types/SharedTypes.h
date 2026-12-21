@@ -71,13 +71,7 @@ MCNAPI void bindLinkedAssetTypes(::cereal::ReflectionCtx& ctx);
 // NOLINTBEGIN
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> REGEX_RGBA_COLOR();
 
-#if !defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<char const[]> REGEX_RGB_COLOR();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const[18]> REGEX_RGB_COLOR();
-#endif
 // NOLINTEND
 
 } // namespace SharedTypes

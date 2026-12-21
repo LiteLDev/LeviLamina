@@ -126,10 +126,9 @@ MCNAPI int compareDescending(void const* _lhs, void const* _rhs);
 
 MCNAPI ::bgfx::InitResult continueInit(::bgfx::Init const& _init, bool async);
 
-MCNAPI ::bgfx::ShaderHandle
-createEmbeddedShader(::bgfx::EmbeddedShader const* _es, ::bgfx::RendererType::Enum _type, char const* _name);
-
 #if defined(LL_PLAT_C)
+MCNAPI ::bgfx::ShaderHandle createEmbeddedShader(::bgfx::RendererType::Enum _type, char const* _name);
+
 MCNAPI ::bgfx::TextureHandle createTexture2D(
     ::bgfx::BackbufferRatio::Enum _ratio,
     ushort                        _width,
@@ -321,6 +320,9 @@ createDynamicVertexBuffer(::bgfx::Memory const* _mem, ::bgfx::VertexDecl const& 
 
 MCNAPI ::bgfx::DynamicVertexBufferHandle
 createDynamicVertexBuffer(uint _num, ::bgfx::VertexDecl const& _decl, ushort _flags);
+
+MCNAPI ::bgfx::ShaderHandle
+createEmbeddedShader(::bgfx::EmbeddedShader const* _es, ::bgfx::RendererType::Enum _type, char const* _name);
 
 MCNAPI ::bgfx::FrameBufferHandle
 createFrameBuffer(uchar _num, ::bgfx::Attachment const* _attachment, bool _destroyTextures);
@@ -672,21 +674,15 @@ MCNAPI bool& g_platformDataChangedSinceReset();
 
 MCNAPI ::bgfx::TestingCallbackI*& g_testingCallback();
 
-#if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<uint const[]> g_uniformTypeSize();
-#endif
-
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<uint const[6]> g_uniformTypeSize();
-#endif
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(::bgfx::NvPhysicalGpuHandle** const, uint*)>
+MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(::bgfx::NvPhysicalGpuHandle**, uint*)>
 nvApiEnumPhysicalGPUs();
 
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(uint*, char* const)> nvApiGetDriverAndBranchVersion();
+MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(uint*, char*)> nvApiGetDriverAndBranchVersion();
 
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(::bgfx::NvPhysicalGpuHandle*, char* const)>
+MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(::bgfx::NvPhysicalGpuHandle*, char*)>
 nvApiGpuGetFullName();
 
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)(::bgfx::NvPhysicalGpuHandle*, ::bgfx::NvMemoryInfoV2*)>
@@ -702,14 +698,10 @@ MCNAPI ::std::add_lvalue_reference_t<::bgfx::NvApiStatus (*)()> nvApiUnload();
 MCNAPI ::bgfx::AllocatorStub*& s_allocatorStub();
 
 #if defined(LL_PLAT_C)
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::AttribToId[]> s_attribToId();
-
-MCNAPI ::std::add_lvalue_reference_t<uchar const (*[])[7][4]> s_attribTypeSize();
+MCNAPI ::std::add_lvalue_reference_t<::bgfx::AttribToId[19]> s_attribToId();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<uchar const (*[12])[7][4]> s_attribTypeSize();
-#endif
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[7][4]> s_attribTypeSizeD3D1x();
 
@@ -722,7 +714,7 @@ LL_PLATVAL_SC(MCNAPI, MCAPI)::bgfx::Context*& s_ctx();
 #if defined(LL_PLAT_C)
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::DxbcOpcodeInfo const[218]> s_dxbcOpcodeInfo();
 
-MCNAPI ::std::add_lvalue_reference_t<::_GUID const[]> s_dxgiDeviceIIDs();
+MCNAPI ::std::add_lvalue_reference_t<::_GUID const[4]> s_dxgiDeviceIIDs();
 
 MCNAPI ::std::add_lvalue_reference_t<::_GUID const[2]> s_dxgiSwapChainIIDs();
 #endif
@@ -735,23 +727,15 @@ MCNAPI ::std::add_lvalue_reference_t<char const* [14]> s_predefinedName();
 
 #if defined(LL_PLAT_C)
 MCNAPI bool& s_renderFrameCalled();
-
-MCNAPI ::std::add_lvalue_reference_t<::bgfx::RendererCreator[]> s_rendererCreator();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<::bgfx::RendererCreator[11]> s_rendererCreator();
-#endif
 
 #if defined(LL_PLAT_C)
 MCNAPI uint& s_threadIndex();
-
-MCNAPI ::std::add_lvalue_reference_t<char const*[]> s_topologyName();
 #endif
 
-#if defined(LL_PLAT_A)
 MCNAPI ::std::add_lvalue_reference_t<char const* [5]> s_topologyName();
-#endif
 
 MCNAPI ::std::add_lvalue_reference_t<uchar const[4096]> vga8x16();
 

@@ -64,7 +64,7 @@ public:
     ) /*override*/;
 
     virtual ::Scripting::Result_deprecated<void>
-    deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> const group) /*override*/;
+    deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> group) /*override*/;
 
     virtual ::std::vector<::StackRefResult<::Editor::Services::PersistenceGroup>> fetchGroups(
         ::std::optional<::std::string>                        groupNamespace,
@@ -178,7 +178,7 @@ public:
     );
 
     MCNAPI ::Scripting::Result_deprecated<void>
-    $deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> const group);
+    $deleteGroup(::StackRefResult<::Editor::Services::PersistenceGroup> group);
 
     MCNAPI ::std::vector<::StackRefResult<::Editor::Services::PersistenceGroup>> $fetchGroups(
         ::std::optional<::std::string>                        groupNamespace,

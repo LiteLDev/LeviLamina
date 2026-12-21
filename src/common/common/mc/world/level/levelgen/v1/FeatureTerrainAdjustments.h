@@ -97,6 +97,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~FeatureTerrainAdjustments();
+
     MCNAPI ::std::shared_ptr<bool> _insertDescriptions(
         ::std::vector<::ChunkPos> const&                                                           intersectingChunks,
         ::std::function<void(::FeatureTerrainAdjustments::Descriptions&, ::std::weak_ptr<bool>)>&& modifyFn
@@ -112,10 +114,6 @@ public:
     MCNAPI ::std::shared_ptr<bool> setBeardifier(::BoundingBox const& bb, int deltaY);
 
     MCNAPI ::std::shared_ptr<bool> setBury(::BoundingBox const& bb);
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~FeatureTerrainAdjustments();
-#endif
     // NOLINTEND
 
 public:
@@ -161,8 +159,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

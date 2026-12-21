@@ -49,7 +49,7 @@ public:
         // special member functions without symbols
         // NOLINTBEGIN
 #if defined(LL_PLAT_C)
-        CollisionHelper(float const alpha, uchar const hitAxis, ::AABB const& hitShape);
+        CollisionHelper(float alpha, uchar hitAxis, ::AABB const& hitShape);
 #endif
         // NOLINTEND
 

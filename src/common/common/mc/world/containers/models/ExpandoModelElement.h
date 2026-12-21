@@ -23,9 +23,7 @@ public:
     ExpandoModelElement(::ItemInstance const& _item, ::ContainerExpandStatus _status, ::std::string const& _groupName);
 #endif
 
-#if defined(LL_PLAT_A)
     MCNAPI ~ExpandoModelElement();
-#endif
     // NOLINTEND
 
 public:
@@ -54,8 +52,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

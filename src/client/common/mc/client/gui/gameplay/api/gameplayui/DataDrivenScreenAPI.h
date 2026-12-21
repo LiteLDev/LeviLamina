@@ -34,8 +34,7 @@ public:
     using ShowDataDrivenScreenCallback = ::std::function<void(::std::optional<::std::string>, ::std::optional<uint>)>;
 
 #if defined(LL_PLAT_C)
-    using ShowDataDrivenScreenCallbackSignature =
-        void(::std::optional<::std::string> const, ::std::optional<uint> const);
+    using ShowDataDrivenScreenCallbackSignature = void(::std::optional<::std::string>, ::std::optional<uint>);
 #endif
 
 public:

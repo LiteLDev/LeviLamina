@@ -69,9 +69,7 @@ public:
         MCNAPI PropertyChangedNotificationInfo(::UIPropertyBag::PropertyChangedNotificationInfo const&);
 #endif
 
-#if defined(LL_PLAT_A)
         MCNAPI ~PropertyChangedNotificationInfo();
-#endif
         // NOLINTEND
 
     public:
@@ -93,9 +91,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 
@@ -147,6 +143,21 @@ public:
     );
 #endif
 
+#if defined(LL_PLAT_C)
+    MCNAPI void registerForPropertyChangedNotification(
+        ::std::string const&         sourcePropertyName,
+        ::std::string const&         targetPropertyName,
+        ::std::weak_ptr<::UIControl> targetControl,
+        ::std::function<void(
+            ::std::weak_ptr<::UIControl> const&,
+            ::std::string_view,
+            ::Json::Value const&,
+            ::UIPropertyBag::ContextObject
+        )>                           callback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void registerForPropertyChangedNotification(
         ::std::string const&         sourcePropertyName,
         ::std::string const&         targetPropertyName,
@@ -159,7 +170,6 @@ public:
         )> const                     callback
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void set(::std::string_view key, ::Json::Value const& val, ::UIPropertyBag::ContextObject context);
 
     MCNAPI void set(::std::string_view key, ::buffer_span<::std::string> val);

@@ -21,7 +21,7 @@ public:
     // NOLINTBEGIN
     virtual ~ServerPrefabPlayerServiceProvider() = default;
 
-    virtual void shouldCaptureMouseClicks(bool const active) = 0;
+    virtual void shouldCaptureMouseClicks(bool active) = 0;
 
     virtual ::Bedrock::PubSub::Subscription subscribeToPlayerInstanceInteractions(
         ::std::function<void(::Editor::Prefabs::PrefabDBInstanceInteractionEvent const&)> callback

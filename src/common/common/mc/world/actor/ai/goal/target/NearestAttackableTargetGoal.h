@@ -5,24 +5,17 @@
 // auto generated inclusion list
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/util/IntRange.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
-#endif
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/filters/FilterGroup.h"
 #include "mc/world/level/Tick.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 class Mob;
 struct GoalId;
-#if !defined(LL_PLAT_A)
-struct Tick;
-#endif
 // clang-format on
 
 class NearestAttackableTargetGoal : public ::TargetGoal {
@@ -93,9 +86,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:

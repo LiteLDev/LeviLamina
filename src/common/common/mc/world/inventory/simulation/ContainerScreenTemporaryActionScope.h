@@ -7,6 +7,9 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/containers/ContainerEnumName.h"
 #include "mc/world/containers/FullContainerName.h"
+#include "mc/world/inventory/network/ItemStackNetIdVariant.h"
+#include "mc/world/inventory/network/TypedClientNetId.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/simulation/ContainerScreenActionResult.h"
 #endif
 #include "mc/world/inventory/simulation/ContainerScreenActionScope.h"
@@ -18,6 +21,7 @@
 #include "mc/world/inventory/simulation/ContainerValidationResult.h"
 #include "mc/world/inventory/simulation/ContainerValidationSlotData.h"
 #include "mc/world/item/ItemStack.h"
+#include "mc/world/item/ItemStackBase.h"
 #endif
 
 // auto generated forward declare list

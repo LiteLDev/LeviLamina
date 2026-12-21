@@ -34,13 +34,7 @@ public:
 
     virtual ::cereal::Constraint const* subConstraint(uint64 index) const /*override*/;
 
-#if !defined(LL_PLAT_A)
-    virtual ~SequenceContainerConstraint() /*override*/;
-#endif
-
-#if defined(LL_PLAT_A)
     virtual ~SequenceContainerConstraint() /*override*/ = default;
-#endif
     // NOLINTEND
 
 public:

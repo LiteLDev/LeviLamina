@@ -72,7 +72,7 @@ public:
     BlockBreakEvent(
         ::BlockChangeContext const& destructionContext,
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              destroyedBlock
     );
 #endif

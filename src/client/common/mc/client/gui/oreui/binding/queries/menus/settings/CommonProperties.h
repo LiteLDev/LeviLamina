@@ -24,9 +24,7 @@ public:
     // NOLINTBEGIN
     MCNAPI CommonProperties(::std::string_view id, ::OreUI::Detail::IPropertyObject* parent);
 
-#if defined(LL_PLAT_A)
     MCNAPI ~CommonProperties();
-#endif
     // NOLINTEND
 
 public:
@@ -56,9 +54,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

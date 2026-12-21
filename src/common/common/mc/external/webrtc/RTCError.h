@@ -21,7 +21,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI explicit RTCError(::webrtc::RTCErrorType type);
+    MCNAPI explicit RTCError(::webrtc::RTCErrorType);
 #endif
 
     MCNAPI RTCError(::webrtc::RTCErrorType type, ::std::string_view message);
@@ -49,7 +49,7 @@ public:
     RTCError(::webrtc::RTCError&&) = default;
 
 #if defined(LL_PLAT_A)
-    explicit RTCError(::webrtc::RTCErrorType type);
+    explicit RTCError(::webrtc::RTCErrorType);
 #endif
 
     ::webrtc::RTCError& operator=(::webrtc::RTCError const&) = default;
@@ -69,7 +69,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(::webrtc::RTCErrorType type);
+    MCNAPI void* $constructor(::webrtc::RTCErrorType);
 #endif
 
     MCNAPI void* $constructor(::webrtc::RTCErrorType type, ::std::string_view message);

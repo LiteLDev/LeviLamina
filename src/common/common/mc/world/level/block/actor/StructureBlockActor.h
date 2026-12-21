@@ -5,20 +5,14 @@
 // auto generated inclusion list
 #include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/legacy/ActorUniqueID.h"
-#endif
 #include "mc/safety/RedactableString.h"
-#if defined(LL_PLAT_A)
 #include "mc/util/AnimationMode.h"
 #include "mc/util/Mirror.h"
 #include "mc/util/Rotation.h"
-#endif
 #include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/level/BlockPos.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/StructureBlockType.h"
-#endif
 #include "mc/world/level/block/actor/BlockActor.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/VanillaBlockActor.h"
@@ -26,10 +20,8 @@
 #include "mc/world/level/block/actor/component/IVanillaRenderBlockActorComponent.h"
 #include "mc/world/level/block/actor/component/IVanillaTickBlockActorComponent.h"
 #include "mc/world/level/levelgen/structure/StructureEditorData.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/structure/StructureRedstoneSaveMode.h"
 #include "mc/world/level/levelgen/structure/StructureSettings.h"
-#endif
 #include "mc/world/level/levelgen/structure/StructureTelemetryServerData.h"
 #include "mc/world/phys/AABB.h"
 

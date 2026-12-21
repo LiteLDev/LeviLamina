@@ -40,8 +40,7 @@ public:
     MCNAPI ~TransceiverList();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void
-    Add(::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> transceiver);
+    MCNAPI void Add(::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>>);
 
     MCNAPI void DiscardStableStates();
 #endif
@@ -63,12 +62,10 @@ public:
     MCNAPI ::std::vector<::webrtc::RtpTransceiver*> ListInternal() const;
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void
-    Remove(::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> transceiver);
+    MCNAPI void Remove(::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>>);
 
-    MCNAPI ::webrtc::TransceiverStableState* StableState(
-        ::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>> transceiver
-    );
+    MCNAPI ::webrtc::TransceiverStableState*
+        StableState(::webrtc::scoped_refptr<::webrtc::RtpTransceiverProxyWithInternal<::webrtc::RtpTransceiver>>);
 #endif
     // NOLINTEND
 

@@ -66,9 +66,9 @@ public:
 
     MCNAPI Codec(::webrtc::Codec::Type type, int id, ::std::string const& name, int clockrate, uint64 channels);
 
-    MCNAPI Codec(::webrtc::Codec const&);
+    MCNAPI Codec(::webrtc::Codec const& c);
 
-    MCNAPI Codec(::webrtc::Codec&&);
+    MCNAPI Codec(::webrtc::Codec&& c);
 
 #if defined(LL_PLAT_A)
     MCNAPI explicit Codec(::webrtc::SdpAudioFormat const& c);
@@ -110,9 +110,9 @@ public:
     MCNAPI bool ValidateCodecFormat() const;
 #endif
 
-    MCNAPI ::webrtc::Codec& operator=(::webrtc::Codec const&);
+    MCNAPI ::webrtc::Codec& operator=(::webrtc::Codec const& c);
 
-    MCNAPI ::webrtc::Codec& operator=(::webrtc::Codec&&);
+    MCNAPI ::webrtc::Codec& operator=(::webrtc::Codec&& c);
 
     MCNAPI bool operator==(::webrtc::Codec const& c) const;
     // NOLINTEND
@@ -145,9 +145,9 @@ public:
     MCNAPI void*
     $constructor(::webrtc::Codec::Type type, int id, ::std::string const& name, int clockrate, uint64 channels);
 
-    MCNAPI void* $constructor(::webrtc::Codec const&);
+    MCNAPI void* $constructor(::webrtc::Codec const& c);
 
-    MCNAPI void* $constructor(::webrtc::Codec&&);
+    MCNAPI void* $constructor(::webrtc::Codec&& c);
 
 #if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::webrtc::SdpAudioFormat const& c);

@@ -88,15 +88,19 @@ public:
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
     MCNAPI ::RecipeNetId _getResultRecipeIdForInput(::ItemStack const& inputStack);
-
-    MCNAPI ::ContainerScreenActionResult
-    _tryTransferCraft(::ContainerValidationSlotData const&, ::ContainerValidationSlotData const& dstSlot);
 #endif
 
 #if defined(LL_PLAT_A)
+    MCNAPI ::ContainerScreenActionResult
+    _tryTransferCraft(::ContainerValidationSlotData const&, ::ContainerValidationSlotData const& dstSlot);
+
     MCNAPI bool isSelectedStone(int collectionIndex) const;
 
     MCNAPI void setSelectedStone(int collectionIndex);
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::ContainerScreenActionResult _tryTransferCraft(::ContainerValidationSlotData const& dstSlot);
 #endif
     // NOLINTEND
 

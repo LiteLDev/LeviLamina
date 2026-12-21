@@ -35,6 +35,12 @@ public:
     SavePersistenceGroupPayload& operator=(SavePersistenceGroupPayload const&);
     SavePersistenceGroupPayload(SavePersistenceGroupPayload const&);
     // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
 };
 
 } // namespace Editor::Network

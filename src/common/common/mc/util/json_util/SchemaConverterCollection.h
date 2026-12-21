@@ -21,7 +21,11 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_A)
     MCNAPI explicit SchemaConverterCollection(::Json::Value& node);
+#endif
 
+    MCNAPI ~SchemaConverterCollection();
+
+#if defined(LL_PLAT_A)
     MCNAPI ::JsonUtil::SchemaConverterCollection copy() const;
 #endif
 
@@ -34,10 +38,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::JsonUtil::SchemaConverterCollection& operator()(uint64 const minIndex, uint64 const maxIndex, bool);
-#endif
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~SchemaConverterCollection();
 #endif
     // NOLINTEND
 
@@ -52,16 +52,9 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-    SchemaConverterCollection& operator=(SchemaConverterCollection const&);
-    SchemaConverterCollection();
-#endif
-
-#if !defined(LL_PLAT_S)
     SchemaConverterCollection& operator=(SchemaConverterCollection const&);
     SchemaConverterCollection();
     SchemaConverterCollection(SchemaConverterCollection const&);
-#endif
     // NOLINTEND
 
 public:
@@ -75,9 +68,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

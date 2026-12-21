@@ -21,9 +21,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~TagBuilder();
-#endif
     // NOLINTEND
 
 public:
@@ -37,22 +35,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    TagBuilder& operator=(TagBuilder const&);
-#endif
-
-#if defined(LL_PLAT_A)
     TagBuilder& operator=(TagBuilder const&);
     TagBuilder(TagBuilder const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

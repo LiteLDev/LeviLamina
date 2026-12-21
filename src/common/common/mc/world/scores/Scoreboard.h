@@ -55,11 +55,18 @@ public:
     // NOLINTBEGIN
     virtual ~Scoreboard();
 
+#if !defined(LL_PLAT_A)
+    virtual ::DisplayObjective const*
+    setDisplayObjective(::std::string const& displaySlotName, ::Objective const& objective, ::ObjectiveSortOrder order);
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::DisplayObjective const* setDisplayObjective(
         ::std::string const&       displaySlotName,
         ::Objective const&         objective,
         ::ObjectiveSortOrder const order
     );
+#endif
 
     virtual ::Objective* clearDisplayObjective(::std::string const& displaySlotName);
 
@@ -284,11 +291,21 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::DisplayObjective const* $setDisplayObjective(
+        ::std::string const& displaySlotName,
+        ::Objective const&   objective,
+        ::ObjectiveSortOrder order
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::DisplayObjective const* $setDisplayObjective(
         ::std::string const&       displaySlotName,
         ::Objective const&         objective,
         ::ObjectiveSortOrder const order
     );
+#endif
 
     MCNAPI ::Objective* $clearDisplayObjective(::std::string const& displaySlotName);
 

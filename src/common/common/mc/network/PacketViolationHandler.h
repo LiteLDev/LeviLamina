@@ -48,7 +48,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    explicit PacketViolationHandler(::NetworkIdentifier const netId);
+    explicit PacketViolationHandler(::NetworkIdentifier netId);
 #endif
     // NOLINTEND
 

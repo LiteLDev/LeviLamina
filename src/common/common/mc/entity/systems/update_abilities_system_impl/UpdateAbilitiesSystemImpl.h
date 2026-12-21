@@ -8,9 +8,7 @@
 class StrictEntityContext;
 struct AbilitiesComponent;
 struct AbilitiesRequestComponent;
-struct ActorMovementTickNeededComponent;
 template <typename... T0> class EntityModifier;
-template <typename... T0> struct Include;
 #endif
 // clang-format on
 
@@ -20,7 +18,6 @@ namespace UpdateAbilitiesSystemImpl {
 // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
 MCNAPI void tickProcessRequests(
-    ::entt::type_list<::Include<::ActorMovementTickNeededComponent>>,
     ::StrictEntityContext const&                         entity,
     ::AbilitiesComponent&                                abilities,
     ::AbilitiesRequestComponent const&                   abilitiesRequest,

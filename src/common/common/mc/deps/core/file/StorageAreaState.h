@@ -40,7 +40,16 @@ public:
 
     MCNAPI ~StorageAreaState();
 
-#if !defined(LL_PLAT_S)
+#if defined(LL_PLAT_C)
+    MCNAPI void _fireExtendDiskSpaceEvent(
+        bool                                            bSet,
+        ::std::weak_ptr<::Core::FileStorageArea> const& fileStorageAreaWeakPtr,
+        uint64                                          freeSpace,
+        ::std::function<void()>                         onHandledEventCallback
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void _fireExtendDiskSpaceEvent(
         bool const                                      bSet,
         ::std::weak_ptr<::Core::FileStorageArea> const& fileStorageAreaWeakPtr,

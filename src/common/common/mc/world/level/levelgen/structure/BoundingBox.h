@@ -34,7 +34,7 @@ public:
     BoundingBox(::BlockPos const&, ::BlockPos const&);
 
 #if !defined(LL_PLAT_A)
-    BoundingBox(::BlockPos const& min, ::BlockPos const& size, ::Rotation const rotation);
+    BoundingBox(::BlockPos const& min, ::BlockPos const& size, ::Rotation rotation);
 #endif
 
     BoundingBox(::BoundingBox const&) = default;

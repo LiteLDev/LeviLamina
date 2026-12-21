@@ -4,11 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
 #include "mc/platform/threading/SpinLockImpl.h"
-#endif
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToBlockGoal.h"
 #include "mc/world/actor/ai/goal/BaseMoveToGoal.h"

@@ -16,7 +16,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~ClientGenerationRequestHandler();
 #endif
     // NOLINTEND
@@ -24,12 +24,12 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
     ClientGenerationRequestHandler& operator=(ClientGenerationRequestHandler const&);
     ClientGenerationRequestHandler();
 #endif
 
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     ClientGenerationRequestHandler& operator=(ClientGenerationRequestHandler const&);
     ClientGenerationRequestHandler();
     ClientGenerationRequestHandler(ClientGenerationRequestHandler const&);
@@ -39,7 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

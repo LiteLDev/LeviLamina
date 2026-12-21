@@ -44,6 +44,12 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~TemplatePoolData();
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         TemplatePoolData() = default;
@@ -59,6 +65,13 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         TemplatePoolData& operator=(TemplatePoolData const&);
+        TemplatePoolData(TemplatePoolData const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -112,12 +125,12 @@ public:
         ::std::string const&                               startPool,
         ::std::string const&                               startTarget,
         ::BlockPos const&                                  seed,
-        int const                                          depth,
-        int const                                          maxHorizontalDistanceFromCenter,
-        bool const                                         validateRegistry,
+        int                                                depth,
+        int                                                maxHorizontalDistanceFromCenter,
+        bool                                               validateRegistry,
         ::Editor::ScriptModule::ScriptClipboardItem const& clipboardItem,
         ::WeakEntityRef                                    playerRef
-    );
+    ) /*override*/;
 
     virtual ::JigsawEditorData const getJigsawBlockData(::BlockPos& pos, ::WeakEntityRef playerRef) /*override*/;
 
@@ -194,9 +207,9 @@ public:
         ::std::string const&                               startPool,
         ::std::string const&                               startTarget,
         ::BlockPos const&                                  seed,
-        int const                                          depth,
-        int const                                          maxHorizontalDistanceFromCenter,
-        bool const                                         validateRegistry,
+        int                                                depth,
+        int                                                maxHorizontalDistanceFromCenter,
+        bool                                               validateRegistry,
         ::Editor::ScriptModule::ScriptClipboardItem const& clipboardItem,
         ::WeakEntityRef                                    playerRef
     );

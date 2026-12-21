@@ -13,7 +13,7 @@ MCNAPI void
 FatalLog(char const* file, int line, char const* message, ::webrtc::webrtc_checks_impl::CheckArgType const* fmt, ...);
 
 #if !defined(LL_PLAT_A)
-MCNAPI bool ParseArg(char** args, ::webrtc::webrtc_checks_impl::CheckArgType const** fmt, ::std::string* s);
+MCNAPI bool ParseArg(char**, ::webrtc::webrtc_checks_impl::CheckArgType const**, ::std::string*);
 #endif
 
 MCNAPI void UnreachableCodeReached();

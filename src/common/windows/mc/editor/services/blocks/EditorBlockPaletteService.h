@@ -121,8 +121,6 @@ public:
 
     MCNAPI ::Editor::EditorBlockPalette* _getPalette(::HashedString const& paletteId) const;
 
-    MCNAPI ::Scripting::Error _getPaletteIdNotFoundError(::HashedString const& paletteId) const;
-
     MCNAPI ::Scripting::Result_deprecated<void> _removePalette(::HashedString const& paletteId);
 
     MCNAPI ::Scripting::Result_deprecated<void> _setActivePalette(::HashedString const& paletteId);
@@ -142,6 +140,12 @@ public:
     EditorBlockPaletteService& operator=(EditorBlockPaletteService const&);
     EditorBlockPaletteService();
     EditorBlockPaletteService(EditorBlockPaletteService const&);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Scripting::Error _getPaletteIdNotFoundError(::HashedString const& paletteId);
     // NOLINTEND
 
 public:

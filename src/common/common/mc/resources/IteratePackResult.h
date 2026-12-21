@@ -15,31 +15,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~IteratePackResult();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    IteratePackResult& operator=(IteratePackResult const&);
-    IteratePackResult();
-#endif
-
-#if defined(LL_PLAT_A)
     IteratePackResult& operator=(IteratePackResult const&);
     IteratePackResult();
     IteratePackResult(IteratePackResult const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

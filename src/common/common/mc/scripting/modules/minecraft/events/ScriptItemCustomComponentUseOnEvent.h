@@ -57,14 +57,17 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI ~IntermediateStorage();
-#endif
         // NOLINTEND
 
     public:
         // special member functions without symbols
         // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+        IntermediateStorage(bool&, ::ItemStack const&, ::ItemStack&, ::Actor&, ::BlockPos, uchar, ::Vec3, ::HandSlot);
+#endif
+
+#if defined(LL_PLAT_A)
         IntermediateStorage(
             bool&,
             ::ItemStack const&,
@@ -75,29 +78,21 @@ public:
             ::Vec3 const,
             ::HandSlot const
         );
+#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-        IntermediateStorage& operator=(IntermediateStorage const&);
-        IntermediateStorage();
-#endif
-
-#if defined(LL_PLAT_A)
         IntermediateStorage& operator=(IntermediateStorage const&);
         IntermediateStorage();
         IntermediateStorage(IntermediateStorage const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

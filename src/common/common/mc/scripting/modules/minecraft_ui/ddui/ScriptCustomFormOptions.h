@@ -19,24 +19,15 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~ScriptCustomFormOptions();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    ScriptCustomFormOptions& operator=(ScriptCustomFormOptions const&);
-    ScriptCustomFormOptions();
-#endif
-
-#if defined(LL_PLAT_A)
     ScriptCustomFormOptions& operator=(ScriptCustomFormOptions const&);
     ScriptCustomFormOptions();
     ScriptCustomFormOptions(ScriptCustomFormOptions const&);
-#endif
     // NOLINTEND
 
 public:
@@ -48,9 +39,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

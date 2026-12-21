@@ -29,7 +29,13 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    virtual ::Block const* getBlockToPlace(uchar face, ::Actor const& entity, ::BlockPos pos) const;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::Block const* getBlockToPlace(uchar const face, ::Actor const& entity, ::BlockPos const pos) const;
+#endif
 
     virtual bool _calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const
         /*override*/;
@@ -79,7 +85,13 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ::Block const* $getBlockToPlace(uchar face, ::Actor const& entity, ::BlockPos pos) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI ::Block const* $getBlockToPlace(uchar const face, ::Actor const& entity, ::BlockPos const pos) const;
+#endif
 
     MCNAPI bool $_calculatePlacePos(::ItemStackBase const&, ::Actor const& entity, uchar& face, ::BlockPos& pos) const;
 

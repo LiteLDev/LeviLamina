@@ -21,15 +21,30 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI ~ItemSearchResults();
+#endif
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::RecipeIngredientSearchResultsUtil::ItemSearchResults&
+    operator=(::RecipeIngredientSearchResultsUtil::ItemSearchResults&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ItemSearchResults& operator=(ItemSearchResults const&);
+    ItemSearchResults();
+    ItemSearchResults(ItemSearchResults const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

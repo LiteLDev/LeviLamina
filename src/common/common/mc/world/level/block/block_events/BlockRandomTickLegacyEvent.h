@@ -54,7 +54,7 @@ public:
     // special member functions without symbols
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    BlockRandomTickLegacyEvent(::BlockSource& region, ::BlockPos const pos, ::Random& random);
+    BlockRandomTickLegacyEvent(::BlockSource& region, ::BlockPos pos, ::Random& random);
 #endif
     // NOLINTEND
 

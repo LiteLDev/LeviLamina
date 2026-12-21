@@ -116,13 +116,7 @@ MCNAPI ::Facing::StringMap const& FROM_STRING_MAP();
 
 MCNAPI ::std::array<::Vec3, 6> const& NORMAL();
 
-#if !defined(LL_PLAT_A)
-MCAPI ::std::add_lvalue_reference_t<uchar const[]> OPPOSITE_FACING();
-#endif
-
-#if defined(LL_PLAT_A)
-MCNAPI ::std::add_lvalue_reference_t<uchar const[7]> OPPOSITE_FACING();
-#endif
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::add_lvalue_reference_t<uchar const[7]> OPPOSITE_FACING();
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)::std::array<schar, 6> const& STEP_X();
 

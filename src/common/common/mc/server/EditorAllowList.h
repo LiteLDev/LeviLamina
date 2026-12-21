@@ -25,7 +25,13 @@ public:
 
 #if defined(LL_PLAT_S)
     MCNAPI explicit EditorAllowList(::Core::Path const& filePath);
+#endif
 
+#if !defined(LL_PLAT_C)
+    MCNAPI ~EditorAllowList();
+#endif
+
+#if defined(LL_PLAT_S)
     MCNAPI void _loadFromFile();
 #endif
 
@@ -34,10 +40,6 @@ public:
 #endif
 
     MCNAPI bool isAllowed(::std::string_view xuid) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~EditorAllowList();
-#endif
     // NOLINTEND
 
 public:
@@ -55,13 +57,13 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    EditorAllowList& operator=(EditorAllowList const&);
-#endif
-
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_C)
     EditorAllowList& operator=(EditorAllowList const&);
     EditorAllowList(EditorAllowList const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    EditorAllowList& operator=(EditorAllowList const&);
 #endif
     // NOLINTEND
 
@@ -80,7 +82,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if !defined(LL_PLAT_C)
     MCNAPI void $destructor();
 #endif
     // NOLINTEND

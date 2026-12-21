@@ -33,6 +33,10 @@ public:
     // member functions
     // NOLINTBEGIN
     MCNAPI ~LanWorld();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::OreUI::LanWorld& operator=(::OreUI::LanWorld&&);
+#endif
     // NOLINTEND
 
 public:
@@ -44,7 +48,15 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    LanWorld& operator=(LanWorld const&);
     LanWorld();
+    LanWorld(LanWorld const&);
+#endif
+
+#if defined(LL_PLAT_A)
+    LanWorld();
+#endif
     // NOLINTEND
 
 public:

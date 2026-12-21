@@ -24,7 +24,7 @@ public:
     virtual void beginExportProject(
         ::WeakEntityRef                                                     playerRef,
         ::Editor::GameOptions const&                                        gameOptions,
-        ::Editor::WorldType const                                           editorWorldType,
+        ::Editor::WorldType                                                 editorWorldType,
         ::std::function<void(::Editor::ExportResult const&, ::std::string)> callback
     ) = 0;
 

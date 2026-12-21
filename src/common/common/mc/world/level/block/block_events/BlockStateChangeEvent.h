@@ -56,7 +56,7 @@ public:
 #if !defined(LL_PLAT_A)
     BlockStateChangeEvent(
         ::BlockSource&              region,
-        ::BlockPos const            pos,
+        ::BlockPos                  pos,
         ::Block const&              previousBlock,
         ::BlockChangeContext const& context
     );

@@ -20,19 +20,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ~PlayerStorageIds();
 
-#if defined(LL_PLAT_A)
     MCNAPI ::PlayerStorageIds& operator=(::PlayerStorageIds&&);
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     PlayerStorageIds& operator=(PlayerStorageIds const&);
     PlayerStorageIds();
     PlayerStorageIds(PlayerStorageIds const&);
-#endif
     // NOLINTEND
 
 public:

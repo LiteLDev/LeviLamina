@@ -24,12 +24,11 @@ public:
 public:
     // virtual functions
     // NOLINTBEGIN
-    virtual bool SendPacket(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual bool SendPacket(::webrtc::CopyOnWriteBuffer*, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual bool SendRtcp(::webrtc::CopyOnWriteBuffer* packet, ::webrtc::AsyncSocketPacketOptions const& options) = 0;
+    virtual bool SendRtcp(::webrtc::CopyOnWriteBuffer*, ::webrtc::AsyncSocketPacketOptions const&) = 0;
 
-    virtual int
-    SetOption(::webrtc::MediaChannelNetworkInterface::SocketType type, ::webrtc::Socket::Option opt, int value) = 0;
+    virtual int SetOption(::webrtc::MediaChannelNetworkInterface::SocketType, ::webrtc::Socket::Option, int) = 0;
 
 #if !defined(LL_PLAT_A)
     virtual ~MediaChannelNetworkInterface();

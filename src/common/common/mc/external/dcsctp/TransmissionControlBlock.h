@@ -128,7 +128,7 @@ public:
     MCNAPI void SendBufferedPackets(::dcsctp::SctpPacket::Builder& builder, ::webrtc::Timestamp now);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void SendBufferedPackets(::webrtc::Timestamp now);
+    MCNAPI void SendBufferedPackets(::webrtc::Timestamp);
 #endif
 
 #if defined(LL_PLAT_A)

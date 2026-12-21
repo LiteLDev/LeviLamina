@@ -125,9 +125,21 @@ public:
 
     MCNAPI ::AABB _getAABBForHeightComputation(::BlockPos const& pos, ::Block const& block) const;
 
-    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#if !defined(LL_PLAT_A)
+    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float mobHeight) const;
+#endif
 
+#if defined(LL_PLAT_A)
+    MCNAPI float _getHeightAboveBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#endif
+
+#if !defined(LL_PLAT_A)
+    MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float mobHeight) const;
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI float _getHeightBelowBlock(::BlockPos const& blockPos, float const mobHeight) const;
+#endif
 
     MCNAPI ::PathfinderNode* _getNode(::BlockPos const& pos, ::NodeType nodeType);
 
@@ -167,11 +179,6 @@ public:
         uint                    maxDistSqr
     );
 
-#if !defined(LL_PLAT_A)
-    MCNAPI ::std::unique_ptr<::Path>
-    _reconstructPath(::PathfinderNode* to, ::PathCompletionType const completionType, ::ActorUniqueID const actorId);
-#endif
-
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::Path> findPath(::Actor& from, ::Actor const& to, float maxDist);
 
 #if defined(LL_PLAT_A)
@@ -206,6 +213,11 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::std::unique_ptr<::Path>
+    _reconstructPath(::PathfinderNode* to, ::PathCompletionType completionType, ::ActorUniqueID actorId);
+#endif
+
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static ::ActorPathingData extractPathingData(
         ::Actor&                        mutableActor,

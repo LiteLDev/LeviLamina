@@ -4,11 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/world/inventory/CraftingContainer.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ItemInstance.h"
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/item/ItemStackBase.h"

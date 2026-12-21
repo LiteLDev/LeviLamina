@@ -79,10 +79,15 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI bool parse(::Json::Value const& root, ::MolangVersion molangVersion);
-#endif
 
     MCNAPI bool
+    parseArray(::Json::Value const& root, ::RenderControllerArrayType arrayType, ::MolangVersion molangVersion);
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI bool
     parseArray(::Json::Value const& root, ::RenderControllerArrayType arrayType, ::MolangVersion const molangVersion);
+#endif
 
     MCNAPI void render(::RenderParams& renderParams, ::DataDrivenGeometry& geo);
 
@@ -112,12 +117,23 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI static bool _parseColor(
+        ::Json::Value const& root,
+        ::ExpressionNode*    colorNode,
+        ::MolangVersion      molangVersion,
+        float                defaultAlpha
+    );
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI static bool _parseColor(
         ::Json::Value const&  root,
         ::ExpressionNode*     colorNode,
         ::MolangVersion const molangVersion,
         float const           defaultAlpha
     );
+#endif
 
     MCNAPI static ::std::string nameToRegExStr(::std::string const& sourceName);
     // NOLINTEND

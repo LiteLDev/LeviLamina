@@ -169,6 +169,12 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ComponentStateEntity();
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         ComponentStateEntity() = default;
@@ -178,6 +184,13 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         ComponentStateEntity& operator=(ComponentStateEntity const&);
+        ComponentStateEntity(ComponentStateEntity const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -314,6 +327,12 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+        MCNAPI ~ComponentStateSpline();
+        // NOLINTEND
+
+    public:
         // special member functions without symbols
         // NOLINTBEGIN
         ComponentStateSpline() = default;
@@ -323,6 +342,13 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         ComponentStateSpline& operator=(ComponentStateSpline const&);
+        ComponentStateSpline(ComponentStateSpline const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 
@@ -337,6 +363,8 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
+        MCNAPI ~ComponentStateText();
+
         MCNAPI bool
         operator==(::Editor::Network::WidgetComponentStateChangePayload::ComponentStateText const& other) const;
         // NOLINTEND
@@ -351,6 +379,13 @@ public:
         // prevent constructor by default
         // NOLINTBEGIN
         ComponentStateText& operator=(ComponentStateText const&);
+        ComponentStateText(ComponentStateText const&);
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+        MCNAPI void $destructor();
         // NOLINTEND
     };
 

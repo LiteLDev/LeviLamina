@@ -3,7 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
+#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/util/Reference.h"
 #endif
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
@@ -35,7 +35,7 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI ~SoundAddition();
 #endif
         // NOLINTEND
@@ -51,7 +51,7 @@ public:
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_C)
+#if !defined(LL_PLAT_A)
         MCNAPI void $destructor();
 #endif
         // NOLINTEND

@@ -40,6 +40,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~BundleHelper();
+
 #if defined(LL_PLAT_A)
     MCNAPI ::BundleTooltipLayoutData const&
     getTooltipLayoutData(::ContainerScreenController const& controller, ::ItemStackBase const& bundleItem) const;
@@ -92,8 +94,6 @@ public:
         int                          collectionIndex
     ) const;
 
-    MCNAPI ~BundleHelper();
-
     MCNAPI ::ItemStack const& getItemStackFromBundle(
         ::ContainerScreenController const& controller,
         ::ItemStackBase const&             bundleItem,
@@ -132,8 +132,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

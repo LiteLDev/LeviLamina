@@ -37,6 +37,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ScriptInventoryItemEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
 
+    MCNAPI ScriptInventoryItemEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
+
     MCNAPI ~ScriptInventoryItemEventFilter();
 
     MCNAPI ::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&
@@ -49,10 +51,6 @@ public:
 
     MCNAPI bool
     shouldAllow(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilterData const& data) const;
-
-#if defined(LL_PLAT_A)
-    MCNAPI ScriptInventoryItemEventFilter(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
-#endif
     // NOLINTEND
 
 public:
@@ -66,9 +64,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter const&);
 
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::ScriptModuleMinecraft::EventFilters::ScriptInventoryItemEventFilter&&);
-#endif
     // NOLINTEND
 
 public:

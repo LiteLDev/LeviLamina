@@ -17,6 +17,19 @@ namespace SpeleothemUtils {
 
 // functions
 // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+MCNAPI void buildBaseToTipColumn(
+    ::IBlockWorldGenAPI&                            target,
+    ::BlockPos const&                               basePos,
+    uchar                                           direction,
+    int                                             length,
+    bool                                            mergeTips,
+    ::HashedString const&                           speleothemBlock,
+    ::std::function<::Block const&(::Block const&)> baseBlockTransformer
+);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI void buildBaseToTipColumn(
     ::IBlockWorldGenAPI&                                  target,
     ::BlockPos const&                                     basePos,
@@ -26,9 +39,17 @@ MCNAPI void buildBaseToTipColumn(
     ::HashedString const&                                 speleothemBlock,
     ::std::function<::Block const&(::Block const&)> const baseBlockTransformer
 );
+#endif
 
+#if !defined(LL_PLAT_A)
+MCNAPI ::Block const&
+getPlacementBlock(uchar direction, ::SpeleothemThickness const& thickness, ::HashedString const& speleothemBlock);
+#endif
+
+#if defined(LL_PLAT_A)
 MCNAPI ::Block const&
 getPlacementBlock(uchar const direction, ::SpeleothemThickness const& thickness, ::HashedString const& speleothemBlock);
+#endif
 
 MCNAPI float getSpeleothemHeight(float xzDistanceFromCenter, float speleothemRadius, float scale, float bluntness);
 

@@ -63,8 +63,6 @@ public:
 
     MCNAPI void _onRedstoneUpdate(::BlockEvents::BlockRedstoneUpdateEvent& blockEvent) const;
 
-    MCNAPI ::Vec3 getDispensePosition(::BlockSource& region, ::Vec3 const& pos) const;
-
     MCNAPI void tick(::BlockEvents::BlockQueuedTickEvent& eventData) const;
 
     MCNAPI void use(::BlockEvents::BlockPlayerInteractEvent& eventData) const;
@@ -79,6 +77,8 @@ public:
         int                slot,
         int                countLimit
     ) const;
+
+    MCNAPI ::Vec3 getDispensePosition(::BlockSource& region, ::Vec3 const& pos) const;
 #endif
     // NOLINTEND
 
@@ -121,6 +121,10 @@ public:
         ::ItemStack const& item,
         int                countLimit
     );
+
+#if !defined(LL_PLAT_A)
+    MCNAPI static ::Vec3 getDispensePosition(::BlockSource& region, ::Vec3 const& pos);
+#endif
 
     MCNAPI static void openInventoryContainer(::Player& player, ::BlockPos const& pos);
     // NOLINTEND

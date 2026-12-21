@@ -42,6 +42,10 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::webrtc::SimpleStringBuilder& operator<<(long double f);
+
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(int64 i);
+
+    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(uint64 i);
 #endif
     // NOLINTEND
 

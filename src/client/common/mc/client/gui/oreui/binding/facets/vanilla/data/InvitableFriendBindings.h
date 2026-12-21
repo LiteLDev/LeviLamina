@@ -38,11 +38,9 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> resourceAllowList
     );
 
-    MCNAPI ::std::string const& getActiveProfileImage() const;
-
-#if defined(LL_PLAT_A)
     MCNAPI ~InvitableFriendBindings();
-#endif
+
+    MCNAPI ::std::string const& getActiveProfileImage() const;
     // NOLINTEND
 
 public:
@@ -64,9 +62,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

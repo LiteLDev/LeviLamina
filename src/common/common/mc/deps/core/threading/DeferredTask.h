@@ -49,7 +49,7 @@ public:
     DeferredTask(::Core::DeferredTask&&) = default;
 
 #if !defined(LL_PLAT_A)
-    DeferredTask(::std::function<void()> const& callback, bool const canSkipExecution);
+    DeferredTask(::std::function<void()> const& callback, bool canSkipExecution);
 
     ~DeferredTask() = default;
 #endif

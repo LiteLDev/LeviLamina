@@ -47,7 +47,7 @@ public:
 #if defined(LL_PLAT_C)
         MCNAPI EntryPoint(
             ::std::string const&                    route,
-            ::OreUI::EntryPoints::RouteFlags const  flags,
+            ::OreUI::EntryPoints::RouteFlags        flags,
             ::std::unique_ptr<::OreUI::IEntryPoint> definition
         );
 #endif
@@ -77,7 +77,7 @@ public:
 #if defined(LL_PLAT_C)
         MCNAPI void* $constructor(
             ::std::string const&                    route,
-            ::OreUI::EntryPoints::RouteFlags const  flags,
+            ::OreUI::EntryPoints::RouteFlags        flags,
             ::std::unique_ptr<::OreUI::IEntryPoint> definition
         );
 #endif

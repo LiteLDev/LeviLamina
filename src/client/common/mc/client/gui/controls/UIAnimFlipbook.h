@@ -35,7 +35,13 @@ public:
 
     virtual char const* getInitialValueKey() const /*override*/;
 
+#if defined(LL_PLAT_C)
+    virtual bool tick(::UIControl& ownerControl, float deltaTime) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual bool tick(::UIControl& ownerControl, float const deltaTime) /*override*/;
+#endif
 
     virtual void onResourcesLoaded(::UIAnimationComponent& animComponent) /*override*/;
 
@@ -63,7 +69,13 @@ public:
 
     MCNAPI char const* $getInitialValueKey() const;
 
+#if defined(LL_PLAT_C)
+    MCNAPI bool $tick(::UIControl& ownerControl, float deltaTime);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI bool $tick(::UIControl& ownerControl, float const deltaTime);
+#endif
 
     MCNAPI void $onResourcesLoaded(::UIAnimationComponent& animComponent);
 

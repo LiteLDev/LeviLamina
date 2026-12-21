@@ -30,7 +30,13 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    StartMenuScreenControllerProxy(::std::weak_ptr<::MainMenuScreenController>, ::ScreenControllerProxyType);
+#endif
+
+#if defined(LL_PLAT_A)
     StartMenuScreenControllerProxy(::std::weak_ptr<::MainMenuScreenController>, ::ScreenControllerProxyType const);
+#endif
     // NOLINTEND
 
 public:

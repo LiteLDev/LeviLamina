@@ -29,10 +29,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~ScriptRawTextInterface();
+
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::ScriptModuleMinecraft::ScriptRawTextInterface const& other) const;
-
-    MCNAPI ~ScriptRawTextInterface();
 #endif
     // NOLINTEND
 
@@ -55,9 +55,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

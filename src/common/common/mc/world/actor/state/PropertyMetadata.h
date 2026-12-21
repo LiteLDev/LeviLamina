@@ -28,6 +28,14 @@ public:
     // NOLINTEND
 
 public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI ~PropertyMetadata();
+#endif
+    // NOLINTEND
+
+public:
     // special member functions without symbols
     // NOLINTBEGIN
     PropertyMetadata(::HashedString const&, ::PropertyMetadata::ContainedType, uint64, uint64, bool);
@@ -37,5 +45,13 @@ public:
     // prevent constructor by default
     // NOLINTBEGIN
     PropertyMetadata();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
     // NOLINTEND
 };

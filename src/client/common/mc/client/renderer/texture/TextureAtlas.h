@@ -95,7 +95,22 @@ public:
         bool                                   isAdditive
     );
 
-    LL_PLATVAL_SC(MCNAPI, MCAPI)::TextureAtlasResourceCallbacks _createAtlas(
+#if defined(LL_PLAT_C)
+    MCAPI ::TextureAtlasResourceCallbacks _createAtlas(
+        ::Json::Value const&                               root,
+        ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
+        ::std::function<void()>                            imageAtlasFinishedCallback,
+        ::std::shared_ptr<::mce::TextureGroup>             textureGroup,
+        ::cg::MipMapSupport                                mipMapSupport,
+        ::ResourcePackManager&                             resourcePackManager,
+        ::std::shared_ptr<::cg::ImageBuffer>               outCopyOfFinalImage,
+        ::std::shared_ptr<::std::unordered_map<::ResourceLocation, ::cg::TextureSetImageContainer>>
+            outCopyOfSourceImages
+    );
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI ::TextureAtlasResourceCallbacks _createAtlas(
         ::Json::Value const&                               root,
         ::std::function<void(::TextureAtlasStatus const&)> statusCallback,
         ::std::function<void()> const                      imageAtlasFinishedCallback,
@@ -107,7 +122,6 @@ public:
             outCopyOfSourceImages
     );
 
-#if defined(LL_PLAT_A)
     MCNAPI void addRuntimeImageGenerator(::std::weak_ptr<::RuntimeImageGeneratorInfo> const info);
 #endif
 

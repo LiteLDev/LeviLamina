@@ -23,6 +23,8 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI ~TerrainTextures();
+
     MCNAPI void deinitTextures();
 
     MCNAPI void initTextures(
@@ -30,32 +32,19 @@ public:
         ::std::shared_ptr<::mce::TextureGroupBase> textureGroup,
         ::std::vector<::mce::TexturePtr>&&         atlasTextures
     );
-
-#if defined(LL_PLAT_A)
-    MCNAPI ~TerrainTextures();
-#endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    TerrainTextures& operator=(TerrainTextures const&);
-    TerrainTextures();
-#endif
-
-#if defined(LL_PLAT_A)
     TerrainTextures& operator=(TerrainTextures const&);
     TerrainTextures();
     TerrainTextures(TerrainTextures const&);
-#endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

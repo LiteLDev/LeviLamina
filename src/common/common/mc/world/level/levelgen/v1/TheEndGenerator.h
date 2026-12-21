@@ -112,8 +112,14 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) TheEndGenerator(::Dimension& dimension, uint seed, ::Biome const* overrideBiome);
 
-    LL_PLATVAL_CA(MCAPI, MCNAPI)
-    float getIslandHeightValue(int const chunkX, int const chunkZ, int const cellOffsetX, int const cellOffsetZ) const;
+#if !defined(LL_PLAT_A)
+    MCAPI float getIslandHeightValue(int chunkX, int chunkZ, int cellOffsetX, int cellOffsetZ) const;
+#endif
+
+#if defined(LL_PLAT_A)
+    MCNAPI float
+    getIslandHeightValue(int const chunkX, int const chunkZ, int const cellOffsetX, int const cellOffsetZ) const;
+#endif
     // NOLINTEND
 
 public:

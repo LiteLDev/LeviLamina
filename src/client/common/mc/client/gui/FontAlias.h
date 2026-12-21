@@ -41,8 +41,14 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
+#if defined(LL_PLAT_C)
+        MCNAPI ReferenceData(::FontAlias::ReferenceData const&);
+#endif
+
         MCNAPI ~ReferenceData();
+
+#if defined(LL_PLAT_C)
+        MCNAPI ::FontAlias::ReferenceData& operator=(::FontAlias::ReferenceData&&);
 #endif
         // NOLINTEND
 
@@ -55,15 +61,28 @@ public:
     public:
         // prevent constructor by default
         // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        ReferenceData& operator=(ReferenceData const&);
         ReferenceData();
+#endif
+
+#if defined(LL_PLAT_A)
+        ReferenceData();
+#endif
+        // NOLINTEND
+
+    public:
+        // constructor thunks
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void* $constructor(::FontAlias::ReferenceData const&);
+#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if defined(LL_PLAT_A)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

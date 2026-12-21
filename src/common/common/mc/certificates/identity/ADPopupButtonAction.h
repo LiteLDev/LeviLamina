@@ -41,6 +41,8 @@ public:
 
 #if defined(LL_PLAT_C)
     MCNAPI ::ADPopupButtonAction& operator=(::ADPopupButtonAction const&);
+
+    MCNAPI ::ADPopupButtonAction& operator=(::ADPopupButtonAction&&);
 #endif
     // NOLINTEND
 

@@ -15,6 +15,8 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI AccessTokenInfo(::std::string _email, int64 _expiration);
+
+    MCNAPI ~AccessTokenInfo();
 #endif
     // NOLINTEND
 
@@ -31,7 +33,14 @@ public:
 public:
     // prevent constructor by default
     // NOLINTBEGIN
+#if !defined(LL_PLAT_C)
     AccessTokenInfo& operator=(AccessTokenInfo const&);
+#endif
+
+#if defined(LL_PLAT_C)
+    AccessTokenInfo& operator=(AccessTokenInfo const&);
+    AccessTokenInfo(AccessTokenInfo const&);
+#endif
     // NOLINTEND
 
 public:
@@ -39,6 +48,14 @@ public:
     // NOLINTBEGIN
 #if defined(LL_PLAT_C)
     MCNAPI void* $constructor(::std::string _email, int64 _expiration);
+#endif
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void $destructor();
 #endif
     // NOLINTEND
 };

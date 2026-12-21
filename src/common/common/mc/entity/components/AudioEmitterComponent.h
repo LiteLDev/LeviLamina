@@ -24,32 +24,21 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI ~SoundEvent();
-#endif
         // NOLINTEND
 
     public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if defined(LL_PLAT_S)
-        SoundEvent& operator=(SoundEvent const&);
-        SoundEvent();
-#endif
-
-#if !defined(LL_PLAT_S)
         SoundEvent& operator=(SoundEvent const&);
         SoundEvent();
         SoundEvent(SoundEvent const&);
-#endif
         // NOLINTEND
 
     public:
         // destructor thunk
         // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
         MCNAPI void $destructor();
-#endif
         // NOLINTEND
     };
 

@@ -28,17 +28,27 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI ~FriendWorld();
+
+#if defined(LL_PLAT_C)
+    MCNAPI ::OreUI::FriendWorld& operator=(::OreUI::FriendWorld&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    FriendWorld& operator=(FriendWorld const&);
+    FriendWorld();
+    FriendWorld(FriendWorld const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
 

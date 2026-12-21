@@ -29,9 +29,6 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::Scripting::InvalidArgumentError
-    _createBoundsError(int index, ::BlockPos const& pos, ::BlockPos const& size) const;
-
     MCNAPI ::Scripting::Result<::std::string, ::ScriptModuleMinecraft::ScriptInvalidStructureError>
     getDescription() const;
 
@@ -82,6 +79,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
+    MCNAPI static ::Scripting::InvalidArgumentError _createBoundsError(::BlockPos const& pos, ::BlockPos const& size);
+
     MCNAPI static ::Scripting::ClassBinding bindScript();
     // NOLINTEND
 };

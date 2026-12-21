@@ -43,7 +43,13 @@ public:
     // NOLINTBEGIN
     virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
 
+#if !defined(LL_PLAT_A)
+    virtual void setOwner(::ActorUniqueID ownerID) /*override*/;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual void setOwner(::ActorUniqueID const ownerID) /*override*/;
+#endif
 
     virtual void normalTick() /*override*/;
 
@@ -131,7 +137,13 @@ public:
     // NOLINTBEGIN
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
+#if !defined(LL_PLAT_A)
+    MCNAPI void $setOwner(::ActorUniqueID ownerID);
+#endif
+
+#if defined(LL_PLAT_A)
     MCNAPI void $setOwner(::ActorUniqueID const ownerID);
+#endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $normalTick();
 

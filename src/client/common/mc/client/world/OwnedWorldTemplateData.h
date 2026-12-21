@@ -33,27 +33,22 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+    MCNAPI OwnedWorldTemplateData(::World::OwnedWorldTemplateData const&);
+
     MCNAPI ~OwnedWorldTemplateData();
 
     MCNAPI ::std::string const& getCreator() const;
 
 #if defined(LL_PLAT_C)
     MCNAPI ::World::OwnedWorldTemplateData& operator=(::World::OwnedWorldTemplateData const&);
-#endif
 
-#if defined(LL_PLAT_A)
-    MCNAPI OwnedWorldTemplateData(::World::OwnedWorldTemplateData const&);
+    MCNAPI ::World::OwnedWorldTemplateData& operator=(::World::OwnedWorldTemplateData&&);
 #endif
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    OwnedWorldTemplateData();
-    OwnedWorldTemplateData(OwnedWorldTemplateData const&);
-#endif
-
 #if defined(LL_PLAT_A)
     OwnedWorldTemplateData& operator=(OwnedWorldTemplateData const&);
 #endif
@@ -73,21 +68,13 @@ public:
 public:
     // static variables
     // NOLINTBEGIN
-#if defined(LL_PLAT_C)
-    MCNAPI static ::std::add_lvalue_reference_t<char const[]> DEFAULT_UNKNOWN_ID();
-#endif
-
-#if defined(LL_PLAT_A)
     MCNAPI static ::std::add_lvalue_reference_t<char const[8]> DEFAULT_UNKNOWN_ID();
-#endif
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void* $constructor(::World::OwnedWorldTemplateData const&);
-#endif
     // NOLINTEND
 
 public:

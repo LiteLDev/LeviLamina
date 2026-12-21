@@ -31,11 +31,33 @@ public:
         // NOLINTEND
 
     public:
+        // member functions
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI ~AudioChunk();
+#endif
+        // NOLINTEND
+
+    public:
         // prevent constructor by default
         // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
+#if defined(LL_PLAT_S)
         AudioChunk& operator=(AudioChunk const&);
         AudioChunk();
+#endif
+
+#if defined(LL_PLAT_C)
+        AudioChunk& operator=(AudioChunk const&);
+        AudioChunk();
+        AudioChunk(AudioChunk const&);
+#endif
+        // NOLINTEND
+
+    public:
+        // destructor thunk
+        // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+        MCNAPI void $destructor();
 #endif
         // NOLINTEND
     };

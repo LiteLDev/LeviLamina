@@ -37,7 +37,11 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI IdentityDefinition(::IdentityDefinition&& o);
+#endif
 
+    MCNAPI ~IdentityDefinition();
+
+#if defined(LL_PLAT_A)
     MCNAPI ::ActorUniqueID const& getEntityId() const;
 
     MCNAPI ::std::string const& getFakePlayerName() const;
@@ -63,10 +67,6 @@ public:
 #endif
 
     MCNAPI ::IdentityDefinition& operator=(::IdentityDefinition&& o);
-
-#if !defined(LL_PLAT_S)
-    MCNAPI ~IdentityDefinition();
-#endif
     // NOLINTEND
 
 public:
@@ -116,8 +116,6 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if !defined(LL_PLAT_S)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };

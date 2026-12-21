@@ -24,11 +24,11 @@ public:
 
     MCNAPI RidDescription(::std::string const& rid, ::webrtc::RidDirection direction);
 
-    MCNAPI RidDescription(::webrtc::RidDescription const&);
+    MCNAPI RidDescription(::webrtc::RidDescription const& other);
 
     MCNAPI ~RidDescription();
 
-    MCNAPI ::webrtc::RidDescription& operator=(::webrtc::RidDescription const&);
+    MCNAPI ::webrtc::RidDescription& operator=(::webrtc::RidDescription const& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool operator==(::webrtc::RidDescription const& other) const;
@@ -42,7 +42,7 @@ public:
 
     MCNAPI void* $constructor(::std::string const& rid, ::webrtc::RidDirection direction);
 
-    MCNAPI void* $constructor(::webrtc::RidDescription const&);
+    MCNAPI void* $constructor(::webrtc::RidDescription const& other);
     // NOLINTEND
 
 public:

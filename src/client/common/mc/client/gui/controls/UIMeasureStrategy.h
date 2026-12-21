@@ -43,7 +43,13 @@ public:
         ::CaretMeasureData const&                                caretData
     ) const = 0;
 
+#if defined(LL_PLAT_C)
+    virtual ::std::string filterProfanityFromText(::std::string const& text, bool allowFilterOverride) const = 0;
+#endif
+
+#if defined(LL_PLAT_A)
     virtual ::std::string filterProfanityFromText(::std::string const& text, bool const allowFilterOverride) const = 0;
+#endif
 
     virtual bool isProfanityFilterActive() const = 0;
 

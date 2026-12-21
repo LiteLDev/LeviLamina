@@ -19,18 +19,38 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI PhotoRecord(::PhotoRecord const&);
+#endif
+
+    MCNAPI ~PhotoRecord();
+
     MCNAPI ::std::string const getName() const;
 
-#if defined(LL_PLAT_A)
-    MCNAPI ~PhotoRecord();
+#if defined(LL_PLAT_C)
+    MCNAPI ::PhotoRecord& operator=(::PhotoRecord&&);
+#endif
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    PhotoRecord& operator=(PhotoRecord const&);
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    MCNAPI void* $constructor(::PhotoRecord const&);
 #endif
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 };
