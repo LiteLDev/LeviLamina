@@ -2,8 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/client/renderer/actor/v2/ddrv2/PoolHandle.h"
+
 // auto generated forward declare list
 // clang-format off
+struct DataDrivenRendererPool;
 struct ExpressionValue;
 // clang-format on
 
@@ -19,11 +23,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        uint                       entityCount;
-        ::ll::UntypedStorage<8, 8> poolHandle;
-        uchar                      textureCount;
-        uchar                      materialCount;
-        uchar                      partVisibilityCount;
+        uint                                          entityCount;
+        ::ddrv2::PoolHandle<::DataDrivenRendererPool> poolHandle;
+        uchar                                         textureCount;
+        uchar                                         materialCount;
+        uchar                                         partVisibilityCount;
         // NOLINTEND
     };
 

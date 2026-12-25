@@ -36,6 +36,9 @@
 // auto generated forward declare list
 // clang-format off
 class SmokerContainerManagerModel;
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 // clang-format on
 
 class SmokerContainerManagerController : public ::FurnaceContainerManagerController {

@@ -3,10 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/items/ScriptPlayerInventoryType.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptPlayerInventoryItemChangeIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -24,9 +27,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>                        mPlayerHandle;
-    ::ll::UntypedStorage<8, 40>                        mBeforeItemStack;
-    ::ll::UntypedStorage<8, 40>                        mAfterItemStack;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mPlayerHandle;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mBeforeItemStack;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mAfterItemStack;
     ::ScriptModuleMinecraft::ScriptPlayerInventoryType mplayerInventoryType;
     int                                                mSlotNumber;
     bool                                               mIsQuantityChangedOnly;

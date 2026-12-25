@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/world/WorldCloudSyncResult.h"
 
 // auto generated forward declare list
@@ -19,10 +20,10 @@ class WorldCloudSyncFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::WorldC
 public:
     // member variables
     // NOLINTBEGIN
-    bool                        mIsDirty;
-    ::World::IWorldCloudSyncer& mWorldCloudSyncer;
-    ::IContentManager&          mContentManager;
-    ::ll::UntypedStorage<4, 16> mSyncWorldTask;
+    bool                                                     mIsDirty;
+    ::World::IWorldCloudSyncer&                              mWorldCloudSyncer;
+    ::IContentManager&                                       mContentManager;
+    ::OreUI::FacetTaskTracker<::World::WorldCloudSyncResult> mSyncWorldTask;
     // NOLINTEND
 
 public:

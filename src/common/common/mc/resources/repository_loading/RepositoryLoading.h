@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 #if defined(LL_PLAT_A)
@@ -18,7 +21,6 @@ namespace RepositoryLoading { class IRepositoryLoader; }
 namespace RepositoryLoading { struct AllRefreshTaskData; }
 namespace RepositoryLoading { struct LoadTaskData; }
 namespace RepositoryLoading { struct PackModifications; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace RepositoryLoading {

@@ -43,7 +43,7 @@ public:
         // member variables
         // NOLINTBEGIN
         ::gsl::not_null<::std::shared_ptr<::ContentItem>>                      mItemProxy;
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                         mPredicate;
+        ::brstd::move_only_function<bool(::ContentItem const&)>                mPredicate;
         ::std::vector<::gsl::not_null<::std::shared_ptr<::ContentItem const>>> mCollection;
         // NOLINTEND
 
@@ -66,8 +66,8 @@ public:
     ::gsl::not_null<::std::shared_ptr<::ReadOnlyContentItemCollection>>       mAllItems;
     ::std::vector<::ContentItemCollection::ContentViewSource>                 mContentViewSources;
     ::std::vector<::std::unique_ptr<::ContentItemCollection::ItemCollection>> mItemCollections;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                            mOnReloaded;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                            mFilter;
+    ::brstd::move_only_function<void(::ContentItemCollection&)>               mOnReloaded;
+    ::brstd::move_only_function<bool(::ContentItem const&)>                   mFilter;
     bool (*mSort)(::ContentItem const&, ::ContentItem const&);
     // NOLINTEND
 

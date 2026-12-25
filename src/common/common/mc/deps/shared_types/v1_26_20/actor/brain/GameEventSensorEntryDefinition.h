@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 #include "mc/deps/shared_types/v1_26_20/actor/brain/GameEventType.h"
@@ -10,7 +11,9 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_20::Brain::MemorySensors {
@@ -21,8 +24,10 @@ struct GameEventSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>                                           mSourceEntityMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>                                           mEventPositionMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
+        mSourceEntityMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
+                                                                                             mEventPositionMemory;
     ::SharedTypes::v1_21_20::FilterGroupData                                                 mSourceEntityFilters;
     uint                                                                                     mRadius;
     ::SharedTypes::v1_26_20::Brain::MemorySensors::GameEvents::GameEventType                 mEventType;

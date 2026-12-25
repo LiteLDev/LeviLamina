@@ -3,10 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/server/commands/Command.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#include "mc/server/commands/CommandSelectorBase.h"
+#endif
+#include "mc/server/commands/WildcardCommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
 #endif
 
 // auto generated forward declare list
@@ -31,9 +44,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::TagCommand::Action         mAction;
-    ::ll::UntypedStorage<8, 200> mSelector;
-    ::std::string                mTagString;
+    ::TagCommand::Action               mAction;
+    ::WildcardCommandSelector<::Actor> mSelector;
+    ::std::string                      mTagString;
     // NOLINTEND
 
 public:

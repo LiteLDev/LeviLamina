@@ -3,17 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/components/ScriptComponent.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptItemType; }
-#endif
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,8 +21,8 @@ class ScriptItemComponent : public ::ScriptModuleMinecraft::ScriptComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mItemStackHandle;
-    ::ll::UntypedStorage<8, 32> mItemType;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>  mItemStackHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> mItemType;
     // NOLINTEND
 
 public:

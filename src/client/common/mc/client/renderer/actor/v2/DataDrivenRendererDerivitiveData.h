@@ -2,9 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/client/renderer/actor/v2/ddrv2/PoolHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 struct ActorIndex;
+struct DataDrivenRendererPool;
 // clang-format on
 
 struct DataDrivenRendererDerivitiveData {
@@ -19,10 +23,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mPool;
-        uint                       mRenderControllerIdx;
-        uint                       mSubRenderLayerIndex;
-        uint                       mCount;
+        ::ddrv2::PoolHandle<::DataDrivenRendererPool> mPool;
+        uint                                          mRenderControllerIdx;
+        uint                                          mSubRenderLayerIndex;
+        uint                                          mCount;
         // NOLINTEND
     };
 

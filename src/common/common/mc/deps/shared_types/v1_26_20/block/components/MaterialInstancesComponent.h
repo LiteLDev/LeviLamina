@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/Constraint.h"
 #include "mc/deps/cereal/ContextArea.h"
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_26_20/block/BlockRenderLayer.h"
 #include "mc/deps/shared_types/v1_26_20/block/TintMethod.h"
 
@@ -40,14 +41,14 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTextureName;
-        float                                          mAmbientOcclusion;
-        ::SharedTypes::v1_26_20::BlockRenderLayer      mRenderLayer;
-        ::SharedTypes::v1_26_20::TintMethod            mTintMethod;
-        bool                                           mFaceDimming;
-        bool                                           mRandomizeUVRotation;
-        bool                                           mAlphaMaskedTint;
-        bool                                           mDithering;
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)4> mTextureName;
+        float                                                 mAmbientOcclusion;
+        ::SharedTypes::v1_26_20::BlockRenderLayer             mRenderLayer;
+        ::SharedTypes::v1_26_20::TintMethod                   mTintMethod;
+        bool                                                  mFaceDimming;
+        bool                                                  mRandomizeUVRotation;
+        bool                                                  mAlphaMaskedTint;
+        bool                                                  mDithering;
         // NOLINTEND
 
     public:

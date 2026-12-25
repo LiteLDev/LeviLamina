@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/IceMode.h"
 #include "mc/external/webrtc/IceSwitchReason.h"
 #include "mc/external/webrtc/NominationMode.h"
@@ -12,6 +11,7 @@
 // clang-format off
 namespace webrtc { class Connection; }
 namespace webrtc { struct IceConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

@@ -7,8 +7,16 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/sem_ver/SemVersionBase.h"
 #include "mc/deps/core/string/StaticOptimizedString.h"
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#endif
 #include "mc/deps/ecs/strict/EntityModifier.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/strict/EntityModifierBase.h"
+#include "mc/deps/ecs/strict/Global.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
@@ -42,6 +50,7 @@ struct ExitFromPassengerFlagComponent;
 struct ExternalDataComponent;
 struct FallDistanceComponent;
 struct HorseFlagComponent;
+struct IsBeingTeleportedFlagComponent;
 struct LocalConstBlockSourceFactoryComponent;
 struct MobBodyRotationComponent;
 struct MobFlagComponent;
@@ -60,16 +69,10 @@ struct StopRidingRequestComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
 template <typename T0> class Optional;
-#if !defined(LL_PLAT_S)
-template <typename... T0> class EntityModifier;
-#endif
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Exclude;
@@ -131,11 +134,32 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 96>   mPassengers;
-        ::ll::UntypedStorage<8, 72>   mVehicles;
-        ::ll::UntypedStorage<8, 8>    mModifier;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
-        ::GetCollisionShapeViews      mCollisionViews;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::StopRidingRequestComponent const>,
+            ::Exclude<::IsBeingTeleportedFlagComponent const>,
+            ::PassengerComponent const,
+            ::AABBShapeComponent const,
+            ::StateVectorComponent const,
+            ::OffsetsComponent const,
+            ::ActorDataSeatOffsetComponent const,
+            ::ActorRotationComponent,
+            ::Optional<::ExitFromPassengerFlagComponent const>,
+            ::Optional<::ActorIsBeingDestroyedFlagComponent const>,
+            ::Optional<::EjectedByActivatorRailFlagComponent const>>
+            mPassengers;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::VehicleComponent>,
+            ::Exclude<::DoesServerAuthOnlyDismountFlagComponent>,
+            ::StateVectorComponent const,
+            ::ActorRotationComponent const,
+            ::PostTickPositionDeltaComponent const,
+            ::Optional<::MovementInterpolatorComponent const>>
+                                                             mVehicles;
+        ::EntityModifier<::ActorSetPositionRequestComponent> mModifier;
+        ::ViewEachWithBlockSourceArgs                        mBlockSource;
+        ::GetCollisionShapeViews                             mCollisionViews;
         // NOLINTEND
 
     public:

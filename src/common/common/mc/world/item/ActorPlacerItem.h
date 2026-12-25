@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/Item.h"
@@ -24,7 +25,6 @@ class ItemRegistryRef;
 class ItemStack;
 class ItemStackBase;
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ItemTintStrategy;
 struct ResolvedItemIconInfo;
 // clang-format on

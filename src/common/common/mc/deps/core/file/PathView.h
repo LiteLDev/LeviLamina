@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
+#include "mc/platform/brstd/basic_cstring_view.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Core { class Path; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
-namespace brstd { template <typename T0, typename T1> class basic_cstring_view; }
 // clang-format on
 
 namespace Core {
@@ -42,7 +42,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mSrc;
+    ::brstd::basic_cstring_view<char, ::std::char_traits<char>> mSrc;
     // NOLINTEND
 
 public:

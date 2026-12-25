@@ -19,7 +19,7 @@ class TagsComponent<::IDType<::BiomeTagSetIDType>> : public ::TagsComponentBase 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mUnk6506dd;
+    ::ll::UntypedStorage<8, 16> mUnkb4ac81;
     // NOLINTEND
 
 public:

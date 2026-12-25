@@ -3,13 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/shared_types/legacy/FilterSubject.h"
+#include "mc/util/WeightedChoice.h"
+#endif
+#include "mc/util/WeightedChoices.h"
+#if !defined(LL_PLAT_A)
+#include "mc/util/WeightedRandom.h"
+#endif
 #include "mc/world/actor/ActorComponentDescription.h"
 #if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/Description.h"
+#include "mc/world/filters/FilterGroup.h"
 #endif
 
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+class ActorDefinitionTrigger;
+#endif
 struct DeserializeDataParams;
 // clang-format on
 
@@ -17,8 +31,8 @@ struct IllagerBeastBlockedDescription : public ::ActorComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mReactionChoices;
-    float                       mKnockbackStrength;
+    ::WeightedChoices<::ActorDefinitionTrigger> mReactionChoices;
+    float                                       mKnockbackStrength;
     // NOLINTEND
 
 public:

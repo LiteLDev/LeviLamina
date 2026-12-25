@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/client/settings/NumberComponent.h"
 #include "mc/client/settings/SettingsType.h"
 
 // auto generated forward declare list
@@ -15,6 +14,7 @@ namespace Settings { class GroupInfoComponent; }
 namespace Settings { class OptionComponent; }
 namespace Settings { class StringComponent; }
 namespace Settings { class TextComponent; }
+namespace Settings { template <typename T0> class NumberComponent; }
 // clang-format on
 
 namespace Settings {

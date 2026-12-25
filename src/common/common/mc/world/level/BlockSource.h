@@ -6,6 +6,7 @@
 #include "mc/deps/game_refs/EnableGetWeakRef.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/level/BlockChangedEventTarget.h"
 #include "mc/world/level/BlockPos.h"
@@ -56,7 +57,6 @@ class SubChunkPos;
 class Vec3;
 class WeakEntityRef;
 namespace BlockSourceVisitor { struct CollisionShape; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorBlockSyncMessage;
 struct ActorDefinitionIdentifier;
 #if !defined(LL_PLAT_S)

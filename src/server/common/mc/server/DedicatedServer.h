@@ -7,6 +7,7 @@
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/ScopeExit.h"
+#include "mc/deps/core/utility/ServiceRegistrationToken.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/PacketGroupDefinition.h"
@@ -36,6 +37,7 @@ class SignalingServiceSignInJob;
 class TestConfig;
 namespace Automation { class AutomationClient; }
 namespace Bedrock { class ActivationArguments; }
+namespace Bedrock::Http { class DispatcherInterface; }
 namespace Bedrock::Http { class DispatcherProcess; }
 namespace Bedrock::Services { class AuthHelper; }
 namespace Bedrock::Services { class DiscoveryHelper; }
@@ -50,37 +52,37 @@ class DedicatedServer : public ::IMinecraftApp {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NonOwnerPointer<::Minecraft>                         mMinecraft;
-    ::Bedrock::NonOwnerPointer<::Core::FileSystem>                  mFileSystem;
-    ::Bedrock::UniqueOwnerPointer<::ServerInstanceEventCoordinator> mServerInstanceEventCoordinator;
-    ::std::atomic<bool>                                             mWantsToQuit;
-    ::std::atomic<::ServerExitCode>                                 mResult;
-    ::std::unique_ptr<::ConsoleInputReader>                         mConsoleInputReader;
-    ::std::unique_ptr<::IGameModuleShared>                          mGameModule;
-    ::std::unique_ptr<::AppConfigs>                                 mAppConfig;
-    ::ll::UntypedStorage<8, 8>                                      mAppConfigServiceRegistrationToken;
-    ::std::shared_ptr<::Bedrock::Http::DispatcherProcess>           mHttpDispatcher;
-    ::ll::UntypedStorage<8, 8>                                      mHttpDispatcherServiceRegistrationToken;
-    ::std::string                                                   mSessionID;
-    ::std::string                                                   mPackOptimizerConfigPath;
-    ::Bedrock::ScopeExit                                            mOnDestructioncloseAndResetAllLogs;
-    ::std::unique_ptr<::LevelDbEnv>                                 mLevelDbEnv;
-    ::std::unique_ptr<::CodeBuilder::IManager>                      mCodeBuilder;
-    ::ll::UntypedStorage<8, 8>                                      mCodeBuilderRegistrationToken;
-    ::std::unique_ptr<::ImguiProfiler>                              mImguiProfiler;
-    ::ll::UntypedStorage<8, 8>                                      mImguiProfilerRegistrationToken;
-    ::std::unique_ptr<::ProfilingConfigManager>                     mProfilingConfigManager;
-    ::std::unique_ptr<::FileArchiver>                               mFileArchiver;
-    ::Bedrock::PubSub::Subscription                                 mEditorProjectShutdownSaveSubscription;
-    ::std::unique_ptr<::EditorBootstrapper>                         mEditorBootstrapper;
-    ::std::unique_ptr<::CDNConfig>                                  mCDNConfig;
-    ::std::unique_ptr<::ServerTextSettings>                         mServerTextSettings;
-    ::std::shared_ptr<::SignalingService>                           mSignalingService;
-    ::std::shared_ptr<::SignalingServiceSignInJob>                  mSignalingServiceSignInJob;
-    ::std::shared_ptr<::Bedrock::Services::DiscoveryHelper>         mDiscoveryServiceHelper;
-    ::std::shared_ptr<::Bedrock::Services::AuthHelper>              mAuthServiceHelper;
-    ::std::unique_ptr<::IEduSystems>                                mEduSystems;
-    ::std::unique_ptr<::ScriptDedicatedServerUtils>                 mScriptDedicatedServerUtils;
+    ::Bedrock::NonOwnerPointer<::Minecraft>                          mMinecraft;
+    ::Bedrock::NonOwnerPointer<::Core::FileSystem>                   mFileSystem;
+    ::Bedrock::UniqueOwnerPointer<::ServerInstanceEventCoordinator>  mServerInstanceEventCoordinator;
+    ::std::atomic<bool>                                              mWantsToQuit;
+    ::std::atomic<::ServerExitCode>                                  mResult;
+    ::std::unique_ptr<::ConsoleInputReader>                          mConsoleInputReader;
+    ::std::unique_ptr<::IGameModuleShared>                           mGameModule;
+    ::std::unique_ptr<::AppConfigs>                                  mAppConfig;
+    ::ServiceRegistrationToken<::AppConfigs>                         mAppConfigServiceRegistrationToken;
+    ::std::shared_ptr<::Bedrock::Http::DispatcherProcess>            mHttpDispatcher;
+    ::ServiceRegistrationToken<::Bedrock::Http::DispatcherInterface> mHttpDispatcherServiceRegistrationToken;
+    ::std::string                                                    mSessionID;
+    ::std::string                                                    mPackOptimizerConfigPath;
+    ::Bedrock::ScopeExit                                             mOnDestructioncloseAndResetAllLogs;
+    ::std::unique_ptr<::LevelDbEnv>                                  mLevelDbEnv;
+    ::std::unique_ptr<::CodeBuilder::IManager>                       mCodeBuilder;
+    ::ServiceRegistrationToken<::CodeBuilder::IManager>              mCodeBuilderRegistrationToken;
+    ::std::unique_ptr<::ImguiProfiler>                               mImguiProfiler;
+    ::ServiceRegistrationToken<::ImguiProfiler>                      mImguiProfilerRegistrationToken;
+    ::std::unique_ptr<::ProfilingConfigManager>                      mProfilingConfigManager;
+    ::std::unique_ptr<::FileArchiver>                                mFileArchiver;
+    ::Bedrock::PubSub::Subscription                                  mEditorProjectShutdownSaveSubscription;
+    ::std::unique_ptr<::EditorBootstrapper>                          mEditorBootstrapper;
+    ::std::unique_ptr<::CDNConfig>                                   mCDNConfig;
+    ::std::unique_ptr<::ServerTextSettings>                          mServerTextSettings;
+    ::std::shared_ptr<::SignalingService>                            mSignalingService;
+    ::std::shared_ptr<::SignalingServiceSignInJob>                   mSignalingServiceSignInJob;
+    ::std::shared_ptr<::Bedrock::Services::DiscoveryHelper>          mDiscoveryServiceHelper;
+    ::std::shared_ptr<::Bedrock::Services::AuthHelper>               mAuthServiceHelper;
+    ::std::unique_ptr<::IEduSystems>                                 mEduSystems;
+    ::std::unique_ptr<::ScriptDedicatedServerUtils>                  mScriptDedicatedServerUtils;
     // NOLINTEND
 
 public:

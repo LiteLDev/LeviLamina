@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { struct DependencyDescriptor; }
 namespace webrtc { struct FrameDependencyStructure; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

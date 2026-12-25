@@ -18,7 +18,8 @@ public:
     // NOLINTBEGIN
     ::VoxelShapes::RegistryHandle mOcclusionShapeHandlePreFinalize;
     ::VoxelShapes::RegistryHandle mOcclusionShapeHandle;
-    ::ll::UntypedStorage<2, 12>   mOcclusionShapeHandlesByFace;
+    ::Bedrock::DenseEnumMap<::SharedTypes::Facing, ::VoxelShapes::RegistryHandle, (::SharedTypes::Facing)6>
+        mOcclusionShapeHandlesByFace;
     // NOLINTEND
 
 public:

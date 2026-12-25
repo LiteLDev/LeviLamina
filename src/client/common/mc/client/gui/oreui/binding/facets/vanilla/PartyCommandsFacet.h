@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/CommandState.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/PartyCommandError.h"
 #include "mc/client/party/parties/PartyPrivacy.h"
 #include "mc/deps/core/threading/TaskGroup.h"
@@ -13,7 +14,6 @@
 // clang-format off
 class IClientInstance;
 namespace Bedrock::Threading { template <typename T0> class Async; }
-namespace OreUI { template <typename T0> struct CommandState; }
 namespace Parties { class PartySystem; }
 // clang-format on
 
@@ -27,9 +27,9 @@ public:
     ::std::function<::Bedrock::NotNullNonOwnerPtr<::IClientInstance>()> mGetClientInstance;
     ::TaskGroup                                                         mTaskGroup;
     bool                                                                mIsDirty;
-    ::ll::UntypedStorage<4, 12>                                         mCreatePartyState;
-    ::ll::UntypedStorage<4, 12>                                         mJoinPartyState;
-    ::ll::UntypedStorage<4, 12>                                         mAcceptInviteState;
+    ::OreUI::CommandState<::OreUI::PartyCommandError>                   mCreatePartyState;
+    ::OreUI::CommandState<::OreUI::PartyCommandError>                   mJoinPartyState;
+    ::OreUI::CommandState<::OreUI::PartyCommandError>                   mAcceptInviteState;
     // NOLINTEND
 
 public:

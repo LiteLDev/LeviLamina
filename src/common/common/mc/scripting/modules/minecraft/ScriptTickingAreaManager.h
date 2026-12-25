@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/platform/UUID.h"
 #include "mc/util/Bounds.h"
 #include "mc/world/events/EventListenerDispatcher.h"
@@ -19,6 +20,7 @@ class ServerLevel;
 namespace ScriptModuleMinecraft { struct ScriptTickingArea; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ContextConfig; }
+namespace Scripting { struct Error; }
 struct LevelTickingAreaFinishedLoadingEvent;
 // clang-format on
 
@@ -45,11 +47,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::string               mName;
-        ::Bounds                    mBounds;
-        ::ll::UntypedStorage<8, 80> mPromise;
-        ::DimensionType             mDimensionType;
-        bool                        mFinishedLoading;
+        ::std::string                                  mName;
+        ::Bounds                                       mBounds;
+        ::Scripting::Promise<void, ::Scripting::Error> mPromise;
+        ::DimensionType                                mDimensionType;
+        bool                                           mFinishedLoading;
         // NOLINTEND
 
     public:

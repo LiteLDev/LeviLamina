@@ -31,6 +31,7 @@
 #include "mc/input/ClientPlayMode.h"
 #include "mc/network/connection/DisconnectFailReason.h"
 #include "mc/options/option_types/OptionID.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/util/ProfanityFilterContext.h"
 #include "mc/world/actor/bhave/BehaviorStatus.h"
 #include "mc/world/level/GameType.h"
@@ -163,7 +164,6 @@ namespace Social { class IUserManager; }
 namespace Social { class MultiplayerServiceManager; }
 namespace Social { class User; }
 namespace World { class WorldSystem; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace cg::math { template <typename T0> struct Rect; }
 namespace mce { class Camera; }
 namespace mce { class Texture; }

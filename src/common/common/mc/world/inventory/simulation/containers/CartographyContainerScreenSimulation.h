@@ -17,11 +17,6 @@
 #include "mc/world/containers/managers/controllers/MapOutputType.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/ContainerScreenContext.h"
-#endif
-#if !defined(LL_PLAT_S)
-#include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
-#if defined(LL_PLAT_S)
 #include "mc/world/inventory/simulation/AutoPlaceTarget.h"
 #endif
 #include "mc/world/inventory/simulation/ContainerScreenAutoplaceBehaviour.h"
@@ -45,6 +40,7 @@ struct ContainerValidationSlotData;
 struct ItemTransferAmount;
 #if !defined(LL_PLAT_S)
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 #endif
 // clang-format on
 

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/DtlsTransportState.h"
 #include "mc/external/webrtc/PacketTransportInternal.h"
 #include "mc/external/webrtc/SSLRole.h"
@@ -14,6 +13,7 @@ namespace webrtc { class IceTransportInternal; }
 namespace webrtc { class RTCCertificate; }
 namespace webrtc { class RTCError; }
 namespace webrtc { class SSLCertChain; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

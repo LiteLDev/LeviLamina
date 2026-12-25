@@ -3,11 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
+#include "mc/platform/brstd/dynamic_bitset.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace brstd { template <typename T0, typename T1> class function_ref; }
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 // clang-format on
 
 namespace VoxelShapes {
@@ -22,10 +23,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    schar                       mXSize;
-    schar                       mYSize;
-    schar                       mZSize;
-    ::ll::UntypedStorage<8, 72> mStorage;
+    schar                                                              mXSize;
+    schar                                                              mYSize;
+    schar                                                              mZSize;
+    ::brstd::dynamic_bitset<uchar, ::Bedrock::small_vector<uchar, 48>> mStorage;
     // NOLINTEND
 
 public:

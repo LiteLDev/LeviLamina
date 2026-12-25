@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/util/IntRange.h"
+#include "mc/util/WeightedChoices.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
@@ -34,7 +35,7 @@ public:
     ::BlockDescriptor                mMiddleBlockDescriptor;
     ::BlockDescriptor                mBaseBlockDescriptor;
     ::IntRange                       mHeightRange;
-    ::ll::UntypedStorage<8, 24>      mWeightedHeights;
+    ::WeightedChoices<int>           mWeightedHeights;
     uchar                            mDirection;
     ::std::vector<::BlockDescriptor> mMayPlaceOn;
     ::std::vector<::BlockDescriptor> mMayReplace;

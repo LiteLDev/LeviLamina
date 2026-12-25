@@ -3,8 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/scripting/modules/minecraft/Listener.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
@@ -12,8 +15,8 @@
 // auto generated forward declare list
 // clang-format off
 class ItemEventListener;
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptV010Events; }
 namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 #endif

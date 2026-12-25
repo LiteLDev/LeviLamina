@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/FileReference.h"
 #include "mc/world/level/block/components/BlockComponentDescription.h"
 
 // auto generated forward declare list
@@ -18,7 +19,7 @@ struct BlockLootComponentDescription : public ::BlockComponentDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mLootTable;
+    ::SharedTypes::FileReference<(::SharedTypes::AssetType)17> mLootTable;
     // NOLINTEND
 
 public:

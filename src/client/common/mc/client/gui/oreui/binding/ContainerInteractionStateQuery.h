@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/world/containers/ContainerEnumName.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,11 +21,12 @@ class ContainerInteractionStateQuery : public ::OreUI::QueryBase<::OreUI::Contai
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mTouchSelectionContainer;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mTouchSelectionSlot;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSplitAmount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSplitMax;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSplitIsActive;
+    ::OreUI::Property<::std::optional<::ContainerEnumName>, ::std::optional<::ContainerEnumName>>
+                                                                   mTouchSelectionContainer;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mTouchSelectionSlot;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mSplitAmount;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>  mSplitMax;
+    ::OreUI::Property<bool, bool>                                  mSplitIsActive;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -16,10 +17,10 @@ class SearchSortOptionObject : public ::OreUI::PropertyObject<::OreUI::SearchSor
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mLabel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTtsOverride;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRequiresActiveSearch;
+    ::OreUI::Property<int, int>                     mId;
+    ::OreUI::Property<::std::string, ::std::string> mLabel;
+    ::OreUI::Property<::std::string, ::std::string> mTtsOverride;
+    ::OreUI::Property<bool, bool>                   mRequiresActiveSearch;
     // NOLINTEND
 
 public:

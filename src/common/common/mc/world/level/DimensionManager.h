@@ -4,8 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/game_refs/WeakRef.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/world/level/IDimensionManagerConnector.h"
 #include "mc/world/level/dimension/DimensionDefinitionGroup.h"
 
@@ -20,10 +24,8 @@ class LevelStorage;
 class Random;
 #endif
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Util { template <typename T0> class NameIdStore; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 struct DimensionIdType;
 struct DimensionType;
 // clang-format on
@@ -36,10 +38,12 @@ public:
     ::gsl::not_null<::std::unique_ptr<::DimensionRegistry>>                    mDimensionRegistry;
     ::Bedrock::NotNullNonOwnerPtr<::IDimensionFactory> const                   mDimensionFactory;
     ::DimensionDefinitionGroup                                                 mDimensionDefinitionGroup;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnReadyForCustomDimensionRegistrationPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnNewDimensionCreatedPublisher;
-    ::Bedrock::PubSub::Subscription                 mOnLevelStorageSaveSubscription;
-    ::Bedrock::PubSub::Subscription                 mOnLevelStorageStartLeaveGameSubscription;
+    ::Bedrock::PubSub::Publisher<void(::DimensionManager&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnReadyForCustomDimensionRegistrationPublisher;
+    ::Bedrock::PubSub::Publisher<void(::Dimension&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                    mOnNewDimensionCreatedPublisher;
+    ::Bedrock::PubSub::Subscription mOnLevelStorageSaveSubscription;
+    ::Bedrock::PubSub::Subscription mOnLevelStorageStartLeaveGameSubscription;
     // NOLINTEND
 
 public:

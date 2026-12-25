@@ -6,6 +6,7 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/events/ChunkLoadTelemetryData.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/chunk/AtomicTimeAccumulator.h"
 
@@ -15,7 +16,6 @@ class ChunkSource;
 class ClientChunkPerformanceData;
 class ILevelChunkEventManagerConnector;
 class LevelChunk;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 struct ChunkPerformanceData : public ::Bedrock::EnableNonOwnerReferences {

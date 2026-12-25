@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/input/InputMethod.h"
 #include "mc/deps/application/AppPlatformListener.h"
 #include "mc/deps/core/platform/OperationMode.h"
 
@@ -40,10 +42,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IClientInstance>      mClient;
-    ::std::reference_wrapper<::AppPlatform>          mAppPlatform;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPlatformType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mInputMethods;
+    ::std::reference_wrapper<::IClientInstance>                         mClient;
+    ::std::reference_wrapper<::AppPlatform>                             mAppPlatform;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                    mPlatformType;
+    ::OreUI::PropertyVector<::OreUI::InputMethod, ::OreUI::InputMethod> mInputMethods;
     // NOLINTEND
 
 public:

@@ -6,6 +6,7 @@
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/input/MoveInputState.h"
+#include "mc/platform/brstd/bitset.h"
 
 struct MoveInputComponent {
 public:
@@ -28,17 +29,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::MoveInputState           mInputState;
-    ::MoveInputState           mRawInputState;
-    uchar                      mHoldAutoJumpInWaterTicks;
-    ::Vec2                     mMove;
-    ::Vec2                     mLookDelta;
-    ::Vec2                     mInteractDir;
-    ::Vec3                     mDisplacement;
-    ::Vec3                     mDisplacementDelta;
-    ::Vec3                     mCameraOrientation;
-    ::ll::UntypedStorage<2, 2> mFlagValues;
-    ::std::array<bool, 2>      mIsPaddling;
+    ::MoveInputState            mInputState;
+    ::MoveInputState            mRawInputState;
+    uchar                       mHoldAutoJumpInWaterTicks;
+    ::Vec2                      mMove;
+    ::Vec2                      mLookDelta;
+    ::Vec2                      mInteractDir;
+    ::Vec3                      mDisplacement;
+    ::Vec3                      mDisplacementDelta;
+    ::Vec3                      mCameraOrientation;
+    ::brstd::bitset<11, ushort> mFlagValues;
+    ::std::array<bool, 2>       mIsPaddling;
     // NOLINTEND
 
 public:

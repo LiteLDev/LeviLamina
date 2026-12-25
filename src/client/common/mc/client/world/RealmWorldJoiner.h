@@ -8,11 +8,10 @@
 #include "mc/client/network/realms/GenericStatus.h"
 #include "mc/client/network/realms/RealmsAPI.h"
 #include "mc/client/realms/PlayerRoleActions.h"
-#if defined(LL_PLAT_A)
 #include "mc/client/world/JoinRealmWorldResult.h"
-#endif
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/events/IMinecraftEventing.h"
 #include "mc/options/option_types/OptionID.h"
 
@@ -26,6 +25,7 @@ class ProgressHandler;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Parties { class IPartyProvider; }
 namespace Realms { struct World; }
 namespace Social { class GameConnectionInfo; }
@@ -41,14 +41,15 @@ class RealmWorldJoiner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::IClientInstance&                                                         mClient;
-    ::INetworkGameConnector&                                                   mNetworkGameConnector;
-    ::IGameServerShutdown&                                                     mGameServerShutdown;
-    ::IMinecraftEventing&                                                      mMinecraftEventing;
-    ::std::weak_ptr<::RealmsAPI>                                               mRealmsAPI;
-    ::Bedrock::NonOwnerPointer<::Social::IUserManager>                         mUserManager;
-    ::Bedrock::NonOwnerPointer<::IAppPlatform>                                 mAppPlatform;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                            mJoinRealmWorldResultPublisher;
+    ::IClientInstance&                                 mClient;
+    ::INetworkGameConnector&                           mNetworkGameConnector;
+    ::IGameServerShutdown&                             mGameServerShutdown;
+    ::IMinecraftEventing&                              mMinecraftEventing;
+    ::std::weak_ptr<::RealmsAPI>                       mRealmsAPI;
+    ::Bedrock::NonOwnerPointer<::Social::IUserManager> mUserManager;
+    ::Bedrock::NonOwnerPointer<::IAppPlatform>         mAppPlatform;
+    ::Bedrock::PubSub::Publisher<void(::World::JoinRealmWorldResult), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                               mJoinRealmWorldResultPublisher;
     ::ui::ProgressScreenNavigation                                             mProgressScreenNavigation;
     ::std::function<::Bedrock::NonOwnerPointer<::Parties::IPartyProvider>()>   mGetPartyProvider;
     ::std::function<bool(::Realms::World const&, ::Realms::PlayerRoleActions)> mCanUserDoRealmRoleAction;

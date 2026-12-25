@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -16,11 +18,11 @@ class MoveTowardsTargetGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mTarget;
-    ::Mob&                      mMob;
-    float                       mSpeedModifier;
-    float                       mWithin;
-    ::Vec3                      mWantedPosition;
+    ::TempEPtr<::Actor> mTarget;
+    ::Mob&              mMob;
+    float               mSpeedModifier;
+    float               mWithin;
+    ::Vec3              mWantedPosition;
     // NOLINTEND
 
 public:

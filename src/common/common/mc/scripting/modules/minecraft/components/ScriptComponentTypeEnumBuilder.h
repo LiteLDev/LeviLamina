@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/binding_type/scripting/EnumBindingBuilder.h"
 #include "mc/scripting/modules/minecraft/components/ScriptComponentType.h"
 
 // auto generated forward declare list
@@ -18,8 +19,8 @@ class ScriptComponentTypeEnumBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptComponentType const mType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(152, 144)>   mEnumBuilder;
+    ::ScriptModuleMinecraft::ScriptComponentType const            mType;
+    ::Scripting::EnumBindingBuilder<::std::string, ::std::string> mEnumBuilder;
     // NOLINTEND
 
 public:

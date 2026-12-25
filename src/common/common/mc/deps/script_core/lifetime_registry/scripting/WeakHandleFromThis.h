@@ -7,63 +7,6 @@
 
 // auto generated forward declare list
 // clang-format off
-#if !defined(LL_PLAT_A)
-namespace Editor::ScriptModule { class ScriptAnnotationManager; }
-namespace Editor::ScriptModule { class ScriptBlockPalette; }
-namespace Editor::ScriptModule { class ScriptBlockPaletteService; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityService; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityShapeVolumeOptionsCone; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityShapeVolumeOptionsCuboid; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityShapeVolumeOptionsCylinder; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityShapeVolumeOptionsEllipsoid; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityShapeVolumeOptionsPyramid; }
-namespace Editor::ScriptModule { class ScriptBlockUtilityTaskService; }
-namespace Editor::ScriptModule { class ScriptClipboardItem; }
-namespace Editor::ScriptModule { class ScriptClipboardService; }
-namespace Editor::ScriptModule { class ScriptCursorService; }
-namespace Editor::ScriptModule { class ScriptCustomBiomeSource; }
-namespace Editor::ScriptModule { class ScriptDataStoreAfterEvents; }
-namespace Editor::ScriptModule { class ScriptDataStoreService; }
-namespace Editor::ScriptModule { class ScriptDataTransferService; }
-namespace Editor::ScriptModule { class ScriptEditorConstants; }
-namespace Editor::ScriptModule { class ScriptExtensionContextAfterEvents; }
-namespace Editor::ScriptModule { class ScriptFeatureFlagService; }
-namespace Editor::ScriptModule { class ScriptFloodSession; }
-namespace Editor::ScriptModule { class ScriptFloodToolBridge; }
-namespace Editor::ScriptModule { class ScriptGuidePlaneManager; }
-namespace Editor::ScriptModule { class ScriptIBlockPaletteItem; }
-namespace Editor::ScriptModule { class ScriptInternalPlayerServiceContext; }
-namespace Editor::ScriptModule { class ScriptJigsawService; }
-namespace Editor::ScriptModule { class ScriptLeasedAnnotationInstance; }
-namespace Editor::ScriptModule { class ScriptLoggingService; }
-namespace Editor::ScriptModule { class ScriptMinimapItem; }
-namespace Editor::ScriptModule { class ScriptMinimapService; }
-namespace Editor::ScriptModule { class ScriptPendingTransaction; }
-namespace Editor::ScriptModule { class ScriptPersistenceGroup; }
-namespace Editor::ScriptModule { class ScriptPersistenceGroupItem; }
-namespace Editor::ScriptModule { class ScriptPlayerInputService; }
-namespace Editor::ScriptModule { class ScriptPrefabInstanceTransactionOperation; }
-namespace Editor::ScriptModule { class ScriptPrefabInstanceTransactionOperationHandler; }
-namespace Editor::ScriptModule { class ScriptPrefabService; }
-namespace Editor::ScriptModule { class ScriptPrefabTemplate; }
-namespace Editor::ScriptModule { class ScriptPrefabTemplateInstance; }
-namespace Editor::ScriptModule { class ScriptPrefabTemplateInstanceStructure; }
-namespace Editor::ScriptModule { class ScriptPrefabTemplateStructure; }
-namespace Editor::ScriptModule { class ScriptProjectAfterEvents; }
-namespace Editor::ScriptModule { class ScriptProjectRegion; }
-namespace Editor::ScriptModule { class ScriptRealmsService; }
-namespace Editor::ScriptModule { class ScriptSelectionContainer; }
-namespace Editor::ScriptModule { class ScriptSelectionService; }
-namespace Editor::ScriptModule { class ScriptSettingsService; }
-namespace Editor::ScriptModule { class ScriptTransactionHandler; }
-namespace Editor::ScriptModule { class ScriptTransactionManagerService; }
-namespace Editor::ScriptModule { class ScriptUserDefinedTransactionOperationHandler; }
-namespace Editor::ScriptModule { class ScriptVolumeListTransactionOperationHandler; }
-namespace Editor::ScriptModule { class ScriptWidget; }
-namespace Editor::ScriptModule { class ScriptWidgetComponentBase; }
-namespace Editor::ScriptModule { class ScriptWidgetGroup; }
-namespace Editor::ScriptModule { class ScriptWidgetService; }
-#endif
 namespace ScriptLiveEventsUtilities { class ScriptLiveEventsUtilitiesAfterEvents; }
 namespace ScriptModuleDebugUtilities { class ScriptDebugDrawer; }
 namespace ScriptModuleMinecraft { class IScriptWorldBeforeEvents; }
@@ -103,1011 +46,26 @@ namespace ScriptModuleServerAdmin { class ScriptSecretString; }
 
 namespace Scripting {
 
+#if !defined(LL_PLAT_A)
+template <typename T0>
+class WeakHandleFromThis : public ::Scripting::WeakFromThisBase {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
+
+    WeakHandleFromThis();
+    // NOLINTEND
+};
+#else
 template <typename T0>
 class WeakHandleFromThis {};
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptAnnotationManager> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3daa6d;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockPalette> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk26b6f5;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockPaletteService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk81e8dc;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc26e35;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityShapeVolumeOptionsCone>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcd226e;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityShapeVolumeOptionsCuboid>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc4c832;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityShapeVolumeOptionsCylinder>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6e9be2;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityShapeVolumeOptionsEllipsoid>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf0e967;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityShapeVolumeOptionsPyramid>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk12ff06;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptBlockUtilityTaskService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1a30d9;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptClipboardItem> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkbfb9c9;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptClipboardService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka4e065;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptCursorService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk883509;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptCustomBiomeSource> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke1618d;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptDataStoreAfterEvents> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcece63;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptDataStoreService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5bbe8f;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptDataTransferService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6d3dea;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptEditorConstants> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka857e3;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptExtensionContextAfterEvents>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk7afb2a;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptFeatureFlagService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb6e03b;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptFloodSession> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk46c2ba;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptFloodToolBridge> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk8a83fb;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptGuidePlaneManager> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk420fc9;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptIBlockPaletteItem> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka728cc;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptInternalPlayerServiceContext>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk84a251;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptJigsawService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6e726a;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptLeasedAnnotationInstance>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk530c5e;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptLoggingService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5f30dd;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptMinimapItem> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk408c88;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptMinimapService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkcfd489;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPendingTransaction> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3470a9;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPersistenceGroup> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5deb60;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPersistenceGroupItem> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk46e507;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPlayerInputService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkebbdc7;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabInstanceTransactionOperation>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkda9ed5;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabInstanceTransactionOperationHandler>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk2f3138;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkbe5707;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabTemplate> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk75f724;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabTemplateInstance> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk490092;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabTemplateInstanceStructure>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb96340;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptPrefabTemplateStructure> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4df966;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptProjectAfterEvents> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk324f35;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptProjectRegion> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke0d764;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptRealmsService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkffa4e6;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptSelectionContainer> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka1e2b4;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptSelectionService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkeb8867;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptSettingsService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkac5a94;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptTransactionHandler> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk61a8fe;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptTransactionManagerService>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk52ca1d;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptUserDefinedTransactionOperationHandler>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkb6aa3e;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptVolumeListTransactionOperationHandler>
-: public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk275a99;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptWidget> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkeeca67;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptWidgetComponentBase> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk1c7fd0;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptWidgetGroup> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf27fc4;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class WeakHandleFromThis<::Editor::ScriptModule::ScriptWidgetService> : public ::Scripting::WeakFromThisBase {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd20ddc;
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    WeakHandleFromThis& operator=(WeakHandleFromThis const&);
-    WeakHandleFromThis();
-    // NOLINTEND
-};
 #endif
 
 template <>
@@ -1116,7 +74,7 @@ class WeakHandleFromThis<::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesA
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd2ac6b;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1134,7 +92,7 @@ class WeakHandleFromThis<::ScriptModuleDebugUtilities::ScriptDebugDrawer> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk6f24e5;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1152,7 +110,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::IScriptWorldBeforeEvents> : pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnka1d3af;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1170,7 +128,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptActorIterator> : public 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk20f378;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1188,7 +146,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptActorTypeIterator> : pub
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk42481c;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1206,7 +164,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptBlockLocationIterator> :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkbc08d2;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1224,7 +182,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptBlockPermutation> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4a49d1;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1242,7 +200,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptBlockVolumeBase> : publi
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk795f85;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1260,7 +218,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptContainerWrapper> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk16c027;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1279,7 +237,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptDynamicPropertiesDefinit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkecd1d2;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1297,7 +255,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptItemComponentRegistry> :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4b9d4c;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1315,7 +273,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptMolangVariableMap> : pub
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk4b5cb1;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1333,7 +291,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptPlayerIterator> : public
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk3d76af;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1351,7 +309,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptPrimitiveManager> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk7e8872;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1369,7 +327,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptScoreboard> : public ::S
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5c86a1;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1388,7 +346,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptSoundDefinitionRegistry>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5cf05f;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1406,7 +364,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptStructureManager> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnke76c85;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1424,7 +382,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptSystemAfterEvents> : pub
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk20f594;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1442,7 +400,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptSystemBeforeEvents> : pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd2cb84;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1460,7 +418,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraft::ScriptWorldAfterEvents> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk5d7fc2;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1478,7 +436,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftNet::ScriptNetworkBeforeEvents> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkccc142;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1496,7 +454,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftNet::ScriptWebSocketClient> : pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkd8f609;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1515,7 +473,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftNet::ScriptWebSocketClientEvents
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk89da22;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1533,7 +491,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftNet::ScriptWebSocketFactory> : p
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf5694b;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1552,7 +510,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftRealmsAdmin::ScriptRealmsAfterEv
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk7f8fb2;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1570,7 +528,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptActionFormData> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkab0515;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1588,7 +546,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptCustomForm> : pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk64b3fc;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1606,7 +564,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptForm> : public :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk40eabf;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1624,7 +582,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptMessageBox> : pu
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf41de3;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1643,7 +601,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptMessageFormData>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkc2a1f8;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1661,7 +619,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftServerUI::ScriptModalFormData> :
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk729b85;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1679,7 +637,7 @@ class WeakHandleFromThis<::ScriptModuleParties::ScriptPartiesAfterEvents> : publ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk52b32d;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1697,7 +655,7 @@ class WeakHandleFromThis<::ScriptModuleServerAdmin::ScriptAdminBeforeEvents> : p
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnkf01d69;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1715,7 +673,7 @@ class WeakHandleFromThis<::ScriptModuleServerAdmin::ScriptSecretString> : public
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk521f57;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:
@@ -1733,7 +691,7 @@ class WeakHandleFromThis<::ScriptModuleMinecraftNet::ScriptNetRequest> : public 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mUnk98189c;
+    ::ll::UntypedStorage<8, 32> mUnk6274f9;
     // NOLINTEND
 
 public:

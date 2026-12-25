@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/legacy/facing/Name.h"
 #if defined(LL_PLAT_A)
 #include "mc/world/Direction.h"
 #endif
@@ -24,13 +26,13 @@ struct BlockRedstoneProducerComponent : public ::IBlockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    schar                      mPower;
-    uchar                      mStronglyPoweredFace;
-    ::ll::UntypedStorage<1, 1> mConnectedFaces;
-    bool                       mIsTransformRelative;
-    bool                       mAllowPowerUp;
-    bool                       mAllowPowerDown;
-    bool                       mSetSignalStrengthOnRedstoneComponentSetup;
+    schar                                                 mPower;
+    uchar                                                 mStronglyPoweredFace;
+    ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> mConnectedFaces;
+    bool                                                  mIsTransformRelative;
+    bool                                                  mAllowPowerUp;
+    bool                                                  mAllowPowerDown;
+    bool                                                  mSetSignalStrengthOnRedstoneComponentSetup;
     // NOLINTEND
 
 public:

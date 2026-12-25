@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/levelgen/feature/Feature.h"
 
 // auto generated forward declare list
@@ -12,7 +13,6 @@ class BlockSource;
 class HashedString;
 class IBlockWorldGenAPI;
 class Random;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class TrailToSurfaceFeature : public ::Feature {
@@ -23,11 +23,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string const                                                  mFeature;
-    ::HashedString const&                                                mHangingBlock;
-    ::HashedString const&                                                mTrailBlock;
-    ::std::vector<::std::reference_wrapper<::HashedString const>> const& mReplaceableBlocks;
-    ::ll::UntypedStorage<8, 16>                                          mIsValidFeaturePos;
+    ::std::string const                                                              mFeature;
+    ::HashedString const&                                                            mHangingBlock;
+    ::HashedString const&                                                            mTrailBlock;
+    ::std::vector<::std::reference_wrapper<::HashedString const>> const&             mReplaceableBlocks;
+    ::brstd::function_ref<bool(::IBlockWorldGenAPI const&, ::BlockPos const&)> const mIsValidFeaturePos;
     // NOLINTEND
 
 public:

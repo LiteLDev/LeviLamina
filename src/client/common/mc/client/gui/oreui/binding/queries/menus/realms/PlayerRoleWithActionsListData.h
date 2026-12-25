@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/realms/PlayerRole.h"
+#include "mc/client/realms/PlayerRoleActions.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,9 +20,9 @@ class PlayerRoleWithActionsListData : public ::OreUI::PropertyObject<::OreUI::Pl
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mRealmId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRole;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mActions;
+    ::OreUI::Property<::std::string, ::std::string>                                   mRealmId;
+    ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>                     mRole;
+    ::OreUI::PropertyVector<::Realms::PlayerRoleActions, ::Realms::PlayerRoleActions> mActions;
     // NOLINTEND
 
 public:

@@ -7,11 +7,11 @@
 #include "mc/external/dcsctp/ErrorKind.h"
 #endif
 #include "mc/external/dcsctp/ReconfigurationResponseParameter.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class Parameters; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {

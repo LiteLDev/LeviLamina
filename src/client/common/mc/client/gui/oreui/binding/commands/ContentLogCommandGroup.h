@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 namespace OreUI {
 
@@ -11,7 +12,7 @@ class ContentLogCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Content
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mLog;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int> mLog;
     // NOLINTEND
 
 public:

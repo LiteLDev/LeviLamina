@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
 #include "mc/util/Random.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
 #include "mc/world/level/levelgen/feature/CanyonFeature.h"
@@ -28,6 +27,7 @@ class LevelChunk;
 class PerlinSimplexNoise;
 class SurfaceLevelCache;
 class XoroshiroPositionalRandomFactory;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
 // clang-format on
 
 class OverworldGenerator : public ::WorldGenerator {

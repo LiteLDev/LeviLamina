@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptBlock; }
 namespace ScriptModuleMinecraft { struct ScriptProjectileHitIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct InterfaceBinding; }
@@ -25,10 +27,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptFacing mFace;
-    ::ll::UntypedStorage<8, 32>           mBlock;
-    ::Vec3                                mFaceLocationAbsolute;
-    ::Vec3                                mFaceLocationRelative;
+    ::ScriptModuleMinecraft::ScriptFacing                                      mFace;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock> mBlock;
+    ::Vec3                                                                     mFaceLocationAbsolute;
+    ::Vec3                                                                     mFaceLocationRelative;
     // NOLINTEND
 
 public:

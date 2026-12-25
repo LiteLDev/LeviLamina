@@ -17,6 +17,7 @@ class BlockPos;
 class CompoundTag;
 class ItemStack;
 class Vec3;
+namespace Bedrock::PubSub::Detail { template <typename T0, auto T1> class SubscriptionBody; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
+#include "mc/deps/shared_types/util/FileReference.h"
 #include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
 
@@ -37,7 +38,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTable;
+        ::SharedTypes::FileReference<(::SharedTypes::AssetType)17> mTable;
         // NOLINTEND
 
     public:
@@ -126,8 +127,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTable;
-        float                                          mYOffset;
+        ::SharedTypes::FileReference<(::SharedTypes::AssetType)17> mTable;
+        float                                                      mYOffset;
         // NOLINTEND
 
     public:
@@ -164,7 +165,7 @@ public:
     int                                                                  mAdjustHealthAmount;
     ::std::optional<::std::string>                                       mEquipItemSlot;
     ::std::optional<::std::string>                                       mDropItemSlot;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                       mTransformItem;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)10>               mTransformItem;
     ::std::string                                                        mInteractText;
     ::SharedTypes::v1_26_50::InteractionData::AddItemsData               mAddItems;
     ::SharedTypes::v1_26_50::InteractionData::SpawnItemsData             mSpawnItems;

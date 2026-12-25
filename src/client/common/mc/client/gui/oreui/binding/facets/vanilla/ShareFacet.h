@@ -13,6 +13,8 @@
 // auto generated forward declare list
 // clang-format off
 class AppPlatform;
+namespace Bedrock::Threading { class PrioritizeSharedOwnership; }
+namespace Bedrock::Threading { template <typename T0> class PrioritySharedMutex; }
 // clang-format on
 
 namespace OreUI {

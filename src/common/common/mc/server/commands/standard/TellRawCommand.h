@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/json/Value.h"
 #include "mc/server/commands/Command.h"
 #if !defined(LL_PLAT_A)
@@ -17,6 +18,7 @@
 #include "mc/server/commands/CommandSelectorBase.h"
 #include "mc/server/commands/ServerCommand.h"
 #include "mc/server/commands/standard/MessagingCommand.h"
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/actor/selectors/InvertableFilter.h"
 
 // auto generated forward declare list

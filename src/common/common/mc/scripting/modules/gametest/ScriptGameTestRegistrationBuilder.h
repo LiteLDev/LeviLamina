@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class Vec3;
@@ -12,9 +15,6 @@ namespace Scripting { struct EngineError; }
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-#if defined(LL_PLAT_A)
-namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
-#endif
 // clang-format on
 
 namespace ScriptModuleGameTest {
@@ -23,8 +23,8 @@ class ScriptGameTestRegistrationBuilder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>                                           mScriptingHandle;
-    ::std::shared_ptr<::ScriptModuleGameTest::BaseScriptGameTestFunction> mGameTestFunction;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestRegistrationBuilder> mScriptingHandle;
+    ::std::shared_ptr<::ScriptModuleGameTest::BaseScriptGameTestFunction>                         mGameTestFunction;
     // NOLINTEND
 
 public:

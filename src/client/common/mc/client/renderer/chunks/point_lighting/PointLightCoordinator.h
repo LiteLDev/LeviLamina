@@ -8,6 +8,7 @@
 #include "mc/client/renderer/chunks/point_lighting/ScoreApply.h"
 #include "mc/client/renderer/chunks/point_lighting/ScoreCompute.h"
 #include "mc/client/renderer/chunks/point_lighting/TierReconcile.h"
+#include "mc/client/renderer/chunks/point_lighting/TieredLightScores.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,6 +21,7 @@ class SubChunkPos;
 #if defined(LL_PLAT_C)
 namespace PointLighting { struct ManagedPointLight; }
 #endif
+namespace PointLighting { struct PointLightTieredScoresPolicies; }
 namespace mce { struct AnalyticalLight; }
 namespace mce { struct PointLightParameters; }
 namespace mce::framebuilder { struct PointLightBudgetParameters; }
@@ -66,13 +68,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 72)>      mLightContainer;
-    bool const                                          mLightLODsEnabled;
-    int                                                 mFramesSinceLastUpdate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(560, 568)>    mTieredScores;
-    bool                                                mRefreshLightScores;
-    ::PointLighting::LightLODResourceManager            mLODResourceManager;
-    ::std::weak_ptr<::RuntimeLocalLightingConfig const> mLightingConfig;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(48, 72)>                                      mLightContainer;
+    bool const                                                                          mLightLODsEnabled;
+    int                                                                                 mFramesSinceLastUpdate;
+    ::PointLighting::TieredLightScores<::PointLighting::PointLightTieredScoresPolicies> mTieredScores;
+    bool                                                                                mRefreshLightScores;
+    ::PointLighting::LightLODResourceManager                                            mLODResourceManager;
+    ::std::weak_ptr<::RuntimeLocalLightingConfig const>                                 mLightingConfig;
     ::std::variant<
         ::PointLighting::UpdatePhases::Idle,
         ::PointLighting::UpdatePhases::ScoreCompute,

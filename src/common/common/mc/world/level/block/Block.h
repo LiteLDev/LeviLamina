@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/nbt/CompoundTag.h"
 #if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/Direction.h"
 #include "mc/world/item/FertilizerType.h"
 #endif
@@ -78,7 +79,6 @@ class Vec3;
 namespace BlockEvents { class BlockEventManager; }
 namespace VoxelShapes { class VoxelShape; }
 namespace br::spawn { struct EntityType; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { class Color; }
 struct ActorBlockSyncMessage;
 #endif

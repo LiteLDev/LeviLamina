@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/world/level/block/BlockDescriptor.h"
 #include "mc/world/level/levelgen/feature/IFeature.h"
 
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 // clang-format on
 
 class SingleBlockFeature : public ::IFeature {

@@ -2,11 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptScoreboardIdentity; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -15,8 +17,8 @@ class ScriptScoreboardScoreInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mIdentity;
-    int                         mScore;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboardIdentity> mIdentity;
+    int                                                                                     mScore;
     // NOLINTEND
 
 public:

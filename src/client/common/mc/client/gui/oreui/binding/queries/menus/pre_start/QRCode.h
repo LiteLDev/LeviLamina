@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -16,9 +17,9 @@ struct QRCode : public ::OreUI::PropertyObject<::OreUI::QRCode> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mUserCode;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mVerificationUrl;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mQrCodeSrc;
+    ::OreUI::Property<::std::string, ::std::string> mUserCode;
+    ::OreUI::Property<::std::string, ::std::string> mVerificationUrl;
+    ::OreUI::Property<::std::string, ::std::string> mQrCodeSrc;
     // NOLINTEND
 
 public:

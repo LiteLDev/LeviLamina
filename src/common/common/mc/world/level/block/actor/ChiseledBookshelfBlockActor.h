@@ -31,6 +31,7 @@ class CompoundTag;
 class DataLoadHelper;
 class ILevel;
 class SaveContext;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class ChiseledBookshelfBlockActor : public ::VanillaBlockActor, public ::Container {

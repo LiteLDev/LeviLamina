@@ -9,6 +9,11 @@
 #include "mc/world/events/EventCoordinatorPimpl.h"
 #include "mc/world/events/PlayerEventCoordinator.h"
 
+// auto generated forward declare list
+// clang-format off
+class PlayerEventListener;
+// clang-format on
+
 class ServerPlayerEventCoordinator : public ::PlayerEventCoordinator {
 public:
     // virtual functions

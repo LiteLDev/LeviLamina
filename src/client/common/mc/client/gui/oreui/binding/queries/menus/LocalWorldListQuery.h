@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -27,10 +28,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-        ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mName;
-        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mAllContentOwned;
-        ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsMarioMashUp;
+        ::OreUI::Property<::std::string, ::std::string> mId;
+        ::OreUI::Property<::std::string, ::std::string> mName;
+        ::OreUI::Property<bool, bool>                   mAllContentOwned;
+        ::OreUI::Property<bool, bool>                   mIsMarioMashUp;
         // NOLINTEND
 
     public:
@@ -72,7 +73,7 @@ public:
     ::std::shared_ptr<::World::LocalWorldList>                     mLocalWorldList;
     ::Bedrock::NotNullNonOwnerPtr<::IContentAccessibilityProvider> mAccessibilityProvider;
     ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>               mWorlds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mOtherStorageTypeHasWorlds;
+    ::OreUI::Property<bool, bool>                                  mOtherStorageTypeHasWorlds;
     // NOLINTEND
 
 public:

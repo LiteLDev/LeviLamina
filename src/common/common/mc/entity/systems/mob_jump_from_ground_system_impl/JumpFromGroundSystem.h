@@ -5,7 +5,10 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/details/EntityViewer.h"
 #include "mc/deps/ecs/strict/EntityModifier.h"
+#include "mc/deps/ecs/strict/EntityModifierBase.h"
+#include "mc/deps/ecs/strict/Global.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif

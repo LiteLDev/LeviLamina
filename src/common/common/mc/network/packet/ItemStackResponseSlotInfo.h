@@ -4,6 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/safety/RedactableString.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+
+// auto generated forward declare list
+// clang-format off
+struct ItemStackNetIdTag;
+// clang-format on
 
 struct ItemStackResponseSlotInfo {
 public:
@@ -12,7 +18,7 @@ public:
     uchar                               mRequestedSlot;
     uchar                               mSlot;
     uchar                               mAmount;
-    ::ll::UntypedStorage<4, 4>          mItemStackNetId;
+    ::ItemStackNetId                    mItemStackNetId;
     ::Bedrock::Safety::RedactableString mCustomName;
     short                               mDurabilityCorrection;
     // NOLINTEND

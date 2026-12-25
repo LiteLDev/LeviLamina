@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,9 +19,9 @@ class ApplicationCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Applic
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IClientInstance>                         mClient;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mExit;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mNotifyStartupScreenReady;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::OreUI::Detail::CallableImpl<void>         mExit;
+    ::OreUI::Detail::CallableImpl<void>         mNotifyStartupScreenReady;
     // NOLINTEND
 
 public:

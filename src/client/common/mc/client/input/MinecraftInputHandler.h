@@ -6,11 +6,10 @@
 #include "mc/client/game/IConfigListener.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/ButtonState.h"
 #include "mc/deps/input/enums/RawInputType.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -30,6 +29,7 @@ class SplitscreenJoinListener;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Input::Debug { class ISplitscreenRedirect; }
 struct ControllerIDtoClientMap;
 // clang-format on
@@ -47,11 +47,16 @@ public:
     ::std::unique_ptr<::MinecraftInputMappingFactoryMap>                mMappingFactoryMap;
     ::std::unique_ptr<::SplitscreenJoinListener>                        mSplitscreenJoinListener;
     ::std::unique_ptr<::InputSettingsHandler>                           mInputSettingsHandler;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mAnyInputSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mRawInputEventPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                     mInputModePublisher;
-    ::MouseMapper*                                                      mMouseMapper;
-    ::std::unique_ptr<::MinecraftInputHandlerProxy>                     mProxy;
+    ::Bedrock::PubSub::Publisher<void(::IClientInstance&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mAnyInputSubscription;
+    ::Bedrock::PubSub::
+        Publisher<void(int, ::RawInputType, ::ButtonState, bool), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mRawInputEventPublisher;
+    ::Bedrock::PubSub::
+        Publisher<void(::IClientInstance&, ::InputMode), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                    mInputModePublisher;
+    ::MouseMapper*                                  mMouseMapper;
+    ::std::unique_ptr<::MinecraftInputHandlerProxy> mProxy;
     // NOLINTEND
 
 public:

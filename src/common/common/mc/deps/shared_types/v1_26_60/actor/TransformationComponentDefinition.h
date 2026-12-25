@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/deps/shared_types/util/Reference.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -72,7 +73,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                  mInto;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)1>                           mInto;
     ::std::vector<::SharedTypes::Legacy::LevelSoundEvent>                           mBeginTransformSound;
     ::std::vector<::SharedTypes::Legacy::LevelSoundEvent>                           mTransformationSound;
     bool                                                                            mDropEquipment;

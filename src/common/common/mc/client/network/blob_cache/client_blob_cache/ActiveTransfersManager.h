@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/network/NetworkIdentifier.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -12,9 +15,6 @@ class ServerNetworkSystem;
 namespace ClientBlobCache::Server { class ActiveTransfer; }
 namespace ClientBlobCache::Server { class Blob; }
 namespace ClientBlobCache::Server { class TransferBuilder; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 // clang-format on
 
 namespace ClientBlobCache::Server {

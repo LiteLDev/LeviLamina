@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
 namespace ScriptModuleMinecraft { class ScriptGlobalEventListeners; }
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptSystemAfterEvents; }
 namespace ScriptModuleMinecraft { class ScriptSystemBeforeEvents; }
-#endif
+namespace ScriptModuleMinecraft { class ScriptSystemInfo; }
 namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct EngineError; }
@@ -20,9 +20,6 @@ namespace Scripting { struct Error; }
 namespace Scripting { template <typename T0, typename... T1> class Closure; }
 namespace Scripting { template <typename T0, typename... T1> class Promise; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
-#if defined(LL_PLAT_A)
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -35,12 +32,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope                                        mScope;
-    ::gsl::not_null<::ServerLevel*>                                       mLevel;
-    ::ll::UntypedStorage<8, 32>                                           mSystemAfterEventsHandle;
-    ::ll::UntypedStorage<8, 32>                                           mSystemBeforeEventsHandle;
-    ::gsl::not_null<::ScriptModuleMinecraft::ScriptGlobalEventListeners*> mGlobalEventListeners;
-    ::ll::UntypedStorage<8, 40>                                           mSystemInfo;
+    ::Scripting::WeakLifetimeScope                                                          mScope;
+    ::gsl::not_null<::ServerLevel*>                                                         mLevel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>  mSystemAfterEventsHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents> mSystemBeforeEventsHandle;
+    ::gsl::not_null<::ScriptModuleMinecraft::ScriptGlobalEventListeners*>                   mGlobalEventListeners;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemInfo>> mSystemInfo;
     // NOLINTEND
 
 public:

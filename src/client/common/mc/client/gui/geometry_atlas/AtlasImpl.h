@@ -8,11 +8,13 @@
 #include "mc/client/gui/geometry_atlas/IGeometryAtlas.h"
 #include "mc/client/gui/geometry_atlas/ItemData.h"
 #include "mc/client/gui/geometry_atlas/PaperDollData.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/platform/brstd/flat_map.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace GeometryAtlas { class IItemTile; }
 namespace GeometryAtlas { class IPaperDollTile; }
 namespace GeometryAtlas { class IRenderContext; }
@@ -178,7 +180,8 @@ public:
     // NOLINTBEGIN
     ::std::shared_ptr<::GeometryAtlas::AtlasImpl::Data>                          mData;
     ::std::shared_ptr<::GeometryAtlas::CommandDispatcherArgs::DispatchFunctions> mDispatcher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                              mTileChangePublisher;
+    ::Bedrock::PubSub::Publisher<void(::std::vector<uint> const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mTileChangePublisher;
     // NOLINTEND
 
 public:

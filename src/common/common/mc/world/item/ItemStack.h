@@ -4,10 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
-#if defined(LL_PLAT_A)
-#include "mc/world/inventory/network/TypedClientNetId.h"
-#include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemStackBase.h"
 #if defined(LL_PLAT_A)
@@ -51,6 +47,10 @@ struct ItemStackNetIdTag;
 struct ItemStackRequestIdTag;
 #endif
 struct ItemUsedOnEventContext;
+#if defined(LL_PLAT_A)
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
+#endif
 // clang-format on
 
 class ItemStack : public ::ItemStackBase {

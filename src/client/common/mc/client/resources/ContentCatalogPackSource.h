@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/resources/IContentCatalogPackSource.h"
 #include "mc/deps/core/resource/PackType.h"
+#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -29,7 +30,7 @@ public:
     bool                                                          mEnabled;
     ::PackType const                                              mPackType;
     bool const                                                    mHighPriorityIconRequests;
-    ::ll::UntypedStorage<8, 16>                                   mActiveFetch;
+    ::Bedrock::Threading::SharedAsync<void>                       mActiveFetch;
     ::std::unique_ptr<::TaskGroup>                                mTaskGroup;
     ::std::unique_ptr<::IContentCatalogPackSourceService>         mCatalogService;
     ::std::weak_ptr<::ContentManagerUtils::ISourcesAsyncReloader> mWeakSourcesAsyncReloader;

@@ -85,11 +85,28 @@ public:
         // member variables
         // NOLINTBEGIN
         ::gsl::not_null<::std::unique_ptr<::OreUI::ResourceAllowList>> mResourceAllowList;
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                 mCreateSceneProvider;
-        ::OreUI::RouterConfiguration                                   mRouterConfiguration;
-        ::Gameface::TemporaryTextureHolder                             mTemporaryTextureHolder;
-        ::gsl::not_null<::std::unique_ptr<::OreUI::DebugData>>         mDebugData;
-        ::std::function<void(::std::string_view)>                      mShowDebugToast;
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>
+            mCreateSceneProvider;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>
+            mCreateSceneProvider;
+#endif
+        ::OreUI::RouterConfiguration                           mRouterConfiguration;
+        ::Gameface::TemporaryTextureHolder                     mTemporaryTextureHolder;
+        ::gsl::not_null<::std::unique_ptr<::OreUI::DebugData>> mDebugData;
+        ::std::function<void(::std::string_view)>              mShowDebugToast;
         // NOLINTEND
 
     public:
@@ -146,9 +163,44 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mCreateResourceHandlerBroker;
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mCreateLibrary;
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                      mSceneProviderFactory;
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<::std::unique_ptr<::Gameface::ResourceHandlerBroker>(
+            ::OreUI::RegisterResourceHandlersArguments const&
+        ) const>
+            mCreateResourceHandlerBroker;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::Gameface::ResourceHandlerBroker>(
+            ::OreUI::RegisterResourceHandlersArguments const&
+        ) const>
+            mCreateResourceHandlerBroker;
+#endif
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>
+            mCreateLibrary;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::Library>(::OreUI::LibraryFactoryArguments&&) const>
+            mCreateLibrary;
+#endif
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>
+            mSceneProviderFactory;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::OreUI::SceneProvider>(
+            ::Bedrock::NotNullNonOwnerPtr<::IClientInstance> const&,
+            ::std::unique_ptr<::OreUI::FacetRegistryFactory>,
+            ::std::unique_ptr<::OreUI::Detail::BindingRegistryFactory>,
+            ::OreUI::Library&
+        ) const>
+            mSceneProviderFactory;
+#endif
         ::OreUI::RouterConfiguration                                        mRouterConfiguration;
         ::Core::Path                                                        mPackagePath;
         ::std::unique_ptr<::OreUI::ResourceAllowList>                       mAllowList;

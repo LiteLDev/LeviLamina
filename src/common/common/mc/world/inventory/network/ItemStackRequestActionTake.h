@@ -12,6 +12,11 @@
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
 
+// auto generated forward declare list
+// clang-format off
+struct ItemStackNetIdTag;
+// clang-format on
+
 class ItemStackRequestActionTake : public ::ItemStackRequestActionTransferBase {
 public:
     // virtual functions

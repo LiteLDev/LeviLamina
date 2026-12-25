@@ -16,7 +16,21 @@ namespace webrtc { class TimeDelta; }
 namespace webrtc::rtc_units_impl {
 
 template <typename T0>
-class RelativeUnit {};
+class RelativeUnit : public ::webrtc::rtc_units_impl::UnitBase<T0> {
+public:
+    // member functions
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI T0 operator-(T0) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    RelativeUnit() = default;
+    // NOLINTEND
+};
 
 template <>
 class RelativeUnit<::webrtc::DataRate> : public ::webrtc::rtc_units_impl::UnitBase<::webrtc::DataRate> {
@@ -31,49 +45,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI double operator/(::webrtc::DataRate const other) const;
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    RelativeUnit() = default;
-    // NOLINTEND
-};
-
-template <>
-class RelativeUnit<::webrtc::DataSize> : public ::webrtc::rtc_units_impl::UnitBase<::webrtc::DataSize> {
-public:
-    // member functions
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::DataSize operator-(::webrtc::DataSize) const;
-#endif
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    RelativeUnit() = default;
-    // NOLINTEND
-};
-
-template <>
-class RelativeUnit<::webrtc::Frequency> : public ::webrtc::rtc_units_impl::UnitBase<::webrtc::Frequency> {
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    RelativeUnit() = default;
-    // NOLINTEND
-};
-
-template <>
-class RelativeUnit<::webrtc::TimeDelta> : public ::webrtc::rtc_units_impl::UnitBase<::webrtc::TimeDelta> {
-public:
-    // member functions
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI ::webrtc::TimeDelta operator-(::webrtc::TimeDelta) const;
 #endif
     // NOLINTEND
 

@@ -20,6 +20,7 @@ class BlockSource;
 class CompoundTag;
 class Container;
 class Vec3;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class DropperBlockActor : public ::DispenserBlockActor {

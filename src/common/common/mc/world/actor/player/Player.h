@@ -9,7 +9,6 @@
 #include "mc/deps/core/platform/BuildPlatform.h"
 #include "mc/deps/core/timing/Stopwatch.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #if defined(LL_PLAT_A)
 #include "mc/deps/game_refs/StackRefResult.h"
@@ -22,6 +21,10 @@
 #include "mc/entity/components/PlayerPositionModeComponent.h"
 #endif
 #include "mc/legacy/ActorUniqueID.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/copyable_function.h"
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 #if defined(LL_PLAT_A)
@@ -126,12 +129,9 @@ class TextObjectRoot;
 class Vec2;
 namespace Bedrock { template <typename T0, typename T1> class SmallOptional; }
 namespace Bedrock { template <typename T0> struct DefaultSmallOptionalTraits; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class IEditorPlayer; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-namespace brstd { template <typename T0> class copyable_function; }
-#endif
 namespace mce { class Color; }
 namespace mce { class UUID; }
 struct AABBShapeComponent;

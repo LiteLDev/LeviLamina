@@ -29,6 +29,7 @@
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/ServiceRegistrationToken.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/RawInputType.h"
@@ -55,6 +56,7 @@
 #include "mc/network/connection/DisconnectFailReason.h"
 #include "mc/network/connection/ReconnectionType.h"
 #include "mc/network/services/signaling/SignalServiceConnectStage.h"
+#include "mc/platform/brstd/function_ref.h"
 #if defined(LL_PLAT_S)
 #include "mc/platform/brstd/move_only_function.h"
 #endif
@@ -92,6 +94,7 @@ class ChunkRecyclerTelemetryData;
 class ContentIdentity;
 class DBStorageFolderWatcher;
 class Experiments;
+class IPacketObserver;
 class IPurchaseEventing;
 class IRealmsTelemetry;
 class IWorldLoadPerformanceEventing;
@@ -163,7 +166,6 @@ namespace Social::Events { struct OreUIScreenTrackingData; }
 namespace Social::Events { struct PageDisplayRecord; }
 namespace Social::Events { struct ServerTelemetryData; }
 namespace Webview { struct TelemetryCommonProperties; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace dragon::texturestreaming { struct TextureStreamingPerformanceTelemetryData; }
 namespace mce { class UUID; }
 struct AsyncJoinAllow;
@@ -405,32 +407,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::TelemetryInfo>                                  mTelemetryInfo;
-    ::std::unique_ptr<::Social::Events::TelemetryHeartbeat>             mHeartbeat;
-    ::Bedrock::NonOwnerPointer<::AppPlatform>                           mAppPlatform;
-    ::Bedrock::PubSub::Subscription                                     mAssertTelemetrySubscription;
-    ::Core::PathBuffer<::std::string>                                   mSettingsDir;
-    ::std::string                                                       mPlayerSessionID;
-    ::std::string                                                       mAppSessionID;
-    bool                                                                mShouldHaveAchievementsEnabled;
-    bool                                                                mAchievementsAlwaysEnabled;
-    ::Bedrock::PubSub::Subscription                                     mAchivementsAlwaysOptionSubscription;
-    double                                                              mLastScreenTimestamp;
-    double                                                              mLastImGuiScreenTimestamp;
-    bool                                                                mFlagPlayerGameTypeDefault;
-    bool                                                                mFlagDeepLink;
-    int                                                                 mNumTimesDeviceLost;
-    ::std::unordered_map<uint, double>                                  mPlayerLastDamagedTimestamp;
-    ::std::chrono::steady_clock::time_point                             mWorldSessionIdGenerationTimestamp;
-    ::ll::UntypedStorage<8, 8>                                          mServiceRegistrationToken;
-    ::std::unique_ptr<::PacketObserver>                                 mPacketObserver;
-    ::ll::UntypedStorage<8, 8>                                          mPacketObserverRegistrationToken;
-    ::std::unique_ptr<::ChunkRecyclerTelemetryData>                     mChunkRecyclerTelemetryData;
-    ::ll::UntypedStorage<8, 8>                                          mChunkRecyclerTelemetryDataRegistrationToken;
-    ::ll::UntypedStorage<8, 8>                                          mWorldRecoveryRegistrationToken;
-    ::gsl::not_null<::std::unique_ptr<::MinecraftEventingDependencies>> mDeps;
-    ::std::unique_ptr<::TaskGroup>                                      mTaskGroup;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 48)>                      mRealmsTelemetry;
+    ::std::unique_ptr<::TelemetryInfo>                                   mTelemetryInfo;
+    ::std::unique_ptr<::Social::Events::TelemetryHeartbeat>              mHeartbeat;
+    ::Bedrock::NonOwnerPointer<::AppPlatform>                            mAppPlatform;
+    ::Bedrock::PubSub::Subscription                                      mAssertTelemetrySubscription;
+    ::Core::PathBuffer<::std::string>                                    mSettingsDir;
+    ::std::string                                                        mPlayerSessionID;
+    ::std::string                                                        mAppSessionID;
+    bool                                                                 mShouldHaveAchievementsEnabled;
+    bool                                                                 mAchievementsAlwaysEnabled;
+    ::Bedrock::PubSub::Subscription                                      mAchivementsAlwaysOptionSubscription;
+    double                                                               mLastScreenTimestamp;
+    double                                                               mLastImGuiScreenTimestamp;
+    bool                                                                 mFlagPlayerGameTypeDefault;
+    bool                                                                 mFlagDeepLink;
+    int                                                                  mNumTimesDeviceLost;
+    ::std::unordered_map<uint, double>                                   mPlayerLastDamagedTimestamp;
+    ::std::chrono::steady_clock::time_point                              mWorldSessionIdGenerationTimestamp;
+    ::ServiceRegistrationToken<::IMinecraftEventing>                     mServiceRegistrationToken;
+    ::std::unique_ptr<::PacketObserver>                                  mPacketObserver;
+    ::ServiceRegistrationToken<::IPacketObserver>                        mPacketObserverRegistrationToken;
+    ::std::unique_ptr<::ChunkRecyclerTelemetryData>                      mChunkRecyclerTelemetryData;
+    ::ServiceRegistrationToken<::ChunkRecyclerTelemetryData>             mChunkRecyclerTelemetryDataRegistrationToken;
+    ::ServiceRegistrationToken<::Bedrock::WorldRecoveryTelemetryHandler> mWorldRecoveryRegistrationToken;
+    ::gsl::not_null<::std::unique_ptr<::MinecraftEventingDependencies>>  mDeps;
+    ::std::unique_ptr<::TaskGroup>                                       mTaskGroup;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(88, 48)>                       mRealmsTelemetry;
     // NOLINTEND
 
 public:

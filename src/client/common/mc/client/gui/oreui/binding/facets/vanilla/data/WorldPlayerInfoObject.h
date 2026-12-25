@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/ConnectionType.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/WorldPlayerInfoBindings.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/deps/core/platform/BuildPlatform.h"
+#include "mc/server/commands/PlayerPermissionLevel.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,13 +22,14 @@ struct WorldPlayerInfoObject : public ::OreUI::PropertyObject<::OreUI::WorldPlay
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mIdString;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPlayerName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mActiveProfileImage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPermissionLevel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsHost;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mConnectionType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPlatform;
+    ::OreUI::Property<::std::string, ::std::string> mIdString;
+    ::OreUI::Property<::std::string, ::std::string> mPlayerName;
+    ::OreUI::Property<::std::string, ::std::string> mActiveProfileImage;
+    ::OreUI::Property<::std::optional<::PlayerPermissionLevel>, ::std::optional<::PlayerPermissionLevel>>
+                                                                        mPermissionLevel;
+    ::OreUI::Property<bool, bool>                                       mIsHost;
+    ::OreUI::Property<::OreUI::ConnectionType, ::OreUI::ConnectionType> mConnectionType;
+    ::OreUI::Property<::BuildPlatform, ::BuildPlatform>                 mPlatform;
     // NOLINTEND
 
 public:

@@ -5,8 +5,14 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
 #include "mc/deps/core/math/Vec3.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
+#endif
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -66,11 +72,13 @@ struct StandAnimationComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -123,13 +131,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 72> mMainView;
-        ::ll::UntypedStorage<8, 56> mCollidableMobs;
-        ::ll::UntypedStorage<8, 56> mStackable;
-        ::ll::UntypedStorage<8, 24> mFallingBlocks;
-        ::ll::UntypedStorage<8, 8>  mBlockSourceFactory;
-        ::ll::UntypedStorage<8, 8>  mFetcherFactory;
-        ::GetCollisionShapeViews    mCollisionViews;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::DimensionTypeComponent const,
+            ::AABBShapeComponent const,
+            ::MaxAutoStepComponent const,
+            ::Optional<::CollidableMobNearFlagComponent const>,
+            ::MoveRequestComponent,
+            ::Optional<::MinecartFlagComponent const>>
+            mMainView;
+        ::ViewT<::StrictEntityContext, ::Include<::CollidableMobFlagComponent>, ::AABBShapeComponent const>
+                                                                                                   mCollidableMobs;
+        ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::ActorDataFlagComponent const> mStackable;
+        ::ViewT<::StrictEntityContext, ::Include<::FallingBlockFlagComponent>>                     mFallingBlocks;
+        ::OptionalGlobal<::LocalConstBlockSourceFactoryComponent>                                  mBlockSourceFactory;
+        ::OptionalGlobal<::LocalSpatialEntityFetcherFactoryComponent>                              mFetcherFactory;
+        ::GetCollisionShapeViews                                                                   mCollisionViews;
         // NOLINTEND
 
     public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/file/LevelStorageState.h"
 #include "mc/deps/core/file/StorageAreaStateListener.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
@@ -52,21 +53,21 @@ public:
     // NOLINTBEGIN
     ::OreUI::DeviceStorageInformationQuery::ThrottledUpdater mStorageUpdater;
     ::Bedrock::PubSub::Subscription                          mDeleteContentSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingExternalStorage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingAppDataStorage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mStorageSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mStorageUsed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>         mStorageAvailableSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mSupportsSizeQuery;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsStorageFull;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsStorageLow;
+    ::OreUI::Property<bool, bool>                            mIsUsingExternalStorage;
+    ::OreUI::Property<bool, bool>                            mIsUsingAppDataStorage;
+    ::OreUI::Property<float, float>                          mStorageSize;
+    ::OreUI::Property<float, float>                          mStorageUsed;
+    ::OreUI::Property<::std::string, ::std::string>          mStorageAvailableSize;
+    ::OreUI::Property<bool, bool>                            mSupportsSizeQuery;
+    ::OreUI::Property<bool, bool>                            mIsStorageFull;
+    ::OreUI::Property<bool, bool>                            mIsStorageLow;
     bool                                                     mRunOnMarketplaceStorage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsUsingMarketplaceStorage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mMarketplaceStorageSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mMarketplaceStorageUsed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>         mMarketplaceStorageAvailableSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsMarketplaceStorageFull;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>         mIsMarketplaceStorageLow;
+    ::OreUI::Property<bool, bool>                            mIsUsingMarketplaceStorage;
+    ::OreUI::Property<float, float>                          mMarketplaceStorageSize;
+    ::OreUI::Property<float, float>                          mMarketplaceStorageUsed;
+    ::OreUI::Property<::std::string, ::std::string>          mMarketplaceStorageAvailableSize;
+    ::OreUI::Property<bool, bool>                            mIsMarketplaceStorageFull;
+    ::OreUI::Property<bool, bool>                            mIsMarketplaceStorageLow;
     // NOLINTEND
 
 public:

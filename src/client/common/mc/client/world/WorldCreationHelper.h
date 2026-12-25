@@ -7,6 +7,8 @@
 #include "mc/client/world/CopyResourcePacksResult.h"
 #include "mc/client/world/world_creation_utils/WorldCreationResult.h"
 #include "mc/deps/core/resource/PackIdVersion.h"
+#include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/level/LevelSettings.h"
 #include "mc/world/level/storage/LevelSummary.h"
@@ -26,9 +28,6 @@ class LevelDataWrapper;
 class ResourcePackCopyProgressHandler;
 class ResourcePackManager;
 class TrialManager;
-#if defined(LL_PLAT_A)
-namespace Bedrock::Threading { template <typename T0> class Async; }
-#endif
 struct PackManagerContentSource;
 // clang-format on
 
@@ -64,8 +63,8 @@ public:
     ::PackManagerContentSource*                              mWorldContentSource;
     ::LevelSummary                                           mLevelSummary;
     ::std::unique_ptr<::ResourcePackCopyProgressHandler>     mProgressHandler;
-    ::ll::UntypedStorage<8, 16>                              mCopyResourcePacksFuture;
-    ::ll::UntypedStorage<8, 16>                              mStartResult;
+    ::Bedrock::Threading::Async<void>                        mCopyResourcePacksFuture;
+    ::Bedrock::Threading::SharedAsync<void>                  mStartResult;
     // NOLINTEND
 
 public:

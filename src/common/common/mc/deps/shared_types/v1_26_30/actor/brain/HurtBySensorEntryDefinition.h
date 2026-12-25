@@ -4,11 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct BlockRef; }
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -19,10 +23,15 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mDamageCauses;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamagingEntityMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamagingBlockMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamageSourcePosMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mDamageCauseMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
+        mDamagingEntityMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::BlockRef>>
+        mDamagingBlockMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>>
+        mDamageSourcePosMemory;
+    ::std::optional<
+        ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Legacy::ActorDamageCause>>
+        mDamageCauseMemory;
     // NOLINTEND
 
 public:

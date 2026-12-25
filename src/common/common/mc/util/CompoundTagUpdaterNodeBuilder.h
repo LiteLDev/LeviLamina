@@ -60,12 +60,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                           mIsNameLiteral;
-    bool                                           mEditsName;
-    ::std::string                                  mName;
-    ::std::unique_ptr<::CompoundTagUpdater>        mUpdater;
-    ::CompoundTagUpdater::Node&                    mUpdaterNode;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mInsert;
+    bool                                                                         mIsNameLiteral;
+    bool                                                                         mEditsName;
+    ::std::string                                                                mName;
+    ::std::unique_ptr<::CompoundTagUpdater>                                      mUpdater;
+    ::CompoundTagUpdater::Node&                                                  mUpdaterNode;
+    ::brstd::move_only_function<void(::CompoundTagUpdaterNodeBuilder::NodeData)> mInsert;
     // NOLINTEND
 
 public:

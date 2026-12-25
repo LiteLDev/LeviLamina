@@ -23,11 +23,7 @@
 #endif
 #if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/ContainerScreenContext.h"
-#endif
-#if !defined(LL_PLAT_A)
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
-#if defined(LL_PLAT_S)
 #include "mc/world/inventory/simulation/AutoPlaceTarget.h"
 #include "mc/world/inventory/simulation/ContainerScreenSimulation.h"
 #include "mc/world/inventory/simulation/ContainerScreenValidation.h"
@@ -51,6 +47,7 @@ struct CreateContainerItemScope;
 struct ItemTransferAmount;
 #if defined(LL_PLAT_C)
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 #endif
 // clang-format on
 

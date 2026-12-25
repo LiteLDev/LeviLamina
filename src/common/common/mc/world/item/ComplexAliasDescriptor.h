@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/item/ItemDescriptor.h"
 
 // auto generated forward declare list
@@ -11,7 +12,6 @@
 class BinaryStream;
 class CompoundTag;
 class Item;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 struct ComplexAliasDescriptor : public ::ItemDescriptor::BaseDescriptor {

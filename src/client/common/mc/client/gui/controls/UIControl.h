@@ -10,6 +10,7 @@
 #include "mc/client/gui/controls/ComponentReceiveActionType.h"
 #endif
 #include "mc/deps/core/math/Vec2.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -30,9 +31,6 @@ class UIFrameUpdateContext;
 class UIPropertyBag;
 #if defined(LL_PLAT_A)
 class VisualTree;
-#endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#if defined(LL_PLAT_A)
 struct ScreenEvent;
 #endif
 // clang-format on

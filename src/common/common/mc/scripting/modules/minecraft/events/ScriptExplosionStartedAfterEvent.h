@@ -2,10 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
 class BlockSource;
+namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace ScriptModuleMinecraft { struct ScriptExplosionStartedAfterEventIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -23,11 +28,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::vector<::BlockPos>             mBlocks;
-    ::ll::UntypedStorage<8, 32>           mDimension;
-    ::ll::UntypedStorage<8, 40>           mSource;
-    ::BlockSource&                        mBlockSource;
-    ::Scripting::WeakLifetimeScope const& mScope;
+    ::std::vector<::BlockPos>                                                                   mBlocks;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>              mDimension;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSource;
+    ::BlockSource&                                                                              mBlockSource;
+    ::Scripting::WeakLifetimeScope const&                                                       mScope;
     // NOLINTEND
 
 public:

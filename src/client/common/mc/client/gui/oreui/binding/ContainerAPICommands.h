@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/client/gui/oreui/input/GamepadButton.h"
 #include "mc/client/gui/oreui/input/MouseButton.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -23,34 +24,35 @@ class ContainerAPICommands : public ::OreUI::CommandGroupBase<::OreUI::Container
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>      mContext;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCloseContainer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotMousePress;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotMouseRelease;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotMouseDrag;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandlePanelMouseRelease;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleBackgroundMouseRelease;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotTouchRelease;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotTouchDrag;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotTouchLongPressStart;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotTouchLongPressMove;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleBundleSlotTouchTap;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleBackgroundTouchTap;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleTouchEnd;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotGamepadPress;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotGamepadLongPress;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleGamepadRelease;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleSlotGamepadDrag;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleFocusedSlotChanged;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mHandleFocusedSlotNone;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetRecipeBookSearchString;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetRecipeBookFiltering;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetRecipeBookVisibility;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetRecipeBookTab;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSelectTrade;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPullInIngredientsForSelectedTrade;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPerformAutoTrade;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetPreviewItemName;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
+    ::OreUI::Detail::CallableImpl<void>                            mCloseContainer;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int, bool, bool>
+                                                                                        mHandleSlotMousePress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int> mHandleSlotMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton, ::ContainerEnumName, int> mHandleSlotMouseDrag;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandlePanelMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::MouseButton>                           mHandleBackgroundMouseRelease;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, bool>                 mHandleSlotTouchRelease;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                       mHandleSlotTouchDrag;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                       mHandleSlotTouchLongPressStart;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int, float>                mHandleSlotTouchLongPressMove;
+    ::OreUI::Detail::CallableImpl<void, int, int>                                       mHandleBundleSlotTouchTap;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandleBackgroundTouchTap;
+    ::OreUI::Detail::CallableImpl<void>                                                 mHandleTouchEnd;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int, bool> mHandleSlotGamepadPress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int> mHandleSlotGamepadLongPress;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton>                           mHandleGamepadRelease;
+    ::OreUI::Detail::CallableImpl<void, ::OreUI::GamepadButton, ::ContainerEnumName, int> mHandleSlotGamepadDrag;
+    ::OreUI::Detail::CallableImpl<void, ::ContainerEnumName, int>                         mHandleFocusedSlotChanged;
+    ::OreUI::Detail::CallableImpl<void>                                                   mHandleFocusedSlotNone;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                                    mSetRecipeBookSearchString;
+    ::OreUI::Detail::CallableImpl<void, bool>                                             mSetRecipeBookFiltering;
+    ::OreUI::Detail::CallableImpl<void, bool>                                             mSetRecipeBookVisibility;
+    ::OreUI::Detail::CallableImpl<void, ::InventoryLeftTabIndex>                          mSetRecipeBookTab;
+    ::OreUI::Detail::CallableImpl<void, int, int>                                         mSelectTrade;
+    ::OreUI::Detail::CallableImpl<void>                mPullInIngredientsForSelectedTrade;
+    ::OreUI::Detail::CallableImpl<void, int, int>      mPerformAutoTrade;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSetPreviewItemName;
     // NOLINTEND
 
 public:

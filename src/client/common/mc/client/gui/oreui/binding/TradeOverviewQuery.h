@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,11 +20,11 @@ class TradeOverviewQuery : public ::OreUI::QueryBase<::OreUI::TradeOverviewQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsExperienceBarVisible;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mExperienceProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mExperiencePossibleProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mTraderName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mTradeTiers;
+    ::OreUI::Property<bool, bool>                                  mIsExperienceBarVisible;
+    ::OreUI::Property<float, float>                                mExperienceProgress;
+    ::OreUI::Property<float, float>                                mExperiencePossibleProgress;
+    ::OreUI::Property<::std::string, ::std::string>                mTraderName;
+    ::OreUI::Property<int, int>                                    mTradeTiers;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

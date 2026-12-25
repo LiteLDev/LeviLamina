@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/server/IServerMapDataManagerConnector.h"
 #include "mc/world/level/MapDataManager.h"
@@ -16,6 +17,7 @@ class IMapDataManagerOptions;
 class LevelStorage;
 class MapItemSavedData;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ActorUniqueID;
 // clang-format on
 
@@ -23,8 +25,9 @@ class ServerMapDataManager : public ::MapDataManager, public ::IServerMapDataMan
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnCreateMapSavedData;
-    ::Bedrock::PubSub::Subscription                 mOnGameplayUserAdded;
+    ::Bedrock::PubSub::Publisher<void(::MapItemSavedData&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                    mOnCreateMapSavedData;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserAdded;
     // NOLINTEND
 
 public:

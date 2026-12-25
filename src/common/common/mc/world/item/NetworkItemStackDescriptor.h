@@ -21,9 +21,7 @@ class ItemStack;
 class ItemStackDescriptor;
 class ReadOnlyBinaryStream;
 namespace Bedrock { template <typename T0, typename T1> class Result; }
-#if defined(LL_PLAT_A)
 struct ItemStackNetIdTag;
-#endif
 // clang-format on
 
 class NetworkItemStackDescriptor : public ::ItemDescriptorCount {

@@ -6,7 +6,6 @@
 #include "mc/client/particlesystem/particle/ComponentAccessParticleEmitter.h"
 #include "mc/client/particlesystem/particle/EntityBindInfo.h"
 #include "mc/client/particlesystem/particle/ParticleRenderData.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/math/Matrix.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
@@ -29,6 +28,7 @@ class Dimension;
 class ExpressionNode;
 class ParticleSystemEngine;
 class WeakEntityRef;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
 namespace LightPropagation { class LightVolumeManager; }
 namespace ParticleSystem { class ParticleEffect; }
 namespace ParticleSystem { class ParticleEmitter; }

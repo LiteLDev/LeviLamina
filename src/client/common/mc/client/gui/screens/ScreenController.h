@@ -633,7 +633,12 @@ public:
     ::std::unordered_map<uint, ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::UIPropertyBag*) const>>>
         mButtonInteractedEventCallbackMap;
 #endif
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mRawInputEventHandlerCallback;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const> mRawInputEventHandlerCallback;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::ui::ViewRequest(::RawInputScreenEventData&) const> mRawInputEventHandlerCallback;
+#endif
 #if defined(LL_PLAT_C)
     ::std::vector<::brstd::move_only_function<::ui::ViewRequest(::FocusMoveScreenEventData&) const>>
         mFocusMoveEventCallbacks;

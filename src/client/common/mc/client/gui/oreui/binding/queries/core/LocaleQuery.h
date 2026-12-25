@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,8 +19,8 @@ class LocaleQuery : public ::OreUI::QueryBase<::OreUI::LocaleQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::PubSub::Subscription                  mLocaleToken;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mLocale;
+    ::Bedrock::PubSub::Subscription                 mLocaleToken;
+    ::OreUI::Property<::std::string, ::std::string> mLocale;
     // NOLINTEND
 
 public:

@@ -21,7 +21,7 @@ public:
     ::ActorUniqueID              mContainerActor;
     ::ActorContainerType         mActorContainerType;
     ::BlockPos                   mBlockPosition;
-    ::ll::UntypedStorage<4, 4>   mContainerRuntimeId;
+    ::ContainerRuntimeId         mContainerRuntimeId;
     ::std::weak_ptr<::Container> mWeakContainer;
     // NOLINTEND
 

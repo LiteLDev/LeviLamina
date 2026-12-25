@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/block/ScriptFluidType.h"
@@ -32,7 +33,6 @@ namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace gametest { class BaseGameTestHelper; }
 namespace gametest { struct GameTestCompletedError; }
 namespace gametest { struct GameTestError; }
@@ -46,7 +46,7 @@ public:
     // NOLINTBEGIN
     ::gametest::BaseGameTestHelper&                                                  mTestHelper;
     ::Scripting::WeakLifetimeScope                                                   mScope;
-    ::ll::UntypedStorage<8, 16>                                                      mScriptHandle;
+    ::Scripting::TypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>     mScriptHandle;
     ::std::vector<::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestSequence>> mSequences;
     // NOLINTEND
 

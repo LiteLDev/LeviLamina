@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 class Actor;
@@ -13,7 +16,6 @@ class ILevelStorageManagerConnector;
 class Packet;
 class Player;
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorUniqueID;
 struct DimensionType;
 struct NetworkIdentifierWithSubId;

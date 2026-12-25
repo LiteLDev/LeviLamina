@@ -39,8 +39,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>                     mUnk467b54;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnkc136d7;
+    ::ll::UntypedStorage<8, 8>                     mUnk4d3b81;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnke648d1;
     // NOLINTEND
 
 public:
@@ -90,8 +90,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>                     mUnkc5e8b6;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk81ce77;
+    ::ll::UntypedStorage<8, 8>                     mUnk4d3b81;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnke648d1;
     // NOLINTEND
 
 public:

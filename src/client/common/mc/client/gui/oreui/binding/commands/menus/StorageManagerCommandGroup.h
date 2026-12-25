@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -28,12 +29,12 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::function<::std::shared_ptr<::StorageManager::ContentItemProvider>()> mStorageContentItemProviderFunc;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mRefreshPacks;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mSetSelected;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mSetAllSelected;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mDeleteSelectedItems;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mConvertWorld;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>         mToPlayScreen;
+    ::OreUI::Detail::CallableImpl<void>                                         mRefreshPacks;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, bool>     mSetSelected;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, bool>                    mSetAllSelected;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                          mDeleteSelectedItems;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>           mConvertWorld;
+    ::OreUI::Detail::CallableImpl<void>                                         mToPlayScreen;
     // NOLINTEND
 
 public:

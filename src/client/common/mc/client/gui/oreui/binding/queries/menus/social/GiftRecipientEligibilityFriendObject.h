@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/SocialPresence.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/social/RelationshipStatus.h"
 
@@ -19,11 +20,11 @@ class GiftRecipientEligibilityFriendObject
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerTag;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFriendId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPresence;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mFavoriteStatus;
+    ::OreUI::Property<::std::string, ::std::string>                     mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string>                     mFriendId;
+    ::OreUI::Property<::std::string, ::std::string>                     mGamerIcon;
+    ::OreUI::Property<::OreUI::SocialPresence, ::OreUI::SocialPresence> mPresence;
+    ::OreUI::Property<::RelationshipStatus, ::RelationshipStatus>       mFavoriteStatus;
     // NOLINTEND
 
 public:

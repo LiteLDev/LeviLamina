@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +18,9 @@ class PaperDollCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PaperDol
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::AllKnownTiles&                                             mKnownTiles;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetScreenBounds;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetBodyRotation;
+    ::OreUI::AllKnownTiles&                                               mKnownTiles;
+    ::OreUI::Detail::CallableImpl<void, uint, float, float, float, float> mSetScreenBounds;
+    ::OreUI::Detail::CallableImpl<void, uint, float>                      mSetBodyRotation;
     // NOLINTEND
 
 public:

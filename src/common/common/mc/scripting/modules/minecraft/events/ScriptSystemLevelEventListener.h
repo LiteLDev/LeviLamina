@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/world/events/ScriptDeferredEventListener.h"
 
@@ -10,7 +11,6 @@
 // clang-format off
 class ScriptDeferredFlushTracker;
 namespace ScriptModuleMinecraft { class ScriptSystemAfterEvents; }
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,8 +19,8 @@ class ScriptSystemLevelEventListener : public ::ScriptDeferredEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptSystemEventsHandle;
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents> mScriptSystemEventsHandle;
     // NOLINTEND
 
 public:

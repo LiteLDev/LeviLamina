@@ -7,10 +7,12 @@
 #include "mc/client/gui/oreui/binding/interface/IInvocationStateTracker.h"
 #include "mc/client/gui/oreui/binding/interface/InvocationResult.h"
 #include "mc/client/gui/oreui/binding/interface/InvocationState.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
 
 namespace OreUI::Detail {
@@ -30,7 +32,9 @@ public:
         ::OreUI::Detail::IInvocationStateTracker::InvocationInformation mInformation;
         bool                                                            mHasState;
         ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                  mOnChangePublisher;
-        ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                  mOnRemovedPublisher;
+        ::Bedrock::PubSub::
+            Publisher<void(::OreUI::Detail::IdType const&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+                mOnRemovedPublisher;
         // NOLINTEND
     };
 

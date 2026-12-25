@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/chunk/SubChunkFormat.h"
 
 // auto generated forward declare list
@@ -10,7 +11,6 @@
 class Block;
 class CompoundTag;
 class IDataInput;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 template <typename T0> class SubChunkStorage;
 // clang-format on
 

@@ -14,6 +14,7 @@
 #include "mc/client/world/level/fog/ResolvedFogVolumetricDensitySetting.h"
 #include "mc/client/world/level/fog/ResolvedFogVolumetricHenyeyGreensteinGSetting.h"
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/SharedLockbox.h"
 #include "mc/deps/core_graphics/ImageBuffer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
@@ -333,7 +334,7 @@ public:
     ::std::unique_ptr<::LevelRendererCameraProxy>                        mProxy;
     double                                                               mLastFrameTimeStart;
     ::HistoricalFrameTimes                                               mHistoricalFrameTimes;
-    ::ll::UntypedStorage<8, 16>                                          mChunkFaceSortTaskHandle;
+    ::Bedrock::Threading::Async<void>                                    mChunkFaceSortTaskHandle;
     ::std::unique_ptr<::CameraAimAssistRenderer>                         mCameraAimAssistRenderer;
     // NOLINTEND
 

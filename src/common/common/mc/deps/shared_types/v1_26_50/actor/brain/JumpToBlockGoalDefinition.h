@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+class Vec3;
 namespace SharedTypes::v1_21_120 { struct ActorDefinitionTrigger; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_50::Brain::MemoryGoals {
@@ -17,10 +20,10 @@ struct JumpToBlockGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                  mTargetBlockMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                  mJumpVelocityMemory;
-    float                                                           mScaleFactor;
-    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnCompleteTriggers;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mTargetBlockMemory;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::Vec3>               mJumpVelocityMemory;
+    float                                                                             mScaleFactor;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                   mOnCompleteTriggers;
     // NOLINTEND
 
 public:

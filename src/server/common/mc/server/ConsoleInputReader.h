@@ -2,14 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/threading/SPSCQueue.h"
+
 class ConsoleInputReader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mConsoleInput;
-    ::std::atomic<bool>         mReadConsole;
-    ::std::thread               mConsoleThread;
-    int                         mWakeEvent;
+    ::SPSCQueue<::std::string, 512> mConsoleInput;
+    ::std::atomic<bool>             mReadConsole;
+    ::std::thread                   mConsoleThread;
+    int                             mWakeEvent;
     // NOLINTEND
 
 public:

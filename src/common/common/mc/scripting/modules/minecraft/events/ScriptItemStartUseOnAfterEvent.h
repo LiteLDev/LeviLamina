@@ -3,16 +3,18 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 
 // auto generated forward declare list
 // clang-format off
 class Player;
+namespace ScriptModuleMinecraft { class ScriptBlock; }
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptItemStartUseOnIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct ItemStartUseOnEvent;
 // clang-format on
 
@@ -28,10 +30,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>           mScriptItem;
-    ::ll::UntypedStorage<8, 32>           mSource;
-    ::ScriptModuleMinecraft::ScriptFacing mFace;
-    ::ll::UntypedStorage<8, 32>           mBlock;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mScriptItem;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mSource;
+    ::ScriptModuleMinecraft::ScriptFacing                                                           mFace;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>                      mBlock;
     // NOLINTEND
 
 public:

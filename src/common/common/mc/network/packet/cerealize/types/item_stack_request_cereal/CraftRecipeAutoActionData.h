@@ -2,9 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/world/inventory/network/TypedServerNetId.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace ItemStackRequestCereal { struct RecipeIngredientData; }
+struct RecipeNetIdTag;
 // clang-format on
 
 namespace ItemStackRequestCereal {
@@ -13,7 +17,7 @@ struct CraftRecipeAutoActionData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>                                    mRecipeNetId;
+    ::RecipeNetId                                                 mRecipeNetId;
     uchar                                                         mNumCrafts;
     ::std::vector<::ItemStackRequestCereal::RecipeIngredientData> mIngredients;
     // NOLINTEND

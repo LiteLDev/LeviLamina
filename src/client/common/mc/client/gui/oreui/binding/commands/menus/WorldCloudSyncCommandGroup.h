@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +18,9 @@ class WorldCloudSyncCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Wor
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::TaskGroup>                                      mTaskGroup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetLocalOnly;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetCloudSaved;
+    ::std::unique_ptr<::TaskGroup>                           mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>       mSetLocalOnly;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, bool> mSetCloudSaved;
     // NOLINTEND
 
 public:

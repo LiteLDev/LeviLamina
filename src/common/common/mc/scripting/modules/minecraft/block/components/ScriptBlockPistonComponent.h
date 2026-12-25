@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/block/components/BaseScriptBlockActorComponent.h"
 
 // auto generated forward declare list
@@ -10,6 +11,7 @@
 class BlockPos;
 class BlockSource;
 class PistonBlockActor;
+namespace ScriptModuleMinecraft { class ScriptBlockPistonComponentContainer; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
@@ -22,7 +24,7 @@ class ScriptBlockPistonComponent : public ::ScriptModuleMinecraft::BaseScriptBlo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mScriptContainer;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPistonComponentContainer> mScriptContainer;
     // NOLINTEND
 
 public:

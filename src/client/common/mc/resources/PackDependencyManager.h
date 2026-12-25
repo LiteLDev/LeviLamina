@@ -2,12 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 #if defined(LL_PLAT_A)
 class PackManifest;
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { class UUID; }
 struct PackIdVersion;
 // clang-format on

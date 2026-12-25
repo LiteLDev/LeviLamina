@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/certificates/identity/ServerSupportedAuthenticationTypes.h"
 #include "mc/deps/core/http/HeaderCollection.h"
-#include "mc/deps/core/http/Response.h"
 #include "mc/deps/core/http/Status.h"
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/threading/AsyncBase.h"
@@ -15,70 +14,68 @@
 #include "mc/deps/core/threading/IAsyncResult.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/deps/nether_net/NetworkID.h"
-#include "mc/deps/nether_net/StunRelayServer.h"
 #include "mc/deps/nether_net/p2p/NetworkID.h"
 #include "mc/deps/nether_net/realms/NetworkID.h"
+#include "mc/deps/nether_net/signaling/http/HttpResponse.h"
 #include "mc/deps/raknet/RakNetGUID.h"
 #include "mc/deps/raknet/SystemAddress.h"
-#include "mc/network/AsyncJoinAllow.h"
-#include "mc/network/AsyncJoinDeny.h"
+#include "mc/diagnostics/LogAreaID.h"
 #include "mc/network/AsyncJoinDenyReason.h"
 #include "mc/network/ConnectionType.h"
 #include "mc/network/Nonce.h"
-#include "mc/network/PingedCompatibleServer.h"
 #include "mc/network/TransportLayer.h"
 #include "mc/network/services/CachedAsyncRetry.h"
+#include "mc/platform/CallStack.h"
+#include "mc/platform/Copyable.h"
+#include "mc/platform/ErrorInfo.h"
+#include "mc/platform/Result.h"
 #include "mc/platform/UUID.h"
+#include "mc/platform/brstd/basic_cstring_view.h"
+#include "mc/platform/diagnostics/LogLevel.h"
 #include "mc/util/NewType.h"
 #include "mc/world/level/GameType.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace Bedrock { template <typename T0, typename T1> class Result; }
+namespace Bedrock::Http { class Response; }
 namespace Bedrock::Services { struct EnvironmentQueryResponse; }
 namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 #if !defined(LL_PLAT_A)
 namespace Bedrock::Threading::AsyncResult { template <typename T0> struct ResultTraits; }
 #endif
-namespace NetherNet { struct HttpResponse; }
+namespace NetherNet { struct StunRelayServer; }
+struct AsyncJoinAllow;
+struct AsyncJoinDeny;
+struct PingedCompatibleServer;
 struct XAsyncBlock;
-struct sockaddr_in6;
-struct sockaddr_in;
-struct sockaddr_storage;
 // clang-format on
 
 namespace Bedrock::Threading {
 
 template <typename T0>
-class AsyncResultBase {};
-
-template <>
-class AsyncResultBase<::Bedrock::Http::Response>
-: public ::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response> {
+class AsyncResultBase : public ::Bedrock::Threading::IAsyncResult<T0> {
 public:
-    // AsyncResultBase<Bedrock::Http::Response> inner types define
+    // AsyncResultBase inner types define
 #if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response>;
+    using Base = ::Bedrock::Threading::IAsyncResult<T0>;
 #endif
 
-    using CompletionHandler =
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response> const&)>;
+    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<T0> const&)>;
 
 #if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::Bedrock::Http::Response>>;
+    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<T0>>;
 
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::Bedrock::Http::Response>;
+    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<T0>;
 #endif
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus          mAsyncStatus;
-    ::std::error_code                          mErrorCode;
-    ::std::optional<::Bedrock::Http::Response> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
+    ::Bedrock::Threading::AsyncStatus                                                   mAsyncStatus;
+    ::std::error_code                                                                   mErrorCode;
+    ::std::optional<T0>                                                                 mResult;
+    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<T0> const&)>> mCompletionHandlers;
+    ::std::recursive_mutex                                                              mLock;
     // NOLINTEND
 
 public:
@@ -88,13 +85,12 @@ public:
 
     virtual ::std::error_code getError() const /*override*/;
 
-    virtual ::Bedrock::Http::Response getResult() const /*override*/;
+    virtual T0 getResult() const /*override*/;
 
     virtual void cancel() /*override*/;
 
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response> const&)> callback
-    ) /*override*/;
+    virtual void
+    addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<T0> const&)> callback) /*override*/;
 
     virtual void _cancel();
 
@@ -104,7 +100,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void _completeWithResult(::Bedrock::Http::Response result);
+    MCNAPI void _completeWithResult(T0 result);
 
     MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
     // NOLINTEND
@@ -118,9 +114,7 @@ public:
 public:
     // destructor thunk
     // NOLINTBEGIN
-#if defined(LL_PLAT_A)
     MCNAPI void $destructor();
-#endif
     // NOLINTEND
 
 public:
@@ -130,13 +124,11 @@ public:
 
     MCNAPI ::std::error_code $getError() const;
 
-    MCNAPI ::Bedrock::Http::Response $getResult() const;
+    MCNAPI T0 $getResult() const;
 
     MCNAPI void $cancel();
 
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Http::Response> const&)> callback
-    );
+    MCNAPI void $addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<T0> const&)> callback);
 
     MCNAPI void $_cancel();
     // NOLINTEND
@@ -178,9 +170,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus mAsyncStatus;
-    ::std::error_code                 mErrorCode;
-    ::ll::UntypedStorage<8, 80>       mResult;
+    ::Bedrock::Threading::AsyncStatus                                      mAsyncStatus;
+    ::std::error_code                                                      mErrorCode;
+    ::std::optional<::Bedrock::Copyable<::Bedrock::Result<::std::string>>> mResult;
     ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<::std::string>> const&)>>
                            mCompletionHandlers;
     ::std::recursive_mutex mLock;
@@ -279,9 +271,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                mAsyncStatus;
-    ::std::error_code                                mErrorCode;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(152, 120)> mResult;
+    ::Bedrock::Threading::AsyncStatus                                                  mAsyncStatus;
+    ::std::error_code                                                                  mErrorCode;
+    ::std::optional<::Bedrock::Copyable<::Bedrock::Result<::NetherNet::HttpResponse>>> mResult;
     ::std::vector<
         ::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<::NetherNet::HttpResponse>> const&)>>
                            mCompletionHandlers;
@@ -374,9 +366,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus mAsyncStatus;
-    ::std::error_code                 mErrorCode;
-    ::ll::UntypedStorage<8, 80>       mResult;
+    ::Bedrock::Threading::AsyncStatus                               mAsyncStatus;
+    ::std::error_code                                               mErrorCode;
+    ::std::optional<::Bedrock::Copyable<::Bedrock::Result<uint64>>> mResult;
     ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::Bedrock::Result<uint64>> const&)>>
                            mCompletionHandlers;
     ::std::recursive_mutex mLock;
@@ -566,196 +558,6 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI static void** $vftableForIAsyncGetResult();
 #endif
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>
-: public ::Bedrock::Threading::IAsyncResult<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> {
-public:
-    // AsyncResultBase<nonstd::expected_lite::expected<Bedrock::Http::StatusCode, std::error_code>> inner types define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>;
-#endif
-
-    using CompletionHandler = ::std::function<void(
-        ::Bedrock::Threading::IAsyncResult<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&
-    )>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<
-        ::Bedrock::Threading::AsyncResultBase<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<
-        ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                                                   mAsyncStatus;
-    ::std::error_code                                                                   mErrorCode;
-    ::std::optional<::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<
-                                       ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code> getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code> $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::nonstd::expected<::Bedrock::Http::StatusCode, ::std::error_code>> const&)> callback
-    );
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::std::string> : public ::Bedrock::Threading::IAsyncResult<::std::string> {
-public:
-    // AsyncResultBase<std::basic_string<char, std::char_traits<char>, std::allocator<char>>> inner types define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::std::string>;
-#endif
-
-    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::string> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::std::string>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::std::string>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                                                              mAsyncStatus;
-    ::std::error_code                                                                              mErrorCode;
-    ::std::optional<::std::string>                                                                 mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::std::string> const&)>> mCompletionHandlers;
-    ::std::recursive_mutex                                                                         mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::std::string getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::string> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _completeWithResult(::std::string result);
-
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::std::string $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void
-    $addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<::std::string> const&)> callback);
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static void** $vftableForAsyncBase();
-#endif
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
 
 #if defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
@@ -959,575 +761,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>>
-: public ::Bedrock::Threading::IAsyncResult<::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> {
-public:
-    // AsyncResultBase<std::shared_ptr<Bedrock::Services::EnvironmentQueryResponse const>> inner types define
-#if !defined(LL_PLAT_A)
-    using Base =
-        ::Bedrock::Threading::IAsyncResult<::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>>;
-#endif
-
-    using CompletionHandler =
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<
-        ::Bedrock::Threading::AsyncResultBase<::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<
-        ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                                                       mAsyncStatus;
-    ::std::error_code                                                                       mErrorCode;
-    ::std::optional<::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<
-                                       ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const> getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _completeWithResult(::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const> result);
-
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const> $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::shared_ptr<::Bedrock::Services::EnvironmentQueryResponse const>> const&)> callback
-    );
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>
-: public ::Bedrock::Threading::IAsyncResult<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> {
-public:
-    // AsyncResultBase<std::variant<std::monostate, AsyncJoinAllow, AsyncJoinDeny>> inner types define
-#if !defined(LL_PLAT_A)
-    using Base =
-        ::Bedrock::Threading::IAsyncResult<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>;
-#endif
-
-    using CompletionHandler = ::std::function<void(
-        ::Bedrock::Threading::IAsyncResult<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&
-    )>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<
-        ::Bedrock::Threading::AsyncResultBase<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<
-        ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                                                    mAsyncStatus;
-    ::std::error_code                                                                    mErrorCode;
-    ::std::optional<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<
-                                       ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny> getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _completeWithResult(::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny> result);
-
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny> $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<
-                             ::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>> const&)> callback
-    );
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::std::vector<::NetherNet::StunRelayServer>>
-: public ::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> {
-public:
-    // AsyncResultBase<std::vector<NetherNet::StunRelayServer, std::allocator<NetherNet::StunRelayServer>>> inner types
-    // define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>>;
-#endif
-
-    using CompletionHandler =
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle =
-        ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::std::vector<::NetherNet::StunRelayServer>>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::std::vector<::NetherNet::StunRelayServer>>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                            mAsyncStatus;
-    ::std::error_code                                            mErrorCode;
-    ::std::optional<::std::vector<::NetherNet::StunRelayServer>> mResult;
-    ::std::vector<
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::std::vector<::NetherNet::StunRelayServer> getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> const&)>
-            callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::std::vector<::NetherNet::StunRelayServer> $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::std::vector<::NetherNet::StunRelayServer>> const&)>
-            callback
-    );
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::NetherNet::ESessionError>
-: public ::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError> {
-public:
-    // AsyncResultBase<NetherNet::ESessionError> inner types define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError>;
-#endif
-
-    using CompletionHandler =
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::NetherNet::ESessionError>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::NetherNet::ESessionError>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus           mAsyncStatus;
-    ::std::error_code                           mErrorCode;
-    ::std::optional<::NetherNet::ESessionError> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::NetherNet::ESessionError getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::NetherNet::ESessionError $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void $addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::NetherNet::ESessionError> const&)> callback
-    );
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static void** $vftableForAsyncBase();
-#endif
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::PingedCompatibleServer> : public ::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer> {
-public:
-    // AsyncResultBase<PingedCompatibleServer> inner types define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer>;
-#endif
-
-    using CompletionHandler =
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::PingedCompatibleServer>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::PingedCompatibleServer>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus         mAsyncStatus;
-    ::std::error_code                         mErrorCode;
-    ::std::optional<::PingedCompatibleServer> mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer> const&)>>
-                           mCompletionHandlers;
-    ::std::recursive_mutex mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::PingedCompatibleServer getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI void _completeWithResult(::PingedCompatibleServer result);
-#endif
-
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::PingedCompatibleServer $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void
-    $addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<::PingedCompatibleServer> const&)> callback);
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class AsyncResultBase<::XAsyncBlock*> : public ::Bedrock::Threading::IAsyncResult<::XAsyncBlock*> {
-public:
-    // AsyncResultBase<XAsyncBlock*> inner types define
-#if !defined(LL_PLAT_A)
-    using Base = ::Bedrock::Threading::IAsyncResult<::XAsyncBlock*>;
-#endif
-
-    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<::XAsyncBlock*> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using Handle = ::std::shared_ptr<::Bedrock::Threading::AsyncResultBase<::XAsyncBlock*>>;
-
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::XAsyncBlock*>;
-#endif
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Bedrock::Threading::AsyncStatus                                                               mAsyncStatus;
-    ::std::error_code                                                                               mErrorCode;
-    ::std::optional<::XAsyncBlock*>                                                                 mResult;
-    ::std::vector<::std::function<void(::Bedrock::Threading::IAsyncResult<::XAsyncBlock*> const&)>> mCompletionHandlers;
-    ::std::recursive_mutex                                                                          mLock;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ::Bedrock::Threading::AsyncStatus getStatus() const /*override*/;
-
-    virtual ::std::error_code getError() const /*override*/;
-
-    virtual ::XAsyncBlock* getResult() const /*override*/;
-
-    virtual void cancel() /*override*/;
-
-    virtual void addOnComplete(
-        ::std::function<void(::Bedrock::Threading::IAsyncResult<::XAsyncBlock*> const&)> callback
-    ) /*override*/;
-
-    virtual void _cancel();
-
-    virtual ~AsyncResultBase() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void _invokeCompletionHandlers(::Bedrock::Threading::UniqueLock<::std::recursive_mutex> outerLock);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-    MCNAPI void $destructor();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI ::Bedrock::Threading::AsyncStatus $getStatus() const;
-
-    MCNAPI ::std::error_code $getError() const;
-
-    MCNAPI ::XAsyncBlock* $getResult() const;
-
-    MCNAPI void $cancel();
-
-    MCNAPI void
-    $addOnComplete(::std::function<void(::Bedrock::Threading::IAsyncResult<::XAsyncBlock*> const&)> callback);
-
-    MCNAPI void $_cancel();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
 #endif
     // NOLINTEND
 };

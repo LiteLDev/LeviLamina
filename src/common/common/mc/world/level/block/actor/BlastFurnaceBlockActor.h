@@ -29,6 +29,7 @@
 // auto generated forward declare list
 // clang-format off
 class BlockPos;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class BlastFurnaceBlockActor : public ::FurnaceBlockActor {

@@ -3,15 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/pub_sub/ConnectPosition.h"
-#endif
+#include "mc/deps/core/utility/pub_sub/detail/FastDispatchPublisherBase_MultiThreaded.h"
 #include "mc/deps/core/utility/pub_sub/detail/FastDispatchPublisherBase_SingleThreaded.h"
 #include "mc/deps/core/utility/pub_sub/thread_model/SingleThreaded.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub::Detail { class SubscriptionBodyBase; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Threading { template <typename T0> class LockGuard; }
 // clang-format on
 
@@ -19,6 +19,83 @@ namespace Bedrock::PubSub::Detail {
 
 template <typename T0>
 class ThreadingPublisherBase {};
+
+template <>
+class ThreadingPublisherBase<::Bedrock::PubSub::ThreadModel::MultiThreaded>
+: public ::Bedrock::PubSub::Detail::FastDispatchPublisherBase_MultiThreaded {
+public:
+    // ThreadingPublisherBase<Bedrock::PubSub::ThreadModel::MultiThreaded> inner types define
+#if !defined(LL_PLAT_A)
+    using BaseType = ::Bedrock::PubSub::Detail::FastDispatchPublisherBase_MultiThreaded;
+#endif
+
+    using LockType = ::Bedrock::Threading::LockGuard<::std::mutex>;
+
+#if !defined(LL_PLAT_A)
+    using MutexType = ::std::mutex;
+#endif
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~ThreadingPublisherBase() /*override*/;
+
+    virtual void _disconnect(::Bedrock::PubSub::Detail::SubscriptionBodyBase& body) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ThreadingPublisherBase();
+
+    MCNAPI void _insert(
+        ::std::shared_ptr<::Bedrock::PubSub::Detail::SubscriptionBodyBase> const& body,
+        ::Bedrock::PubSub::ConnectPosition                                        at,
+        ::std::optional<int>                                                      group
+    );
+
+    MCNAPI void clear();
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    ThreadingPublisherBase(
+        ::Bedrock::PubSub::Detail::ThreadingPublisherBase<::Bedrock::PubSub::ThreadModel::MultiThreaded>&&
+    );
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    ThreadingPublisherBase& operator=(ThreadingPublisherBase const&);
+    ThreadingPublisherBase(ThreadingPublisherBase const&);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $constructor();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+    MCNAPI void $_disconnect(::Bedrock::PubSub::Detail::SubscriptionBodyBase& body);
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+    MCNAPI static void** $vftable();
+    // NOLINTEND
+};
 
 template <>
 class ThreadingPublisherBase<::Bedrock::PubSub::ThreadModel::SingleThreaded>

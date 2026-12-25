@@ -2,6 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/world/inventory/network/TypedServerNetId.h"
+
+// auto generated forward declare list
+// clang-format off
+struct RecipeNetIdTag;
+// clang-format on
+
 struct SmithingTrimRecipePayload {
 public:
     // member variables
@@ -11,7 +19,7 @@ public:
     ::ll::UntypedStorage<8, 24> mBaseIngredient;
     ::ll::UntypedStorage<8, 24> mAdditionIngredient;
     ::std::string               mTag;
-    ::ll::UntypedStorage<4, 4>  mNetId;
+    ::RecipeNetId               mNetId;
     // NOLINTEND
 
 public:

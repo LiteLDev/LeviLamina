@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/NetworkLinkRtcpObserver.h"
 #include "mc/external/webrtc/NetworkStateEstimateObserver.h"
 #include "mc/external/webrtc/RtpTransportControllerSendInterface.h"
@@ -47,6 +46,7 @@ namespace webrtc { struct RtpTransportConfig; }
 namespace webrtc { struct SentPacketInfo; }
 namespace webrtc { struct TargetRateConstraints; }
 namespace webrtc { struct TransportPacketsFeedback; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 namespace webrtc::rtcp { class CongestionControlFeedback; }
 namespace webrtc::rtcp { class TransportFeedback; }

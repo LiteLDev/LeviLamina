@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::DDUI { struct DataStoreChange; }
@@ -12,6 +9,7 @@ namespace Bedrock::DDUI { struct DataStoreRemoval; }
 namespace Bedrock::DDUI { struct DataStoreUpdate; }
 namespace Bedrock::DDUI::PathUtility { struct PathQueryError; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace cereal { class DynamicValue; }
 // clang-format on

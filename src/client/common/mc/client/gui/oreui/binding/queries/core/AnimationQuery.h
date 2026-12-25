@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,12 +21,12 @@ class AnimationQuery : public ::OreUI::QueryBase<::OreUI::AnimationQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mScreenAnimationEnabled;
-    ::Option*                                        mAnimationOption;
-    ::std::reference_wrapper<::IClientInstance>      mClient;
-    ::Bedrock::PubSub::Subscription                  mAnimationOptionChangedToken;
-    ::Bedrock::PubSub::Subscription                  mRouteChangedToken;
-    ::Bedrock::PubSub::Subscription                  mSplitScreenChangedToken;
+    ::OreUI::Property<bool, bool>               mScreenAnimationEnabled;
+    ::Option*                                   mAnimationOption;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::Bedrock::PubSub::Subscription             mAnimationOptionChangedToken;
+    ::Bedrock::PubSub::Subscription             mRouteChangedToken;
+    ::Bedrock::PubSub::Subscription             mSplitScreenChangedToken;
     // NOLINTEND
 
 public:

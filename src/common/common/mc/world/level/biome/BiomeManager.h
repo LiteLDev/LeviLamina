@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 
 // auto generated forward declare list
@@ -27,6 +28,7 @@ class SurfaceBuilderRegistry;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct BiomeDecorationFeature;
 struct BiomeJsonDocumentGlueResolvedBiomeData;
 // clang-format on
@@ -46,7 +48,8 @@ public:
     ::gsl::not_null<::OwnerPtr<::SurfaceBuilderRegistry>>          mSurfaceBuilders;
     ::gsl::not_null<::std::unique_ptr<::AutomaticFeatureRules>>    mAutomaticFeatureRules;
     ::std::unordered_map<::HashedString, ::BiomeDecorationFeature> mBiomeDecorationFeatureMap;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnLevelBiomesRegisteredPublisher;
+    ::Bedrock::PubSub::Publisher<void(::BiomeRegistry&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnLevelBiomesRegisteredPublisher;
     // NOLINTEND
 
 public:

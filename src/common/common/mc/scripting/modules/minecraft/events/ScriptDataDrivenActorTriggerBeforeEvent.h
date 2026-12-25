@@ -2,9 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class Actor;
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { class WeakLifetimeScope; }
 struct ActorDefinitionModifier;
 // clang-format on
@@ -15,10 +19,10 @@ struct ScriptDataDrivenActorTriggerBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>               mActor;
-    ::std::string                             mEvent;
-    bool                                      mCancel;
-    ::std::vector<::ActorDefinitionModifier>& mModifiers;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mActor;
+    ::std::string                                                              mEvent;
+    bool                                                                       mCancel;
+    ::std::vector<::ActorDefinitionModifier>&                                  mModifiers;
     // NOLINTEND
 
 public:

@@ -5,8 +5,8 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,8 +19,8 @@ namespace Core { class PathView; }
 namespace Core { class Result; }
 namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Core {

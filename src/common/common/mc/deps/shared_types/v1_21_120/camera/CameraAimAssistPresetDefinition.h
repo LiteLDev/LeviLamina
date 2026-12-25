@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_120/camera/CameraAimAssistPresetExclusionDefinition.h"
 
@@ -17,15 +18,15 @@ struct CameraAimAssistPresetDefinition {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                        mIdentifier;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)5>                mIdentifier;
     ::SharedTypes::v1_21_120::CameraAimAssistPresetExclusionDefinition    mExclusionSettings;
     ::std::vector<::SharedTypes::Reference<(::SharedTypes::AssetType)10>> mLiquidTargetingList;
     ::std::unordered_map<
         ::SharedTypes::Reference<(::SharedTypes::AssetType)10>,
         ::SharedTypes::Reference<(::SharedTypes::AssetType)6>>
-                                                   mItemSettings;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mDefaultItemSettings;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mHandSettings;
+                                                                           mItemSettings;
+    ::std::optional<::SharedTypes::Reference<(::SharedTypes::AssetType)6>> mDefaultItemSettings;
+    ::std::optional<::SharedTypes::Reference<(::SharedTypes::AssetType)6>> mHandSettings;
     // NOLINTEND
 
 public:

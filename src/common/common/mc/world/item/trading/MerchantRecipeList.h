@@ -2,11 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if defined(LL_PLAT_A)
-#include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
@@ -15,6 +10,7 @@ class MerchantRecipe;
 class SaveContext;
 #if defined(LL_PLAT_A)
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 #endif
 // clang-format on
 

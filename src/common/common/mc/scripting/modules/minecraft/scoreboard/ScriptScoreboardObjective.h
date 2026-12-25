@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
 #include "mc/world/scores/PlayerScoreSetFunction.h"
 
 // auto generated forward declare list
@@ -13,7 +14,6 @@ namespace ScriptModuleMinecraft { class ScriptScoreboardIdentity; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -22,8 +22,8 @@ class ScriptScoreboardObjective {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mScoreboardHandle;
-    ::std::string               mObjectiveId;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptScoreboard> mScoreboardHandle;
+    ::std::string                                                                 mObjectiveId;
     // NOLINTEND
 
 public:

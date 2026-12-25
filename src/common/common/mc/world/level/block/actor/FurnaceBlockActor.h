@@ -41,6 +41,7 @@ class Item;
 class LevelChunk;
 class Recipes;
 class SaveContext;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class FurnaceBlockActor : public ::VanillaBlockActor, public ::Container {

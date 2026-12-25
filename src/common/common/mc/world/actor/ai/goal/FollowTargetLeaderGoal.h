@@ -6,6 +6,7 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/TempEPtr.h"
+#include "mc/world/actor/TempEPtrBase.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/MoveTowardsTargetGoal.h"
 #include "mc/world/filters/FilterGroup.h"

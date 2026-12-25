@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/FileBufferingMode.h"
-#include "mc/deps/core/string/BasicStackString.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,6 +12,7 @@ namespace Core { class FileOpenMode; }
 namespace Core { class FileSystemImpl; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace brstd { struct source_location; }
 // clang-format on

@@ -4,9 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/inventory/network/ItemStackRequestScope.h"
-#if !defined(LL_PLAT_S)
-#include "mc/world/inventory/network/TypedClientNetId.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -17,6 +14,9 @@ struct ItemStackRequestIdTag;
 #endif
 struct ItemTransferAmount;
 struct SlotData;
+#if !defined(LL_PLAT_S)
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
+#endif
 // clang-format on
 
 struct CreateContainerItemScope {

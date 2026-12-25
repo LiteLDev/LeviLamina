@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/realms/WorldBackupData.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,14 +22,14 @@ class RealmsSavesQuery : public ::OreUI::QueryBase<::OreUI::RealmsSavesQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager> mRealmsSavesManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>            mManualBackups;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>            mAutomaticBackups;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>            mStorageBytesUsed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>            mStorageBytesTotal;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>            mActiveWorldSizeBytes;
-    ::Bedrock::PubSub::Subscription                             mBackupListChangedSubscription;
-    ::Bedrock::PubSub::Subscription                             mActiveWorldSizeChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager>                 mRealmsSavesManager;
+    ::OreUI::PropertyVector<::OreUI::WorldBackupData, ::OreUI::WorldBackupData> mManualBackups;
+    ::OreUI::PropertyVector<::OreUI::WorldBackupData, ::OreUI::WorldBackupData> mAutomaticBackups;
+    ::OreUI::Property<int64, int64>                                             mStorageBytesUsed;
+    ::OreUI::Property<int64, int64>                                             mStorageBytesTotal;
+    ::OreUI::Property<int64, int64>                                             mActiveWorldSizeBytes;
+    ::Bedrock::PubSub::Subscription                                             mBackupListChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                             mActiveWorldSizeChangedSubscription;
     // NOLINTEND
 
 public:

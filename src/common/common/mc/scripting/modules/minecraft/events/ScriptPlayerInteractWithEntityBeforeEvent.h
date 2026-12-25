@@ -3,12 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptPlayerInteractWithEntityEvent.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Player;
+namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 struct PlayerInteractWithEntityBeforeEvent;
@@ -20,8 +22,8 @@ struct ScriptPlayerInteractWithEntityBeforeEvent : public ::ScriptModuleMinecraf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mItemStack;
-    bool                        mCancel;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mItemStack;
+    bool                                                                                            mCancel;
     // NOLINTEND
 
 public:

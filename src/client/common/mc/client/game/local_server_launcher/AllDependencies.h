@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class AppConfigs;
 class ClientNetworkSystem;
 class DebugEndPoint;
+class IClientDimensionExtensions;
 class IClientInstance;
 class IContentKeyProvider;
 class IContentManager;
@@ -76,8 +78,13 @@ public:
     ::ServicesManager&                                                    mServicesManager;
     ::Bedrock::NonOwnerPointer<::SignalingService>                        mSignalingService;
     ::std::unique_ptr<::IPacketSerializationController>                   mPacketController;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                        mCreateClientExtensions;
-    ::Bedrock::NotNullNonOwnerPtr<::flighting::IFlightReader const>       mFlightReader;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::std::unique_ptr<::IClientDimensionExtensions>(bool) const> mCreateClientExtensions;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::std::unique_ptr<::IClientDimensionExtensions>(bool) const> mCreateClientExtensions;
+#endif
+    ::Bedrock::NotNullNonOwnerPtr<::flighting::IFlightReader const> mFlightReader;
     // NOLINTEND
 
 public:

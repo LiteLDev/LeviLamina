@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
@@ -24,6 +23,7 @@ class Experiments;
 class InstantaneousAttributeBuff;
 #endif
 class TemporalAttributeBuff;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 struct EffectDuration;
 // clang-format on
 

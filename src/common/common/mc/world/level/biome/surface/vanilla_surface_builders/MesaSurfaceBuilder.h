@@ -7,6 +7,7 @@
 #include "mc/world/level/block/BlockColor.h"
 #if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/synth/MesaSurfaceBuilderNoises.h"
+#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 #endif
 

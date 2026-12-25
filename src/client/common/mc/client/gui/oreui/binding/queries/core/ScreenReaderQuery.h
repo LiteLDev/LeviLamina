@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/minecraft/threading/EnableFIFOQueueForMainThread.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/threading/EnableQueueForThread.h"
@@ -22,12 +23,12 @@ class ScreenReaderQuery : public ::OreUI::QueryBase<::OreUI::ScreenReaderQuery>,
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::ITTSEventManager>              mTTSEventManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsChatTextToSpeechEnabled;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsUITextToSpeechEnabled;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsIdle;
-    ::Bedrock::PubSub::Subscription                  mChatTextToSpeechSubscription;
-    ::Bedrock::PubSub::Subscription                  mUITextToSpeechSubscription;
+    ::std::weak_ptr<::ITTSEventManager> mTTSEventManager;
+    ::OreUI::Property<bool, bool>       mIsChatTextToSpeechEnabled;
+    ::OreUI::Property<bool, bool>       mIsUITextToSpeechEnabled;
+    ::OreUI::Property<bool, bool>       mIsIdle;
+    ::Bedrock::PubSub::Subscription     mChatTextToSpeechSubscription;
+    ::Bedrock::PubSub::Subscription     mUITextToSpeechSubscription;
     // NOLINTEND
 
 public:

@@ -11,7 +11,6 @@
 #include "mc/client/gui/screens/ScreenEvent.h"
 #include "mc/client/gui/screens/TextEditFocusedListener.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/input/InputMode.h"
 #include "mc/deps/input/enums/ButtonState.h"
@@ -44,6 +43,7 @@ class UIMeasureStrategy;
 class UIPropertyBag;
 class UIRenderContext;
 class VisualTree;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 

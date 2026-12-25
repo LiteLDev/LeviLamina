@@ -6,10 +6,12 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/shared_types/v1_26_60/actor/ShareableComponentDefinition.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class ItemDescriptor;
 class ItemStack;
 class Mob;
@@ -25,7 +27,7 @@ public:
     // NOLINTBEGIN
     ::ActorDefinitionTrigger        mOnStartEvent;
     ::ActorDefinitionTrigger        mOnEndEvent;
-    ::ll::UntypedStorage<8, 40>     mTarget;
+    ::TempEPtr<::Actor>             mTarget;
     ::std::vector<::ItemDescriptor> mExcludedItemsList;
     ::std::vector<::WeakEntityRef>  mFilteredPickupTargets;
     ::std::unique_ptr<::Path>       mPath;

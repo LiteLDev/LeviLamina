@@ -26,9 +26,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ILevelListCache*                             mLevelListCache;
-    ::std::vector<::LevelSummary>                  mLevelSummaryList;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCanAccessWorld;
+    ::ILevelListCache*            mLevelListCache;
+    ::std::vector<::LevelSummary> mLevelSummaryList;
+#if defined(LL_PLAT_C)
+    ::gsl::not_null<::brstd::move_only_function<bool(::LevelSummary const&) const>> const mCanAccessWorld;
+#endif
+#if defined(LL_PLAT_A)
+    ::gsl::not_null<::brstd::move_only_function<bool(::LevelSummary const&) const>> const mCanAccessWorld;
+#endif
     // NOLINTEND
 
 public:

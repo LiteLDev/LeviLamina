@@ -22,7 +22,7 @@ struct ItemStackNetIdVariant {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mVariant;
+    ::std::variant<::ItemStackNetId, ::ItemStackRequestId, ::ItemStackLegacyRequestId> mVariant;
     // NOLINTEND
 
 public:

@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/SocialPlayerObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/social/CurrentPartyQuery.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -25,18 +28,18 @@ class CurrentPartyMembersQuery : public ::OreUI::QueryBase<::OreUI::CurrentParty
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>             mLeaderXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mMaxMemberCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>             mMembers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>             mInvitees;
-    ::std::shared_ptr<::Social::ProfileSystem>                   mProfileSystem;
-    ::World::WorldPlayerListTracker&                             mWorldPlayerListTracker;
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>   mResourceAllowList;
-    ::std::unordered_map<::std::string, ::Social::PlayerProfile> mMemberProfiles;
-    ::std::vector<::Bedrock::PubSub::Subscription>               mMemberProfileSubscriptions;
-    ::std::unordered_map<::std::string, ::Social::PlayerProfile> mInviteeProfiles;
-    ::std::vector<::Bedrock::PubSub::Subscription>               mInviteeProfileSubscriptions;
-    ::TaskGroup                                                  mTaskGroup;
+    ::OreUI::Property<::std::string, ::std::string>                                   mLeaderXuid;
+    ::OreUI::Property<uint, uint>                                                     mMaxMemberCount;
+    ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject> mMembers;
+    ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject> mInvitees;
+    ::std::shared_ptr<::Social::ProfileSystem>                                        mProfileSystem;
+    ::World::WorldPlayerListTracker&                                                  mWorldPlayerListTracker;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                        mResourceAllowList;
+    ::std::unordered_map<::std::string, ::Social::PlayerProfile>                      mMemberProfiles;
+    ::std::vector<::Bedrock::PubSub::Subscription>                                    mMemberProfileSubscriptions;
+    ::std::unordered_map<::std::string, ::Social::PlayerProfile>                      mInviteeProfiles;
+    ::std::vector<::Bedrock::PubSub::Subscription>                                    mInviteeProfileSubscriptions;
+    ::TaskGroup                                                                       mTaskGroup;
     // NOLINTEND
 
 public:

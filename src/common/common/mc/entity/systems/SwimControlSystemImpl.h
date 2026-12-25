@@ -4,13 +4,18 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
 // clang-format off
+class StrictEntityContext;
 struct ActorDataFlagComponent;
 struct ActorRotationComponent;
 struct MobIsJumpingFlagComponent;
@@ -23,9 +28,11 @@ struct WasInWaterFlagComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -44,7 +51,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 104> mView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::MobTravelComponent, ::WasInWaterFlagComponent>,
+            ::Exclude<::MobIsJumpingFlagComponent>,
+            ::ActorDataFlagComponent const,
+            ::MovementAbilitiesComponent const,
+            ::ActorRotationComponent const,
+            ::MoveInputComponent const,
+            ::PlayerInputRequestComponent const,
+            ::StateVectorComponent>
+            mView;
         // NOLINTEND
 
     public:

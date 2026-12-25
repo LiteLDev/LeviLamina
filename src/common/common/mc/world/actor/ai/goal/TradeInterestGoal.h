@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/level/Tick.h"
@@ -10,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+class Player;
 struct GoalId;
 // clang-format on
 
@@ -17,23 +19,23 @@ class TradeInterestGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ll::UntypedStorage<8, 40> mPlayer;
-    bool                        mIsRunning;
-    bool                        mIsOnlyTargetItemFound;
-    float                       mInterestDistance;
-    uint64                      mCurrentIndex;
-    ::ItemStack                 mCarriedItem;
-    ::ItemStack                 mPlayerItem;
-    ::Tick                      mCarriedItemSwitchTimer;
-    ::Tick                      mRemoveItemTimer;
-    ::Tick                      mInterestTimer;
-    ::Tick                      mInterestCooldown;
-    ::Tick                      mInterestTimeMax;
-    ::Tick                      mInterestTimeMaxHalf;
-    ::Tick                      mRemoveTimeMax;
-    ::Tick                      mCarriedSwitchMax;
-    ::Tick                      mInterestCooldownMax;
+    ::Mob&               mMob;
+    ::TempEPtr<::Player> mPlayer;
+    bool                 mIsRunning;
+    bool                 mIsOnlyTargetItemFound;
+    float                mInterestDistance;
+    uint64               mCurrentIndex;
+    ::ItemStack          mCarriedItem;
+    ::ItemStack          mPlayerItem;
+    ::Tick               mCarriedItemSwitchTimer;
+    ::Tick               mRemoveItemTimer;
+    ::Tick               mInterestTimer;
+    ::Tick               mInterestCooldown;
+    ::Tick               mInterestTimeMax;
+    ::Tick               mInterestTimeMaxHalf;
+    ::Tick               mRemoveTimeMax;
+    ::Tick               mCarriedSwitchMax;
+    ::Tick               mInterestCooldownMax;
     // NOLINTEND
 
 public:

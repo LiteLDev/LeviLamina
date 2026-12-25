@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/network/services/signaling/MessagePerformance.h"
 #include "mc/platform/brstd/flat_map.h"
@@ -36,11 +37,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::optional<::std::chrono::steady_clock::time_point> mSentAt;
-        ::std::optional<::std::chrono::steady_clock::time_point> mAcceptedAt;
-        ::std::optional<::std::chrono::steady_clock::time_point> mDeliveredAt;
-        ::ll::UntypedStorage<8, 24>                              mDeliveryPromise;
-        bool                                                     mIsP2P;
+        ::std::optional<::std::chrono::steady_clock::time_point>       mSentAt;
+        ::std::optional<::std::chrono::steady_clock::time_point>       mAcceptedAt;
+        ::std::optional<::std::chrono::steady_clock::time_point>       mDeliveredAt;
+        ::Bedrock::Threading::AsyncPromise<::NetherNet::ESessionError> mDeliveryPromise;
+        bool                                                           mIsP2P;
         // NOLINTEND
     };
 

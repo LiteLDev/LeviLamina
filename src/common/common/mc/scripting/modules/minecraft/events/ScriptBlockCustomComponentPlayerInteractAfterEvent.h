@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptCustomComponentAfterEvent.h"
@@ -13,6 +14,7 @@
 #if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
 #endif
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptBlockCustomComponentPlayerInteractAfterEventIntermediateStorage; }
 #if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
@@ -34,10 +36,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40>           mPlayer;
-    ::ScriptModuleMinecraft::ScriptFacing mFace;
-    ::std::optional<::Vec3>               mHitAbsolute;
-    ::std::optional<::Vec3>               mHitRelative;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mPlayer;
+    ::ScriptModuleMinecraft::ScriptFacing                                                        mFace;
+    ::std::optional<::Vec3>                                                                      mHitAbsolute;
+    ::std::optional<::Vec3>                                                                      mHitRelative;
     // NOLINTEND
 
 public:

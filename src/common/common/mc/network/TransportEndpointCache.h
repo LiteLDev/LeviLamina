@@ -2,10 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace Core { template <typename T0, typename T1, typename T2, typename... T3> class Cache; }
-// clang-format on
+// auto generated inclusion list
+#include "mc/world/level/block/core/Cache.h"
 
 class TransportEndpointCache {
 public:
@@ -15,7 +13,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 184)> mEndpoints;
+    ::Core::Cache<::std::string, ::std::string const, ::std::shared_ptr<::std::string const>> mEndpoints;
     // NOLINTEND
 
 public:

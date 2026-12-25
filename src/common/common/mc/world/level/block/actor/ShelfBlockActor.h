@@ -8,9 +8,6 @@
 #include "mc/deps/ecs/WeakEntityRef.h"
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
-#if defined(LL_PLAT_A)
-#include "mc/platform/brstd/bitset.h"
-#endif
 #include "mc/safety/RedactableString.h"
 #include "mc/world/Container.h"
 #include "mc/world/actor/ActorTerrainInterlockData.h"
@@ -39,6 +36,10 @@ class CompoundTag;
 class DataLoadHelper;
 class ILevel;
 class SaveContext;
+#if defined(LL_PLAT_A)
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
+#endif
+struct ItemStackNetIdTag;
 // clang-format on
 
 class ShelfBlockActor : public ::VanillaBlockActor, public ::Container {

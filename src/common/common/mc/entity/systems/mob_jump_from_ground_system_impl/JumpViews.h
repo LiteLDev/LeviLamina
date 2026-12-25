@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/EntityModifier.h"
 #include "mc/entity/utilities/GetCollisionShapeViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
 // auto generated forward declare list
 // clang-format off
 class JumpControlComponent;
+class StrictEntityContext;
 struct AABBShapeComponent;
 struct ActorDataFlagComponent;
 struct ActorGameTypeComponent;
@@ -45,11 +48,13 @@ struct TriggerJumpRequestComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -60,13 +65,51 @@ struct JumpViews {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 96>   mMainView;
-    ::ll::UntypedStorage<8, 96>   mSquidView;
-    ::ll::UntypedStorage<8, 80>   mLavaSlimeView;
-    ::ll::UntypedStorage<8, 104>  mLocalPlayerView;
-    ::ll::UntypedStorage<8, 8>    mModifier;
-    ::ViewEachWithBlockSourceArgs mBlockSource;
-    ::GetCollisionShapeViews      mCollisionViews;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::OtherJumpRequestComponent>,
+        ::Optional<::JumpControlComponent const>,
+        ::AABBShapeComponent const,
+        ::ActorDataFlagComponent const,
+        ::ActorRotationComponent const,
+        ::MobEffectsComponent const,
+        ::MobJumpComponent,
+        ::StateVectorComponent>
+        mMainView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::SquidJumpRequestComponent>,
+        ::Optional<::JumpControlComponent const>,
+        ::AABBShapeComponent const,
+        ::ActorDataFlagComponent const,
+        ::ActorRotationComponent const,
+        ::MobEffectsComponent const,
+        ::MobJumpComponent,
+        ::StateVectorComponent>
+        mSquidView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::LavaSlimeJumpRequestComponent>,
+        ::AABBShapeComponent const,
+        ::SynchedActorDataComponent const,
+        ::StateVectorComponent,
+        ::MobEffectsComponent const>
+        mLavaSlimeView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::LocalPlayerJumpRequestComponent>,
+        ::Optional<::JumpControlComponent const>,
+        ::AABBShapeComponent const,
+        ::ActorDataFlagComponent const,
+        ::ActorRotationComponent const,
+        ::MobEffectsComponent const,
+        ::MobJumpComponent,
+        ::StateVectorComponent,
+        ::PlayerActionComponent>
+                                                    mLocalPlayerView;
+    ::EntityModifier<::TriggerJumpRequestComponent> mModifier;
+    ::ViewEachWithBlockSourceArgs                   mBlockSource;
+    ::GetCollisionShapeViews                        mCollisionViews;
     // NOLINTEND
 
 public:

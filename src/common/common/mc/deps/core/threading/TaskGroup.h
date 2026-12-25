@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/IBackgroundTaskOwner.h"
 #include "mc/deps/core/threading/TaskGroupState.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -14,7 +15,6 @@ class BackgroundTaskBase;
 class Scheduler;
 class TaskResult;
 class WorkerPool;
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
 namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 namespace brstd { template <typename T0> class promise; }
@@ -48,7 +48,7 @@ public:
     uint64                                   mTaskCount;
     ::std::shared_ptr<::BackgroundTaskBase>  mEnumCurr;
     ::std::shared_ptr<::BackgroundTaskBase>  mEnumNext;
-    ::ll::UntypedStorage<8, 16>              mResumeTaskHandle;
+    ::Bedrock::Threading::Async<void>        mResumeTaskHandle;
     ::std::mutex                             mResumeTaskMutex;
     // NOLINTEND
 

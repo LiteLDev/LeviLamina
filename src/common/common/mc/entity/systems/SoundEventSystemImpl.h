@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -13,6 +14,7 @@
 // auto generated forward declare list
 // clang-format off
 class LevelComponent;
+class StrictEntityContext;
 struct AABBShapeComponent;
 struct ActorDataFlagComponent;
 struct ActorRotationComponent;
@@ -52,8 +54,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 56> mRequestView;
-        ::GetAttachPositionViews    mAttachViews;
+        ::ViewT<::StrictEntityContext, ::LevelComponent, ::SoundEventRequestQueueComponent> mRequestView;
+        ::GetAttachPositionViews                                                            mAttachViews;
         // NOLINTEND
 
     public:

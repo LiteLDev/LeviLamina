@@ -469,10 +469,7 @@ public:
 };
 }
 
-namespace brstd {
-template <typename T, typename U = T>
-class function_ref;
-}
+// brstd::function_ref is defined at the end, as LeviLamina's predefine does.
 
 namespace rtc {
 template<class T, ::std::ptrdiff_t N = -4711>
@@ -602,5 +599,7 @@ using MemberFunctionPointer = Signature Type::*;
     template <>                                                                                                        \
     struct ll::VirtualThisBase<static_cast<::ll::MemberFunctionPointer<SIGNATURE, TYPE>>(&TYPE::FUNCTION)>             \
     : ::std::type_identity<BASE> {}
+
+#include "mc/platform/brstd/function_ref.h" // function reference
 
 // clang-format on

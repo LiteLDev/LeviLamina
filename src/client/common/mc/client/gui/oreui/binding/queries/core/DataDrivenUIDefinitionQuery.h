@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/core/DataDrivenUIGenericNode.h"
 #include "mc/client/gui/oreui/binding/queries/core/DefinitionType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,9 +22,9 @@ class DataDrivenUIDefinitionQuery : public ::OreUI::QueryBase<::OreUI::DataDrive
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mChildrenNodes;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSourcePackId;
-    ::Bedrock::PubSub::Subscription                  mOnCompositionsReloadedSubscription;
+    ::OreUI::PropertyVector<::OreUI::DataDrivenUIGenericNode, ::OreUI::DataDrivenUIGenericNode> mChildrenNodes;
+    ::OreUI::Property<::std::string, ::std::string>                                             mSourcePackId;
+    ::Bedrock::PubSub::Subscription mOnCompositionsReloadedSubscription;
     // NOLINTEND
 
 public:

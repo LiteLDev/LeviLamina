@@ -2,10 +2,8 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace brstd { template <typename T0> class copyable_function; }
-// clang-format on
+// auto generated inclusion list
+#include "mc/platform/brstd/copyable_function.h"
 
 class NetworkEnableDisableListener {
 public:

@@ -14,6 +14,7 @@
 class Actor;
 class ItemStack;
 class Mob;
+namespace Bedrock::PubSub::Detail { template <typename T0, auto T1> class SubscriptionBody; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
 

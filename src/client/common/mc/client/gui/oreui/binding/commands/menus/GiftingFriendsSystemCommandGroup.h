@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,10 +18,10 @@ class GiftingFriendsSystemCommandGroup : public ::OreUI::CommandGroupBase<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Marketplace::GiftingFriendsManager>             mGiftingFriendsManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSelectGiftRecipient;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mExitGiftFlow;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClearGiftRecipientError;
+    ::std::shared_ptr<::Marketplace::GiftingFriendsManager>           mGiftingFriendsManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string> mSelectGiftRecipient;
+    ::OreUI::Detail::CallableImpl<void>                               mExitGiftFlow;
+    ::OreUI::Detail::CallableImpl<void>                               mClearGiftRecipientError;
     // NOLINTEND
 
 public:

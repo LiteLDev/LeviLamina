@@ -4,9 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/BinaryStream.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #if defined(LL_PLAT_A)
 #include "mc/network/DevConnectionQuality.h"
 #endif
@@ -46,6 +46,7 @@ class ServerLocator;
 class TaskGroup;
 class WeakEntityRef;
 class WebKey;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif
@@ -128,7 +129,7 @@ public:
     ::std::unique_ptr<::RemoteConnector>                                 mRemoteConnector;
     ::std::unique_ptr<::ServerLocator>                                   mServerLocator;
     uint64                                                               mCurrentConnection;
-    ::ll::UntypedStorage<8, 16>                                          mReceiveTask;
+    ::Bedrock::Threading::Async<void>                                    mReceiveTask;
     ::std::unique_ptr<::TaskGroup>                                       mReceiveTaskGroup;
     ::Bedrock::NonOwnerPointer<::IPacketObserver>                        mPacketObserver;
     ::Scheduler&                                                         mMainThread;

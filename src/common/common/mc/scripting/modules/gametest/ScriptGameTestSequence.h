@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class ScriptGameTestSequence {
 public:
     // member variables
     // NOLINTBEGIN
-    ::gametest::GameTestSequence&  mSequence;
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 32>    mScriptHandle;
+    ::gametest::GameTestSequence&                                                        mSequence;
+    ::Scripting::WeakLifetimeScope                                                       mScope;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestSequence> mScriptHandle;
     // NOLINTEND
 
 public:

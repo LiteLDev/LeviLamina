@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -16,10 +18,10 @@ class SwellGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::WeakEntityRef             mCreeperRef;
-    float                       mStartSwellDist;
-    float                       mStopSwellDist;
-    ::ll::UntypedStorage<8, 40> mTarget;
+    ::WeakEntityRef     mCreeperRef;
+    float               mStartSwellDist;
+    float               mStopSwellDist;
+    ::TempEPtr<::Actor> mTarget;
     // NOLINTEND
 
 public:

@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class ItemDescriptor;
 class ItemStack;
 class Mob;
@@ -24,7 +26,7 @@ public:
     int                             mSnackCooldownTotal;
     int                             mCooldownMin;
     int                             mStopChance;
-    ::ll::UntypedStorage<8, 40>     mTarget;
+    ::TempEPtr<::Actor>             mTarget;
     ::std::unique_ptr<::Path>       mPath;
     // NOLINTEND
 

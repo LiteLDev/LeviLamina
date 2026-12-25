@@ -2,13 +2,16 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class ServerSoundInstance;
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
+namespace ScriptModuleMinecraft { class ScriptSoundDurationInfo; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -17,9 +20,10 @@ class ScriptSoundInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::ServerSoundInstance> mSoundInstance;
-    ::ll::UntypedStorage<8, 40>              mRecipient;
-    ::ll::UntypedStorage<8, 40>              mDurationInfo;
+    ::std::shared_ptr<::ServerSoundInstance>                                                     mSoundInstance;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mRecipient;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSoundDurationInfo>>
+        mDurationInfo;
     // NOLINTEND
 
 public:

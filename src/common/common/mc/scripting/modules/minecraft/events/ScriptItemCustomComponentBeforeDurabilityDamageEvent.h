@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptCustomComponentBeforeEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptCustomComponentPubSubAdapterBeforeEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptItemCustomComponentBeforeEvent.h"
@@ -15,6 +17,8 @@ class ComponentItem;
 #endif
 class ItemStack;
 class Mob;
+namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace ScriptModuleMinecraft { template <typename T0, typename... T1> struct ScriptCustomComponentPubSubConnectors; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -32,10 +36,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    int                         mDurabilityDamage;
-    ::ll::UntypedStorage<8, 40> mScriptItem;
-    ::ll::UntypedStorage<8, 32> mHitEntity;
-    ::ll::UntypedStorage<8, 32> mAttackingEntity;
+    int                                                                                             mDurabilityDamage;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mScriptItem;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>                      mHitEntity;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>                      mAttackingEntity;
     // NOLINTEND
 
 public:

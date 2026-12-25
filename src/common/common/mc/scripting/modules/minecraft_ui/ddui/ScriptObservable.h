@@ -28,10 +28,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>                     mUnk919c2a;
-    ::ll::UntypedStorage<1, 1>                     mUnk4dcc7e;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkc27c65;
-    ::ll::UntypedStorage<8, 24>                    mUnk35d600;
+    ::ll::UntypedStorage<1, 1>                     mUnk9d2a75;
+    ::ll::UntypedStorage<1, 1>                     mUnk2a715f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnke5a6d3;
+    ::ll::UntypedStorage<8, 24>                    mUnkf6a301;
     // NOLINTEND
 
 public:
@@ -73,10 +73,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(208, 176)> mUnkb84a42;
-    ::ll::UntypedStorage<1, 1>                       mUnkad9111;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>   mUnk90a582;
-    ::ll::UntypedStorage<8, 24>                      mUnkba1b53;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(208, 176)> mUnk9d2a75;
+    ::ll::UntypedStorage<1, 1>                       mUnk2a715f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>   mUnke5a6d3;
+    ::ll::UntypedStorage<8, 24>                      mUnkf6a301;
     // NOLINTEND
 
 public:
@@ -135,10 +135,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk59054a;
-    ::ll::UntypedStorage<1, 1>                     mUnkf91af1;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkdfe722;
-    ::ll::UntypedStorage<8, 24>                    mUnkc7362a;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk9d2a75;
+    ::ll::UntypedStorage<1, 1>                     mUnk2a715f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnke5a6d3;
+    ::ll::UntypedStorage<8, 24>                    mUnkf6a301;
     // NOLINTEND
 
 public:
@@ -190,10 +190,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>                     mUnkdd9b99;
-    ::ll::UntypedStorage<1, 1>                     mUnkd0ce98;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk8c846c;
-    ::ll::UntypedStorage<8, 24>                    mUnk618e15;
+    ::ll::UntypedStorage<8, 8>                     mUnk9d2a75;
+    ::ll::UntypedStorage<1, 1>                     mUnk2a715f;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnke5a6d3;
+    ::ll::UntypedStorage<8, 24>                    mUnkf6a301;
     // NOLINTEND
 
 public:

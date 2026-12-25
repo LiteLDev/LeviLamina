@@ -13,9 +13,8 @@
 #include "mc/network/RemoteConnector.h"
 #include "mc/network/TransportLayer.h"
 #include "mc/network/connection/DisconnectFailReason.h"
-#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/platform/brstd/move_only_function.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -25,7 +24,6 @@ namespace RakNet { class RakPeerInterface; }
 namespace RakNet { struct RakNetStatistics; }
 namespace RakNet { struct RakPeerConfiguration; }
 namespace Social { struct ResolvedExperienceInfo; }
-namespace brstd { template <typename T0> class copyable_function; }
 template <typename T0> class MPMCQueue;
 // clang-format on
 
@@ -73,8 +71,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::string                                  mAddress;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mAction;
+        ::std::string                                                  mAddress;
+        ::brstd::move_only_function<void(::std::chrono::milliseconds)> mAction;
         // NOLINTEND
 
     public:

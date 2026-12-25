@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/IPlayerDimensionTransferer.h"
 
 // auto generated forward declare list
@@ -21,6 +22,7 @@ class Player;
 class PlayerLimboActorManager;
 class PortalForcer;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ActorUniqueID;
 struct AddLimboActorHelper;
 struct DimensionType;
@@ -38,10 +40,18 @@ public:
     ::Bedrock::NonOwnerPointer<::LevelStorage> const                          mLevelStorage;
     ::Bedrock::NonOwnerPointer<::LoadingScreenIdManager> const                mLoadingScreenIdManager;
     ::Bedrock::NonOwnerPointer<::PacketSender>                                mPacketSender;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionPreSuspendRegion;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionPrepareRegionComplete;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnAnyPlayerChangeDimensionComplete;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnPlayerLeftDimension;
+    ::Bedrock::PubSub::Publisher<void(::DimensionType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnAnyPlayerChangeDimensionPreSuspendRegion;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnAnyPlayerChangeDimensionPrepareRegionComplete;
+    ::Bedrock::PubSub::
+        Publisher<void(::ActorUniqueID, ::DimensionType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnAnyPlayerChangeDimensionComplete;
+    ::Bedrock::PubSub::Publisher<
+        void(::NetworkIdentifierWithSubId const&, ::DimensionType),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnPlayerLeftDimension;
     // NOLINTEND
 
 public:

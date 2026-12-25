@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if defined(LL_PLAT_C)
-#include "mc/deps/core/memory/CheckedRingBuffer.h"
-#include "mc/deps/core/memory/CpuRingBufferAllocator.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_C)
+namespace Core { template <typename T0, uint64 T1, bool T2, typename T3> class CpuRingBufferAllocator; }
+namespace Core { template <uint64 T0, bool T1> class CheckedRingBuffer; }
+#endif
 namespace dragon { class ResolvedTextureResource; }
 namespace mce { class Texture; }
 namespace mce { class TextureResourceServiceContext; }
@@ -123,9 +121,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(384, 552)> mUnk1d8212;
-    ::ll::UntypedStorage<8, 8>                                          mUnk838a0f;
-    ::ll::UntypedStorage<1, 1>                                          mUnk83e0c5;
+    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(384, 552)> mUnk71455e;
+    ::ll::UntypedStorage<8, 8>                                          mUnkc940cb;
+    ::ll::UntypedStorage<1, 1>                                          mUnk9e35ba;
     // NOLINTEND
 
 public:

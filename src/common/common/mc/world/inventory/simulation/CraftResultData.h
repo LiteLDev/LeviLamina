@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/simulation/ContainerScreenActionResultData.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@
 struct ContainerScreenActionResult;
 #endif
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 // clang-format on
 
 struct CraftResultData : public ::ContainerScreenActionResultData {

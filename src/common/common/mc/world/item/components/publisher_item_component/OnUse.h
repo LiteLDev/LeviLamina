@@ -14,6 +14,7 @@
 // clang-format off
 class ItemStack;
 class Player;
+namespace Bedrock::PubSub::Detail { template <typename T0, auto T1> class SubscriptionBody; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct ItemOnUseResult;
 // clang-format on

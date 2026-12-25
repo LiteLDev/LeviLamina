@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/Async.h"
 #include "mc/world/level/position_trackingdb/AsyncOperationBase.h"
 
 // auto generated forward declare list
@@ -17,7 +18,7 @@ class DestroyOperation : public ::PositionTrackingDB::AsyncOperationBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mStorageTaskHandle;
+    ::Bedrock::Threading::Async<void> mStorageTaskHandle;
     // NOLINTEND
 
 public:

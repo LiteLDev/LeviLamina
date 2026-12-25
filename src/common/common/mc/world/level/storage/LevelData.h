@@ -9,7 +9,6 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/json/Value.h"
 #include "mc/deps/shared_types/legacy/Difficulty.h"
@@ -54,6 +53,7 @@ class ILevelStorageManagerConnector;
 class LevelSeed64;
 class LevelSettings;
 class WorldClockRegistry;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 #if defined(LL_PLAT_C)
 namespace RakNet { class BitStream; }

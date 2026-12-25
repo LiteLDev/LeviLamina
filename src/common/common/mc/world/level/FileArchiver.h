@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/file/ZipProgress.h"
-#if !defined(LL_PLAT_A)
-#include "mc/deps/core/string/BasicStackString.h"
-#endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
@@ -30,6 +27,9 @@ class TaskGroup;
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class FilePathManager; }
 namespace Core { class Path; }
+#if !defined(LL_PLAT_A)
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+#endif
 // clang-format on
 
 class FileArchiver : public ::Bedrock::EnableNonOwnerReferences {

@@ -14,9 +14,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::StaticOptimizedString               mInteractText;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCallback;
-    bool                                           mSwing : 1;
+    ::Bedrock::StaticOptimizedString       mInteractText;
+    ::brstd::move_only_function<void() &&> mCallback;
+    bool                                   mSwing : 1;
     // NOLINTEND
 
 public:

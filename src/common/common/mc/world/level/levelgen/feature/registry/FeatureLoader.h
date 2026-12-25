@@ -2,9 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/puv/Loader.h"
+
 // auto generated forward declare list
 // clang-format off
 struct FeatureParserContext;
+struct FeatureResult;
 struct SupportedFeatureSchema;
 struct SupportedFeatureUpgrader;
 // clang-format on
@@ -13,7 +17,7 @@ class FeatureLoader {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(168, 144)> mLoader;
+    ::Puv::Loader<::FeatureResult, ::FeatureResult> mLoader;
     // NOLINTEND
 
 public:

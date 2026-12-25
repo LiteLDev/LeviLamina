@@ -6,7 +6,6 @@
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #if defined(LL_PLAT_A)
 #include "mc/deps/game_refs/WeakRef.h"
 #endif
@@ -43,6 +42,7 @@ class ItemEventResponseFactory;
 class LevelData;
 class LinkedAssetValidator;
 class ResourcePackManager;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace ItemLoaderTraits { struct Loader; }
 namespace Puv { class Input; }

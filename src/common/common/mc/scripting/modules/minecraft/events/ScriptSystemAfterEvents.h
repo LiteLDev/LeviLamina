@@ -3,9 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/scripting/modules/minecraft/events/IScriptScriptDeferredEventListener.h"
 #include "mc/scripting/modules/minecraft/events/ScriptTickSignal.h"
 #include "mc/scripting/modules/minecraft/events/metadata/ScriptAfterEventList.h"
@@ -108,13 +111,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope                                             mScope;
-    ::ll::UntypedStorage<8, 16>                                                mHandle;
-    ::gsl::not_null<::ServerLevel*>                                            mLevel;
-    ::ScriptModuleMinecraft::ScriptGlobalEventListeners*                       mGlobalEventListener;
-    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemLevelEventListener> mSystemLevelEventListener;
-    ::ScriptModuleMinecraft::ScriptTickSignal                                  mScriptTickSignal;
-    ::ScriptModuleMinecraft::ScriptAfterEventList                              mEvents;
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents> mHandle;
+    ::gsl::not_null<::ServerLevel*>                                                  mLevel;
+    ::ScriptModuleMinecraft::ScriptGlobalEventListeners*                             mGlobalEventListener;
+    ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemLevelEventListener>       mSystemLevelEventListener;
+    ::ScriptModuleMinecraft::ScriptTickSignal                                        mScriptTickSignal;
+    ::ScriptModuleMinecraft::ScriptAfterEventList                                    mEvents;
     ::std::unique_ptr<::ScriptModuleMinecraft::ScriptSystemAfterEvents::ScriptSystemAfterEventsDeferredEventListener>
         mScriptDeferredEventListener;
     // NOLINTEND

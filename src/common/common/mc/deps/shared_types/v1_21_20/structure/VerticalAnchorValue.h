@@ -8,37 +8,7 @@
 namespace SharedTypes::v1_21_20 {
 
 template <::SharedTypes::v1_21_20::VerticalAnchorLocation T0>
-struct VerticalAnchorValue {};
-
-template <>
-struct VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)0> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    short mValue;
-    // NOLINTEND
-};
-
-template <>
-struct VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)1> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    short mValue;
-    // NOLINTEND
-};
-
-template <>
-struct VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)2> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    short mValue;
-    // NOLINTEND
-};
-
-template <>
-struct VerticalAnchorValue<(::SharedTypes::v1_21_20::VerticalAnchorLocation)3> {
+struct VerticalAnchorValue {
 public:
     // member variables
     // NOLINTBEGIN

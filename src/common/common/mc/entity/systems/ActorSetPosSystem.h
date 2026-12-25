@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/EntityModifier.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
@@ -40,11 +42,14 @@ template <typename T0, typename T1, typename T2, typename T3, typename T4, typen
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -88,15 +93,51 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 72> mPositionView;
-        ::ll::UntypedStorage<8, 56> mHitboxView;
-        ::ll::UntypedStorage<8, 88> mShulkerView;
-        ::ll::UntypedStorage<8, 56> mLocalPlayerTickView;
-        ::ll::UntypedStorage<8, 64> mLocalPlayerSingleTickView;
-        ::ll::UntypedStorage<8, 72> mChunkTickView;
-        ::ll::UntypedStorage<8, 80> mChunkSingleTickView;
-        ::ll::UntypedStorage<8, 24> mTickModifier;
-        ::ll::UntypedStorage<8, 8>  mSingleTickModifier;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorSetPositionRequestComponent const,
+            ::OffsetsComponent const,
+            ::AABBShapeComponent,
+            ::StateVectorComponent,
+            ::Optional<::PaintingFlagComponent>>
+                                                                                                    mPositionView;
+        ::ViewT<::StrictEntityContext, ::ActorSetPositionRequestComponent const, ::HitboxComponent> mHitboxView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorSetPositionRequestComponent, ::ShulkerFlagComponent>,
+            ::StateVectorComponent const,
+            ::SynchedActorDataComponent,
+            ::ActorDataFlagComponent,
+            ::ActorDataDirtyFlagsComponent>
+            mShulkerView;
+        ::ViewT<::StrictEntityContext, ::Include<::ActorSetPositionRequestComponent, ::LocalPlayerComponent>>
+            mLocalPlayerTickView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorSetPositionRequestComponent, ::LocalPlayerComponent>,
+            ::ActorOwnerComponent const>
+            mLocalPlayerSingleTickView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorAddedFlagComponent>,
+            ::Exclude<::ActorRemovedFlagComponent, ::PlayerComponent>,
+            ::ChunkPositionComponent const,
+            ::StateVectorComponent const>
+            mChunkTickView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorAddedFlagComponent>,
+            ::Exclude<::ActorRemovedFlagComponent, ::PlayerComponent>,
+            ::ActorOwnerComponent const,
+            ::ChunkPositionComponent const,
+            ::StateVectorComponent const>
+            mChunkSingleTickView;
+        ::EntityModifier<
+            ::ActorChunkMoveFlagComponent,
+            ::ActorLocalPlayerEntityMovedFlagComponent,
+            ::ActorSetPositionRequestComponent>
+                                                             mTickModifier;
+        ::EntityModifier<::ActorSetPositionRequestComponent> mSingleTickModifier;
         // NOLINTEND
 
     public:

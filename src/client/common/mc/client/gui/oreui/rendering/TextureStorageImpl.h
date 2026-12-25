@@ -13,6 +13,7 @@
 #include "mc/external/gameface/renoir/Texture2DObject.h"
 #include "mc/external/render_dragon/resources/ResourcePointer.h"
 #include "mc/external/render_dragon/resources/TextureDescription.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -21,7 +22,6 @@ namespace Gameface { struct BackendTextureStorageDependencies; }
 namespace Gameface { struct VisitedRenderTarget; }
 namespace Gameface { struct VisitedSampler; }
 namespace Gameface { struct VisitedTexture; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct Sampler2D; }
 namespace renoir { struct SetPSSamplersCmd; }

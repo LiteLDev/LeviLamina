@@ -13,42 +13,14 @@ namespace Bedrock::PubSub::Detail { class SubscriptionBodyBase; }
 namespace Bedrock::Intrusive {
 
 template <typename T0>
-class list_base_hook {};
-
-template <>
-class list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>
-: public ::Bedrock::Intrusive::list_standard_operations<
-      ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>,
-      ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk18d8f9;
-    ::ll::UntypedStorage<8, 8> mUnkea39a8;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    list_base_hook() = default;
-
-    list_base_hook(::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase> const&);
-
-    list_base_hook(::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>&&);
-
-    ~list_base_hook() = default;
-    // NOLINTEND
-};
-
-template <>
-class list_base_hook<void>
+class list_base_hook
 : public ::Bedrock::Intrusive::
-      list_standard_operations<::Bedrock::Intrusive::list_base_hook<void>, ::Bedrock::Intrusive::list_base_hook<void>> {
+      list_standard_operations<::Bedrock::Intrusive::list_base_hook<T0>, ::Bedrock::Intrusive::list_base_hook<T0>> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkcdf07d;
-    ::ll::UntypedStorage<8, 8> mUnk9a4bc2;
+    ::ll::UntypedStorage<8, 8> mUnk951a6b;
+    ::ll::UntypedStorage<8, 8> mUnk9df048;
     // NOLINTEND
 
 public:
@@ -56,9 +28,9 @@ public:
     // NOLINTBEGIN
     list_base_hook() = default;
 
-    list_base_hook(::Bedrock::Intrusive::list_base_hook<void> const&);
+    list_base_hook(::Bedrock::Intrusive::list_base_hook<T0> const&);
 
-    list_base_hook(::Bedrock::Intrusive::list_base_hook<void>&&);
+    list_base_hook(::Bedrock::Intrusive::list_base_hook<T0>&&);
 
     ~list_base_hook() = default;
     // NOLINTEND

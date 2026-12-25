@@ -3,20 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/gameplayhandlers/CoordinatorResult.h"
 #include "mc/gameplayhandlers/EventHandlerDispatcher.h"
 #include "mc/gameplayhandlers/HandlerResult.h"
+#include "mc/gameplayhandlers/LevelGameplayHandler.h"
 #include "mc/scripting/event_handlers/ScriptEventHandler.h"
 #include "mc/scripting/event_handlers/ScriptSubHandler.h"
 
 // auto generated forward declare list
 // clang-format off
-class LevelGameplayHandler;
 namespace ScriptModuleMinecraft { class IScriptWorldBeforeEvents; }
-#if defined(LL_PLAT_A)
-namespace Scripting { class WeakLifetimeScope; }
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
-#endif
 struct LevelWeatherChangedEvent;
 struct ScriptingWorldInitializeEvent;
 struct WorldClockRestartEvent;

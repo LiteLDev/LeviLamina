@@ -2,23 +2,39 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/EntityModifier.h"
+
 // auto generated forward declare list
 // clang-format off
+class CollisionBoxComponent;
+class StrictEntityContext;
+struct AABBRelativeSizeUpdateComponent;
 struct AABBShapeComponent;
+struct AbsoluteSizeUpdateComponent;
 struct ActorDataBoundingBoxComponent;
 struct ActorDataDirtyFlagsComponent;
+struct ActorDataFlagComponent;
+struct CustomSizeUpdateComponent;
 struct DepenetrationComponent;
+struct IsHorizontalPoseFlagComponent;
 struct MinecartFlagComponent;
+struct NeverChangesSizeFlagComponent;
 struct OffsetsComponent;
 struct PlayerComponent;
 struct ShouldUpdateBoundingBoxRequestComponent;
 struct ShulkerFlagComponent;
+struct StateVectorComponent;
+struct SynchedActorDataComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -29,18 +45,66 @@ struct SystemParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mAnyView;
-    ::ll::UntypedStorage<8, 56> mExcludeView;
-    ::ll::UntypedStorage<8, 72> mPlayerView;
-    ::ll::UntypedStorage<8, 88> mAllView;
-    ::ll::UntypedStorage<8, 72> mAabbRelativeView;
-    ::ll::UntypedStorage<8, 64> mAbsoluteView;
-    ::ll::UntypedStorage<8, 80> mShulkerView;
-    ::ll::UntypedStorage<8, 80> mMinecartsView;
-    ::ll::UntypedStorage<8, 72> mCustomView;
-    ::ll::UntypedStorage<8, 8>  mModifier;
-    float                       mSneakHeight;
-    bool                        mIsClientSide;
+    ::ViewT<::StrictEntityContext, ::Include<::ShouldUpdateBoundingBoxRequestComponent>> mAnyView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::NeverChangesSizeFlagComponent>>
+        mExcludeView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::PlayerComponent>,
+        ::ShouldUpdateBoundingBoxRequestComponent,
+        ::CollisionBoxComponent const,
+        ::Optional<::IsHorizontalPoseFlagComponent const>,
+        ::ActorDataFlagComponent const>
+        mPlayerView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::ShouldUpdateBoundingBoxRequestComponent const,
+        ::StateVectorComponent const,
+        ::ActorDataDirtyFlagsComponent,
+        ::ActorDataBoundingBoxComponent,
+        ::AABBShapeComponent,
+        ::DepenetrationComponent,
+        ::Optional<::CollisionBoxComponent const>>
+        mAllView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::AABBRelativeSizeUpdateComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
+        mAabbRelativeView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::AbsoluteSizeUpdateComponent const,
+        ::OffsetsComponent>
+        mAbsoluteView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::ShulkerFlagComponent>,
+        ::SynchedActorDataComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
+        mShulkerView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent, ::MinecartFlagComponent>,
+        ::StateVectorComponent const,
+        ::AABBShapeComponent,
+        ::OffsetsComponent>
+        mMinecartsView;
+    ::ViewT<
+        ::StrictEntityContext,
+        ::Include<::ShouldUpdateBoundingBoxRequestComponent>,
+        ::CustomSizeUpdateComponent const,
+        ::AABBShapeComponent const,
+        ::OffsetsComponent>
+                                                                mCustomView;
+    ::EntityModifier<::ShouldUpdateBoundingBoxRequestComponent> mModifier;
+    float                                                       mSneakHeight;
+    bool                                                        mIsClientSide;
     // NOLINTEND
 
 public:

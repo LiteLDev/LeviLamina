@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
 
@@ -12,7 +13,7 @@ struct SkyboxIdentifierClientBiomeJsonComponent : public ::SharedTypes::v1_21_40
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mSkyboxIdentifier;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)19> mSkyboxIdentifier;
     // NOLINTEND
 
 public:

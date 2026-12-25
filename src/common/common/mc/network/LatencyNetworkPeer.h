@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/BasicLockbox.h"
 #include "mc/network/Compressibility.h"
 #include "mc/network/DevConnectionQuality.h"
 #include "mc/network/NetworkPeer.h"
@@ -21,9 +22,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::chrono::milliseconds                    mLatency;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 56)> mPredecessor;
-    ::std::unique_ptr<::TaskGroup>                 mTaskGroup;
+    ::std::chrono::milliseconds                                                         mLatency;
+    ::Bedrock::Threading::BasicLockbox<::Bedrock::Threading::Async<void>, ::std::mutex> mPredecessor;
+    ::std::unique_ptr<::TaskGroup>                                                      mTaskGroup;
     // NOLINTEND
 
 public:

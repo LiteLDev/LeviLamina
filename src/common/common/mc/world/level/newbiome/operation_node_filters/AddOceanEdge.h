@@ -4,10 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/world/level/biome/BiomeTemperatureCategory.h"
-#if defined(LL_PLAT_A)
-#include "mc/world/level/newbiome/operation_node_details/NeighborhoodReader.h"
-#endif
 #include "mc/world/level/newbiome/operation_node_filters/FilterBase.h"
+
+// auto generated forward declare list
+// clang-format off
+#if defined(LL_PLAT_A)
+namespace OperationNodeDetails { template <typename T0, uint T1, uint T2> struct NeighborhoodReader; }
+#endif
+// clang-format on
 
 namespace OperationNodeFilters {
 

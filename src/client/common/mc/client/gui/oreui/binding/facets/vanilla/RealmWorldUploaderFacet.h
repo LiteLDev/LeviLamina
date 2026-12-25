@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/UploadToRealmsError.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/world/WorldID.h"
@@ -65,7 +66,7 @@ public:
     ::LevelDataWrapper                               mLevelDataWrapper;
     ::ll::UntypedStorage<8, 8>                       mPreviewRealmId;
     ::std::optional<::OreUI::UploadToRealmsError>    mUploadRealmWorldError;
-    ::ll::UntypedStorage<4, 12>                      mUploadRealmWorldTask;
+    ::OreUI::FacetTaskTracker<::std::monostate>      mUploadRealmWorldTask;
     // NOLINTEND
 
 public:

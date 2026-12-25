@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/FilterSubject.h"
+#endif
+#include "mc/deps/shared_types/util/Reference.h"
+#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterCollectionGroup.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
@@ -26,7 +29,7 @@ struct SpawnChanceSubcomponentDefinition : public ::SharedTypes::v1_26_50::Proje
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                  mSpawnDefinition;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)1>           mSpawnDefinition;
     ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mSpawnTriggers;
     float                                                           mFirstSpawnChance;
     float                                                           mSecondSpawnChance;

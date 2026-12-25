@@ -6,6 +6,7 @@
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/item/ItemDescriptor.h"
 #include "mc/world/item/ItemTag.h"
 
@@ -15,7 +16,6 @@ class BinaryStream;
 class CompoundTag;
 class Item;
 namespace Json { class Value; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 struct ItemTagDescriptor : public ::ItemDescriptor::BaseDescriptor {

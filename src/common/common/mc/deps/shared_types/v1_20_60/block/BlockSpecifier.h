@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace cereal { struct ReflectionCtx; }
@@ -21,7 +24,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                mBlockName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0>                         mBlockName;
     ::std::unordered_map<::std::string, ::std::variant<int, bool, ::std::string>> mStates;
     // NOLINTEND
 

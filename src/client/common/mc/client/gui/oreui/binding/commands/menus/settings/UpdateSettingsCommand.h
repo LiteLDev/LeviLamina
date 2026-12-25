@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/TelemetryBatcher.h"
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,14 +19,14 @@ class UpdateSettingsCommand : public ::OreUI::CommandGroupBase<::OreUI::UpdateSe
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::function<::std::shared_ptr<::Settings::IRegistry>()>         mSettingsRegistryFunc;
-    ::OreUI::TelemetryBatcher                                           mTelemetryBatcher;
-    bool                                                                mIsPreGame;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateBoolean;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateOption;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateString;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUpdateNumber;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCommitString;
+    ::std::function<::std::shared_ptr<::Settings::IRegistry>()>       mSettingsRegistryFunc;
+    ::OreUI::TelemetryBatcher                                         mTelemetryBatcher;
+    bool                                                              mIsPreGame;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, bool>          mUpdateBoolean;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int>           mUpdateOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string> mUpdateString;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, double>        mUpdateNumber;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                mCommitString;
     // NOLINTEND
 
 public:

@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class IMinecraftEventing;
-namespace brstd { template <typename T0> class copyable_function; }
 // clang-format on
 
 class ProfilerUsageEventing : public ::Bedrock::EnableNonOwnerReferences {

@@ -10,12 +10,12 @@
 #include "mc/client/sound/ListenerState.h"
 #include "mc/common/SubClientId.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
@@ -59,9 +59,11 @@ class SoundPlayerInterface;
 class Tessellator;
 class TextureAtlas;
 class TextureTessellator;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace ParticleSystem { class ParticleEmitter; }
 namespace cg { class ImageBuffer; }
 namespace mce { class Camera; }
@@ -210,8 +212,20 @@ public:
     ::Bedrock::PubSub::Subscription                      mSubtitlesOptionSubscription;
     bool                                                 mSubtitlesEnabled;
     ::std::unique_ptr<::LevelAnimateTickHelper>          mLevelAnimateTickHelper;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>      mOnSoundPlayed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(2104, 3360)>   mScriptGraphicsOverrideManager;
+    ::Bedrock::PubSub::Publisher<
+        void(
+            ::std::string const&,
+            ::std::optional<::std::string>,
+            ::Vec3 const&,
+            float,
+            ::Vec3 const&,
+            ::Vec3 const&,
+            bool
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                       mOnSoundPlayed;
+    ::ll::UntypedStorage<8, LL_PLATVAL_SC(2104, 3360)> mScriptGraphicsOverrideManager;
     // NOLINTEND
 
 public:

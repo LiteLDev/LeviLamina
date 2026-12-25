@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
+
 // auto generated forward declare list
 // clang-format off
 class OptionRegistry;
@@ -10,6 +13,7 @@ class TrialManager;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Network { struct ServerID; }
 namespace World { class ExternalServerWorldList; }
 namespace World { class FriendServerWorldList; }
@@ -24,16 +28,16 @@ class LanServerWorldList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ServerLocator&                                mServerLocator;
-    ::World::FriendServerWorldList&                 mFriendWorldList;
-    ::World::ExternalServerWorldList&               mExternalWorldList;
-    ::World::ThirdPartyWorldList&                   mThirdPartyWorldList;
-    ::std::shared_ptr<::OptionRegistry>             mOptions;
-    bool const                                      mIsEditorMode;
-    ::std::vector<::PingedCompatibleServer>         mServerList;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mNotifyChangeSubscribers;
-    double                                          mLastUpdateMs;
-    double const                                    mUpdateDelayInMS;
+    ::ServerLocator&                                                                       mServerLocator;
+    ::World::FriendServerWorldList&                                                        mFriendWorldList;
+    ::World::ExternalServerWorldList&                                                      mExternalWorldList;
+    ::World::ThirdPartyWorldList&                                                          mThirdPartyWorldList;
+    ::std::shared_ptr<::OptionRegistry>                                                    mOptions;
+    bool const                                                                             mIsEditorMode;
+    ::std::vector<::PingedCompatibleServer>                                                mServerList;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mNotifyChangeSubscribers;
+    double                                                                                 mLastUpdateMs;
+    double const                                                                           mUpdateDelayInMS;
     // NOLINTEND
 
 public:

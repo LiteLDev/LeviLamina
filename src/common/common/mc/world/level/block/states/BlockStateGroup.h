@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/util/BidirectionalUnorderedMap.h"
+
 // auto generated forward declare list
 // clang-format off
 class BlockState;
@@ -19,8 +22,8 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::vector<::std::unique_ptr<::CustomBlockStateVariant>> mRegisteredBlockStates;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 80)>             mHashNames;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 80)>             mIdNames;
+    ::BidirectionalUnorderedMap<uint64, ::std::string>          mHashNames;
+    ::BidirectionalUnorderedMap<int, uint64>                    mIdNames;
     ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>        mBlockStates;
     ::std::map<int, ::std::unique_ptr<::BlockStateMeta>>        mJsonBlockStates;
     uint64                                                      lastStateID;

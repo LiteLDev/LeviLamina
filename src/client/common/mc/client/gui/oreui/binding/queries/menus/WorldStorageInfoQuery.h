@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/storagemanager/ContentType.h"
 #include "mc/client/world/SyncState.h"
 #include "mc/deps/core/file/PathBuffer.h"
@@ -24,21 +26,21 @@ class WorldStorageInfoQuery : public ::OreUI::QueryBase<::OreUI::WorldStorageInf
 public:
     // member variables
     // NOLINTBEGIN
-    ::StorageManager::ContentType                              mType;
-    ::std::unique_ptr<::StorageManager::IWorldProvider>        mWorldProvider;
-    ::Bedrock::PubSub::Subscription                            mWorldDataChangedSubscription;
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
-    ::World::IWorldCloudSyncer&                                mWorldCloudSyncer;
-    ::Core::PathBuffer<::std::string>                          mWorldsBasePath;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mWorldId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)>           mImagePath;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mGameType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)>           mCreationDate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mLastSaveDate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mCloudSyncState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>           mStorageLocations;
+    ::StorageManager::ContentType                                                     mType;
+    ::std::unique_ptr<::StorageManager::IWorldProvider>                               mWorldProvider;
+    ::Bedrock::PubSub::Subscription                                                   mWorldDataChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                        mResourceAllowList;
+    ::World::IWorldCloudSyncer&                                                       mWorldCloudSyncer;
+    ::Core::PathBuffer<::std::string>                                                 mWorldsBasePath;
+    ::OreUI::Property<::std::string, ::std::string>                                   mWorldId;
+    ::OreUI::Property<::std::string, ::std::string>                                   mName;
+    ::OreUI::Property<::std::string, ::std::string>                                   mSize;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mImagePath;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGameType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mCreationDate;
+    ::OreUI::Property<::std::string, ::std::string>                                   mLastSaveDate;
+    ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>> mCloudSyncState;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                                       mStorageLocations;
     // NOLINTEND
 
 public:

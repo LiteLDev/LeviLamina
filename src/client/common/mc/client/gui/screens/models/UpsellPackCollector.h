@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/gui/screens/models/HandleRangeResult.h"
 #include "mc/client/gui/screens/models/SkinPackCollector.h"
-#include "mc/deps/core/debug/brstd/static_vector.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -16,6 +15,7 @@ class MainMenuScreenModel;
 class PersonaClient;
 class SkinPackModel;
 class SkinPickerUpsellTreatmentQuery;
+namespace brstd { template <typename T0, uint64 T1> class static_vector; }
 namespace mce { class UUID; }
 struct SkinPackMeta;
 // clang-format on

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 namespace OreUI {
@@ -11,11 +12,11 @@ class SettingsBooleanConfirmationRequest : public ::OreUI::PropertyObject<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTitle;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDescription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mAcceptLabel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mCancelLabel;
+    ::OreUI::Property<bool, bool>                   mValue;
+    ::OreUI::Property<::std::string, ::std::string> mTitle;
+    ::OreUI::Property<::std::string, ::std::string> mDescription;
+    ::OreUI::Property<::std::string, ::std::string> mAcceptLabel;
+    ::OreUI::Property<::std::string, ::std::string> mCancelLabel;
     // NOLINTEND
 
 public:

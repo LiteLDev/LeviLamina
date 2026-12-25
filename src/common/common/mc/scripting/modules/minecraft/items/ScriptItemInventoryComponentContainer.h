@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptContainer.h"
 #include "mc/world/containers/FullContainerName.h"
 
@@ -14,7 +15,6 @@ namespace ScriptModuleMinecraft { class ScriptContainerRules; }
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,8 +23,8 @@ class ScriptItemInventoryComponentContainer : public ::ScriptModuleMinecraft::Sc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mWeakItemStackHandle;
-    ::FullContainerName const   mFullContainerName;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack> mWeakItemStackHandle;
+    ::FullContainerName const                                                    mFullContainerName;
     // NOLINTEND
 
 public:

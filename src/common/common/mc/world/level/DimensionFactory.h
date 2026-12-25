@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/platform/brstd/move_only_function.h"
+#include "mc/util/OwnerPtrFactory.h"
 #include "mc/world/level/DimensionFactoryArguments.h"
 #include "mc/world/level/IDimensionFactory.h"
 
@@ -12,15 +13,14 @@
 // clang-format off
 class Dimension;
 struct DerivedDimensionArguments;
-template <typename T0, typename T1> class OwnerPtrFactory;
 // clang-format on
 
 class DimensionFactory : public ::IDimensionFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mDimensionFactory;
-    ::DimensionFactoryArguments                    mArgs;
+    ::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> mDimensionFactory;
+    ::DimensionFactoryArguments                                   mArgs;
     // NOLINTEND
 
 public:

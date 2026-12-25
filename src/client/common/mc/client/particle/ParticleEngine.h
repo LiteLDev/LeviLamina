@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/particle/ParticleLayer.h"
 #include "mc/comprehensive/ParticleType.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
@@ -25,6 +24,7 @@ class ParticleSystemEngine;
 class ScreenContext;
 class SeasonsRenderer;
 class Vec3;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
 namespace ParticleSystem { class ParticleEmitter; }
 struct ParticleLayerRenderObject;
 struct ParticleRenderContext;

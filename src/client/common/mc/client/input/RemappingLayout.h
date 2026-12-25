@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/client/input/IconSize.h"
 #include "mc/client/input/RemappingLayoutRawIndex.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/input/enums/RawInputType.h"
 
 // auto generated forward declare list
@@ -14,6 +13,7 @@ class Keymapping;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct DuplicateKey;
 // clang-format on

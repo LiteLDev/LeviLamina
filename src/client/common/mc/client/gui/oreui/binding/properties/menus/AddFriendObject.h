@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -20,16 +21,16 @@ class AddFriendObject : public ::OreUI::PropertyObject<::OreUI::AddFriendObject>
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamertag;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsOnline;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsFollowingMe;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsFollowedByMe;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsFriend;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsFriendRequestReceived;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsFriendRequestSent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDescription;
+    ::OreUI::Property<::std::string, ::std::string> mXuid;
+    ::OreUI::Property<::std::string, ::std::string> mGamertag;
+    ::OreUI::Property<::std::string, ::std::string> mGamerIcon;
+    ::OreUI::Property<bool, bool>                   mIsOnline;
+    ::OreUI::Property<bool, bool>                   mIsFollowingMe;
+    ::OreUI::Property<bool, bool>                   mIsFollowedByMe;
+    ::OreUI::Property<bool, bool>                   mIsFriend;
+    ::OreUI::Property<bool, bool>                   mIsFriendRequestReceived;
+    ::OreUI::Property<bool, bool>                   mIsFriendRequestSent;
+    ::OreUI::Property<::std::string, ::std::string> mDescription;
     // NOLINTEND
 
 public:

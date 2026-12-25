@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/actor/player/LoadingState.h"
 
@@ -13,7 +14,6 @@ class IEntitlementManager;
 class IResourcePackRepository;
 class MinecraftScreenModel;
 class TaskGroup;
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 
@@ -21,10 +21,10 @@ class ResourcePackCopyProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string                  mLevelID;
-    ::ll::UntypedStorage<8, 16>    mFuture;
-    ::std::function<void()>        mCallback;
-    ::std::unique_ptr<::TaskGroup> mIOTaskGroup;
+    ::std::string                     mLevelID;
+    ::Bedrock::Threading::Async<void> mFuture;
+    ::std::function<void()>           mCallback;
+    ::std::unique_ptr<::TaskGroup>    mIOTaskGroup;
     // NOLINTEND
 
 public:

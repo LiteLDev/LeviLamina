@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/deps/nether_net/ISignalingInterface.h"
 #include "mc/deps/nether_net/NetworkID.h"
 #include "mc/deps/nether_net/signaling/http/HttpServer.h"
+#include "mc/external/webrtc/scoped_refptr.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
@@ -15,12 +17,15 @@ class Scheduler;
 class WorkerPool;
 namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Bedrock::Threading { template <typename T0> class AsyncPromise; }
 namespace NetherNet { class ContextProxy; }
 namespace NetherNet { struct HttpRequest; }
 namespace NetherNet { struct HttpResponse; }
 namespace NetherNet { struct ISignalingEventHandler; }
+namespace NetherNet::SignalingEvents { struct MessageReceived; }
+namespace webrtc { class PendingTaskSafetyFlag; }
 // clang-format on
 
 namespace NetherNet {
@@ -42,10 +47,14 @@ public:
     ::std::map<
         ::std::pair<::NetherNet::NetworkID, ::std::string>,
         ::Bedrock::Threading::AsyncPromise<::Bedrock::Result<::NetherNet::HttpResponse>>>
-                                                    mPendingJoinPromises;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mEventDispatcher;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mGetServerInfo;
-    ::ll::UntypedStorage<8, 8>                      mSafetyFlag;
+        mPendingJoinPromises;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::variant<::NetherNet::SignalingEvents::MessageReceived> const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                                    mEventDispatcher;
+    ::brstd::move_only_function<::Bedrock::Result<::std::string>()> mGetServerInfo;
+    ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>        mSafetyFlag;
     // NOLINTEND
 
 public:

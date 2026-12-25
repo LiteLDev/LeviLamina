@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ class PreStartCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PreStartC
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mGoToMainMenu;
+    ::OreUI::Detail::CallableImpl<void> mGoToMainMenu;
     // NOLINTEND
 
 public:

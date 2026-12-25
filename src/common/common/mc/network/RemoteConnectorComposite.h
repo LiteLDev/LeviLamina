@@ -18,6 +18,7 @@
 #endif
 #include "mc/network/RemoteConnector.h"
 #include "mc/network/TransportLayer.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -33,7 +34,6 @@ namespace RakNet { struct RakPeerConfiguration; }
 #endif
 namespace Social { class GameConnectionInfo; }
 namespace Social { struct ResolvedExperienceInfo; }
-namespace brstd { template <typename T0> class copyable_function; }
 struct ConnectionDefinition;
 #if !defined(LL_PLAT_S)
 struct NetherNetConnector;

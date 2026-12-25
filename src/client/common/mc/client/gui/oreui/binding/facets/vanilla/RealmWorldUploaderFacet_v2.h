@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/realms/UploadToRealmsError.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
@@ -22,10 +23,10 @@ class RealmWorldUploaderFacet_v2 : public ::OreUI::FacetBase_DEPRECATED<::OreUI:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 16>                 mUploadRealmWorldTask;
-    ::std::shared_ptr<::Realms::RealmsUploader> mRealmsUploader;
-    ::std::shared_ptr<::Realms::RealmsList>     mRealmsList;
-    ::Bedrock::PubSub::Subscription             mRealmsListSubscription;
+    ::OreUI::FacetTaskTracker<::Realms::UploadToRealmsError> mUploadRealmWorldTask;
+    ::std::shared_ptr<::Realms::RealmsUploader>              mRealmsUploader;
+    ::std::shared_ptr<::Realms::RealmsList>                  mRealmsList;
+    ::Bedrock::PubSub::Subscription                          mRealmsListSubscription;
     // NOLINTEND
 
 public:

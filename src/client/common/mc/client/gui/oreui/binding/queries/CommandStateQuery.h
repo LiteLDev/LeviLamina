@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/interface/InvocationResult.h"
+#include "mc/client/gui/oreui/binding/interface/InvocationState.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -24,13 +27,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mResult;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mInvocationCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mError;
-    ::Bedrock::PubSub::Subscription                  mChangeToken;
-    ::Bedrock::PubSub::Subscription                  mRemoveToken;
+    ::OreUI::Property<::OreUI::InvocationState, ::OreUI::InvocationState>   mState;
+    ::OreUI::Property<::OreUI::InvocationResult, ::OreUI::InvocationResult> mResult;
+    ::OreUI::Property<uchar, uchar>                                         mProgress;
+    ::OreUI::Property<uint, uint>                                           mInvocationCount;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>           mError;
+    ::Bedrock::PubSub::Subscription                                         mChangeToken;
+    ::Bedrock::PubSub::Subscription                                         mRemoveToken;
     // NOLINTEND
 
 public:

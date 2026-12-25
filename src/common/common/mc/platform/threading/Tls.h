@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/platform/NonCopyable.h"
-#include "mc/platform/brstd/bitset.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
+// clang-format on
 
 namespace Bedrock::Threading::Detail {
 

@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if !defined(LL_PLAT_A)
 #include "mc/deps/shared_types/util/Reference.h"
-#endif
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
 
@@ -28,8 +26,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mAsset;
-        float                                          mChance;
+        ::SharedTypes::Reference<(::SharedTypes::AssetType)20> mAsset;
+        float                                                  mChance;
         // NOLINTEND
 
     public:
@@ -61,11 +59,11 @@ public:
     // member variables
     // NOLINTBEGIN
     ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition mAddition;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                 mLoop;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                 mMood;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mLoop;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mMood;
     ::SharedTypes::v1_21_120::AmbientSoundsClientBiomeJsonComponent::SoundAddition mUnderwaterAddition;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                 mUnderwaterLoop;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                 mUnderwaterMood;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mUnderwaterLoop;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)20>                         mUnderwaterMood;
     // NOLINTEND
 
 public:

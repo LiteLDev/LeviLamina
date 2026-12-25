@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/molang/MolangVersion.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/item/ItemInstance.h"
 #include "mc/world/item/SortItemInstanceIdAux.h"
@@ -32,7 +33,6 @@ class SemVersion;
 class ShapedRecipe;
 class ShapelessRecipe;
 namespace Json { class Value; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { class UUID; }
 struct RecipeNetIdTag;
 // clang-format on

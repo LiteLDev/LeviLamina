@@ -21,8 +21,18 @@ class ItemHandleFactoryImpl : public ::OreUI::IItemHandleFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mGetItemRegistry;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mGetTickingTextures;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::ItemRegistryRef() const> mGetItemRegistry;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::ItemRegistryRef() const> mGetItemRegistry;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::TickingTextures const*() const> mGetTickingTextures;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::TickingTextures const*() const> mGetTickingTextures;
+#endif
     // NOLINTEND
 
 public:

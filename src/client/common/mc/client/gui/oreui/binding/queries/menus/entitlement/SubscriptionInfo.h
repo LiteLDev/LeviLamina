@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/server/commands/edu/SubscriptionType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,13 +19,13 @@ class SubscriptionInfo : public ::OreUI::PropertyObject<::OreUI::SubscriptionInf
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsTrialEligible;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSubSku;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mProductSku;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPlatformStoreId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFriendlyId;
+    ::OreUI::Property<::SubscriptionType, ::SubscriptionType> mType;
+    ::OreUI::Property<bool, bool>                             mIsTrialEligible;
+    ::OreUI::Property<::std::string, ::std::string>           mSubSku;
+    ::OreUI::Property<::std::string, ::std::string>           mProductSku;
+    ::OreUI::Property<::std::string, ::std::string>           mId;
+    ::OreUI::Property<::std::string, ::std::string>           mPlatformStoreId;
+    ::OreUI::Property<::std::string, ::std::string>           mFriendlyId;
     // NOLINTEND
 
 public:

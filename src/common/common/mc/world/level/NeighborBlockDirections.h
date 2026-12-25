@@ -15,7 +15,7 @@ class NeighborBlockDirections : public ::ll::IndirectReturn<NeighborBlockDirecti
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mDirections;
+    ::Bedrock::EnumSet<::NeighborDirection, (::NeighborDirection)14> mDirections;
     // NOLINTEND
 
 public:

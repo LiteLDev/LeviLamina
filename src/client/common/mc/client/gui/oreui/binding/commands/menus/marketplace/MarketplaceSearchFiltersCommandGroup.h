@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,13 +20,13 @@ class MarketplaceSearchFiltersCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>             mSearchState;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetSort;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetFilterToggle;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClearFilterCollection;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClearFilters;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mApplyFilters;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetExpandedDropdown;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>                 mSearchState;
+    ::OreUI::Detail::CallableImpl<void, int>                                mSetSort;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, bool> mSetFilterToggle;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                      mClearFilterCollection;
+    ::OreUI::Detail::CallableImpl<void>                                     mClearFilters;
+    ::OreUI::Detail::CallableImpl<void>                                     mApplyFilters;
+    ::OreUI::Detail::CallableImpl<void, int>                                mSetExpandedDropdown;
     // NOLINTEND
 
 public:

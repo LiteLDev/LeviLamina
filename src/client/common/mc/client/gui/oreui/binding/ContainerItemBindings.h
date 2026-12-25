@@ -2,6 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/client/gui/gameplay/data/gameplayui/BundleColor.h"
+#include "mc/client/gui/gameplay/data/gameplayui/ContainerItemStatusType.h"
+#include "mc/client/gui/gameplay/data/gameplayui/ContainerItemType.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct ContainerItem; }
@@ -14,17 +20,18 @@ struct ContainerItemBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> name;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> id;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> details;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> amount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> statusType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> statusValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> statusMax;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> containerItemType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> isSelectedRecipeSlot;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> bundleID;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> bundleColor;
+    ::OreUI::Property<::std::string, ::std::string>                                                 name;
+    ::OreUI::Property<::std::string, ::std::string>                                                 id;
+    ::OreUI::Property<::std::string, ::std::string>                                                 details;
+    ::OreUI::Property<int, int>                                                                     amount;
+    ::OreUI::Property<::GameplayUI::ContainerItemStatusType, ::GameplayUI::ContainerItemStatusType> statusType;
+    ::OreUI::Property<int, int>                                                                     statusValue;
+    ::OreUI::Property<int, int>                                                                     statusMax;
+    ::OreUI::Property<::GameplayUI::ContainerItemType, ::GameplayUI::ContainerItemType>             containerItemType;
+    ::OreUI::Property<bool, bool>                                 isSelectedRecipeSlot;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>> bundleID;
+    ::OreUI::Property<::std::optional<::GameplayUI::BundleColor>, ::std::optional<::GameplayUI::BundleColor>>
+        bundleColor;
     // NOLINTEND
 
 public:

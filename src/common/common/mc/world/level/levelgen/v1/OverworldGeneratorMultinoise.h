@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/levelgen/synth/AquiferNoises.h"
 #include "mc/world/level/levelgen/synth/CavifierNoises.h"
 #include "mc/world/level/levelgen/synth/LegacyBlendedNoise.h"
@@ -42,7 +40,9 @@ class OreVeinifier;
 class Random;
 class SurfaceLevelCache;
 class XoroshiroPositionalRandomFactory;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
 struct TerrainInfo;
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 class OverworldGeneratorMultinoise : public ::OverworldGenerator {

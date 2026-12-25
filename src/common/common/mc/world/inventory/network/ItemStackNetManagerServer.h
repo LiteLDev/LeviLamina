@@ -7,7 +7,6 @@
 #include "mc/util/CallbackToken.h"
 #include "mc/world/inventory/network/ItemStackNetManagerBase.h"
 #include "mc/world/inventory/network/ItemStackRequestData.h"
-#include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/level/Tick.h"
 
 // auto generated forward declare list
@@ -30,6 +29,7 @@ struct ItemStackRequestIdTag;
 struct ItemStackRequestSlotInfo;
 #endif
 struct LegacySetSlot;
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
 template <typename T0> class CallbackTokenContext;
 // clang-format on
 

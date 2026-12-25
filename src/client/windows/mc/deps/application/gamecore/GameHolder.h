@@ -17,8 +17,8 @@ class GameHolder : public ::Bedrock::IAppHolder {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64>         mCreateGame;
-    ::std::unique_ptr<::IMinecraftGame> mGame;
+    ::brstd::move_only_function<::std::unique_ptr<::IMinecraftGame>()> mCreateGame;
+    ::std::unique_ptr<::IMinecraftGame>                                mGame;
     // NOLINTEND
 
 public:

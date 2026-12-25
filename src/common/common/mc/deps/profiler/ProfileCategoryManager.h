@@ -2,10 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace Core::Profile { class ProfileCategory; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Bedrock::Profile {

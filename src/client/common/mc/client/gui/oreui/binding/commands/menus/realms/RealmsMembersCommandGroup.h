@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -19,9 +20,9 @@ class RealmsMembersCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Real
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsMembers>             mRealmsMembers;
-    ::TaskGroup                                                         mTaskGroup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mAddRealmMembers;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsMembers>                                 mRealmsMembers;
+    ::TaskGroup                                                                             mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64, ::std::string, ::std::vector<::std::string>> mAddRealmMembers;
     // NOLINTEND
 
 public:

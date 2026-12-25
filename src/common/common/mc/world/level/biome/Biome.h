@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/util/WeightedRandomList.h"
 #include "mc/world/level/biome/BiomeIdType.h"
 #include "mc/world/level/biome/OceanRuinConfiguration.h"
 #include "mc/world/level/biome/components/BiomeComponentStorage.h"
@@ -18,13 +19,10 @@ class BlockSource;
 class LevelChunk;
 class MobSpawnerData;
 namespace EAS { class IEnvironmentAttribute; }
-#if defined(LL_PLAT_A)
 namespace br::worldgen { struct SpawnerData; }
-#endif
 namespace mce { class Color; }
 #if defined(LL_PLAT_A)
 struct BiomeHeight;
-template <typename T0> class WeightedRandomList;
 #endif
 // clang-format on
 
@@ -41,27 +39,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    float                                              mTemperature;
-    float                                              mDownfall;
-    float                                              mRedSporeDensity;
-    float                                              mBlueSporeDensity;
-    float                                              mAshDensity;
-    float                                              mWhiteAshDensity;
-    float                                              mSnowAccumulation;
-    float                                              mFoliageSnow;
-    float                                              mMinSnowLevel;
-    float                                              mMaxSnowLevel;
-    float                                              mDepth;
-    float                                              mScale;
-    int                                                mMapWaterColor;
-    float const                                        mMapWaterTransparency;
-    bool                                               mRain;
-    ::OceanRuinConfiguration                           mOceanRuinConfig;
-    ::std::vector<::std::shared_ptr<::MobSpawnerData>> mMobs;
-    ::ll::UntypedStorage<8, 256>                       mMobsMap;
-    ::BiomeIdType const                                mId;
-    ::BiomeComponentStorage                            mBiomeComponentStorage;
-    ::HashedString const                               mHash;
+    float                                                              mTemperature;
+    float                                                              mDownfall;
+    float                                                              mRedSporeDensity;
+    float                                                              mBlueSporeDensity;
+    float                                                              mAshDensity;
+    float                                                              mWhiteAshDensity;
+    float                                                              mSnowAccumulation;
+    float                                                              mFoliageSnow;
+    float                                                              mMinSnowLevel;
+    float                                                              mMaxSnowLevel;
+    float                                                              mDepth;
+    float                                                              mScale;
+    int                                                                mMapWaterColor;
+    float const                                                        mMapWaterTransparency;
+    bool                                                               mRain;
+    ::OceanRuinConfiguration                                           mOceanRuinConfig;
+    ::std::vector<::std::shared_ptr<::MobSpawnerData>>                 mMobs;
+    ::std::array<::WeightedRandomList<::br::worldgen::SpawnerData>, 8> mMobsMap;
+    ::BiomeIdType const                                                mId;
+    ::BiomeComponentStorage                                            mBiomeComponentStorage;
+    ::HashedString const                                               mHash;
     ::std::map<::std::string, ::std::unique_ptr<::EAS::IEnvironmentAttribute>, ::std::less<void>>
         mEnvironmentAttributes;
     // NOLINTEND

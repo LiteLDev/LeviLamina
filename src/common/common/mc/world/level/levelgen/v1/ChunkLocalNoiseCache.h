@@ -33,7 +33,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 8>                        mFirstQuartPos;
+    ::DividedPos2d<4> const                           mFirstQuartPos;
     int const                                         mCellCountXZ;
     ::std::vector<::ChunkLocalNoiseCache::CacheEntry> mNoiseCacheEntries;
     // NOLINTEND

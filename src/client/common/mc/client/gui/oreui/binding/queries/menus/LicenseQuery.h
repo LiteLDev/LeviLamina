@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 namespace OreUI {
 
@@ -11,7 +12,7 @@ class LicenseQuery : public ::OreUI::QueryBase<::OreUI::LicenseQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFontLicense;
+    ::OreUI::Property<::std::string, ::std::string> mFontLicense;
     // NOLINTEND
 
 public:

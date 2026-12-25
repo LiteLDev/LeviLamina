@@ -5,11 +5,11 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/SctpPacket.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class DcSctpSocketCallbacks; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {

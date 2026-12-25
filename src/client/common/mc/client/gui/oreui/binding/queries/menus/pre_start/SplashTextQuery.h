@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ class SplashTextQuery : public ::OreUI::QueryBase<::OreUI::SplashTextQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mSplashText;
+    ::std::optional<::OreUI::Property<::std::string, ::std::string>> mSplashText;
     // NOLINTEND
 
 public:

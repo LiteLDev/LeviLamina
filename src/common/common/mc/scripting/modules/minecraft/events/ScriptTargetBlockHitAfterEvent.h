@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { struct ScriptTargetBlockHitAfterEventIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -25,10 +27,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Vec3                      mHitVector;
-    ::ll::UntypedStorage<8, 32> mSource;
-    int                         mPreviousRedstonePower;
-    int                         mRedstonePower;
+    ::Vec3                                                                     mHitVector;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mSource;
+    int                                                                        mPreviousRedstonePower;
+    int                                                                        mRedstonePower;
     // NOLINTEND
 
 public:

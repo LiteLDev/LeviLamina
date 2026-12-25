@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/nether_net/ESessionError.h"
 #include "mc/deps/nether_net/ISignalingInterface.h"
 #include "mc/deps/nether_net/NetworkID.h"
@@ -18,8 +19,10 @@
 // clang-format off
 namespace Bedrock::Http { class DispatcherInterface; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace NetherNet { struct ISignalingEventHandler; }
+namespace NetherNet::SignalingEvents { struct MessageReceived; }
 // clang-format on
 
 class HttpSignalingClient : public ::NetherNet::ISignalingInterface {
@@ -30,7 +33,11 @@ public:
     ::NetherNet::NetworkID                                              mRemoteId;
     ::std::string                                                       mServerUrl;
     ::Bedrock::NotNullNonOwnerPtr<::Bedrock::Http::DispatcherInterface> mDispatcher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                     mEventDispatcher;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::variant<::NetherNet::SignalingEvents::MessageReceived> const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mEventDispatcher;
     // NOLINTEND
 
 public:

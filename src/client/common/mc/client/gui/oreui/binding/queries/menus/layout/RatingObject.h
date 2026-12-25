@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -17,8 +18,8 @@ class RatingObject : public ::OreUI::PropertyObject<::OreUI::RatingObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mAverage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mTotalCount;
+    ::OreUI::Property<::std::optional<double>, ::std::optional<double>> mAverage;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>       mTotalCount;
     // NOLINTEND
 
 public:

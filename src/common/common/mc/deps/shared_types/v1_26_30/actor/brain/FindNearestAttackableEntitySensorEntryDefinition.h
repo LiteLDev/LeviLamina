@@ -4,13 +4,16 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 #include "mc/world/actor/AttackableTargetOptions.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -25,14 +28,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mFoundEntityMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mSearchPosMemory;
-    ::SharedTypes::v1_21_20::FilterGroupData       mTargetFilters;
-    ::Vec3                                         mSensingRange;
-    ::AttackableTargetOptions                      mAttackableTargetOptions;
-    float                                          mSecondsBeforeForgettingLostTarget;
-    float                                          mSensingFOVDegrees;
-    bool                                           mForgetLostTarget;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mFoundEntityMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition>> mSearchPosMemory;
+    ::SharedTypes::v1_21_20::FilterGroupData                                                           mTargetFilters;
+    ::Vec3                                                                                             mSensingRange;
+    ::AttackableTargetOptions mAttackableTargetOptions;
+    float                     mSecondsBeforeForgettingLostTarget;
+    float                     mSensingFOVDegrees;
+    bool                      mForgetLostTarget;
     // NOLINTEND
 
 public:

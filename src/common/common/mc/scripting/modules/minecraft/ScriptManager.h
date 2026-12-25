@@ -3,13 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
 class Dimension;
+namespace ScriptModuleMinecraft::Poi::Block { struct ScriptManager; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::Poi {
@@ -18,8 +19,8 @@ struct ScriptManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>    mBlocksManager;
-    ::Scripting::WeakLifetimeScope mScope;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::Block::ScriptManager> mBlocksManager;
+    ::Scripting::WeakLifetimeScope                                                           mScope;
     // NOLINTEND
 
 public:

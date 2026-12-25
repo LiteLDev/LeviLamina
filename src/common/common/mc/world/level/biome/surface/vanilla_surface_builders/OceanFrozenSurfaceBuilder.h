@@ -10,6 +10,7 @@
 #include "mc/world/level/biome/surface/ISurfaceBuilder.h"
 #if !defined(LL_PLAT_A)
 #include "mc/world/level/levelgen/synth/FrozenOceanBuilderNoises.h"
+#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 #endif
 

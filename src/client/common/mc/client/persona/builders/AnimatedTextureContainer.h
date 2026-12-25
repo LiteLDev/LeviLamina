@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/persona/character/AnimatedTextureDefinition.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/world/actor/player/persona/AnimatedTextureType.h"
 
 // auto generated forward declare list
 // clang-format off
 class AnimatedTextureTintCollection;
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace cg { class ImageBuffer; }
 namespace mce { class TextureContainer; }

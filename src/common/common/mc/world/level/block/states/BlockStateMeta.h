@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/nbt/Tag.h"
+#include "mc/util/BidirectionalUnorderedMap.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,11 +17,11 @@ class BlockStateMeta {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Tag::Type                                     mType;
-    ::std::unique_ptr<::ListTag>                    mEnumValues;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 80)> mHashIndexMap;
-    ::BlockState const&                             mBlockState;
-    ::std::string                                   mName;
+    ::Tag::Type                              mType;
+    ::std::unique_ptr<::ListTag>             mEnumValues;
+    ::BidirectionalUnorderedMap<int, uint64> mHashIndexMap;
+    ::BlockState const&                      mBlockState;
+    ::std::string                            mName;
     // NOLINTEND
 
 public:

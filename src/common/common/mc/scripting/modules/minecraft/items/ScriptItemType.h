@@ -2,11 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/common/WeakPtr.h"
+
 // auto generated forward declare list
 // clang-format off
 class Item;
 namespace Scripting { struct ClassBinding; }
-template <typename T0> class WeakPtr;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -19,7 +21,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mItem;
+    ::WeakPtr<::Item const> mItem;
     // NOLINTEND
 
 public:

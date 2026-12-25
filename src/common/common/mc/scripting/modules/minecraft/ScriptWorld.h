@@ -3,17 +3,23 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
 class Vec3;
+namespace ScriptModuleMinecraft { class ScriptAimAssistRegistry; }
 namespace ScriptModuleMinecraft { class ScriptGlobalEventListeners; }
-#if defined(LL_PLAT_A)
+namespace ScriptModuleMinecraft { class ScriptLootTableManager; }
+namespace ScriptModuleMinecraft { class ScriptPrimitiveManager; }
+namespace ScriptModuleMinecraft { class ScriptSoundDefinitionRegistry; }
+namespace ScriptModuleMinecraft { class ScriptStructureManager; }
+namespace ScriptModuleMinecraft { class ScriptTickingAreaManager; }
+namespace ScriptModuleMinecraft { class ScriptV010Events; }
 namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 namespace ScriptModuleMinecraft { class ScriptWorldBeforeEvents; }
-#endif
 namespace ScriptModuleMinecraft { struct ScriptMusicOptions; }
 namespace ScriptModuleMinecraft { struct ScriptWorldSoundOptions; }
 namespace Scripting { class DependencyLocator; }
@@ -25,9 +31,6 @@ namespace Scripting { struct PropertyOutOfBoundsError; }
 namespace Scripting { struct Version; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-#if defined(LL_PLAT_A)
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -40,17 +43,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope  mScope;
-    ::gsl::not_null<::ServerLevel*> mLevel;
-    ::ll::UntypedStorage<8, 32>     mLevelV010EventsHandle;
-    ::ll::UntypedStorage<8, 32>     mBeforeEventsHandle;
-    ::ll::UntypedStorage<8, 32>     mAfterEventsHandle;
-    ::ll::UntypedStorage<8, 32>     mStructureManager;
-    ::ll::UntypedStorage<8, 32>     mAimAssistRegistry;
-    ::ll::UntypedStorage<8, 32>     mLootTableManager;
-    ::ll::UntypedStorage<8, 32>     mTickingAreaManager;
-    ::ll::UntypedStorage<8, 32>     mPrimitiveShapesManager;
-    ::ll::UntypedStorage<8, 32>     mSoundDefinitionRegistry;
+    ::Scripting::WeakLifetimeScope                                                          mScope;
+    ::gsl::not_null<::ServerLevel*>                                                         mLevel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptV010Events>         mLevelV010EventsHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldBeforeEvents>  mBeforeEventsHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents>   mAfterEventsHandle;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptStructureManager>   mStructureManager;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptAimAssistRegistry>  mAimAssistRegistry;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLootTableManager>   mLootTableManager;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptTickingAreaManager> mTickingAreaManager;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPrimitiveManager>   mPrimitiveShapesManager;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptSoundDefinitionRegistry>
+        mSoundDefinitionRegistry;
     // NOLINTEND
 
 public:

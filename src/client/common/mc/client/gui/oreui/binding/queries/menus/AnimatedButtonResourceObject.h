@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -16,12 +17,12 @@ struct AnimatedButtonResourceObject : public ::OreUI::PropertyObject<::OreUI::An
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mUnfocusedBackgroundUrl;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFocusedBackgroundUrl;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mUnfocusedForegroundUrl;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFocusedForegroundUrl;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mUnfocusedTextColor;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mFocusedTextColor;
+    ::OreUI::Property<::std::string, ::std::string> mUnfocusedBackgroundUrl;
+    ::OreUI::Property<::std::string, ::std::string> mFocusedBackgroundUrl;
+    ::OreUI::Property<::std::string, ::std::string> mUnfocusedForegroundUrl;
+    ::OreUI::Property<::std::string, ::std::string> mFocusedForegroundUrl;
+    ::OreUI::Property<::std::string, ::std::string> mUnfocusedTextColor;
+    ::OreUI::Property<::std::string, ::std::string> mFocusedTextColor;
     // NOLINTEND
 
 public:

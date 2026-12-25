@@ -3,20 +3,27 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/sigslot/_signal_base.h"
 #include "mc/external/sigslot/signal_with_thread_policy.h"
+#include "mc/external/sigslot/single_threaded.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/AdapterType.h"
-#include "mc/external/webrtc/ArrayView.h"
 #endif
 #include "mc/external/webrtc/DefaultLocalAddressProvider.h"
 #include "mc/external/webrtc/MdnsResponderProvider.h"
 #include "mc/external/webrtc/NetworkManager.h"
 #include "mc/external/webrtc/SignalTrampoline.h"
+#if !defined(LL_PLAT_A)
+#include "mc/external/webrtc/SignalTrampolineBase.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class IPAddress; }
 namespace webrtc { class Network; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#endif
 // clang-format on
 
 namespace webrtc {

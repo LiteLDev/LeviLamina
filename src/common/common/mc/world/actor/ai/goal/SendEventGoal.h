@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 struct SendEventData;
@@ -17,7 +19,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Mob&                         mCaster;
-    ::ll::UntypedStorage<8, 40>    mTarget;
+    ::TempEPtr<::Actor>            mTarget;
     ::std::vector<::SendEventData> mSpells;
     int                            mCurrentTick;
     int                            mCastTicksRemaining;

@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/social/PartyEligibilityOutcome.h"
+#include "mc/client/world/JoinServerWorldResult.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 
 // auto generated forward declare list
@@ -17,10 +21,11 @@ class PartyEligibilityQuery : public ::OreUI::QueryBase<::OreUI::PartyEligibilit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mOutcome;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mIneligibleXuids;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mFailureCode;
-    ::TaskGroup                                      mTaskGroup;
+    ::OreUI::Property<::OreUI::PartyEligibilityOutcome, ::OreUI::PartyEligibilityOutcome> mOutcome;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                                 mIneligibleXuids;
+    ::OreUI::Property<::std::optional<::World::JoinServerWorldResult>, ::std::optional<::World::JoinServerWorldResult>>
+                mFailureCode;
+    ::TaskGroup mTaskGroup;
     // NOLINTEND
 
 public:

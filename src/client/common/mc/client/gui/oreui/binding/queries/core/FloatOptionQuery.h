@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,10 +18,10 @@ class FloatOptionQuery : public ::OreUI::QueryBase<::OreUI::FloatOptionQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 128)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mMin;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mMax;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mDefault;
+    ::std::optional<::OreUI::OptionProperty<float>>  mValue;
+    ::std::optional<::OreUI::Property<float, float>> mMin;
+    ::std::optional<::OreUI::Property<float, float>> mMax;
+    ::std::optional<::OreUI::Property<float, float>> mDefault;
     // NOLINTEND
 
 public:

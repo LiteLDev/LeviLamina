@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/EnumSet.h"
 #include "mc/safety/RedactableString.h"
 #include "mc/world/actor/ActorTerrainInterlockData.h"
 #include "mc/world/level/block/actor/BlockActor.h"
@@ -25,6 +24,7 @@ class ILevel;
 class LevelChunk;
 class SaveContext;
 class Vec3;
+namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
 // clang-format on
 
 class VanillaBlockActor : public ::BlockActor,

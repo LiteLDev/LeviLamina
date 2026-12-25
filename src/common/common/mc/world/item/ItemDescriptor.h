@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/molang/MolangVersion.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,7 +20,6 @@ class ItemStack;
 class ReadOnlyBinaryStream;
 namespace Json { class Value; }
 namespace SharedTypes::Legacy { struct ItemDescriptor; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace cereal { struct ReflectionCtx; }
 struct ItemTag;
 // clang-format on

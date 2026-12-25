@@ -11,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 class IWorldRegistriesProvider;
+struct BiomeTagIDType;
 struct FilterContext;
 // clang-format on
 

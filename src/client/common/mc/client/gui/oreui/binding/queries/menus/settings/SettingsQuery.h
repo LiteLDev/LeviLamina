@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsGroupId.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +19,8 @@ class SettingsQuery : public ::OreUI::QueryBase<::OreUI::SettingsQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSettingsGroups;
-    ::std::shared_ptr<::Settings::IRegistry>         mSettingsRegistry;
+    ::OreUI::PropertyVector<::OreUI::SettingsGroupId, ::OreUI::SettingsGroupId> mSettingsGroups;
+    ::std::shared_ptr<::Settings::IRegistry>                                    mSettingsRegistry;
     // NOLINTEND
 
 public:

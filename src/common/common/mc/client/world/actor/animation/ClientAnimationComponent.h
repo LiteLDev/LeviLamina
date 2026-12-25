@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/actor/SkeletalHierarchyIndex.h"
 #endif
 #include "mc/world/actor/animation/AnimationComponent.h"
@@ -20,7 +21,6 @@ class DataDrivenGeometry;
 class DataDrivenModel;
 class Matrix;
 class RenderParams;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct RenderControllerToProcess;
 #endif
 // clang-format on

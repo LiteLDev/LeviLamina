@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/locale/I18nObserver.h"
 
 // auto generated forward declare list
@@ -19,8 +20,8 @@ class AccessibilityScreenQuery : public ::OreUI::QueryBase<::OreUI::Accessibilit
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::TextToSpeechClient>            mTTSClient;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsCurrentLanguageSupported;
+    ::std::weak_ptr<::TextToSpeechClient> mTTSClient;
+    ::OreUI::Property<bool, bool>         mIsCurrentLanguageSupported;
     // NOLINTEND
 
 public:

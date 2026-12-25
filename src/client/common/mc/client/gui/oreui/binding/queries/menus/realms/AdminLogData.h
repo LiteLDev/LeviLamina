@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,11 +18,11 @@ class AdminLogData : public ::OreUI::PropertyObject<::OreUI::AdminLogData> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mLogType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDatePosted;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTimePosted;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mParameters;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mKeys;
+    ::OreUI::Property<::std::string, ::std::string>       mLogType;
+    ::OreUI::Property<::std::string, ::std::string>       mDatePosted;
+    ::OreUI::Property<::std::string, ::std::string>       mTimePosted;
+    ::OreUI::PropertyVector<::std::string, ::std::string> mParameters;
+    ::OreUI::PropertyVector<::std::string, ::std::string> mKeys;
     // NOLINTEND
 
 public:

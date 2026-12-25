@@ -11,6 +11,7 @@
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 #include "mc/world/actor/ActorFilterGroup.h"
 #include "mc/world/actor/TempEPtr.h"
+#include "mc/world/actor/TempEPtrBase.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/TemptBaseGoal.h"
 #include "mc/world/filters/FilterGroup.h"
@@ -20,6 +21,7 @@
 // auto generated forward declare list
 // clang-format off
 class Mob;
+class Player;
 struct GoalId;
 // clang-format on
 

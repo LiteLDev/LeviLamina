@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -24,7 +25,7 @@ public:
     ::Mob&                                      mMob;
     ::std::unique_ptr<::PetSleepWithOwnerState> mState;
     ::Vec3                                      mBedTargetPos;
-    ::ll::UntypedStorage<8, 40>                 mOwner;
+    ::TempEPtr<::Mob>                           mOwner;
     // NOLINTEND
 
 public:

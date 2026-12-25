@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/sound/SoundMapping.h"
+#include "mc/client/sound/VolumeMultipliers.h"
 #include "mc/deps/audio/SoundPauseSource.h"
 #include "mc/deps/audio/SoundPlayerInterface.h"
 #include "mc/deps/core/file/PathBuffer.h"
@@ -77,7 +78,7 @@ public:
     ::std::vector<::Bedrock::PubSub::Subscription>                   mSoundCategoryVolumeOptionSubscriptions;
     ::Bedrock::NonOwnerPointer<::ResourcePackManager>                mResourceManager;
     ::Bedrock::NonOwnerPointer<::LinkedAssetValidator>               mLinkedAssetValidator;
-    ::ll::UntypedStorage<4, 140>                                     mMusicVolumeMultipliers;
+    ::VolumeMultipliers<5>                                           mMusicVolumeMultipliers;
     float                                                            mMainVolume;
     float                                                            mTTSVolume;
     bool                                                             mMuted;

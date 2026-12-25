@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#include "mc/deps/shared_types/util/Reference.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,7 +18,7 @@ struct PlanterItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>        mBlock;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0> mBlock;
     ::std::vector<::SharedTypes::Legacy::BlockDescriptor> mUseOn;
     bool                                                  mReplaceBlockItem;
     // NOLINTEND

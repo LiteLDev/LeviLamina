@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class CopyOnWriteBuffer; }
 namespace webrtc { class FieldTrialsView; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 struct srtp_event_data_t;
 // clang-format on
 

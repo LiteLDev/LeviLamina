@@ -14,6 +14,7 @@
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
 #include "mc/world/actor/ActorType.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/phys/HitResult.h"
 
@@ -105,7 +106,7 @@ public:
     bool                                                                     mHitNearestPassenger;
     bool                                                                     mIsHoming;
     ::ActorUniqueID                                                          mPendingTargetID;
-    ::ll::UntypedStorage<8, 40>                                              mTarget;
+    ::TempEPtr<::Actor>                                                      mTarget;
     ::ActorUniqueID                                                          mTargetID;
     ::Vec3                                                                   mTargetDelta;
     int                                                                      mFlightSteps;

@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/gameplay/data/gameplayui/ContainerColorMode.h"
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,8 +21,8 @@ class ContainerColorModeQuery : public ::OreUI::QueryBase<::OreUI::ContainerColo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mColorMode;
-    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
+    ::OreUI::Property<::GameplayUI::ContainerColorMode, ::GameplayUI::ContainerColorMode> mColorMode;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>                        mContext;
     // NOLINTEND
 
 public:

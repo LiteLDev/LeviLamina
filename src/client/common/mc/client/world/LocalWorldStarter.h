@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/world/IWorldStorageHandler.h"
 #include "mc/client/world/StartLocalWorldResult.h"
+#include "mc/deps/core/threading/Async.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -30,7 +31,7 @@ public:
     ::std::function<bool()>                                              mHasValidCrossPlatformSkin;
     ::Core::FileSystem&                                                  mFileSystem;
     ::std::function<void(::World::RecentlyPlayedPendingTargetData)>      mPrepareRecentlyPlayedTarget;
-    ::ll::UntypedStorage<8, 16>                                          mServerStartupResult;
+    ::Bedrock::Threading::Async<void>                                    mServerStartupResult;
     ::std::optional<::World::StartLocalWorldResult>                      mStartLocalWorldErrorOverride;
     ::std::optional<::World::IWorldStorageHandler::DuplicateWorldResult> mBackupLocalWorldErrorOverride;
     // NOLINTEND

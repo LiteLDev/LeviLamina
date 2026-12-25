@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/level/block/BlockVolumeBase.h"
 
@@ -15,7 +16,6 @@ class ChunkPos;
 class ListBlockVolumeIterator;
 #endif
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class ListBlockVolume : public ::BlockVolumeBase {

@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_26_20/block/MultiBlockPart.h"
+#include "mc/platform/brstd/bitset.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/block/components/IBlockComponent.h"
 #include "mc/world/level/block/traits/block_trait/MultiBlockPlacementDirectionBehavior.h"
 
@@ -18,7 +20,6 @@ class BlockPos;
 class BlockSource;
 class CircuitSystem;
 namespace BlockEvents { class BlockBreakEvent; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct BlockPart;
 // clang-format on
 
@@ -28,7 +29,7 @@ public:
     // NOLINTBEGIN
     uchar                                              mDirection;
     uchar                                              mPartCount;
-    ::ll::UntypedStorage<1, 1>                         mSnowLoggableParts;
+    ::brstd::bitset<4, uchar>                          mSnowLoggableParts;
     ::BlockTrait::MultiBlockPlacementDirectionBehavior mPlacementBehavior;
     // NOLINTEND
 

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,13 +19,13 @@ class AccountCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::AccountCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Social::AccountSystem>                          mAccountSystem;
-    ::Bedrock::PubSub::Subscription                                     mSignInStatusSubscription;
-    ::Bedrock::PubSub::Subscription                                     mCommandSignInSubscription;
-    bool                                                                mSignInInFlight;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSignInToXboxLive;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancelSignInToXboxLive;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSignInToPlatformNetwork;
+    ::std::shared_ptr<::Social::AccountSystem>         mAccountSystem;
+    ::Bedrock::PubSub::Subscription                    mSignInStatusSubscription;
+    ::Bedrock::PubSub::Subscription                    mCommandSignInSubscription;
+    bool                                               mSignInInFlight;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSignInToXboxLive;
+    ::OreUI::Detail::CallableImpl<void>                mCancelSignInToXboxLive;
+    ::OreUI::Detail::CallableImpl<void>                mSignInToPlatformNetwork;
     // NOLINTEND
 
 public:

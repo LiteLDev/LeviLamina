@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_A)
 #include "mc/events/NetworkType.h"
+#endif
+#include "mc/platform/brstd/function_ref.h"
+#if defined(LL_PLAT_A)
 #include "mc/util/IsMarketplaceContent.h"
 #endif
 #include "mc/util/PerfContextEvent.h"
@@ -22,7 +25,6 @@ class PerfContextTrackerReport;
 #if !defined(LL_PLAT_S)
 class PerfContextTrackerReportLite;
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class PerfContextTracker {

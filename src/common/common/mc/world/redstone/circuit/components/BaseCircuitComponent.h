@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/RefCountedSet.h"
 #include "mc/world/level/BlockPos.h"
 #include "mc/world/redstone/circuit/components/CircuitComponentList.h"
 #include "mc/world/redstone/circuit/components/CircuitComponentType.h"
@@ -20,7 +21,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::CircuitComponentList                         mSources;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mDestinations;
+    ::Core::RefCountedSet<::BaseCircuitComponent*> mDestinations;
     bool                                           mIgnoreFirstUpdate;
     bool                                           mIsFirstTime;
     bool                                           mNeedsUpdate;

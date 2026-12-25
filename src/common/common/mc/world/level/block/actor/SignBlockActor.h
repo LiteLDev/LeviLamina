@@ -9,6 +9,7 @@
 #include "mc/input/NewInteractionModel.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/network/packet/OpenSignPacket.h"
+#include "mc/platform/brstd/move_only_function.h"
 #include "mc/textobject/TextObjectRoot.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
 #include "mc/world/level/block/actor/BlockActorType.h"
@@ -120,9 +121,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        bool                                           mIsWaitingForChangeClear;
-        ::OpenSignPacket                               mOpenSignPacket;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mSendPacket;
+        bool                                                 mIsWaitingForChangeClear;
+        ::OpenSignPacket                                     mOpenSignPacket;
+        ::brstd::move_only_function<void(::OpenSignPacket&)> mSendPacket;
         // NOLINTEND
     };
 

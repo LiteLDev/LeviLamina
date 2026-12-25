@@ -2,13 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if defined(LL_PLAT_A)
-#include "mc/deps/core/container/small_vector.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+#endif
 namespace dragon::streampacking { class FieldData; }
 #if defined(LL_PLAT_A)
 namespace dragon::streampacking { class StreamField; }

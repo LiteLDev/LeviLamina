@@ -3,20 +3,20 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/scripting/modules/minecraft/events/ScriptFilteredEventSignal.h"
 
 // auto generated forward declare list
 // clang-format off
 class ServerLevel;
+namespace ScriptModuleMinecraft { struct EmptyFilter; }
 namespace ScriptModuleMinecraft { struct ScriptModuleShutdownBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptModuleStartupBeforeEvent; }
 namespace ScriptModuleMinecraft { struct ScriptWatchdogTerminateBeforeEvent; }
 namespace Scripting { class ModuleBindingBuilder; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-#if defined(LL_PLAT_A)
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
-#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -58,12 +58,24 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope  mScope;
-    ::ll::UntypedStorage<8, 16>     mHandle;
-    ::gsl::not_null<::ServerLevel*> mLevel;
-    ::ll::UntypedStorage<8, 32>     mBeforeWatchdogTerminateSignal;
-    ::ll::UntypedStorage<8, 32>     mBeforeModuleStartupSignal;
-    ::ll::UntypedStorage<8, 32>     mBeforeModuleShutdownSignal;
+    ::Scripting::WeakLifetimeScope                                                    mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemBeforeEvents> mHandle;
+    ::gsl::not_null<::ServerLevel*>                                                   mLevel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptWatchdogTerminateBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
+        mBeforeWatchdogTerminateSignal;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptModuleStartupBeforeEvent,
+        (::Scripting::Privilege)2,
+        ::ScriptModuleMinecraft::EmptyFilter>>
+        mBeforeModuleStartupSignal;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFilteredEventSignal<
+        ::ScriptModuleMinecraft::ScriptModuleShutdownBeforeEvent,
+        (::Scripting::Privilege)1,
+        ::ScriptModuleMinecraft::EmptyFilter>>
+        mBeforeModuleShutdownSignal;
     // NOLINTEND
 
 public:

@@ -2,10 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/script_engine/scripting/Closure.h"
+
 // auto generated forward declare list
 // clang-format off
 class ScriptDeferredFlushTracker;
-namespace Scripting { template <typename T0, typename... T1> class Closure; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -38,12 +40,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        uint                                                                id;
-        uint                                                                lastTick;
-        ::ScriptModuleMinecraft::ScriptTickSignal::IntervalStatus           status;
-        uint                                                                initialInterval;
-        uint                                                                currentInterval;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(120, 128)> closure;
+        uint                                                                  id;
+        uint                                                                  lastTick;
+        ::ScriptModuleMinecraft::ScriptTickSignal::IntervalStatus             status;
+        uint                                                                  initialInterval;
+        uint                                                                  currentInterval;
+        ::std::variant<::Scripting::Closure<void()>, ::std::function<void()>> closure;
         // NOLINTEND
 
     public:

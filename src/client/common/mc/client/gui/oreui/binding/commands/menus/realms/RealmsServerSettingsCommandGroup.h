@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
+#include "mc/client/network/realms/RealmsServerMode.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -19,13 +21,13 @@ class RealmsServerSettingsCommandGroup : public ::OreUI::CommandGroupBase<::OreU
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager> mRealmsServerSettingsManager;
-    ::TaskGroup                                                          mTaskGroup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mFetchRealmsServerMode;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerMode;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerMaxPlayerCount;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerRenderDist;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)>  mSetRealmsServerSimDist;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsServerSettingsManager>   mRealmsServerSettingsManager;
+    ::TaskGroup                                                            mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64>                             mFetchRealmsServerMode;
+    ::OreUI::Detail::CallableImpl<void, int64, ::Realms::RealmsServerMode> mSetRealmsServerMode;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerMaxPlayerCount;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerRenderDist;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                        mSetRealmsServerSimDist;
     // NOLINTEND
 
 public:

@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/PackSource.h"
 
 // auto generated forward declare list
 // clang-format off
 class Pack;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct CompositePackSourceOptions;
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;

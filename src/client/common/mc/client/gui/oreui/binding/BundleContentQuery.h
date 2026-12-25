@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/ContainerItemPropertyObject.h"
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,9 +21,9 @@ class BundleContentQuery : public ::OreUI::QueryBase<::OreUI::BundleContentQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>               mItems;
-    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
-    int                                                            mBundleID;
+    ::OreUI::PropertyVector<::OreUI::ContainerItemPropertyObject, ::OreUI::ContainerItemPropertyObject> mItems;
+    ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext>                                      mContext;
+    int                                                                                                 mBundleID;
     // NOLINTEND
 
 public:

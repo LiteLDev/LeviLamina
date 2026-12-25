@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/ExperiencePlayerCountObject.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/FetchStatus.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -19,8 +23,8 @@ class ExperiencePlayerCountsQuery : public ::OreUI::QueryBase<::OreUI::Experienc
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>          mFetchStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>          mPlayerCounts;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>                                       mFetchStatus;
+    ::OreUI::PropertyVector<::OreUI::ExperiencePlayerCountObject, ::OreUI::ExperiencePlayerCountObject> mPlayerCounts;
     ::Bedrock::NotNullNonOwnerPtr<::ExperienceSystemsManager> mExperienceSystemsManager;
     ::TaskGroup                                               mTaskGroup;
     // NOLINTEND

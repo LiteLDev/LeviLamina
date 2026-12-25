@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 #if defined(LL_PLAT_A)
@@ -10,7 +13,6 @@ namespace Gameface { struct BackendTextureStorageDependencies; }
 namespace Gameface { struct VisitedRenderTarget; }
 namespace Gameface { struct VisitedSampler; }
 namespace Gameface { struct VisitedTexture; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { struct ClientTexture; }
 namespace renoir { struct DepthStencilTexture; }
 namespace renoir { struct DepthStencilTextureObject; }

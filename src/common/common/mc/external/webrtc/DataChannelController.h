@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/DataChannelEventObserverInterface.h"
 #include "mc/external/webrtc/DataChannelInterface.h"
 #if !defined(LL_PLAT_A)
@@ -30,6 +29,7 @@ namespace webrtc { class Thread; }
 namespace webrtc { struct DataChannelStats; }
 namespace webrtc { struct InternalDataChannelInit; }
 namespace webrtc { struct SendDataParams; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class RTCErrorOr; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on

@@ -30,7 +30,6 @@ namespace Bedrock::Threading::AsyncResult { template <typename T0> struct Result
 #endif
 namespace Json { class Value; }
 namespace JsonRpc { class JsonRpcError; }
-namespace PackCommand { struct PackCommandResult; }
 namespace Safety { struct TextFilterResult; }
 struct AsyncJoinAllow;
 struct AsyncJoinDeny;
@@ -40,7 +39,85 @@ struct MinecraftServiceKeyInfo;
 namespace TaskDetails {
 
 template <typename T0, typename T1>
-class BackgroundTaskDetails {};
+class BackgroundTaskDetails : public ::Bedrock::Threading::IAsyncResult<void> {
+public:
+    // BackgroundTaskDetails inner types define
+    using AsyncResultType = void;
+
+    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<void> const&)>;
+
+#if !defined(LL_PLAT_A)
+    using InputTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<T1>;
+#endif
+
+    using PredecessorHandle = ::Bedrock::Threading::SharedAsync<T1>;
+
+#if !defined(LL_PLAT_A)
+    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<void>;
+#endif
+
+    using TaskFunction = ::brstd::move_only_function<void(T1)>;
+
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<1, 2>                     mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
+    // NOLINTEND
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~BackgroundTaskDetails() /*override*/;
+
+    virtual void getResult() const /*override*/;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    explicit BackgroundTaskDetails(::brstd::move_only_function<void(T1)>);
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    // NOLINTBEGIN
+    BackgroundTaskDetails& operator=(BackgroundTaskDetails const&);
+
+    BackgroundTaskDetails();
+
+    BackgroundTaskDetails(BackgroundTaskDetails const&);
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
+#endif
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+    MCNAPI void $getResult() const;
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    MCNAPI static void** $vftableForAsyncBase();
+#endif
+
+    MCNAPI static void** $vftableForIAsyncGetResult();
+
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
+    // NOLINTEND
+};
 
 template <>
 class BackgroundTaskDetails<bool, bool> : public ::Bedrock::Threading::IAsyncResult<bool> {
@@ -65,9 +142,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk75ad20;
-    ::ll::UntypedStorage<1, 2>                     mUnk7db8cd;
-    ::ll::UntypedStorage<1, 2>                     mUnkc6117f;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<1, 2>                     mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -154,9 +231,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk7ec9fc;
-    ::ll::UntypedStorage<8, 80>                    mUnkbfbdef;
-    ::ll::UntypedStorage<1, 2>                     mUnk734028;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 80>                    mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -239,8 +316,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk8928b0;
-    ::ll::UntypedStorage<1, 2>                     mUnkf79d27;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -329,9 +406,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkc4513d;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnk68359e;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(416, 360)> mUnkf821ee;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnk6af1ac;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(416, 360)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -433,9 +510,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnk2f0734;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnk18f13a;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(384, 304)> mUnk1b60af;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnk6af1ac;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(384, 304)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -528,9 +605,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkafd2cd;
-    ::ll::UntypedStorage<8, 80>                      mUnk984693;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnkab2863;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 80>                      mUnk6af1ac;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -614,9 +691,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnk81e451;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnkae1763;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(296, 240)> mUnk7fa0fd;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)>  mUnk6af1ac;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(296, 240)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -708,9 +785,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk3886fe;
-    ::ll::UntypedStorage<1, 2>                     mUnkc22656;
-    ::ll::UntypedStorage<8, 24>                    mUnk186d95;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<1, 2>                     mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -795,8 +872,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk9a8dfe;
-    ::ll::UntypedStorage<8, 24>                    mUnkb19207;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -872,8 +949,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk655c17;
-    ::ll::UntypedStorage<8, 24>                    mUnk5ebeae;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -962,9 +1039,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnk7f66d2;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnk76d583;
-    ::ll::UntypedStorage<8, 24>                      mUnkf23a8e;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                      mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1062,9 +1139,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk384aff;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnka6a6d8;
-    ::ll::UntypedStorage<8, 24>                    mUnk7c5b4a;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1167,9 +1244,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk739b9c;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkabd83c;
-    ::ll::UntypedStorage<8, 24>                    mUnkf22e4a;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1268,9 +1345,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkea0b79;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnkbf7c19;
-    ::ll::UntypedStorage<8, 24>                    mUnkc0c2e9;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1360,8 +1437,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnkeeb05b;
-    ::ll::UntypedStorage<8, 24> mUnkd08b79;
+    ::ll::UntypedStorage<8, 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1417,8 +1494,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk2e5fca;
-    ::ll::UntypedStorage<8, 24>                    mUnkaab8ee;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1489,7 +1566,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk9f97c7;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
     // NOLINTEND
 
 public:
@@ -1591,9 +1668,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkf0f3f7;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)> mUnk82fcc2;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 96)> mUnk211136;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 96)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1680,9 +1757,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnk30b46e;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnkab5842;
-    ::ll::UntypedStorage<8, 24>                      mUnk106ddd;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                      mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1766,9 +1843,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk22fe73;
-    ::ll::UntypedStorage<8, 24>                    mUnkbea698;
-    ::ll::UntypedStorage<8, 24>                    mUnkbfd8ca;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24>                    mUnk6af1ac;
+    ::ll::UntypedStorage<8, 24>                    mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1846,8 +1923,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk2d023c;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk59f804;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnkcad492;
     // NOLINTEND
 
 public:
@@ -1912,85 +1989,6 @@ public:
 };
 
 template <>
-class BackgroundTaskDetails<void, bool> : public ::Bedrock::Threading::IAsyncResult<void> {
-public:
-    // BackgroundTaskDetails<void, bool> inner types define
-    using AsyncResultType = void;
-
-    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<void> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using InputTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<bool>;
-#endif
-
-    using PredecessorHandle = ::Bedrock::Threading::SharedAsync<bool>;
-
-#if !defined(LL_PLAT_A)
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<void>;
-#endif
-
-    using TaskFunction = ::brstd::move_only_function<void(bool)>;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk1726f4;
-    ::ll::UntypedStorage<1, 2>                     mUnka7faa1;
-    ::ll::UntypedStorage<1, 2>                     mUnk72f65b;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~BackgroundTaskDetails() /*override*/;
-
-    virtual void getResult() const /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit BackgroundTaskDetails(::brstd::move_only_function<void(bool)>);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    BackgroundTaskDetails& operator=(BackgroundTaskDetails const&);
-    BackgroundTaskDetails();
-    BackgroundTaskDetails(BackgroundTaskDetails const&);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $getResult() const;
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    MCNAPI static void** $vftableForAsyncBase();
-#endif
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
 class BackgroundTaskDetails<void, ::Bedrock::Http::Response> : public ::Bedrock::Threading::IAsyncResult<void> {
 public:
     // BackgroundTaskDetails<void, Bedrock::Http::Response> inner types define
@@ -2013,9 +2011,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnk12930e;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)> mUnkc6d37f;
-    ::ll::UntypedStorage<1, 2>                      mUnk1c2ddb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(112, 88)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                      mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2094,9 +2092,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnka91e12;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnkf56160;
-    ::ll::UntypedStorage<1, 2>                       mUnk48974d;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>   mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(288, 264)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                       mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2178,9 +2176,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnk2ec083;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 96)> mUnk2d62fd;
-    ::ll::UntypedStorage<1, 2>                      mUnk780b62;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 96)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                      mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2265,9 +2263,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk6ec51f;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk537e92;
-    ::ll::UntypedStorage<1, 2>                     mUnk1ec8fb;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2355,9 +2353,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk98232e;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnkf93198;
-    ::ll::UntypedStorage<1, 2>                     mUnk625acd;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2452,9 +2450,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk6ab3db;
-    ::ll::UntypedStorage<8, 32>                    mUnk2f6ef5;
-    ::ll::UntypedStorage<1, 2>                     mUnk595671;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 32>                    mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2535,9 +2533,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk1239ef;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 56)> mUnkd95c02;
-    ::ll::UntypedStorage<1, 2>                     mUnkcaf1a3;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 56)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2612,9 +2610,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkc8a766;
-    ::ll::UntypedStorage<8, 24>                    mUnk475645;
-    ::ll::UntypedStorage<1, 2>                     mUnkc0cb86;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 24>                    mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2688,9 +2686,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mUnk665853;
-    ::ll::UntypedStorage<4, 8>  mUnk9a0272;
-    ::ll::UntypedStorage<1, 2>  mUnk297d83;
+    ::ll::UntypedStorage<8, 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<4, 8>  mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>  mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2746,9 +2744,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkdc17b9;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 88)> mUnk3901f8;
-    ::ll::UntypedStorage<1, 2>                      mUnkc33dbe;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>  mUnkd8eb0d;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(120, 88)> mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                      mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2789,81 +2787,6 @@ public:
 };
 
 template <>
-class BackgroundTaskDetails<void, ::PackCommand::PackCommandResult> : public ::Bedrock::Threading::IAsyncResult<void> {
-public:
-    // BackgroundTaskDetails<void, PackCommand::PackCommandResult> inner types define
-    using AsyncResultType = void;
-
-    using CompletionHandler = ::std::function<void(::Bedrock::Threading::IAsyncResult<void> const&)>;
-
-#if !defined(LL_PLAT_A)
-    using InputTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<::PackCommand::PackCommandResult>;
-#endif
-
-    using PredecessorHandle = ::Bedrock::Threading::SharedAsync<::PackCommand::PackCommandResult>;
-
-#if !defined(LL_PLAT_A)
-    using ResultTraits = ::Bedrock::Threading::AsyncResult::ResultTraits<void>;
-#endif
-
-    using TaskFunction = ::brstd::move_only_function<void(::PackCommand::PackCommandResult)>;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk666202;
-    ::ll::UntypedStorage<1, 2>                     mUnk33cd99;
-    ::ll::UntypedStorage<1, 2>                     mUnk74a3bf;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual ~BackgroundTaskDetails() /*override*/;
-
-    virtual void getResult() const /*override*/;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit BackgroundTaskDetails(::brstd::move_only_function<void(::PackCommand::PackCommandResult)>);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    BackgroundTaskDetails& operator=(BackgroundTaskDetails const&);
-    BackgroundTaskDetails();
-    BackgroundTaskDetails(BackgroundTaskDetails const&);
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $getResult() const;
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-
-    MCNAPI static void** $vftableForIAsyncGetResult();
-#endif
-    // NOLINTEND
-};
-
-template <>
 class BackgroundTaskDetails<void, ::Safety::TextFilterResult> : public ::Bedrock::Threading::IAsyncResult<void> {
 public:
     // BackgroundTaskDetails<void, Safety::TextFilterResult> inner types define
@@ -2886,9 +2809,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnk57c2c2;
-    ::ll::UntypedStorage<8, 80>                    mUnk2d4f92;
-    ::ll::UntypedStorage<1, 2>                     mUnka79089;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<8, 80>                    mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:
@@ -2963,9 +2886,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkb04a2a;
-    ::ll::UntypedStorage<1, 2>                     mUnkeefd7e;
-    ::ll::UntypedStorage<1, 2>                     mUnk2e45a3;
+    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mUnkd8eb0d;
+    ::ll::UntypedStorage<1, 2>                     mUnk6af1ac;
+    ::ll::UntypedStorage<1, 2>                     mUnkcad492;
     // NOLINTEND
 
 public:

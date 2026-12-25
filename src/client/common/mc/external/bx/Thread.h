@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/bx/MpScUnboundedBlockingQueue.h"
 #include "mc/external/bx/Semaphore.h"
 
 namespace bx {
@@ -13,12 +14,12 @@ public:
     // NOLINTBEGIN
     alignas(16) uchar m_internal[64];
     int (*m_fn)(::bx::Thread*, void*);
-    void*                                           m_userData;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 224> m_queue;
-    ::bx::Semaphore                                 m_sem;
-    uint                                            m_stackSize;
-    int                                             m_exitCode;
-    bool                                            m_running;
+    void*                                  m_userData;
+    ::bx::MpScUnboundedBlockingQueue<void> m_queue;
+    ::bx::Semaphore                        m_sem;
+    uint                                   m_stackSize;
+    int                                    m_exitCode;
+    bool                                   m_running;
     // NOLINTEND
 
 public:

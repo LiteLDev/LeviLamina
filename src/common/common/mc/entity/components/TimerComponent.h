@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/util/WeightedChoices.h"
+
 // auto generated forward declare list
 // clang-format off
 class Actor;
@@ -16,15 +19,15 @@ struct TimerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    int                         mTime;
-    uint64                      mTimeStamp;
-    bool                        mHasExecuted;
-    bool                        mLooping;
-    int                         mStartTime;
-    bool                        mRandomInterval;
-    int                         mMinTime;
-    int                         mMaxTime;
-    ::ll::UntypedStorage<8, 24> mTimeChoices;
+    int                      mTime;
+    uint64                   mTimeStamp;
+    bool                     mHasExecuted;
+    bool                     mLooping;
+    int                      mStartTime;
+    bool                     mRandomInterval;
+    int                      mMinTime;
+    int                      mMaxTime;
+    ::WeightedChoices<float> mTimeChoices;
     // NOLINTEND
 
 public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,9 +19,9 @@ class StaticComponentTelemetryCommandGroup
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::TelemetryManager&                                          mTelemetryManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRecordStaticElementHoveredOrFocused;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRecordStaticElementPressed;
+    ::OreUI::TelemetryManager&                         mTelemetryManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mRecordStaticElementHoveredOrFocused;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mRecordStaticElementPressed;
     // NOLINTEND
 
 public:

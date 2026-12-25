@@ -3,9 +3,17 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
+#endif
 #include "mc/gameplayhandlers/CoordinatorResult.h"
 #if !defined(LL_PLAT_A)
 #include "mc/gameplayhandlers/EventHandlerDispatcher.h"
+#include "mc/gameplayhandlers/ScriptingEventHandler.h"
 #endif
 #include "mc/scripting/event_handlers/ScriptEventHandler.h"
 #if !defined(LL_PLAT_A)
@@ -14,9 +22,6 @@
 
 // auto generated forward declare list
 // clang-format off
-#if !defined(LL_PLAT_A)
-class ScriptingEventHandler;
-#endif
 namespace ScriptModuleMinecraft { class ScriptSystemBeforeEvents; }
 #if defined(LL_PLAT_A)
 namespace Scripting { class WeakLifetimeScope; }

@@ -4,18 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/util/random/XoroshiroPositionalRandomFactory.h"
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+
+// auto generated forward declare list
+// clang-format off
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+// clang-format on
 
 class AquiferNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56>              mBarrierNoise;
-    ::ll::UntypedStorage<8, 56>              mFluidLevelFloodednessNoise;
-    ::ll::UntypedStorage<8, 56>              mLavaNoise;
-    ::ll::UntypedStorage<8, 56>              mFluidLevelSpreadNoise;
-    ::XoroshiroPositionalRandomFactory const mPositionalRandomFactory;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mBarrierNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mFluidLevelFloodednessNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mLavaNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mFluidLevelSpreadNoise;
+    ::XoroshiroPositionalRandomFactory const                                            mPositionalRandomFactory;
     // NOLINTEND
 
 public:

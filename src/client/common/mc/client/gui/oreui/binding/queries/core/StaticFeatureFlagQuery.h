@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class StaticFeatureFlagQuery : public ::OreUI::QueryBase<::OreUI::StaticFeatureF
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mEnabled;
-    ::std::vector<::std::string>                     mFlags;
+    ::OreUI::Property<bool, bool> mEnabled;
+    ::std::vector<::std::string>  mFlags;
     // NOLINTEND
 
 public:

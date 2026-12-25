@@ -9,6 +9,7 @@
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/legacy/ActorUniqueID.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/BlockChangedEventTarget.h"
 #include "mc/world/level/ChunkPos.h"
 #include "mc/world/level/LevelListener.h"
@@ -74,7 +75,6 @@ class Weather;
 class WorldGenerator;
 namespace Poi { class Manager; }
 namespace br::worldgen { class StructureSetRegistry; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { class Color; }
 struct ActorBlockSyncMessage;
 struct ActorChunkTransferEntry;

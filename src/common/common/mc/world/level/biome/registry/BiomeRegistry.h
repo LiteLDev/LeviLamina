@@ -6,6 +6,10 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
+#include "mc/util/TagRegistry.h"
 #include "mc/world/level/biome/registry/WellKnownBiomeTags.h"
 
 // auto generated forward declare list
@@ -23,9 +27,6 @@ class LevelStorage;
 class LinkedAssetValidator;
 class ResourcePackManager;
 class WellKnownTagID;
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 namespace cereal { struct ReflectionCtx; }
 #if !defined(LL_PLAT_A)
 struct BiomeHashType;
@@ -34,13 +35,8 @@ struct BiomeIdType;
 struct BiomeJsonDocumentGlue;
 struct BiomeJsonDocumentGlueResolvedBiomeData;
 struct BiomeTagIDType;
-#if defined(LL_PLAT_A)
 struct BiomeTagSetIDType;
-#endif
 struct DimensionType;
-#if defined(LL_PLAT_A)
-template <typename T0, typename T1> class TagRegistry;
-#endif
 template <typename T0> struct IDType;
 // clang-format on
 
@@ -83,17 +79,17 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 104)>                      mTagRegistry;
-    ::WellKnownBiomeTags const                                            mWellKnownBiomeTags;
-    bool                                                                  mSurfaceBuildersResolved;
-    bool                                                                  mClientInitialized;
-    ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>              mBiomesByName;
-    ::ll::UntypedStorage<8, 24>                                           mBiomesById;
-    ::std::vector<::std::pair<::BiomeIdType const, ::std::string const&>> mRemovedBiomesIdAndFullName;
-    uint                                                                  mNextCustomBiomeId;
-    ::std::atomic<bool>                                                   mClosedForRegistration;
-    ::Biome*                                                              mEmptyBiome;
-    ::Bedrock::PubSub::Subscription                                       mOnSaveSubscription;
+    ::TagRegistry<::IDType<::BiomeTagIDType>, ::IDType<::BiomeTagSetIDType>> mTagRegistry;
+    ::WellKnownBiomeTags const                                               mWellKnownBiomeTags;
+    bool                                                                     mSurfaceBuildersResolved;
+    bool                                                                     mClientInitialized;
+    ::std::unordered_map<uint64, ::std::unique_ptr<::Biome>>                 mBiomesByName;
+    ::ll::UntypedStorage<8, 24>                                              mBiomesById;
+    ::std::vector<::std::pair<::BiomeIdType const, ::std::string const&>>    mRemovedBiomesIdAndFullName;
+    uint                                                                     mNextCustomBiomeId;
+    ::std::atomic<bool>                                                      mClosedForRegistration;
+    ::Biome*                                                                 mEmptyBiome;
+    ::Bedrock::PubSub::Subscription                                          mOnSaveSubscription;
     ::Bedrock::PubSub::Subscription                          mOnLevelStorageManagerStartLeaveGameSubscription;
     ::std::vector<::BiomeRegistry::SeasonTextureRowSettings> mSeasonTextureRowSettings;
     // NOLINTEND

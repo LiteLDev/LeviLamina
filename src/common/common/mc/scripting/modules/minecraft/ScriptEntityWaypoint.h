@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptEntityVisibilityRules.h"
 #include "mc/scripting/modules/minecraft/ScriptWaypoint.h"
 
@@ -18,7 +19,6 @@ namespace ScriptModuleMinecraft { struct ScriptWaypointTextureSelector; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -27,8 +27,8 @@ class ScriptEntityWaypoint : public ::ScriptModuleMinecraft::ScriptWaypoint {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptEntityVisibilityRules const mEntityRules;
-    ::ll::UntypedStorage<8, 32>                                mEntity;
+    ::ScriptModuleMinecraft::ScriptEntityVisibilityRules const                       mEntityRules;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> const mEntity;
     // NOLINTEND
 
 public:

@@ -10,15 +10,17 @@
 #include "mc/world/level/biome/components/BiomeComponentBase.h"
 #if !defined(LL_PLAT_A)
 #include "mc/world/level/block/NoiseBlockSpecifier.h"
-#endif
 #include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class Block;
 #if defined(LL_PLAT_A)
 struct NoiseBlockSpecifier;
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+template <bool T0, typename T1> class NormalNoiseImpl;
 #endif
 // clang-format on
 

@@ -25,6 +25,7 @@ class Player;
 class Vec3;
 struct ActorDefinitionIdentifier;
 struct HurtParameters;
+struct ItemStackNetIdTag;
 struct VariantParameterList;
 // clang-format on
 

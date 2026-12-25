@@ -25,7 +25,8 @@ class VanillaSceneFactory : public ::SceneFactory {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mDevConsoleScreenFactory;
+    ::brstd::move_only_function<::std::shared_ptr<::BaseScreen>(::SceneCreationUtils::ScreenCreator&)>
+        mDevConsoleScreenFactory;
     // NOLINTEND
 
 public:

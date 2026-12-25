@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,10 +19,10 @@ class MainMenuGateQuery : public ::OreUI::QueryBase<::OreUI::MainMenuGateQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::function<::MainMenu::Gate*()>             mMainMenuGateProvider;
-    ::MainMenu::Gate*                                mMainMenuGate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsOpen;
-    ::Bedrock::PubSub::Subscription                  mOpenedSubscription;
+    ::std::function<::MainMenu::Gate*()> mMainMenuGateProvider;
+    ::MainMenu::Gate*                    mMainMenuGate;
+    ::OreUI::Property<bool, bool>        mIsOpen;
+    ::Bedrock::PubSub::Subscription      mOpenedSubscription;
     // NOLINTEND
 
 public:

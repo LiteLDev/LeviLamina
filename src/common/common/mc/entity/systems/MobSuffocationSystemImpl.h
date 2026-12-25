@@ -3,9 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#endif
 #include "mc/deps/ecs/strict/EntityModifier.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/strict/EntityModifierBase.h"
+#include "mc/deps/ecs/strict/Global.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
@@ -21,6 +26,9 @@ struct AABBShapeComponent;
 struct ActorInWallDetectionComponent;
 struct ActorMovementTickNeededComponent;
 struct ActorRotationComponent;
+#if defined(LL_PLAT_S)
+struct LocalConstBlockSourceFactoryComponent;
+#endif
 struct MobFlagComponent;
 struct MobIsSuffocatingFlagComponent;
 struct OffsetsComponent;
@@ -32,13 +40,7 @@ struct SynchedActorDataComponent;
 struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 template <typename T0> class Optional;
-#if !defined(LL_PLAT_S)
-template <typename... T0> class EntityModifier;
-#endif
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
@@ -61,11 +63,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 96>   mMainView;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
-        ::GetAttachPositionViews      mAttachViews;
-        ::ll::UntypedStorage<8, 56>   mPlayerPassengers;
-        ::ll::UntypedStorage<8, 8>    mModifier;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorMovementTickNeededComponent, ::MobFlagComponent>,
+            ::ActorInWallDetectionComponent const,
+            ::StateVectorComponent const,
+            ::AABBShapeComponent const,
+            ::SynchedActorDataComponent const,
+            ::OffsetsComponent const,
+            ::Optional<::VehicleComponent const>>
+                                                                                           mMainView;
+        ::ViewEachWithBlockSourceArgs                                                      mBlockSource;
+        ::GetAttachPositionViews                                                           mAttachViews;
+        ::ViewT<::StrictEntityContext, ::Include<::PlayerComponent, ::PassengerComponent>> mPlayerPassengers;
+        ::EntityModifier<::MobIsSuffocatingFlagComponent>                                  mModifier;
         // NOLINTEND
 
     public:

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/ThirdPartyServersStatus.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/NetworkWorldData.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
@@ -35,7 +36,7 @@ public:
     ::OreUI::ThirdPartyServersStatus                           mThirdPartyServersStatus;
     ::std::vector<::OreUI::NetworkWorldData>                   mFeaturedWorldData;
     ::std::vector<::OreUI::NetworkWorldData>                   mCreatorWorldData;
-    ::ll::UntypedStorage<4, 12>                                mFetchThirdPartyWorldTask;
+    ::OreUI::FacetTaskTracker<::std::monostate>                mFetchThirdPartyWorldTask;
     bool                                                       mIsDirty;
     // NOLINTEND
 

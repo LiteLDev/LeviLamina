@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/deps/script_core/scripting/JSON.h"
 
@@ -11,7 +12,6 @@
 // clang-format off
 namespace ScriptModuleMinecraft { struct ScriptCustomComponentParameterCacheHandle; }
 namespace ScriptModuleMinecraft { struct ScriptCustomComponentParameters; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 namespace cereal { class DynamicValue; }
 struct ServerScriptManagerEvents;
 // clang-format on
@@ -32,7 +32,8 @@ public:
         // member variables
         // NOLINTBEGIN
         ::Scripting::WeakLifetimeScope mScope;
-        ::ll::UntypedStorage<8, 32>    mCachedParameters;
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCustomComponentParameters>
+            mCachedParameters;
         // NOLINTEND
     };
 

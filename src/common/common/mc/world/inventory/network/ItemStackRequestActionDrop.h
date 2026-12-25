@@ -17,6 +17,7 @@
 class BinaryStream;
 class ReadOnlyBinaryStream;
 namespace Bedrock { template <typename T0, typename T1> class Result; }
+struct ItemStackNetIdTag;
 // clang-format on
 
 class ItemStackRequestActionDrop : public ::ItemStackRequestActionTransferBase {

@@ -4,17 +4,18 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/FetchStatus.h"
+#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#if defined(LL_PLAT_C)
-#include "mc/deps/services/Discriminated.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 class ILocalHydratingLayoutServiceCache;
 #if defined(LL_PLAT_C)
+namespace Bedrock::Services { template <typename T0, auto T1> struct Discriminated; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenMarketplaceBannerFab; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenRealmsUpsellBannerFab; }
 namespace Bedrock::Services::layout::model { struct ClientDrivenRecentlyPlayedFab; }
@@ -39,11 +40,11 @@ class FabQuery : public ::OreUI::QueryBase<::OreUI::FabQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mFetchStatus;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus>      mFetchStatus;
     ::std::unique_ptr<::OreUI::FabObject>                              mFab;
     ::Bedrock::NotNullNonOwnerPtr<::ILocalHydratingLayoutServiceCache> mLocalHydratingLayoutServiceCache;
     ::TaskGroup                                                        mTaskGroup;
-    ::ll::UntypedStorage<8, 16>                                        mFetchTask;
+    ::Bedrock::Threading::SharedAsync<void>                            mFetchTask;
     ::Bedrock::PubSub::Subscription                                    mRefreshSubscription;
     // NOLINTEND
 

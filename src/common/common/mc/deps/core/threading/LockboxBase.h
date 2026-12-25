@@ -3,35 +3,39 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/resources/PackStorage.h"
+#include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/AsyncPromise.h"
+#include "mc/deps/core/threading/SharedAsync.h"
+#include "mc/platform/brstd/flat_set.h"
 
 namespace Bedrock::Threading {
 
 template <typename T0, typename T1>
-class LockboxBase {};
-
-#if !defined(LL_PLAT_A)
-template <>
-class LockboxBase<::PackStorage, ::std::shared_mutex> {
+class LockboxBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_mutex mLockDetails;
-    ::PackStorage       mContent;
+    T1 mLockDetails;
+    T0 mContent;
     // NOLINTEND
-};
-#endif
 
-#if defined(LL_PLAT_A)
-template <>
-class LockboxBase<::PackStorage, ::std::shared_timed_mutex> {
 public:
-    // member variables
+    // prevent constructor by default
     // NOLINTBEGIN
-    ::std::shared_timed_mutex mLockDetails;
-    ::PackStorage             mContent;
+    LockboxBase();
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI ~LockboxBase();
+    // NOLINTEND
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+    MCNAPI void $destructor();
     // NOLINTEND
 };
-#endif
 
 } // namespace Bedrock::Threading

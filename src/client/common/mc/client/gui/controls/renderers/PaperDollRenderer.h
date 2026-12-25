@@ -6,6 +6,7 @@
 #include "mc/client/gui/controls/renderers/MinecraftUICustomRenderer.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/platform/UUID.h"
+#include "mc/platform/brstd/move_only_function.h"
 #include "mc/util/MolangVariableMap.h"
 
 // auto generated forward declare list
@@ -42,26 +43,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::PaperDollRenderer::RotationStyle                   mRotationStyle;
-    ::PaperDollRenderer::RotationStyle                   mPreviousRotationStyle;
-    bool                                                 mUseSelectedSkin;
-    bool                                                 mUseSkinByName;
-    float                                                mDeltaTime;
-    float                                                mElapsedTime;
-    float                                                mRotation;
-    float                                                mTargetRotation;
-    float                                                mCameraTiltInDeg;
-    float                                                mRotationSpeedMultiplier;
-    ::std::string                                        mSkinName;
-    ::mce::UUID                                          mPaperDollPackId;
-    ::std::optional<::std::string>                       mCoCoPieceId;
-    ::std::optional<::HashedString>                      mCoCoEntityIdentifier;
-    int                                                  mPaperDollSkinIdx;
-    bool                                                 mWaitForSkinInitialize;
-    bool                                                 mMarkLocalPlayerAsDirty;
-    bool                                                 mShowPersonaCoCo;
-    bool                                                 mShrinkToFit;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>       mRemoveSkin;
+    ::PaperDollRenderer::RotationStyle mRotationStyle;
+    ::PaperDollRenderer::RotationStyle mPreviousRotationStyle;
+    bool                               mUseSelectedSkin;
+    bool                               mUseSkinByName;
+    float                              mDeltaTime;
+    float                              mElapsedTime;
+    float                              mRotation;
+    float                              mTargetRotation;
+    float                              mCameraTiltInDeg;
+    float                              mRotationSpeedMultiplier;
+    ::std::string                      mSkinName;
+    ::mce::UUID                        mPaperDollPackId;
+    ::std::optional<::std::string>     mCoCoPieceId;
+    ::std::optional<::HashedString>    mCoCoEntityIdentifier;
+    int                                mPaperDollSkinIdx;
+    bool                               mWaitForSkinInitialize;
+    bool                               mMarkLocalPlayerAsDirty;
+    bool                               mShowPersonaCoCo;
+    bool                               mShrinkToFit;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<void(::std::string_view) const> mRemoveSkin;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void(::std::string_view) const> mRemoveSkin;
+#endif
     ::std::unordered_map<::HashedString, ::HashedString> mParticleEffectsMap;
     ::std::shared_ptr<::AnimationComponent>              mAnimationComponent;
     ::MolangVariableMap                                  mVariables;

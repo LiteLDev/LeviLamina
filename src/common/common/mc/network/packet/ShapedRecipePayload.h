@@ -4,6 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/platform/UUID.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
+
+// auto generated forward declare list
+// clang-format off
+struct RecipeNetIdTag;
+// clang-format on
 
 struct ShapedRecipePayload {
 public:
@@ -19,7 +25,7 @@ public:
     int                         mPriority;
     bool                        mAssumeSymmetry;
     ::ll::UntypedStorage<8, 48> mUnlockingRequirement;
-    ::ll::UntypedStorage<4, 4>  mNetId;
+    ::RecipeNetId               mNetId;
     // NOLINTEND
 
 public:

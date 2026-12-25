@@ -9,6 +9,7 @@
 #include "mc/client/world/WorldID.h"
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/EnableQueueForThread.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -28,7 +29,6 @@ class ILevelListCache;
 class LevelData;
 class LevelDbEnv;
 class LevelSettings;
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Social { class IUserManager; }
 struct LevelSummary;
 // clang-format on
@@ -50,7 +50,7 @@ public:
         // NOLINTBEGIN
         ::World::WorldID                                                          mBackupWorldId;
         ::std::optional<::World::IWorldStorageHandler::StartClearPlayerDataError> mStartClearPlayerDataError;
-        ::ll::UntypedStorage<8, 16>                                               mClearPlayerDataTask;
+        ::Bedrock::Threading::Async<void>                                         mClearPlayerDataTask;
         // NOLINTEND
     };
 

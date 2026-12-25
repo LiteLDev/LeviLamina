@@ -3,10 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { class ScriptMobEffectInstance; }
 namespace ScriptModuleMinecraft { struct ScriptActorAddEffectAfterEventIntermediateData; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -23,9 +26,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 32>    mActor;
-    ::ll::UntypedStorage<8, 32>    mEffect;
+    ::Scripting::WeakLifetimeScope                                                         mScope;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>             mActor;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptMobEffectInstance> mEffect;
     // NOLINTEND
 
 public:

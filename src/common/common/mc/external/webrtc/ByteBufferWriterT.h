@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
+// clang-format on
 
 namespace webrtc {
 
@@ -19,7 +21,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mUnkff7974;
+    ::ll::UntypedStorage<8, 24> mUnkd9c772;
     // NOLINTEND
 
 public:

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
@@ -15,10 +16,10 @@ class ScreenLoadTimeTracker : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::TaskGroup                 mTaskGroup;
-    ::IUIEventTelemetry&        mEventing;
-    uint                        mUserId;
-    ::ll::UntypedStorage<8, 16> mCurrentTracker;
+    ::TaskGroup                       mTaskGroup;
+    ::IUIEventTelemetry&              mEventing;
+    uint                              mUserId;
+    ::Bedrock::Threading::Async<void> mCurrentTracker;
     // NOLINTEND
 
 public:

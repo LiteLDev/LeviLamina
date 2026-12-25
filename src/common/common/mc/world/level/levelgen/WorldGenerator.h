@@ -3,8 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/InstancedThreadLocalValue.h"
 #include "mc/world/level/ChunkPos.h"
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/chunk/ChunkSource.h"
 #include "mc/world/level/levelgen/v1/IPreliminarySurfaceProvider.h"
 
@@ -24,12 +24,14 @@ class LevelChunk;
 class Random;
 class StructureFeature;
 class StructureFeatureRegistry;
+namespace br::worldgen { class ChunkAccessor; }
 namespace br::worldgen { class StructureInstance; }
 #if !defined(LL_PLAT_A)
 namespace br::worldgen { struct ChunkStructureAccess; }
 #endif
 namespace br::worldgen { struct Structure; }
 template <typename T0> class buffer_span;
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 class WorldGenerator : public ::ChunkSource, public ::IPreliminarySurfaceProvider {
@@ -58,7 +60,7 @@ public:
     ::std::condition_variable                     mStructureInstanceWaitVar;
     ::std::atomic<int>                            mActiveStructureInstanceCreateCount;
     ::std::unordered_set<::ChunkPos>              mVisitedPositions;
-    ::ll::UntypedStorage<4, 4>                    mThreadLocalHeightmapProvider;
+    ::Bedrock::Threading::InstancedThreadLocalValue<::br::worldgen::ChunkAccessor*> mThreadLocalHeightmapProvider;
     // NOLINTEND
 
 public:

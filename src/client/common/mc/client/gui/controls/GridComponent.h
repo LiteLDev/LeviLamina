@@ -5,30 +5,32 @@
 // auto generated inclusion list
 #include "mc/client/gui/OrientationType.h"
 #include "mc/client/gui/controls/UIComponent.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
 class UIControl;
 class UIControlFactory;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class GridComponent : public ::UIComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::glm::ivec2                                    mDimensions;
-    ::std::shared_ptr<::UIControl>                  mGridItemTemplate;
-    ::std::weak_ptr<::UIControlFactory>             mControlFactory;
-    ::std::string                                   mGridDimensionBinding;
-    ::std::string                                   mCollectionName;
-    ::ui::OrientationType                           mGridRescalingType;
-    ::ui::OrientationType                           mGridFillDirection;
-    int                                             mMaximumGridItems;
-    ::std::vector<::std::shared_ptr<::UIControl>>   mCachedControls;
-    bool                                            mLowMemoryMode;
-    int                                             mPartialCreationStartIndex;
-    int                                             mPartialCreationEndIndex;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mPublisher;
+    ::glm::ivec2                                  mDimensions;
+    ::std::shared_ptr<::UIControl>                mGridItemTemplate;
+    ::std::weak_ptr<::UIControlFactory>           mControlFactory;
+    ::std::string                                 mGridDimensionBinding;
+    ::std::string                                 mCollectionName;
+    ::ui::OrientationType                         mGridRescalingType;
+    ::ui::OrientationType                         mGridFillDirection;
+    int                                           mMaximumGridItems;
+    ::std::vector<::std::shared_ptr<::UIControl>> mCachedControls;
+    bool                                          mLowMemoryMode;
+    int                                           mPartialCreationStartIndex;
+    int                                           mPartialCreationEndIndex;
+    ::Bedrock::PubSub::Publisher<void(uint64), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mPublisher;
     // NOLINTEND
 
 public:

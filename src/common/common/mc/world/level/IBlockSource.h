@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/vanilla_components/IConstBlockSource.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/level/BlockChangedEventTarget.h"
 #include "mc/world/level/ShapeType.h"
@@ -31,7 +32,6 @@ class Level;
 class LevelChunk;
 class LevelSeed64;
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorBlockSyncMessage;
 struct ClipParameters;
 // clang-format on

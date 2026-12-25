@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/world/level/dimension/DimensionType.h"
 
@@ -30,6 +31,7 @@ namespace ScriptModuleMinecraft { struct ScriptLocationInUnloadedChunkError; }
 namespace ScriptModuleMinecraft { struct ScriptLocationOutOfWorldBoundsError; }
 namespace ScriptModuleMinecraft { struct ScriptUnloadedChunksError; }
 namespace ScriptModuleMinecraft { struct ScriptWorldSoundOptions; }
+namespace ScriptModuleMinecraft::Poi { struct ScriptManager; }
 namespace Scripting { class DependencyLocator; }
 namespace Scripting { class ScriptObjectFactory; }
 namespace Scripting { struct ArgumentOutOfBoundsError; }
@@ -43,7 +45,6 @@ namespace Scripting { struct PropertyOutOfBoundsError; }
 namespace Scripting { template <typename T0, typename... T1> class Promise; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -88,9 +89,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 40>    mPoiManager;
-    ::gsl::not_null<::Dimension*>  mDimension;
+    ::Scripting::WeakLifetimeScope                                                                     mScope;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::Poi::ScriptManager>> mPoiManager;
+    ::gsl::not_null<::Dimension*>                                                                      mDimension;
     // NOLINTEND
 
 public:

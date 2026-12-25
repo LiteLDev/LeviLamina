@@ -13,6 +13,7 @@
 #include "mc/network/Connector.h"
 #include "mc/network/RemoteConnector.h"
 #include "mc/network/TransportLayer.h"
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
@@ -35,7 +36,6 @@ namespace NetherNet { struct SessionState; }
 namespace NetherNet { struct StunRelayServer; }
 #endif
 namespace Social { class GameConnectionInfo; }
-namespace brstd { template <typename T0> class copyable_function; }
 namespace cereal { struct SchemaWriter; }
 struct ConnectionDefinition;
 // clang-format on
@@ -162,9 +162,10 @@ public:
     ::std::unique_ptr<
         ::NetherNet::INetherNetTransportInterface,
         ::std::function<void(::NetherNet::INetherNetTransportInterface*)>>
-                                                                           mTransport;
-    ::std::mutex                                                           mBroadcastCallbackMutex;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                         mBroadcastRequestCallback;
+                 mTransport;
+    ::std::mutex mBroadcastCallbackMutex;
+    ::brstd::move_only_function<::brstd::move_only_function<bool(::cereal::SchemaWriter&, ::cereal::ContextArea)>()>
+                                                                           mBroadcastRequestCallback;
     ::std::function<void(::NetherNet::NetworkID const&, void const*, int)> mBroadcastResponseCallback;
     ::std::recursive_mutex                                                 mEventsMutex;
     ::std::unique_ptr<::std::vector<::std::variant<

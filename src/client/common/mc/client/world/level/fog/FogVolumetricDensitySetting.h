@@ -2,19 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace Core { template <typename T0, typename T1> struct Keyframes; }
-// clang-format on
+// auto generated inclusion list
+#include "mc/deps/core/utility/Keyframes.h"
 
 struct FogVolumetricDensitySetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mMaxDensity;
-    ::ll::UntypedStorage<8, 32> mMaxDensityHeight;
-    ::ll::UntypedStorage<8, 32> mZeroDensityHeight;
-    bool                        mUniform;
+    ::Core::Keyframes<float, float> mMaxDensity;
+    ::Core::Keyframes<float, float> mMaxDensityHeight;
+    ::Core::Keyframes<float, float> mZeroDensityHeight;
+    bool                            mUniform;
     // NOLINTEND
 
 public:

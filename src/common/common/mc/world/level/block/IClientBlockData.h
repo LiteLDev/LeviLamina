@@ -2,10 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 #if !defined(LL_PLAT_S)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ClientBlockData;
 #endif
 // clang-format on

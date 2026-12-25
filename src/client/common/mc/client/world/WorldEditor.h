@@ -55,6 +55,7 @@ class ILevelListCache;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace World { class IWorldResourcePackHandler; }
@@ -78,16 +79,16 @@ public:
     ::std::unique_ptr<::World::IWorldTemplateHandler> mWorldTemplateHandler;
     ::std::unique_ptr<
         ::Bedrock::PubSub::Publisher<void(::World::WorldID), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-                                                               mOnLevelDataUpdatedPublisher;
-    ::std::function<void()>                                    mOnSaveCompletedCallback;
-    ::std::function<void(::World::SaveWorldError)>             mOnSaveErrorCallback;
-    ::std::vector<::World::WorldID>                            mIDs;
-    ::std::unordered_map<::World::WorldID, ::World::WorldData> mWorlds;
-    ::std::unordered_map<::World::WorldID, ::LevelData>        mLevelData;
-    ::std::unordered_map<::World::WorldID, ::LevelSummary>     mLevelSummary;
-    ::std::vector<::Realms::RealmId>                           mRealmIDs;
-    ::std::unordered_map<int64, ::Realms::World>               mRealmWorlds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>            mNotifyWorldsInvalidated;
+                                                                                           mOnLevelDataUpdatedPublisher;
+    ::std::function<void()>                                                                mOnSaveCompletedCallback;
+    ::std::function<void(::World::SaveWorldError)>                                         mOnSaveErrorCallback;
+    ::std::vector<::World::WorldID>                                                        mIDs;
+    ::std::unordered_map<::World::WorldID, ::World::WorldData>                             mWorlds;
+    ::std::unordered_map<::World::WorldID, ::LevelData>                                    mLevelData;
+    ::std::unordered_map<::World::WorldID, ::LevelSummary>                                 mLevelSummary;
+    ::std::vector<::Realms::RealmId>                                                       mRealmIDs;
+    ::std::unordered_map<int64, ::Realms::World>                                           mRealmWorlds;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mNotifyWorldsInvalidated;
     // NOLINTEND
 
 public:

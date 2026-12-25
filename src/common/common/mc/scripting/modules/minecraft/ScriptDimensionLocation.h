@@ -2,12 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class Vec3;
 namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace Scripting { struct InterfaceBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 #if defined(LL_PLAT_A)
 struct WorldPosition;
 #endif
@@ -19,10 +21,10 @@ struct ScriptDimensionLocation {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mDimension;
-    float                       mX;
-    float                       mY;
-    float                       mZ;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
+    float                                                                          mX;
+    float                                                                          mY;
+    float                                                                          mZ;
     // NOLINTEND
 
 public:

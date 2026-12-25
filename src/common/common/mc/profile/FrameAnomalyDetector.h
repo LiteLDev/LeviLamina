@@ -4,13 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#if defined(LL_PLAT_A)
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
 #if defined(LL_PLAT_A)
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace flighting { class IFlightReader; }
 #endif

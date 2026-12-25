@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -17,10 +18,10 @@ class SaleInfoObject : public ::OreUI::PropertyObject<::OreUI::SaleInfoObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSalePrice;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mDiscount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mStartDate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mExpirationDate;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>                     mSalePrice;
+    ::OreUI::Property<::std::optional<double>, ::std::optional<double>>               mDiscount;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mStartDate;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mExpirationDate;
     // NOLINTEND
 
 public:

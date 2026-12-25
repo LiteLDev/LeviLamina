@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/CardinalDirection.h"
 #include "mc/client/gui/screens/RecentFocusVector.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,6 +14,7 @@ class UIControl;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct SweepDescription;
 struct SweepResult;
 // clang-format on
@@ -21,31 +23,35 @@ class FocusManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::glm::vec2                                    mSize;
-    ::std::vector<::std::shared_ptr<::UIControl>>  mFocusControls;
-    bool                                           mFocusActive             : 1;
-    bool                                           mFocusResetFlag          : 1;
-    bool                                           mFindClosestControl      : 1;
-    bool                                           mFocusPositionCaptured   : 1;
-    bool                                           mNeedsDefaultFocusUpdate : 1;
-    bool                                           mIncludeMagnetControls   : 1;
-    bool                                           mRepeatTTS               : 1;
-    bool                                           mScrollToFocusedControlIfClipped;
-    bool                                           mHoverNothing : 1;
-    int                                            mFocusedControlIndex;
-    ::std::weak_ptr<::UIControl>                   mFocusedControl;
-    ::std::weak_ptr<::UIControl>                   mPreviousFocusedControl;
-    ::std::weak_ptr<::UIControl>                   mLostFocusControl;
-    ::std::weak_ptr<::UIControl>                   mCurrentModalRoot;
-    ::std::weak_ptr<::UIControl>                   mCurrentFocusContainer;
-    ::std::weak_ptr<::UIControl>                   mRootOfFocusTree;
-    ::RecentFocusVector                            mRecentFocusList;
-    ::std::unique_ptr<::FocusManagerProxy>         mProxy;
-    ::std::string                                  mPendingFocusControlID;
-    int                                            mPendingFocusControlIndex;
-    bool                                           mHasPendingFocusControl;
-    ::std::string                                  mPendingFocusCollectionIndexName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)> mFocusChangePub;
+    ::glm::vec2                                   mSize;
+    ::std::vector<::std::shared_ptr<::UIControl>> mFocusControls;
+    bool                                          mFocusActive             : 1;
+    bool                                          mFocusResetFlag          : 1;
+    bool                                          mFindClosestControl      : 1;
+    bool                                          mFocusPositionCaptured   : 1;
+    bool                                          mNeedsDefaultFocusUpdate : 1;
+    bool                                          mIncludeMagnetControls   : 1;
+    bool                                          mRepeatTTS               : 1;
+    bool                                          mScrollToFocusedControlIfClipped;
+    bool                                          mHoverNothing : 1;
+    int                                           mFocusedControlIndex;
+    ::std::weak_ptr<::UIControl>                  mFocusedControl;
+    ::std::weak_ptr<::UIControl>                  mPreviousFocusedControl;
+    ::std::weak_ptr<::UIControl>                  mLostFocusControl;
+    ::std::weak_ptr<::UIControl>                  mCurrentModalRoot;
+    ::std::weak_ptr<::UIControl>                  mCurrentFocusContainer;
+    ::std::weak_ptr<::UIControl>                  mRootOfFocusTree;
+    ::RecentFocusVector                           mRecentFocusList;
+    ::std::unique_ptr<::FocusManagerProxy>        mProxy;
+    ::std::string                                 mPendingFocusControlID;
+    int                                           mPendingFocusControlIndex;
+    bool                                          mHasPendingFocusControl;
+    ::std::string                                 mPendingFocusCollectionIndexName;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::weak_ptr<::UIControl>, ::std::weak_ptr<::UIControl>),
+        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
+        0>
+        mFocusChangePub;
     // NOLINTEND
 
 public:

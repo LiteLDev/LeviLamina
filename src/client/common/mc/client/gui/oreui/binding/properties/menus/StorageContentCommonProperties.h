@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/StorageContentItem.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace OreUI::Detail { class IPropertyObject; }
@@ -13,8 +18,8 @@ struct StorageContentCommonProperties {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mNumberOfSelectedItems;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mContentItems;
+    ::OreUI::Property<int, int>                                                       mNumberOfSelectedItems;
+    ::OreUI::PropertyVector<::OreUI::StorageContentItem, ::OreUI::StorageContentItem> mContentItems;
     // NOLINTEND
 
 public:

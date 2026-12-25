@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
-#if !defined(LL_PLAT_S)
-#include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
@@ -20,6 +17,7 @@ class ItemStack;
 class Player;
 #if !defined(LL_PLAT_S)
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 #endif
 // clang-format on
 

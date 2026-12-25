@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/DegradationPreference.h"
 
 // auto generated forward declare list
@@ -14,6 +13,7 @@ namespace webrtc { class Resource; }
 namespace webrtc { class Transport; }
 namespace webrtc { class VideoEncoderConfig; }
 namespace webrtc { class VideoFrame; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class VideoSourceInterface; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on

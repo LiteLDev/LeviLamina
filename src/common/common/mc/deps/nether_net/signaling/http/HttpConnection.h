@@ -5,11 +5,14 @@
 // auto generated inclusion list
 #include "mc/deps/nether_net/ContextProxy.h"
 #include "mc/external/sigslot/has_slots.h"
+#include "mc/external/sigslot/signal_with_thread_policy.h"
+#include "mc/external/webrtc/scoped_refptr.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace NetherNet { class HttpServer; }
 namespace sigslot { class single_threaded; }
+namespace webrtc { class PendingTaskSafetyFlag; }
 namespace webrtc { class Socket; }
 // clang-format on
 
@@ -27,11 +30,11 @@ class HttpConnection : public ::NetherNet::ContextProxy,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 56)> SignalClosed;
-    ::NetherNet::HttpServer&                       mServer;
-    ::std::unique_ptr<::webrtc::Socket>            mSocket;
-    ::std::string                                  mBuffer;
-    ::ll::UntypedStorage<8, 8>                     mSafetyFlag;
+    ::sigslot::signal_with_thread_policy<::sigslot::single_threaded, ::NetherNet::HttpConnection*> SignalClosed;
+    ::NetherNet::HttpServer&                                                                       mServer;
+    ::std::unique_ptr<::webrtc::Socket>                                                            mSocket;
+    ::std::string                                                                                  mBuffer;
+    ::webrtc::scoped_refptr<::webrtc::PendingTaskSafetyFlag>                                       mSafetyFlag;
     // NOLINTEND
 
 public:

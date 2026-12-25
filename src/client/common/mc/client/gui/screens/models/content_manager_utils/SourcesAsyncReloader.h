@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/SharedAsync.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/resources/interface/content_manager_utils/ISourcesAsyncReloader.h"
 
 // auto generated forward declare list
@@ -12,6 +14,7 @@ class TaskGroup;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
 // clang-format on
 
@@ -22,9 +25,10 @@ class SourcesAsyncReloader : public ::ContentManagerUtils::ISourcesAsyncReloader
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::IContentManager>              mWeakOwner;
-    ::ll::UntypedStorage<8, 16>                     mInitTask;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mOnSourcesReloadedAsyncPublisher;
+    ::std::weak_ptr<::IContentManager>      mWeakOwner;
+    ::Bedrock::Threading::SharedAsync<void> mInitTask;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                    mOnSourcesReloadedAsyncPublisher;
     ::gsl::not_null<::std::unique_ptr<::TaskGroup>> mTaskGroup;
     // NOLINTEND
 

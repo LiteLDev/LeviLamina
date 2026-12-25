@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/UserPermissions.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/UserPermissionsFEWrapper.h"
 #include "mc/client/social/UserPlatformConnectionResult.h"
@@ -27,33 +28,33 @@ class UserAccountFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::UserAccou
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                                      mIsDirty;
-    bool                                                      mIsTrialAccount;
-    bool                                                      mHasPremiumNetworkAccess;
-    bool                                                      mIsSignInInProgress;
-    bool                                                      mIsLoggedInWithMicrosoftAccount;
-    bool                                                      mCanLogInWithMicrosoftAccount;
-    bool                                                      mHasValidCrossPlatformSkin;
-    bool                                                      mIsBanned;
-    ::OreUI::UserPermissions                                  mUserPermissions;
-    ::OreUI::UserPermissionsFEWrapper                         mUserPermissionsFEWrapper;
-    ::std::string                                             mBanReason;
-    ::std::string                                             mBanExpiration;
-    bool                                                      mIsSignedInPlatformNetwork;
-    bool                                                      mIsRealmsPlusSubscriptionActive;
-    bool                                                      mIsMarketplacePassSubscriptionActive;
-    bool                                                      mIsMarketplaceDisabled;
-    ::std::string                                             mCurrentXuid;
-    ::std::string                                             mCurrentPlatformId;
-    ::std::shared_ptr<::MainMenuScreenModel>                  mMainMenuScreenModel;
-    ::std::unique_ptr<::PlatformMultiplayerRestrictions>      mPlatformMultiplayerRestrictions;
-    ::std::shared_ptr<::Social::User>                         mUser;
-    ::Bedrock::NonOwnerPointer<::Safety::SafetyConfigService> mSafetyConfigService;
-    ::ll::UntypedStorage<4, 12>                               mUnlinkAccountTask;
-    ::ll::UntypedStorage<4, 16>                               mSignInToPlatformNetworkTask;
-    ::TaskGroup                                               mTaskGroup;
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>      mEntitlementManager;
-    ::std::shared_ptr<::GenericEntitlementChangeListener>     mEntitlementChangeListener;
+    bool                                                              mIsDirty;
+    bool                                                              mIsTrialAccount;
+    bool                                                              mHasPremiumNetworkAccess;
+    bool                                                              mIsSignInInProgress;
+    bool                                                              mIsLoggedInWithMicrosoftAccount;
+    bool                                                              mCanLogInWithMicrosoftAccount;
+    bool                                                              mHasValidCrossPlatformSkin;
+    bool                                                              mIsBanned;
+    ::OreUI::UserPermissions                                          mUserPermissions;
+    ::OreUI::UserPermissionsFEWrapper                                 mUserPermissionsFEWrapper;
+    ::std::string                                                     mBanReason;
+    ::std::string                                                     mBanExpiration;
+    bool                                                              mIsSignedInPlatformNetwork;
+    bool                                                              mIsRealmsPlusSubscriptionActive;
+    bool                                                              mIsMarketplacePassSubscriptionActive;
+    bool                                                              mIsMarketplaceDisabled;
+    ::std::string                                                     mCurrentXuid;
+    ::std::string                                                     mCurrentPlatformId;
+    ::std::shared_ptr<::MainMenuScreenModel>                          mMainMenuScreenModel;
+    ::std::unique_ptr<::PlatformMultiplayerRestrictions>              mPlatformMultiplayerRestrictions;
+    ::std::shared_ptr<::Social::User>                                 mUser;
+    ::Bedrock::NonOwnerPointer<::Safety::SafetyConfigService>         mSafetyConfigService;
+    ::OreUI::FacetTaskTracker<::std::monostate>                       mUnlinkAccountTask;
+    ::OreUI::FacetTaskTracker<::Social::UserPlatformConnectionResult> mSignInToPlatformNetworkTask;
+    ::TaskGroup                                                       mTaskGroup;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>              mEntitlementManager;
+    ::std::shared_ptr<::GenericEntitlementChangeListener>             mEntitlementChangeListener;
     // NOLINTEND
 
 public:

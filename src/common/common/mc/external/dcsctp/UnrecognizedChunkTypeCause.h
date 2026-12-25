@@ -5,11 +5,11 @@
 // auto generated inclusion list
 #include "mc/external/dcsctp/Parameter.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { struct UnrecognizedChunkTypeCauseConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {

@@ -3,12 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/runtime/scripting/ResultAny.h"
+#include "mc/deps/script_core/runtime/scripting/Result_deprecated.h"
 #include "mc/gametest/framework/IGameTestFunctionRunResult.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Scripting { template <typename T0> class Future; }
-namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace gametest { struct GameTestError; }
 // clang-format on
 
@@ -18,7 +19,7 @@ class ScriptAsyncGameTestFunctionRunResult : public ::gametest::IGameTestFunctio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 72> mResult;
+    ::Scripting::Result_deprecated<::Scripting::Future<void>> mResult;
     // NOLINTEND
 
 public:

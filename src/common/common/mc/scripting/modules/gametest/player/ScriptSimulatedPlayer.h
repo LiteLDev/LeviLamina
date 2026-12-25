@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActor.h"
@@ -20,9 +21,17 @@ class Vec3;
 namespace ScriptModuleGameTest { struct ScriptMoveToOptions; }
 namespace ScriptModuleGameTest { struct ScriptNavigationResult; }
 namespace ScriptModuleGameTest { struct ScriptPlayerSkinData; }
+namespace ScriptModuleMinecraft { class ScriptClientSystemInfo; }
+namespace ScriptModuleMinecraft { class ScriptFogSettings; }
+namespace ScriptModuleMinecraft { class ScriptInputInfo; }
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { class ScriptLocatorBar; }
+namespace ScriptModuleMinecraft { class ScriptPlayerAimAssist; }
+namespace ScriptModuleMinecraft { class ScriptPlayerInputPermissions; }
 namespace ScriptModuleMinecraft { struct ScriptActorData; }
+namespace ScriptModuleMinecraft { struct ScriptCamera; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
+namespace ScriptModuleMinecraft { struct ScriptScreenDisplay; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct Error; }

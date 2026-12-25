@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/entity/components/MovePredictionType.h"
 #include "mc/entity/components/PredictedMovementValues.h"
+#include "mc/platform/brstd/bitset.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -511,7 +512,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>                                             mDisableConditions;
+    ::brstd::bitset<2, uchar>                                              mDisableConditions;
     ::std::unique_ptr<::PredictedMovementComponent::RuntimePredictionData> mRuntimePredictionData;
     ::std::shared_ptr<::PredictedMovementComponent::HistoryItem const>     mLastStartItem;
     ::std::shared_ptr<::PredictedMovementComponent::HistoryItem const>     mLastEndItem;

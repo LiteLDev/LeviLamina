@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/menus/ContentItemType.h"
+#include "mc/client/world/SyncState.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,19 +19,20 @@ class StorageContentItem : public ::OreUI::PropertyObject<::OreUI::StorageConten
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mContentType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mImagePath;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mContentId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mGameType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mDescription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mDate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCloudSyncState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mVersion;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsSelected;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mHasErrors;
+    ::OreUI::Property<::std::string, ::std::string> mId;
+    ::OreUI::Property<::std::string, ::std::string> mName;
+    ::OreUI::Property<::std::string, ::std::string> mSize;
+    ::OreUI::Property<::std::optional<::OreUI::ContentItemType>, ::std::optional<::OreUI::ContentItemType>>
+                                                                                                mContentType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mImagePath;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mContentId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mGameType;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mDescription;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mDate;
+    ::OreUI::Property<::std::optional<::World::SyncState>, ::std::optional<::World::SyncState>> mCloudSyncState;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mVersion;
+    ::OreUI::Property<bool, bool>                                                               mIsSelected;
+    ::OreUI::Property<bool, bool>                                                               mHasErrors;
     // NOLINTEND
 
 public:

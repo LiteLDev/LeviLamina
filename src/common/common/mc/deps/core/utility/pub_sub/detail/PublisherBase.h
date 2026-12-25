@@ -3,13 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/list.h"
+#include "mc/deps/core/container/list_base_hook.h"
+#include "mc/deps/core/container/list_standard_operations.h"
 #include "mc/deps/core/utility/pub_sub/ConnectPosition.h"
 #include "mc/deps/core/utility/pub_sub/detail/PublisherDisconnector.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace Bedrock::Intrusive { template <typename T0, typename T1, typename T2> class list; }
-namespace Bedrock::Intrusive { template <typename T0> class list_base_hook; }
 namespace Bedrock::PubSub::Detail { class SubscriptionBodyBase; }
 // clang-format on
 
@@ -26,8 +27,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mSubscriptions;
-    uint                        mSubscriberCount;
+    ::Bedrock::Intrusive::list<
+        ::Bedrock::PubSub::Detail::SubscriptionBodyBase,
+        ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>,
+        ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>>
+         mSubscriptions;
+    uint mSubscriberCount;
 #if !defined(LL_PLAT_A)
     LL_NO_UNIQUE_ADDRESS struct {
     } $zeroSizedEnd;

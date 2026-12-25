@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#if defined(LL_PLAT_A)
-#include "mc/external/webrtc/BufferT.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
+#endif
 namespace webrtc { template <typename T0> class FunctionView; }
 // clang-format on
 

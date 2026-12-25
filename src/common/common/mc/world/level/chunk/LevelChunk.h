@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/network/packet/SubChunkPacketPayload.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/world/actor/ActorType.h"
 #include "mc/world/level/BlockPos.h"
@@ -77,13 +77,13 @@ class SubChunkPos;
 class WeakEntityRef;
 namespace Bedrock { class LevelChunkTimings; }
 namespace Bedrock { struct LevelChunkTimingData; }
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 #if defined(LL_PLAT_A)
 namespace Bedrock { template <typename T0> class small_vector_base; }
 namespace Bedrock::Threading { template <typename T0> class SharedLock; }
 namespace ChunkVolume { template <typename T0> class VolumeOf; }
 #endif
 namespace LevelChunkTicking { struct Registry; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorDefinitionIdentifier;
 struct ActorLink;
 #if defined(LL_PLAT_A)

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/script_engine/scripting/ClosureGeneric.h"
 #include "mc/scripting/modules/minecraft/ScriptServerStateMonitor.h"
 #include "mc/scripting/modules/minecraft/commands/ScriptCustomCommandInterface.h"
 
@@ -11,6 +12,7 @@
 class CommandRegistry;
 namespace ScriptModuleMinecraft { class CommandClosureStorage; }
 namespace ScriptModuleMinecraft { struct ScriptCustomCommandError; }
+namespace ScriptModuleMinecraft { struct ScriptCustomCommandResult; }
 struct ServerScriptManagerEvents;
 // clang-format on
 
@@ -48,7 +50,7 @@ public:
             // NOLINTBEGIN
             ::std::optional<::std::string>                        mAliasOpt;
             ::ScriptModuleMinecraft::ScriptCustomCommandInterface mCommandInterface;
-            ::ll::UntypedStorage<8, 104>                          mClosure;
+            ::Scripting::ClosureGeneric<::std::optional<::ScriptModuleMinecraft::ScriptCustomCommandResult>> mClosure;
             // NOLINTEND
 
         public:

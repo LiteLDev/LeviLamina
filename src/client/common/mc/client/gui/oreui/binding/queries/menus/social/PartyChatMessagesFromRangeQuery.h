@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/ChatMessageObject.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +18,7 @@ class PartyChatMessagesFromRangeQuery : public ::OreUI::QueryBase<::OreUI::Party
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mMessages;
+    ::OreUI::PropertyVector<::OreUI::ChatMessageObject, ::OreUI::ChatMessageObject> mMessages;
     // NOLINTEND
 
 public:

@@ -11,6 +11,7 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/CrashDumpLogStringID.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/deps/shared_types/legacy/EquipmentSlot.h"
@@ -29,7 +30,6 @@
 #include "mc/world/actor/player/Player.h"
 #if !defined(LL_PLAT_S)
 #include "mc/world/inventory/InventoryMenu.h"
-#include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/level/BlockPos.h"
@@ -78,6 +78,7 @@ class SubChunkRequestSubscriber;
 class TextObjectRoot;
 class Vec2;
 namespace Bedrock::DDUI { class DataStoreSyncClient; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 #endif
 #if defined(LL_PLAT_C)
 namespace Editor { class IEditorManager; }
@@ -104,6 +105,7 @@ struct ItemStackLegacyRequestIdTag;
 struct LegacySetSlot;
 struct PlayerAuthenticationInfo;
 struct Tick;
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
 #endif
 // clang-format on
 
@@ -251,9 +253,11 @@ public:
     ::std::chrono::steady_clock::time_point                 mLastXPContainerClosedTimePoint;
     bool                                                    mPreparedMainChunkSource;
     ::Bedrock::PubSub::Subscription                         mVisibleTouchJoystickLockSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>          mClientPlayerGameTypePublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>          mLocalPlayerDeathPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>          mLocalPlayerRespawnPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+        mClientPlayerGameTypePublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mLocalPlayerDeathPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+        mLocalPlayerRespawnPublisher;
 #endif
     // NOLINTEND
 

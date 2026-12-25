@@ -3,7 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/small_vector.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockCustomComponentAfterEventIntermediateStorage.h"
+
+// auto generated forward declare list
+// clang-format off
+struct NeighborChange;
+// clang-format on
 
 namespace ScriptModuleMinecraft {
 
@@ -12,7 +18,7 @@ struct ScriptBlockCustomComponentNeighborChangedAfterEventIntermediateStorage
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mChanges;
+    ::Bedrock::small_vector<::NeighborChange, 1> mChanges;
     // NOLINTEND
 };
 

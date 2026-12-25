@@ -4,8 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/server/commands/edu/SubscriptionType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,10 +22,10 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsEntitlementManager> mRealmsEntitlementManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsCoreEntitlement;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsPlusEntitlement;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mHasAvailableRealmsProEntitlement;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                  mNextUnusedRealmsEntitlement;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsCoreEntitlement;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsPlusEntitlement;
+    ::OreUI::Property<bool, bool>                                     mHasAvailableRealmsProEntitlement;
+    ::OreUI::Property<::SubscriptionType, ::SubscriptionType>         mNextUnusedRealmsEntitlement;
     ::Bedrock::PubSub::Subscription                                   mEntitlementsChangedSubscription;
     // NOLINTEND
 

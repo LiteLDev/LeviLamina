@@ -9,6 +9,7 @@
 #include "mc/client/gui/screens/models/IContentManager.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/LevelListCacheObserver.h"
 
 // auto generated forward declare list
@@ -38,6 +39,7 @@ class StoreCatalogRepository;
 class TaskGroup;
 class WorldTemplateManager;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace ContentManagerUtils { class SourcesAsyncReloader; }
 namespace Core { class FilePathManager; }
@@ -84,15 +86,15 @@ public:
     ::std::string const                                                 WORLD_BEHAVIOR_PACK_FILENAME;
     ::Bedrock::NotNullNonOwnerPtr<::Core::FilePathManager>              mFilePathManager;
     LL_PLATVAL_SC(::std::shared_timed_mutex, ::std::shared_mutex) mMutex;
-    ::std::unique_ptr<::IContentManagerFactory>                                     mFactory;
-    ::gsl::not_null<::std::shared_ptr<::ContentManagerUtils::SourcesAsyncReloader>> mReloadSourcesAsync;
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                            mEntitlementManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                                  mReloadViewsPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                                  mDeleteContentPublisher;
-    ::std::weak_ptr<::StorageManager::ContentItemProvider>                          mWeakStorageContentItemProvider;
-    ::gsl::not_null<::std::unique_ptr<::StorageManager::IContentHandler>>           mStorageContentHandler;
-    ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()>          mStorageWorldConverterConstructor;
-    ::std::weak_ptr<::StorageManager::WorldConverter>                               mWeakStorageWorldConverter;
+    ::std::unique_ptr<::IContentManagerFactory>                                             mFactory;
+    ::gsl::not_null<::std::shared_ptr<::ContentManagerUtils::SourcesAsyncReloader>>         mReloadSourcesAsync;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                                    mEntitlementManager;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mReloadViewsPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mDeleteContentPublisher;
+    ::std::weak_ptr<::StorageManager::ContentItemProvider>                 mWeakStorageContentItemProvider;
+    ::gsl::not_null<::std::unique_ptr<::StorageManager::IContentHandler>>  mStorageContentHandler;
+    ::std::function<::std::shared_ptr<::StorageManager::WorldConverter>()> mStorageWorldConverterConstructor;
+    ::std::weak_ptr<::StorageManager::WorldConverter>                      mWeakStorageWorldConverter;
     // NOLINTEND
 
 public:

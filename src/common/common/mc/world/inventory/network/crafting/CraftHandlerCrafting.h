@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/world/inventory/network/ItemStackNetResult.h"
 #include "mc/world/inventory/network/ItemStackRequestActionType.h"
+#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/network/crafting/CraftHandlerBase.h"
 
 // auto generated forward declare list
@@ -15,6 +16,7 @@ class ItemStackRequestActionCraftHandler;
 class Player;
 class Recipes;
 struct FullContainerName;
+struct RecipeNetIdTag;
 // clang-format on
 
 class CraftHandlerCrafting : public ::CraftHandlerBase {
@@ -23,7 +25,7 @@ public:
     // NOLINTBEGIN
     bool                       mWorkbench;
     ::Player&                  mPlayer;
-    ::ll::UntypedStorage<4, 4> mRecipeNetId;
+    ::RecipeNetId              mRecipeNetId;
     uchar                      mDeferredCraftCount;
     ::std::vector<::ItemStack> mConsumedItems;
     // NOLINTEND

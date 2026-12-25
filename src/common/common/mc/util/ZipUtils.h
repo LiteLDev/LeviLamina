@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/ZipResult.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/util/UnzipResult.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Core { class PathView; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace Core::ZipUtils { class UnzipSettings; }
 namespace Core::ZipUtils { class ZipProgress; }

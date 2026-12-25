@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils {
@@ -17,9 +17,9 @@ struct Listener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
-    bool                           mIsV010;
+    ::Scripting::WeakLifetimeScope                                                   mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::IScriptWorldAfterEvents> mScriptEventsHandle;
+    bool                                                                             mIsV010;
     // NOLINTEND
 
 public:

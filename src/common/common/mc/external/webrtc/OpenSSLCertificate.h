@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/SSLCertificate.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class OpenSSLKeyPair; }
 namespace webrtc { struct SSLIdentityParams; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 struct x509_st;
 // clang-format on
 

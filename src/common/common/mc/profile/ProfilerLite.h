@@ -11,6 +11,7 @@
 #if !defined(LL_PLAT_S)
 #include "mc/network/TrackerType.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/profile/ProfilerLiteTelemetry.h"
 
 // auto generated forward declare list
@@ -19,9 +20,6 @@ class _ProfilerLiteTimer;
 #if !defined(LL_PLAT_S)
 namespace Bedrock { class ScopeExit; }
 namespace Core { class Path; }
-#endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#if !defined(LL_PLAT_S)
 struct NetworkStatMetrics;
 struct ProfilerResourceUsage;
 #endif

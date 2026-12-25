@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/StreamInterface.h"
 #include "mc/external/webrtc/StreamResult.h"
 #include "mc/external/webrtc/StreamState.h"
@@ -14,6 +13,7 @@
 namespace webrtc { class DtlsStunPiggybackController; }
 #endif
 namespace webrtc { class IceTransportInternal; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

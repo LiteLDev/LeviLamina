@@ -2,17 +2,20 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/basic_cstring_view.h"
+
 namespace NetherNet {
 
 struct HttpResponse {
 public:
     // member variables
     // NOLINTBEGIN
-    ushort                                             statusCode;
-    ::ll::UntypedStorage<8, 16>                        statusText;
-    ::ll::UntypedStorage<8, 16>                        contentType;
-    ::std::unordered_map<::std::string, ::std::string> headers;
-    ::std::string                                      body;
+    ushort                                                      statusCode;
+    ::brstd::basic_cstring_view<char, ::std::char_traits<char>> statusText;
+    ::brstd::basic_cstring_view<char, ::std::char_traits<char>> contentType;
+    ::std::unordered_map<::std::string, ::std::string>          headers;
+    ::std::string                                               body;
     // NOLINTEND
 
 public:

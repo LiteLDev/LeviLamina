@@ -4,8 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/particlesystem/particle/ParticleRenderer.h"
-#include "mc/deps/core/container/dense_slot_map.h"
-#include "mc/deps/core/container/slot_map_handle.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/string/HashedString.h"
@@ -30,6 +28,8 @@ class ParticleEffectInfo;
 class ParticleRenderData;
 class ScreenContext;
 #endif
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2, typename T3> class dense_slot_map; }
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
 namespace LightPropagation { class LightVolumeManager; }
 namespace ParticleSystem { class ParticleEmitter; }
 // clang-format on

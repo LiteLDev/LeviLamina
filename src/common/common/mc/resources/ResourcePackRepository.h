@@ -9,6 +9,9 @@
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/resources/IContentSourceRepository.h"
 #include "mc/resources/IResourcePackRepository.h"
 #include "mc/resources/ResourcePackSelectionPolicy.h"
@@ -40,9 +43,6 @@ namespace PackCommand { class IPackCommandPipeline; }
 namespace RepositoryLoading { struct AllRefreshTaskData; }
 namespace RepositoryLoading { struct BuildTaskDataOptions; }
 namespace RepositoryLoading { struct VanillaPacks; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 namespace mce { class UUID; }
 struct InvalidPack;
 struct InvalidPacksFilterGroup;

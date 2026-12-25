@@ -20,11 +20,11 @@ class CreativeItemEntry : public ::Bedrock::EnableNonOwnerReferences {
 public:
     // member variables
     // NOLINTBEGIN
-    ::CreativeItemRegistry*    mRegistry;
-    uint                       mGroupIndex;
-    ::ll::UntypedStorage<4, 4> mCreativeNetId;
-    ::ItemInstance             mItemInstance;
-    uint                       mIndex;
+    ::CreativeItemRegistry* mRegistry;
+    uint                    mGroupIndex;
+    ::CreativeItemNetId     mCreativeNetId;
+    ::ItemInstance          mItemInstance;
+    uint                    mIndex;
     // NOLINTEND
 
 public:

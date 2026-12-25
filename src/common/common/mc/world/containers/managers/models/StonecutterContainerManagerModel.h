@@ -6,7 +6,6 @@
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/ContainerID.h"
 #include "mc/world/containers/managers/models/ContainerManagerModel.h"
-#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/level/BlockPos.h"
 
 // auto generated forward declare list
@@ -18,6 +17,7 @@ class PacketSender;
 class Player;
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 // clang-format on
 
 class StonecutterContainerManagerModel : public ::ContainerManagerModel {
@@ -29,10 +29,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::BlockPos                                      mBlockPos;
-    ::gsl::not_null<::PacketSender*>                mPacketSender;
-    int                                             mSelectedStoneIndex;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnSelectedStoneIndexChangedPublisher;
+    ::BlockPos                       mBlockPos;
+    ::gsl::not_null<::PacketSender*> mPacketSender;
+    int                              mSelectedStoneIndex;
+    ::Bedrock::PubSub::Publisher<void(int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnSelectedStoneIndexChangedPublisher;
     // NOLINTEND
 
 public:

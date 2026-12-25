@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/SmallOptional.h"
 #include "mc/world/level/chunk/LevelChunk.h"
 #include "mc/world/level/storage/BlendingBlockType.h"
 #include "mc/world/level/storage/BlendingConfig.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace Bedrock { template <typename T0, typename T1> class SmallOptional; }
 namespace Bedrock { template <typename T0> struct DefaultSmallOptionalTraits; }
 struct BiomeIdType;
 // clang-format on
@@ -18,12 +18,12 @@ class BlendingData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::BlendingConfig                                     mConfig;
-    ::LevelChunk::Neighbors                              mNeighbors;
-    ::ll::UntypedStorage<2, 32>                          mHeights;
-    ::std::array<::std::vector<::BiomeIdType>, 16>       mBiomes3D;
-    ::std::array<::std::vector<float>, 16>               mDensity;
-    ::std::array<::std::vector<::BlendingBlockType>, 16> mBlockTypes;
+    ::BlendingConfig                                                                                mConfig;
+    ::LevelChunk::Neighbors                                                                         mNeighbors;
+    ::std::array<::Bedrock::SmallOptional<short, ::Bedrock::DefaultSmallOptionalTraits<short>>, 16> mHeights;
+    ::std::array<::std::vector<::BiomeIdType>, 16>                                                  mBiomes3D;
+    ::std::array<::std::vector<float>, 16>                                                          mDensity;
+    ::std::array<::std::vector<::BlendingBlockType>, 16>                                            mBlockTypes;
     // NOLINTEND
 
 public:

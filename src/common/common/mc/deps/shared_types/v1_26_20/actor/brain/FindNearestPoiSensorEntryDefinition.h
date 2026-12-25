@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct PoiRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -18,9 +20,9 @@ struct FindNearestPoiSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mFoundPoiMemory;
-    ::std::string                                  mPoiName;
-    int                                            mSearchRadius;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::PoiRef> mFoundPoiMemory;
+    ::std::string                                                                             mPoiName;
+    int                                                                                       mSearchRadius;
     // NOLINTEND
 
 public:

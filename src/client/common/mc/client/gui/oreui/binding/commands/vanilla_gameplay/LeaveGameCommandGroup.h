@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,10 +20,10 @@ class LeaveGameCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::LeaveGam
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IClientInstance>                         mClient;
-    ::std::reference_wrapper<::IGameServerShutdown>                     mGameServerShutdown;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mLeaveGame;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mLeaveGameThenJoinFriendsWorld;
+    ::std::reference_wrapper<::IClientInstance>        mClient;
+    ::std::reference_wrapper<::IGameServerShutdown>    mGameServerShutdown;
+    ::OreUI::Detail::CallableImpl<void>                mLeaveGame;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mLeaveGameThenJoinFriendsWorld;
     // NOLINTEND
 
 public:

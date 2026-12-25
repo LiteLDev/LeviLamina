@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/AnimatedButtonResourceObject.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -21,7 +22,7 @@ class AnimatedButtonQuery : public ::OreUI::QueryBase<::OreUI::AnimatedButtonQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mAvailable;
+    ::OreUI::Property<bool, bool>                              mAvailable;
     ::OreUI::AnimatedButtonResourceObject                      mResource;
     ::PlayerMessagingService&                                  mPlayerMessagingService;
     ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;

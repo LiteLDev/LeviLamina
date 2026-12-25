@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/level/levelgen/structure/BoundingBox.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -16,11 +18,11 @@ struct ScriptTickingArea {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mDimension;
-    ::BoundingBox               mBoundingBox;
-    ::std::string               mIdentifier;
-    int                         mNumberOfChunks;
-    bool                        mIsFullyLoaded;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
+    ::BoundingBox                                                                  mBoundingBox;
+    ::std::string                                                                  mIdentifier;
+    int                                                                            mNumberOfChunks;
+    bool                                                                           mIsFullyLoaded;
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_A)
 #include "mc/events/TextProcessingEventOrigin.h"
-#include "mc/world/inventory/network/TypedClientNetId.h"
 #endif
 
 // auto generated forward declare list
@@ -16,6 +15,7 @@ class ItemStackRequestAction;
 #endif
 #if defined(LL_PLAT_A)
 struct ItemStackRequestIdTag;
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
 #endif
 // clang-format on
 

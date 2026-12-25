@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/platform/threading/SharedLock.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 struct RopePoints;
@@ -11,8 +16,13 @@ struct RopePointsRef {
 public:
     // member variables
     // NOLINTBEGIN
-    ::RopePoints const&         mPoints;
+    ::RopePoints const& mPoints;
+#if !defined(LL_PLAT_A)
+    ::Bedrock::Threading::SharedLock<::std::shared_mutex> mPointsSharedLock;
+#endif
+#if defined(LL_PLAT_A)
     ::ll::UntypedStorage<8, 16> mPointsSharedLock;
+#endif
     // NOLINTEND
 
 public:

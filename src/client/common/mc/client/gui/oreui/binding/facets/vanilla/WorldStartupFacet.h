@@ -6,6 +6,7 @@
 #include "mc/client/gui/ProgressContentType.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/screens/ProgressScreenNavigation.h"
 #include "mc/client/services/download/DlcCheckResult.h"
 #include "mc/client/world/IWorldStorageHandler.h"
@@ -57,7 +58,7 @@ public:
     ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>   mOwnedWorldTemplateManager;
     ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 160)> mBackupThenStartLocalWorldFunctor;
     ::std::unique_ptr<::TaskGroup>                                      mStartLocalWorldTaskGroup;
-    ::ll::UntypedStorage<4, 16>                                         mStartLocalWorldTaskTracker;
+    ::OreUI::FacetTaskTracker<::World::StartLocalWorldResult>           mStartLocalWorldTaskTracker;
     ::std::string                                                       mMissingTemplatesToStart;
     ::std::vector<::World::PackDetails>                                 mMissingPacksToStart;
     ::std::vector<::World::PackDetails>                                 mBrokenPacksToStart;

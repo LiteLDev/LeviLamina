@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/controls/ImageInfo.h"
-#include "mc/deps/core/container/small_vector.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+// clang-format on
 
 struct NinesliceInfo {
 public:

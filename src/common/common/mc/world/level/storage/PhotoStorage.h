@@ -4,9 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/PathBuffer.h"
-#if !defined(LL_PLAT_S)
-#include "mc/deps/core/string/BasicStackString.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -16,6 +13,7 @@ class Player;
 #endif
 namespace Core { class Path; }
 #if !defined(LL_PLAT_S)
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 struct PhotoStorageContainer;
 #endif
 // clang-format on

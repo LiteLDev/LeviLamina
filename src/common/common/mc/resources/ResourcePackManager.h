@@ -8,6 +8,7 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/resource_processing/category/CategoryFileMapping.h"
+#include "mc/deps/resource_processing/category/CategoryMergeStrategyFactory.h"
 #include "mc/resources/ResourcePackLoader.h"
 
 // auto generated forward declare list
@@ -19,6 +20,7 @@ class IContentTierManager;
 #if !defined(LL_PLAT_S)
 class LinkedAssetValidator;
 #endif
+class LoadedResourceData;
 class PackInstance;
 #if defined(LL_PLAT_A)
 class PackReport;
@@ -36,6 +38,7 @@ namespace Core { template <typename T0> class PathBuffer; }
 #if defined(LL_PLAT_A)
 struct PackInstanceId;
 #endif
+struct ResourceMergeOptions;
 // clang-format on
 
 class ResourcePackManager : public ::ResourcePackLoader {
@@ -54,7 +57,8 @@ public:
         ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> const& contentTierManager;
         bool                                                              needsToInitialize;
         ::Bedrock::Resources::CategoryFileMapping                         categoryFileMapping;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                    mergeStrategyFactory;
+        ::Bedrock::Resources::CategoryMergeStrategyFactory<::LoadedResourceData, ::ResourceMergeOptions>
+            mergeStrategyFactory;
         // NOLINTEND
 
     public:

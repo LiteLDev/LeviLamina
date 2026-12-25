@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/resources/IWorkProducer.h"
 
@@ -12,7 +13,6 @@ class AssetLoadWorkRange;
 class IAsyncWorkItem;
 class ISyncWorkItem;
 class TaskResult;
-namespace brstd { template <typename T0> class copyable_function; }
 struct AssetLoadWorkKey;
 struct AssetLoadWorkLayerKey;
 struct AssetLoadWorkOptions;

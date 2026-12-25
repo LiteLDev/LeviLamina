@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/common/editor/WorldType.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/editor/ProjectExportStatus.h"
 #include "mc/editor/services/IEditorService.h"
@@ -21,6 +20,7 @@ class WeakEntityRef;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class FilePathManager; }
 namespace Core { class Path; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace Editor { class GameOptions; }
 namespace Editor { class ServiceProviderCollection; }

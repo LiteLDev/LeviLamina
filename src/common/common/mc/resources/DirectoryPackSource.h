@@ -7,6 +7,7 @@
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/PackSource.h"
 
 // auto generated forward declare list
@@ -19,7 +20,6 @@ namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class Path; }
 namespace PackCommand { class IPackCommandPipeline; }
 namespace PackDeletionTelemetry { struct EventData; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct DirectoryPackSourceOptions;
 struct PackSourceLoadOptions;
 struct PackSourceLoadResult;

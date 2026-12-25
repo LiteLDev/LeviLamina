@@ -6,7 +6,6 @@
 #include "mc/external/dcsctp/DcSctpSocketCallbacks.h"
 #include "mc/external/dcsctp/ErrorKind.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/TaskQueueBase.h"
 
 // auto generated forward declare list
@@ -17,6 +16,7 @@ namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TimeMs; }
 namespace dcsctp { class Timeout; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

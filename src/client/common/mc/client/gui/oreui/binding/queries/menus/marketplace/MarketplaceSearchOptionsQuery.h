@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/marketplace/SearchFilterCollectionObject.h"
+#include "mc/client/gui/oreui/binding/queries/menus/marketplace/SearchSortOptionObject.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,11 +23,12 @@ class MarketplaceSearchOptionsQuery : public ::OreUI::QueryBase<::OreUI::Marketp
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mIsReady;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>        mSortOptions;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>        mFilterCollections;
-    ::Bedrock::PubSub::Subscription                         mOptionsChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>                                   mSearchState;
+    ::OreUI::Property<bool, bool>                                                             mIsReady;
+    ::OreUI::PropertyVector<::OreUI::SearchSortOptionObject, ::OreUI::SearchSortOptionObject> mSortOptions;
+    ::OreUI::PropertyVector<::OreUI::SearchFilterCollectionObject, ::OreUI::SearchFilterCollectionObject>
+                                    mFilterCollections;
+    ::Bedrock::PubSub::Subscription mOptionsChangedSubscription;
     // NOLINTEND
 
 public:

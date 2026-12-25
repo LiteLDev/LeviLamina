@@ -5,10 +5,10 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/schema/ReflectedType.h"
 #include "mc/deps/cereal/schema/SerializationTraits.h"
-#include "mc/deps/core/container/small_vector.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 namespace cereal { struct SchemaDescription; }
 namespace cereal::ext::internal { struct JSONSchemaDef; }
 namespace cereal::internal { struct ConstraintDescription; }

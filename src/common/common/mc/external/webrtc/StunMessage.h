@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/StunAttributeValueType.h"
 
 // auto generated forward declare list
@@ -17,6 +16,7 @@ namespace webrtc { class StunErrorCodeAttribute; }
 namespace webrtc { class StunUInt16ListAttribute; }
 namespace webrtc { class StunUInt32Attribute; }
 namespace webrtc { class StunUInt64Attribute; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

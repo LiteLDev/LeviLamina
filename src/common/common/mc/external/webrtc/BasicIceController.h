@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/webrtc/AdapterType.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/IceControllerInterface.h"
 #include "mc/external/webrtc/IceMode.h"
 #include "mc/external/webrtc/IceSwitchReason.h"
@@ -16,6 +15,7 @@ namespace webrtc { class Connection; }
 namespace webrtc { class Network; }
 namespace webrtc { struct IceConfig; }
 namespace webrtc { struct IceControllerFactoryArgs; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

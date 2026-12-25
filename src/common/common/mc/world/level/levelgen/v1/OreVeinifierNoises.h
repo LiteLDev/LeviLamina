@@ -4,18 +4,22 @@
 
 // auto generated inclusion list
 #include "mc/util/random/XoroshiroPositionalRandomFactory.h"
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+
+// auto generated forward declare list
+// clang-format off
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+// clang-format on
 
 class OreVeinifierNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56>              mVeininessNoiseSource;
-    ::ll::UntypedStorage<8, 56>              mVeinNoiseSourceA;
-    ::ll::UntypedStorage<8, 56>              mVeinNoiseSourceB;
-    ::ll::UntypedStorage<8, 56>              mGapNoiseSource;
-    ::XoroshiroPositionalRandomFactory const mPositionalRandomFactory;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mVeininessNoiseSource;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mVeinNoiseSourceA;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mVeinNoiseSourceB;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mGapNoiseSource;
+    ::XoroshiroPositionalRandomFactory const                                            mPositionalRandomFactory;
     // NOLINTEND
 
 public:

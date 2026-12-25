@@ -3,11 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/ResultSensorEntryDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+class Vec3;
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_30::Brain::MemorySensors {
@@ -18,14 +21,14 @@ struct FindJumpableBlockSensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetBlockPosMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mJumpVelocityMemory;
-    int                                            mSearchRange;
-    int                                            mSearchHeight;
-    uint                                           mMinDistance;
-    uint                                           mMinPathLength;
-    float                                          mMaxVelocity;
-    float                                          mScaleFactor;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mTargetBlockPosMemory;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::Vec3>               mJumpVelocityMemory;
+    int                                                                               mSearchRange;
+    int                                                                               mSearchHeight;
+    uint                                                                              mMinDistance;
+    uint                                                                              mMinPathLength;
+    float                                                                             mMaxVelocity;
+    float                                                                             mScaleFactor;
     // NOLINTEND
 
 public:

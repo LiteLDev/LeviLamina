@@ -7,6 +7,7 @@
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,7 +21,6 @@ class TaskGroup;
 #if !defined(LL_PLAT_S)
 namespace Bedrock::Threading { template <typename T0> class Async; }
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 #if defined(LL_PLAT_A)
 struct PackIdVersion;
 #endif

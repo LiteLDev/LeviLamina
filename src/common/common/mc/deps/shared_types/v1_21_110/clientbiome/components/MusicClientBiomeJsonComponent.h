@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
 
@@ -17,9 +18,9 @@ struct MusicClientBiomeJsonComponent : public ::SharedTypes::v1_21_40::IClientBi
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::optional<float>                         mVolumeMultiplier;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)> mMusicDefinition;
-    bool                                           mUnderwaterMusic;
+    ::std::optional<float>                                                  mVolumeMultiplier;
+    ::std::optional<::SharedTypes::Reference<(::SharedTypes::AssetType)18>> mMusicDefinition;
+    bool                                                                    mUnderwaterMusic;
     // NOLINTEND
 
 public:

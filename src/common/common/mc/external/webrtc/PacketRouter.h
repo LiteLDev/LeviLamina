@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/PacingController.h"
 
 // auto generated forward declare list
@@ -16,6 +15,7 @@ namespace webrtc { class RtcpFeedbackSenderInterface; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { class RtpRtcpInterface; }
 namespace webrtc { struct PacedPacketInfo; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 #if defined(LL_PLAT_A)
 namespace webrtc::rtcp { class RtcpPacket; }
 #endif

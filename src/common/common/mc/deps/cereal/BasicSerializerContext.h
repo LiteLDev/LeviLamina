@@ -5,8 +5,12 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/ContextArea.h"
 #include "mc/deps/cereal/ResultCode.h"
-#include "mc/deps/core/container/small_vector.h"
 #include "mc/deps/core/string/StaticOptimizedString.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+// clang-format on
 
 namespace cereal {
 

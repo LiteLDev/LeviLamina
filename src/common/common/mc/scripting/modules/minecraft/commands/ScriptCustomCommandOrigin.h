@@ -3,10 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/commands/ScriptCustomCommandSource.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { class ScriptBlock; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
 
@@ -16,10 +19,10 @@ class ScriptCustomCommandOrigin {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptCustomCommandSource mSourceType;
-    ::ll::UntypedStorage<8, 40>                        mSourceEntity;
-    ::ll::UntypedStorage<8, 40>                        mInitiatorEntity;
-    ::ll::UntypedStorage<8, 40>                        mSourceBlock;
+    ::ScriptModuleMinecraft::ScriptCustomCommandSource                                          mSourceType;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mSourceEntity;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mInitiatorEntity;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock>> mSourceBlock;
     // NOLINTEND
 
 public:

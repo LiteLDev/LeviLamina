@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/util/MultidimensionalArray.h"
 #include "mc/world/level/levelgen/v1/NoiseCellInterpolator.h"
 
 // auto generated forward declare list
@@ -36,15 +37,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4100> mVeininessNoise;
-    ::ll::UntypedStorage<4, 4100> mVeinNoiseA;
-    ::ll::UntypedStorage<4, 4100> mVeinNoiseB;
-    ::NoiseCellInterpolator       mVeininessNoiseInterpolator;
-    ::NoiseCellInterpolator       mVeinNoiseInterpolatorA;
-    ::NoiseCellInterpolator       mVeinNoiseInterpolatorB;
-    ::OreVeinifierNoises const&   mNoiseSource;
-    ::OreVeinifier::OreVein const mCopperVein;
-    ::OreVeinifier::OreVein const mIronVein;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeininessNoise;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeinNoiseA;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mVeinNoiseB;
+    ::NoiseCellInterpolator                        mVeininessNoiseInterpolator;
+    ::NoiseCellInterpolator                        mVeinNoiseInterpolatorA;
+    ::NoiseCellInterpolator                        mVeinNoiseInterpolatorB;
+    ::OreVeinifierNoises const&                    mNoiseSource;
+    ::OreVeinifier::OreVein const                  mCopperVein;
+    ::OreVeinifier::OreVein const                  mIronVein;
     // NOLINTEND
 
 public:

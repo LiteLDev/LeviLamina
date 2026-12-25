@@ -6,6 +6,9 @@
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
+#endif
+#include "mc/deps/shared_types/util/Reference.h"
+#if !defined(LL_PLAT_A)
 #include "mc/platform/threading/SpinLockImpl.h"
 #endif
 #include "mc/world/item/components/IItemComponentLegacyFactoryData.h"
@@ -22,8 +25,8 @@ struct PlanterItemComponentLegacyFactoryData : public ::IItemComponentLegacyFact
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mBlock;
-    ::std::vector<::BlockDescriptor>               mAllowedUseBlocks;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)0> mBlock;
+    ::std::vector<::BlockDescriptor>                      mAllowedUseBlocks;
     // NOLINTEND
 
 public:

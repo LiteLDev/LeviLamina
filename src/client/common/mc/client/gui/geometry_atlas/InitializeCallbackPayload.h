@@ -16,7 +16,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCallback;
+    ::brstd::move_only_function<void(::GeometryAtlas::InitializeStatus)> mCallback;
     // NOLINTEND
 
 public:

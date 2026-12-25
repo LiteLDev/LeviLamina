@@ -3,17 +3,21 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
+
+// auto generated forward declare list
+// clang-format off
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+// clang-format on
 
 class MesaSurfaceBuilderNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mClayBandsOffsetNoise;
-    ::ll::UntypedStorage<8, 56> mSurfaceNoise;
-    ::ll::UntypedStorage<8, 56> mPillarNoise;
-    ::ll::UntypedStorage<8, 56> mPillarRoofNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mClayBandsOffsetNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSurfaceNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mPillarNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mPillarRoofNoise;
     // NOLINTEND
 
 public:

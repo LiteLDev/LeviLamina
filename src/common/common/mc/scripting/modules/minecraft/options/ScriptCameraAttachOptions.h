@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/shared_types/legacy/actor/ActorLocation.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -16,8 +18,8 @@ struct ScriptCameraAttachOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>          mAttachEntity;
-    ::SharedTypes::Legacy::ActorLocation mLocator;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mAttachEntity;
+    ::SharedTypes::Legacy::ActorLocation                                       mLocator;
     // NOLINTEND
 
 public:

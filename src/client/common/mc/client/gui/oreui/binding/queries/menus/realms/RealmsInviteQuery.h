@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/realms/InviteStatusData.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,9 +20,9 @@ class RealmsInviteQuery : public ::OreUI::QueryBase<::OreUI::RealmsInviteQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::RealmsPlayerList>    mPlayerListManager;
-    ::Bedrock::PubSub::Subscription                  mRealmInviteListSubscriber;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mInviteStates;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>                                 mPlayerListManager;
+    ::Bedrock::PubSub::Subscription                                               mRealmInviteListSubscriber;
+    ::OreUI::PropertyVector<::OreUI::InviteStatusData, ::OreUI::InviteStatusData> mInviteStates;
     // NOLINTEND
 
 public:

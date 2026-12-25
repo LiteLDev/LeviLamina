@@ -3,26 +3,29 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
 // clang-format off
 class FlightingService;
 class RealmsAPI;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class TreatmentCodenameManager : public ::std::enable_shared_from_this<::TreatmentCodenameManager> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string                                   mCodenameString;
-    ::Bedrock::PubSub::Subscription                 mTreatmentsMonitorSubscription;
-    ::Bedrock::PubSub::Subscription                 mRealmsFeatureFlagsMonitorSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mCodenameUpdatedPublisher;
-    bool                                            mDisableLocalizationForTesting;
-    bool                                            mShowActualTreatmentName;
-    ::std::vector<::std::string>                    mRealmsFeatureFlags;
-    ::std::vector<::std::string>                    mTreatments;
+    ::std::string                   mCodenameString;
+    ::Bedrock::PubSub::Subscription mTreatmentsMonitorSubscription;
+    ::Bedrock::PubSub::Subscription mRealmsFeatureFlagsMonitorSubscription;
+    ::Bedrock::PubSub::Publisher<void(::std::string_view), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                 mCodenameUpdatedPublisher;
+    bool                         mDisableLocalizationForTesting;
+    bool                         mShowActualTreatmentName;
+    ::std::vector<::std::string> mRealmsFeatureFlags;
+    ::std::vector<::std::string> mTreatments;
     // NOLINTEND
 
 public:

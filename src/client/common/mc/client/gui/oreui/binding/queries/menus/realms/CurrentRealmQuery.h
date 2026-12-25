@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class CurrentRealmQuery : public ::OreUI::QueryBase<::OreUI::CurrentRealmQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mID;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsRealmOwner;
-    ::Bedrock::PubSub::Subscription                  mRealmIDChangedToken;
+    ::OreUI::Property<::std::optional<int64>, ::std::optional<int64>> mID;
+    ::OreUI::Property<bool, bool>                                     mIsRealmOwner;
+    ::Bedrock::PubSub::Subscription                                   mRealmIDChangedToken;
     // NOLINTEND
 
 public:

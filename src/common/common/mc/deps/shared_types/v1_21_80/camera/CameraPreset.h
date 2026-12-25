@@ -5,6 +5,8 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/util/Identifier.h"
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_50/camera/CameraAimAssistCommandPresetDefinition.h"
 #include "mc/world/level/camera/controlscheme/Scheme.h"
 
@@ -28,8 +30,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                   mName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                   mInheritFrom;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)7>                           mName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)7>                            mInheritFrom;
     ::std::optional<float>                                                           mPosX;
     ::std::optional<float>                                                           mPosY;
     ::std::optional<float>                                                           mPosZ;

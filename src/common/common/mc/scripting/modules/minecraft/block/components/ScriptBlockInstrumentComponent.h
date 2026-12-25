@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/block/components/BaseScriptBlockComponent.h"
 
@@ -10,6 +11,7 @@
 // clang-format off
 class BlockPos;
 class BlockSource;
+namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace ScriptModuleMinecraft { struct ScriptLocationInUnloadedChunkError; }
 namespace ScriptModuleMinecraft { struct ScriptLocationOutOfWorldBoundsError; }
 namespace Scripting { class WeakLifetimeScope; }
@@ -18,9 +20,6 @@ namespace Scripting { struct ClassBinding; }
 #endif
 namespace Scripting { struct InvalidArgumentError; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
-#if defined(LL_PLAT_A)
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-#endif
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -29,7 +28,7 @@ class ScriptBlockInstrumentComponent : public ::ScriptModuleMinecraft::BaseScrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mDimension;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
     // NOLINTEND
 
 public:

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/SackChunk.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,6 +18,7 @@ namespace dcsctp { struct Data; }
 namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
 namespace webrtc { class TimeDelta; }
 namespace webrtc { class Timestamp; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

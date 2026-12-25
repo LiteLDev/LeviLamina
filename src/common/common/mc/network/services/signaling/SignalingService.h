@@ -5,6 +5,8 @@
 // auto generated inclusion list
 #include "mc/deps/application/AppPlatformListener.h"
 #include "mc/deps/core/http/PersistentWebSocket.h"
+#include "mc/deps/core/threading/AsyncPromise.h"
+#include "mc/deps/core/threading/BasicLockbox.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
@@ -14,6 +16,7 @@
 #include "mc/network/services/signaling/ISignalingJsonRpcInterop.h"
 #include "mc/network/services/signaling/json_rpc/IObserver.h"
 #include "mc/network/services/signaling/player_messaging/NetworkID.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -38,6 +41,7 @@ namespace JsonRpc { class WebRtcComponent; }
 namespace NetherNet { struct ISignalingEventHandler; }
 namespace NetherNet { struct NetworkID; }
 namespace NetherNet { struct StunRelayServer; }
+namespace NetherNet::SignalingEvents { struct MessageReceived; }
 // clang-format on
 
 class SignalingService : public ::Bedrock::EnableNonOwnerReferences,
@@ -140,20 +144,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                        onSignalingEvent;
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                        onStatusChanged;
-        ::PlayerMessaging::NetworkID const                                     mId;
-        ::Bedrock::NotNullNonOwnerPtr<::ISignalingServiceConfigProvider>       mServiceConfigProvider;
-        ::gsl::not_null<::std::shared_ptr<::ISignalingServiceTelemetry>> const mTelemetry;
-        ::gsl::not_null<::std::shared_ptr<::MessageTracker>> const             mTracker;
-        ::gsl::not_null<::std::unique_ptr<::TaskGroup>> const                  mTaskGroup;
-        ::std::chrono::steady_clock::time_point                                mPingTime;
-        ::std::chrono::seconds                                                 mPingInterval;
-        ::std::chrono::steady_clock::time_point                                mTurnCredentialExpiration;
-        ::std::weak_ptr<::JsonRpc::JsonRpcProvider>                            mJsonRpcProvider;
-        ::std::weak_ptr<::JsonRpc::WebRtcComponent>                            mWebRtcComponent;
-        ::ll::UntypedStorage<8, 48>                                            mPendingRelayConfig;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 4), LL_PLATVAL_CA(88, 44)>       mSuspended;
+        ::Bedrock::PubSub::Publisher<
+            void(::std::variant<::NetherNet::SignalingEvents::MessageReceived> const&),
+            ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+            0>
+                                                                                        onSignalingEvent;
+        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                                 onStatusChanged;
+        ::PlayerMessaging::NetworkID const                                              mId;
+        ::Bedrock::NotNullNonOwnerPtr<::ISignalingServiceConfigProvider>                mServiceConfigProvider;
+        ::gsl::not_null<::std::shared_ptr<::ISignalingServiceTelemetry>> const          mTelemetry;
+        ::gsl::not_null<::std::shared_ptr<::MessageTracker>> const                      mTracker;
+        ::gsl::not_null<::std::unique_ptr<::TaskGroup>> const                           mTaskGroup;
+        ::std::chrono::steady_clock::time_point                                         mPingTime;
+        ::std::chrono::seconds                                                          mPingInterval;
+        ::std::chrono::steady_clock::time_point                                         mTurnCredentialExpiration;
+        ::std::weak_ptr<::JsonRpc::JsonRpcProvider>                                     mJsonRpcProvider;
+        ::std::weak_ptr<::JsonRpc::WebRtcComponent>                                     mWebRtcComponent;
+        ::Bedrock::Threading::AsyncPromise<::std::vector<::NetherNet::StunRelayServer>> mPendingRelayConfig;
+        ::Bedrock::Threading::BasicLockbox<bool, ::std::mutex>                          mSuspended;
         // NOLINTEND
 
     public:
@@ -305,7 +313,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mGetConnection;
+#if !defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::shared_ptr<::SignalingService::Connection>() const> mGetConnection;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::shared_ptr<::SignalingService::Connection>() const> mGetConnection;
+#endif
         // NOLINTEND
 
     public:

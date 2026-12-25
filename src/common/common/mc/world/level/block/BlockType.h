@@ -4,9 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/common/Brightness.h"
+#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/item/CreativeItemCategory.h"
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/util/BaseGameVersion.h"
 #include "mc/util/IntRange.h"
 #include "mc/world/Direction.h"
@@ -14,9 +18,7 @@
 #include "mc/world/item/FertilizerType.h"
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/level/ShapeType.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/level/block/BlockClientPredictionOverrides.h"
-#endif
 #include "mc/world/level/block/BlockProperty.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
 #include "mc/world/level/block/BlockSupportType.h"
@@ -26,6 +28,7 @@
 #include "mc/world/level/block/block_events/BlockEventManager.h"
 #include "mc/world/level/block/components/BlockComponentStorage.h"
 #include "mc/world/level/block/components/NetEaseBlockComponentStorage.h"
+#include "mc/world/level/block/core/Cache.h"
 #include "mc/world/level/material/Material.h"
 #include "mc/world/phys/AABB.h"
 
@@ -70,9 +73,6 @@ namespace BlockTrait { class ITrait; }
 #endif
 namespace VoxelShapes { class VoxelShapeRegistry; }
 namespace br::spawn { struct EntityType; }
-#if !defined(LL_PLAT_S)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 struct ActorBlockSyncMessage;
 struct BlockAnimateTickData;
 #if defined(LL_PLAT_A)
@@ -356,55 +356,56 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string                                mDescriptionId;
-    ::Material                                   mMaterial;
-    ::BlockComponentStorage                      mComponents;
-    ::BlockType::NameInfo                        mNameInfo;
-    ::BlockProperty                              mProperties;
-    ::std::string                                mCreativeGroup;
-    float                                        mThickness;
-    float                                        mTranslucency;
-    ::SharedTypes::CreativeItemCategory          mCreativeCategory;
-    ::BlockActorType                             mBlockEntityType;
-    ::BlockRenderLayer                           mRenderLayer;
-    bool                                         mFancy                                      : 1;
-    bool                                         mRenderLayerCanRenderAsOpaque               : 1;
-    bool                                         mCanSlide                                   : 1;
-    bool                                         mCanReactToNeighborsDuringInstatick         : 1;
-    bool                                         mFalling                                    : 1;
-    bool                                         mIsHiddenInCommands                         : 1;
-    bool                                         mAllowsRunes                                : 1;
-    bool                                         mCanBeBrokenFromFalling                     : 1;
-    bool                                         mCanBeOriginalSurface                       : 1;
-    bool                                         mSolid                                      : 1;
-    bool                                         mPushesOutItems                             : 1;
-    bool                                         mIgnoreBlockForInsideCubeRenderer           : 1;
-    bool                                         mIsOpaqueFullBlock                          : 1;
-    bool                                         mShouldRandomTickExtraLayer                 : 1;
-    bool                                         mIsMobPiece                                 : 1;
-    bool                                         mCanBeExtraBlock                            : 1;
-    bool                                         mIsVanilla                                  : 1;
-    bool                                         mDataDrivenVanillaBlocksAndItemsEnabled     : 1;
-    bool                                         mRequiresCorrectToolForDrops                : 1;
-    bool                                         mReturnDefaultBlockOnUnidentifiedBlockState : 1;
-    ::Brightness                                 mLightBlock;
-    ::Brightness                                 mLightEmission;
-    ::mce::Color                                 mMapColor;
-    float                                        mFriction;
-    ::TintMethod                                 mTintMethod;
-    ::ll::UntypedStorage<1, 1>                   mClientPredictionOverrides;
-    ::NewBlockID                                 mID;
-    ::BaseGameVersion                            mMinRequiredBaseGameVersion;
-    ::std::vector<::HashedString>                mTags;
-    ::AABB                                       mVisualShape;
-    uint                                         mBitsUsed;
-    uint                                         mTotalBitsUsed;
-    ::std::map<uint64, ::BlockStateInstance>     mStates;
-    ::std::unordered_map<::HashedString, uint64> mStateNameMap;
-    ::std::vector<::std::unique_ptr<::Block>>    mBlockPermutations;
-    ::Block const*                               mDefaultState;
+    ::std::string                       mDescriptionId;
+    ::Material                          mMaterial;
+    ::BlockComponentStorage             mComponents;
+    ::BlockType::NameInfo               mNameInfo;
+    ::BlockProperty                     mProperties;
+    ::std::string                       mCreativeGroup;
+    float                               mThickness;
+    float                               mTranslucency;
+    ::SharedTypes::CreativeItemCategory mCreativeCategory;
+    ::BlockActorType                    mBlockEntityType;
+    ::BlockRenderLayer                  mRenderLayer;
+    bool                                mFancy                                      : 1;
+    bool                                mRenderLayerCanRenderAsOpaque               : 1;
+    bool                                mCanSlide                                   : 1;
+    bool                                mCanReactToNeighborsDuringInstatick         : 1;
+    bool                                mFalling                                    : 1;
+    bool                                mIsHiddenInCommands                         : 1;
+    bool                                mAllowsRunes                                : 1;
+    bool                                mCanBeBrokenFromFalling                     : 1;
+    bool                                mCanBeOriginalSurface                       : 1;
+    bool                                mSolid                                      : 1;
+    bool                                mPushesOutItems                             : 1;
+    bool                                mIgnoreBlockForInsideCubeRenderer           : 1;
+    bool                                mIsOpaqueFullBlock                          : 1;
+    bool                                mShouldRandomTickExtraLayer                 : 1;
+    bool                                mIsMobPiece                                 : 1;
+    bool                                mCanBeExtraBlock                            : 1;
+    bool                                mIsVanilla                                  : 1;
+    bool                                mDataDrivenVanillaBlocksAndItemsEnabled     : 1;
+    bool                                mRequiresCorrectToolForDrops                : 1;
+    bool                                mReturnDefaultBlockOnUnidentifiedBlockState : 1;
+    ::Brightness                        mLightBlock;
+    ::Brightness                        mLightEmission;
+    ::mce::Color                        mMapColor;
+    float                               mFriction;
+    ::TintMethod                        mTintMethod;
+    ::Bedrock::EnumSet<::BlockClientPredictionOverrides, (::BlockClientPredictionOverrides)7>
+                                                                               mClientPredictionOverrides;
+    ::NewBlockID                                                               mID;
+    ::BaseGameVersion                                                          mMinRequiredBaseGameVersion;
+    ::std::vector<::HashedString>                                              mTags;
+    ::AABB                                                                     mVisualShape;
+    uint                                                                       mBitsUsed;
+    uint                                                                       mTotalBitsUsed;
+    ::std::map<uint64, ::BlockStateInstance>                                   mStates;
+    ::std::unordered_map<::HashedString, uint64>                               mStateNameMap;
+    ::std::vector<::std::unique_ptr<::Block>>                                  mBlockPermutations;
+    ::Block const*                                                             mDefaultState;
     ::std::vector<::std::unique_ptr<::BlockTrait::IGetPlacementBlockCallback>> mGetPlacementBlockCallbacks;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 184)>                            mLegacyDataLookupTable;
+    ::Core::Cache<ushort, ::Block const*, ::Block const*>                      mLegacyDataLookupTable;
     ::std::unique_ptr<::BlockStateGroup>                                       mBlockStateGroup;
     ::std::unique_ptr<::IResourceDropsStrategy>                                mResourceDropsStrategy;
     ::IntRange                                                                 mExperienceDropRange;

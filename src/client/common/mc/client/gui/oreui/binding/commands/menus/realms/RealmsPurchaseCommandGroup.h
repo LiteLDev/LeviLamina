@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,11 +18,13 @@ class RealmsPurchaseCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Rea
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::Realms::RealmsPurchase>                           mRealmsPurchase;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPurchase;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPrepareAppStoreForPurchases;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReconcile;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReset;
+    ::std::weak_ptr<::Realms::RealmsPurchase> mRealmsPurchase;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int, bool>
+        mPurchase;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, int64, ::std::string, int>
+                                                                   mPrepareAppStoreForPurchases;
+    ::OreUI::Detail::CallableImpl<void, int, ::std::string, int64> mReconcile;
+    ::OreUI::Detail::CallableImpl<void>                            mReset;
     // NOLINTEND
 
 public:

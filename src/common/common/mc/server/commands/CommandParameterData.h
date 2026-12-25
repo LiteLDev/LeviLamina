@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/typeid_t.h"
 #include "mc/server/commands/CommandParameterDataType.h"
 #include "mc/server/commands/CommandParameterOption.h"
 #include "mc/server/commands/CommandRegistry.h"
@@ -11,7 +12,6 @@
 // clang-format off
 class Command;
 class CommandOrigin;
-namespace Bedrock { template <typename T0> class typeid_t; }
 // clang-format on
 
 class CommandParameterData {
@@ -45,7 +45,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2>               mTypeIndex;
+    ::Bedrock::typeid_t<::CommandRegistry>   mTypeIndex;
     ::CommandRegistry::ParamParseRule const* mParseRule;
 #if !defined(LL_PLAT_A)
     ::ll::UntypedStorage<8, 8> mParseOverride;

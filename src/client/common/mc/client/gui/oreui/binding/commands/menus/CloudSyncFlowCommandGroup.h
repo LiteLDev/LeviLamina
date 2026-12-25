@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +18,9 @@ class CloudSyncFlowCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Clou
 public:
     // member variables
     // NOLINTBEGIN
-    ::CloudSyncTrigger*                                                 mCloudSyncTrigger;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancel;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mAcknowledge;
+    ::CloudSyncTrigger*                 mCloudSyncTrigger;
+    ::OreUI::Detail::CallableImpl<void> mCancel;
+    ::OreUI::Detail::CallableImpl<void> mAcknowledge;
     // NOLINTEND
 
 public:

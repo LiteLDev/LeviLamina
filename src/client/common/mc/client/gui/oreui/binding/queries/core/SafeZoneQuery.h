@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,10 +17,10 @@ class SafeZoneQuery : public ::OreUI::QueryBase<::OreUI::SafeZoneQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSafeZoneX;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSafeZoneY;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mScreenPositionX;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mScreenPositionY;
+    ::OreUI::OptionProperty<float> mSafeZoneX;
+    ::OreUI::OptionProperty<float> mSafeZoneY;
+    ::OreUI::OptionProperty<float> mScreenPositionX;
+    ::OreUI::OptionProperty<float> mScreenPositionY;
     // NOLINTEND
 
 public:

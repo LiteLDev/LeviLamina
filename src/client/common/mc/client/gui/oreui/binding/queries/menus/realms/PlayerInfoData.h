@@ -3,7 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/realms/FetchStatus.h"
+#include "mc/client/realms/PlayerPermission.h"
+#include "mc/client/realms/PlayerRole.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,16 +20,16 @@ class PlayerInfoData : public ::OreUI::PropertyObject<::OreUI::PlayerInfoData> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerTag;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPermission;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsOnline;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsInRealm;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mLastSeenTime;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mHasOptedIn;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRole;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mFetchProfileStatus;
+    ::OreUI::Property<::std::string, ::std::string>                           mXuid;
+    ::OreUI::Property<::std::string, ::std::string>                           mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string>                           mGamerIcon;
+    ::OreUI::Property<::Realms::PlayerPermission, ::Realms::PlayerPermission> mPermission;
+    ::OreUI::Property<bool, bool>                                             mIsOnline;
+    ::OreUI::Property<bool, bool>                                             mIsInRealm;
+    ::OreUI::Property<int64, int64>                                           mLastSeenTime;
+    ::OreUI::Property<bool, bool>                                             mHasOptedIn;
+    ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>             mRole;
+    ::OreUI::Property<::Realms::FetchStatus, ::Realms::FetchStatus>           mFetchProfileStatus;
     // NOLINTEND
 
 public:

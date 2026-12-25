@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/client/network/realms/GenericStatus.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -22,20 +23,22 @@ class RealmsSavesCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Realms
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager>         mRealmsSavesManager;
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>     mBackupDownloader;
-    ::TaskGroup                                                         mTaskGroup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFetchBackupList;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFetchActiveWorldSize;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSaveBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSaveAutoBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRestoreBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mDeleteBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRenameBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mDownloadBackup;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancelBackupDownload;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mDownload;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mResetDownload;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsSavesManager>                                  mRealmsSavesManager;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>                              mBackupDownloader;
+    ::TaskGroup                                                                                  mTaskGroup;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                                              mFetchBackupList;
+    ::OreUI::Detail::CallableImpl<void, int64, int>                                              mFetchActiveWorldSize;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::vector<::std::string>> mSaveBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::vector<::std::string>>
+                                                                                                 mSaveAutoBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>                               mRestoreBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string>                               mDeleteBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string>                mRenameBackup;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string> mDownloadBackup;
+    ::OreUI::Detail::CallableImpl<void>                                                          mCancelBackupDownload;
+    ::OreUI::Detail::CallableImpl<void, int64, int, ::std::string, ::std::string, ::std::string, ::std::string>
+                                        mDownload;
+    ::OreUI::Detail::CallableImpl<void> mResetDownload;
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/external/webrtc/AV1Profile.h"
 #include "mc/external/webrtc/AdapterType.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/Base64DecodeOptions.h"
 #include "mc/external/webrtc/ConnectionRole.h"
 #if defined(LL_PLAT_A)
@@ -131,6 +130,7 @@ namespace webrtc { struct StreamSelector; }
 #if !defined(LL_PLAT_A)
 namespace webrtc { struct cipher_list; }
 #endif
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 struct addrinfo;
 #if defined(LL_PLAT_A)

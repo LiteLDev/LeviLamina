@@ -8,7 +8,9 @@
 #include "mc/client/gui/oreui/routing/RouteAction.h"
 #include "mc/client/gui/screens/interfaces/ISceneStack.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,7 +20,7 @@ class OptionRegistry;
 class SceneStackProxy;
 class TaskGroup;
 class UIEventCoordinator;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ScreenThreshold;
 struct TextCharEventData;
 // clang-format on
@@ -320,27 +322,28 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::vector<::ISceneStack::SceneElement>                                 mScreenStack;
-    ::CachedScenes&                                                            mCachedScreens;
-    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>            mStackEvents;
-    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>>            mQueuedStackEvents;
-    ::std::vector<::ScreenThreshold>                                           mScreenThresholds;
-    ::std::unique_ptr<::TaskGroup>                                             mDestroyScreenTaskGroup;
-    int                                                                        mActiveStackSize;
-    int                                                                        mScheduledScreenPushCount;
-    int                                                                        mScheduledScreenPopCount;
-    bool                                                                       mScreenNeedsEntrance;
-    ::std::string                                                              mLastPoppedScreenName;
-    bool                                                                       mChangedThisFrame;
-    bool                                                                       mScreenIsTicking;
-    bool                                                                       mReloadScenesOnNextPop;
-    bool                                                                       mDeferUpdatesUntilNextTick;
-    bool                                                                       mBufferTextCharEvents;
-    ::std::vector<::TextCharEventData>                                         mBufferedTextCharEventData;
-    ::std::weak_ptr<::OptionRegistry>                                          mOptions;
-    ::Bedrock::PubSub::Subscription                                            mAsyncLoadOptionSubscription;
-    ::Bedrock::PubSub::Subscription                                            mScreenAnimationsSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>                            mSceneStackDestroyedPublisher;
+    ::std::vector<::ISceneStack::SceneElement>                      mScreenStack;
+    ::CachedScenes&                                                 mCachedScreens;
+    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>> mStackEvents;
+    ::std::vector<::std::unique_ptr<::SceneStack::SceneStackEvent>> mQueuedStackEvents;
+    ::std::vector<::ScreenThreshold>                                mScreenThresholds;
+    ::std::unique_ptr<::TaskGroup>                                  mDestroyScreenTaskGroup;
+    int                                                             mActiveStackSize;
+    int                                                             mScheduledScreenPushCount;
+    int                                                             mScheduledScreenPopCount;
+    bool                                                            mScreenNeedsEntrance;
+    ::std::string                                                   mLastPoppedScreenName;
+    bool                                                            mChangedThisFrame;
+    bool                                                            mScreenIsTicking;
+    bool                                                            mReloadScenesOnNextPop;
+    bool                                                            mDeferUpdatesUntilNextTick;
+    bool                                                            mBufferTextCharEvents;
+    ::std::vector<::TextCharEventData>                              mBufferedTextCharEventData;
+    ::std::weak_ptr<::OptionRegistry>                               mOptions;
+    ::Bedrock::PubSub::Subscription                                 mAsyncLoadOptionSubscription;
+    ::Bedrock::PubSub::Subscription                                 mScreenAnimationsSubscription;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                               mSceneStackDestroyedPublisher;
     ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>> mSceneChangeCallbacks;
     ::std::vector<::std::pair<void*, ::std::function<void(::AbstractScene&)>>> mPrePushSceneCallbacks;
     ::std::vector<::std::pair<

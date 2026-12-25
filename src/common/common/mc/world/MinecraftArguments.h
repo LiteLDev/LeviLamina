@@ -5,9 +5,11 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/optional_ref.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/events/event_data/ServerTelemetryData.h"
 #include "mc/network/ClientOrServerNetworkSystemRef.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/server/config/server_configuration/ServerConfigurationJoinInfo.h"
 
@@ -28,6 +30,7 @@ class IMinecraftEventing;
 class KeyManager;
 class LoadedResourceData;
 class MinecraftCommands;
+class MinecraftGameTest;
 class MinecraftServiceKeyManager;
 class PacketSender;
 class PermissionsFile;
@@ -43,7 +46,6 @@ class Timer;
 namespace Bedrock::Resources { class CategoryFileMapping; }
 namespace Bedrock::Resources { template <typename T0, typename T1> class CategoryMergeStrategyFactory; }
 namespace Core { class FilePathManager; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace mce { class UUID; }
 struct AutoCompleteInformation;
 struct NetworkServerConfig;
@@ -125,7 +127,7 @@ public:
         ::NetworkServerConfig const&                                mPacketHandlerConfig;
         ::std::shared_ptr<::ScriptPackSettingsCache>                mPackSettingsCache;
         ::ServerNetworkHandlerDependencies&&                        mServerNetworkOptions;
-        ::ll::UntypedStorage<8, 8>                                  mGameTest;
+        ::optional_ref<::MinecraftGameTest>                         mGameTest;
         // NOLINTEND
 
     public:
@@ -221,25 +223,57 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::GameCallbacks&                               mGameCallbacks;
-    ::PermissionsFile*                             mPermissionsFile;
-    ::std::chrono::seconds                         mMaxPlayerIdleTime;
-    ::IMinecraftEventing&                          mEventing;
-    ::ClientOrServerNetworkSystemRef               mNetwork;
-    ::PacketSender&                                mPacketSender;
-    ::SubClientId                                  mClientSubId;
-    ::Timer&                                       mSimTimer;
-    ::Timer&                                       mRealTimer;
-    ::ServerMetrics*                               mServerMetrics;
-    ::OwnerPtr<::ResourcePackManager>              mResourcePackManager;
-    ::std::shared_ptr<::PrivateKeyManager>         mServerKeys;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mRequestServerShutdown;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateServerNetworkHandler;
-    bool                                           mIsDedicatedServer;
-    ::std::shared_ptr<::GameModuleServer>          mGameModuleServer;
-    ::ll::UntypedStorage<8, 16>                    mCreateMinecraftServiceKeyManager;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mGetFileArchiver;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateMinecraftCommands;
+    ::GameCallbacks&                       mGameCallbacks;
+    ::PermissionsFile*                     mPermissionsFile;
+    ::std::chrono::seconds                 mMaxPlayerIdleTime;
+    ::IMinecraftEventing&                  mEventing;
+    ::ClientOrServerNetworkSystemRef       mNetwork;
+    ::PacketSender&                        mPacketSender;
+    ::SubClientId                          mClientSubId;
+    ::Timer&                               mSimTimer;
+    ::Timer&                               mRealTimer;
+    ::ServerMetrics*                       mServerMetrics;
+    ::OwnerPtr<::ResourcePackManager>      mResourcePackManager;
+    ::std::shared_ptr<::PrivateKeyManager> mServerKeys;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>
+                                          mCreateServerNetworkHandler;
+    bool                                  mIsDedicatedServer;
+    ::std::shared_ptr<::GameModuleServer> mGameModuleServer;
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>
+        mCreateMinecraftServiceKeyManager;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::shared_ptr<::MinecraftServiceKeyManager>() const,
+        ::std::shared_ptr<::MinecraftServiceKeyManager>()>
+        mCreateMinecraftServiceKeyManager;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+        mCreateMinecraftCommands;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+        mCreateMinecraftCommands;
+#endif
     // NOLINTEND
 
 public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -19,8 +20,8 @@ class DataDrivenUIScreenIdQuery : public ::OreUI::QueryBase<::OreUI::DataDrivenU
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::PubSub::Subscription                  mSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mScreenId;
+    ::Bedrock::PubSub::Subscription                                                   mSubscription;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mScreenId;
     // NOLINTEND
 
 public:

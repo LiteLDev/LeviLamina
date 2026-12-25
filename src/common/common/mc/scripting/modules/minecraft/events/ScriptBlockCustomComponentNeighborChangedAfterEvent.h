@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/small_vector.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 #include "mc/scripting/modules/minecraft/events/ScriptCustomComponentAfterEvent.h"
@@ -17,6 +18,7 @@ namespace ScriptModuleMinecraft { struct ScriptBlockCustomComponentNeighborChang
 namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
 #endif
 namespace Scripting { struct ClassBinding; }
+struct NeighborChange;
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -32,8 +34,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 160>   mChanges;
-    ::Scripting::WeakLifetimeScope mScope;
+    ::Bedrock::small_vector<::NeighborChange, 6> mChanges;
+    ::Scripting::WeakLifetimeScope               mScope;
     // NOLINTEND
 
 public:

@@ -7,6 +7,7 @@
 namespace Core { class Path; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 // clang-format on
 
 namespace Core {
@@ -15,11 +16,84 @@ template <typename T0>
 class PathBuffer {};
 
 template <>
+class PathBuffer<::Core::BasicStackString<char, 1024>> {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 1032> mUnk31f991;
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+    PathBuffer() = default;
+
+    explicit PathBuffer(char const*);
+
+    PathBuffer(char const*, uint64);
+
+    explicit PathBuffer(::Core::BasicStackString<char, 1024>&&);
+
+    explicit PathBuffer(::Core::Path const&);
+
+    PathBuffer(::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const&);
+
+    PathBuffer(::Core::PathBuffer<::Core::BasicStackString<char, 1024>>&&);
+
+    explicit PathBuffer(::Core::PathView const&);
+
+    explicit PathBuffer(::std::string const&);
+
+    explicit PathBuffer(::std::string_view);
+    // NOLINTEND
+
+public:
+    // static functions
+    // NOLINTBEGIN
+    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
+    getEntryExtensionWithDot(::Core::PathView pathIn);
+
+    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
+    getEntryExtensionWithoutDot(::Core::PathView pathIn);
+
+    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>
+    getEntryNameWithoutExtension(::Core::PathView pathIn);
+
+#if defined(LL_PLAT_C)
+    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> getParentDirectory(::Core::PathView pathIn);
+#endif
+
+    MCNAPI static ::Core::Result makePathRelativeToParentPath(
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>& pathBufferOut,
+        ::Core::PathView                                          entryPath,
+        ::Core::PathView                                          parentDirectoryPath
+    );
+
+#if !defined(LL_PLAT_S)
+    MCNAPI static ::Core::Result makePathWithNewRoot(
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>>& pathOut,
+        ::Core::PathView                                          path,
+        ::Core::PathView                                          oldRoot,
+        ::Core::PathView                                          newRoot
+    );
+#endif
+    // NOLINTEND
+
+public:
+    // static variables
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI static ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> const& EMPTY();
+#endif
+    // NOLINTEND
+};
+
+template <>
 class PathBuffer<::std::string> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk609635;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk31f991;
     // NOLINTEND
 
 public:

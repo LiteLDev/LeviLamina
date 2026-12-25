@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace SharedTypes::v1_21_120 { struct ActorDefinitionTrigger; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
@@ -17,9 +19,9 @@ struct MoveToEntityGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseG
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                  mTargetMemory;
-    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnReachTriggers;
-    float                                                           mSpeedMod;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetMemory;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                              mOnReachTriggers;
+    float                                                                                        mSpeedMod;
     // NOLINTEND
 
 public:

@@ -3,12 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/world/level/storage/LevelDataWrapper.h"
 
 // auto generated forward declare list
 // clang-format off
 class Minecraft;
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
 
 namespace World {
@@ -17,9 +19,10 @@ class WorldSettings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::LevelDataWrapper                             mLevelDataWrapper;
-    ::Bedrock::PubSub::Subscription                mLevelChangedSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)> mLevelChangedPublisher;
+    ::LevelDataWrapper              mLevelDataWrapper;
+    ::Bedrock::PubSub::Subscription mLevelChangedSubscription;
+    ::Bedrock::PubSub::Publisher<void(::LevelDataWrapper&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+        mLevelChangedPublisher;
     // NOLINTEND
 
 public:

@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/social/GiftRecipientEligibilityFriendObject.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,9 +20,11 @@ class GiftRecipientEligibilityMembersQuery : public ::OreUI::QueryBase<::OreUI::
 public:
     // member variables
     // NOLINTBEGIN
-    ::MarketplaceServicesManager&                    mMarketplaceServicesManager;
-    ::OreUI::IResourceAllowList&                     mResourceAllowList;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mMembers;
+    ::MarketplaceServicesManager& mMarketplaceServicesManager;
+    ::OreUI::IResourceAllowList&  mResourceAllowList;
+    ::OreUI::
+        PropertyVector<::OreUI::GiftRecipientEligibilityFriendObject, ::OreUI::GiftRecipientEligibilityFriendObject>
+            mMembers;
     // NOLINTEND
 
 public:

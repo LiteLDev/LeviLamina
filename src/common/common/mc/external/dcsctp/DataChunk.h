@@ -7,16 +7,18 @@
 #include "mc/external/dcsctp/Chunk.h"
 #include "mc/external/dcsctp/Data.h"
 #include "mc/external/dcsctp/TLVTrait.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/StrongAlias.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace dcsctp { class FSNTag; }
+namespace dcsctp { class MIDTag; }
 namespace dcsctp { class PPIDTag; }
 namespace dcsctp { class SSNTag; }
 namespace dcsctp { class StreamIDTag; }
 namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct DataChunkConfig; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace dcsctp {

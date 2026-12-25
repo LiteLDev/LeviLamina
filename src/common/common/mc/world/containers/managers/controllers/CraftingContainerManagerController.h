@@ -71,6 +71,11 @@ struct AutoPlaceResult;
 #if !defined(LL_PLAT_S)
 struct CraftableCountingData;
 struct CreateContainerItemScope;
+#endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
+#if !defined(LL_PLAT_S)
 struct ItemStateData;
 #endif
 struct ItemTransferAmount;

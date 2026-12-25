@@ -5,12 +5,15 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/world/ClearPlayerDataType.h"
 #include "mc/client/world/DeleteWorldError.h"
 #include "mc/client/world/ExportWorldFlags.h"
 #include "mc/client/world/IWorldStorageHandler.h"
 #include "mc/client/world/InfiniteWorldConverter.h"
+#include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/AsyncImplBase.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 
 // auto generated forward declare list
@@ -31,8 +34,8 @@ public:
     ::ll::UntypedStorage<4, 12>                                               mExportWorldTask;
     ::World::IWorldStorageHandler::ExportWorldStatus                          mExportWorldStatus;
     ::std::optional<::World::IWorldStorageHandler::StartClearPlayerDataError> mClearPlayerDataError;
-    ::ll::UntypedStorage<4, 12>                                               mClearPlayerDataTask;
-    ::ll::UntypedStorage<8, 16>                                               mClearPlayerDataAsyncResult;
+    ::OreUI::FacetTaskTracker<::std::monostate>                               mClearPlayerDataTask;
+    ::Bedrock::Threading::Async<void>                                         mClearPlayerDataAsyncResult;
     ::ll::UntypedStorage<4, 16>                                               mMakeWorldInfiniteTask;
     // NOLINTEND
 

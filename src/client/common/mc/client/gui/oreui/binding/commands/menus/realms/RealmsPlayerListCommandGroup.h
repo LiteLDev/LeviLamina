@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
+#include "mc/client/realms/PlayerPermission.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,18 +20,18 @@ class RealmsPlayerListCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::R
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::RealmsPlayerList>                       mRealmsPlayerList;
-    ::std::shared_ptr<::Realms::RealmsPlayerManagement>                 mRealmsManagePlayer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPopulateMembers;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFetchBlockedPlayers;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mResetState;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mResetBlocklistState;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRemovePlayer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mBlockPlayer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mUnblockPlayer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetDefaultPermissionLevel;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRemoveAllRealmMembers;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mResetManageState;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>                                  mRealmsPlayerList;
+    ::std::shared_ptr<::Realms::RealmsPlayerManagement>                            mRealmsManagePlayer;
+    ::OreUI::Detail::CallableImpl<void>                                            mPopulateMembers;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                             mFetchBlockedPlayers;
+    ::OreUI::Detail::CallableImpl<void>                                            mResetState;
+    ::OreUI::Detail::CallableImpl<void>                                            mResetBlocklistState;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>              mRemovePlayer;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>              mBlockPlayer;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string>              mUnblockPlayer;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::Realms::PlayerPermission> mSetDefaultPermissionLevel;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                             mRemoveAllRealmMembers;
+    ::OreUI::Detail::CallableImpl<void>                                            mResetManageState;
     // NOLINTEND
 
 public:

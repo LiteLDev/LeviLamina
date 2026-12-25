@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/util/ProfanityFilterContext.h"
 
 // auto generated forward declare list
@@ -20,10 +21,10 @@ class ScreenReaderCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Scree
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::ITTSEventManager>                                 mTTSEventManager;
-    ::std::reference_wrapper<::AppPlatform>                             mAppPlatform;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClear;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mRead;
+    ::std::weak_ptr<::ITTSEventManager>     mTTSEventManager;
+    ::std::reference_wrapper<::AppPlatform> mAppPlatform;
+    ::OreUI::Detail::CallableImpl<void>     mClear;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::ProfanityFilterContext, bool, bool, bool, bool> mRead;
     // NOLINTEND
 
 public:

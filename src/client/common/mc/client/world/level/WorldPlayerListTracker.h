@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/world/level/WorldPlayersListListener.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -12,6 +13,7 @@
 class LocalPlayer;
 class PlayerListEntry;
 class PlayerListManager;
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace mce { class UUID; }
 struct LocalPlayerChangedConnector;
 // clang-format on
@@ -22,16 +24,16 @@ class WorldPlayerListTracker {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::function<::LocalPlayer*()>               mGetCurrentLocalPlayer;
-    ::Bedrock::NonOwnerPointer<::PlayerListManager> mPlayerListManager;
-    ::Bedrock::PubSub::Subscription                 mLocalPlayerSubscription;
-    bool                                            mLocalPlayerLoaded;
-    ::std::vector<::mce::UUID>                      mPlayerList;
-    double                                          mLastUpdateMs;
-    double                                          mTimestampMs;
-    bool                                            mIsDirtyOperation;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>  mListSubscribers;
-    ::World::WorldPlayersListListener               mWorldPlayersListListener;
+    ::std::function<::LocalPlayer*()>                                                       mGetCurrentLocalPlayer;
+    ::Bedrock::NonOwnerPointer<::PlayerListManager>                                         mPlayerListManager;
+    ::Bedrock::PubSub::Subscription                                                         mLocalPlayerSubscription;
+    bool                                                                                    mLocalPlayerLoaded;
+    ::std::vector<::mce::UUID>                                                              mPlayerList;
+    double                                                                                  mLastUpdateMs;
+    double                                                                                  mTimestampMs;
+    bool                                                                                    mIsDirtyOperation;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mListSubscribers;
+    ::World::WorldPlayersListListener                                                       mWorldPlayersListListener;
     // NOLINTEND
 
 public:

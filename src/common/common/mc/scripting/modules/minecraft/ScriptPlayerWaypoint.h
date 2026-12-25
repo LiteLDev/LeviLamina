@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptEntityVisibilityRules.h"
 #include "mc/scripting/modules/minecraft/ScriptEntityWaypoint.h"
@@ -14,6 +15,7 @@
 // auto generated forward declare list
 // clang-format off
 class ServerWaypoint;
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { class ScriptRGB; }
 namespace ScriptModuleMinecraft { struct ScriptWaypointTextureSelector; }

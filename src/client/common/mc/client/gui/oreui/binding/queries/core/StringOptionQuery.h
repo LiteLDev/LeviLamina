@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,8 +18,8 @@ class StringOptionQuery : public ::OreUI::QueryBase<::OreUI::StringOptionQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 128)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mDefault;
+    ::std::optional<::OreUI::OptionProperty<::std::string>>          mValue;
+    ::std::optional<::OreUI::Property<::std::string, ::std::string>> mDefault;
     // NOLINTEND
 
 public:

@@ -3,11 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActorDamageSource.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -18,11 +20,11 @@ struct ScriptActorHurtBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>                      mHurtActor;
-    ::ScriptModuleMinecraft::ScriptActorDamageSource mDamageSource;
-    bool                                             mCancel;
-    bool                                             mWasModified;
-    float                                            mDamage;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mHurtActor;
+    ::ScriptModuleMinecraft::ScriptActorDamageSource                           mDamageSource;
+    bool                                                                       mCancel;
+    bool                                                                       mWasModified;
+    float                                                                      mDamage;
     // NOLINTEND
 
 public:

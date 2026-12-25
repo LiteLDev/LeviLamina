@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/TempEPtr.h"
+#include "mc/world/actor/TempEPtrBase.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/actor/ai/goal/MobDescriptor.h"
 #include "mc/world/actor/ai/goal/target/TargetGoal.h"
@@ -19,8 +21,8 @@ class OwnerHurtByTargetGoal : public ::TargetGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mOwnerHurtBy;
-    ::Mob&                      mMob;
+    ::TempEPtr<::Mob> mOwnerHurtBy;
+    ::Mob&            mMob;
     // NOLINTEND
 
 public:

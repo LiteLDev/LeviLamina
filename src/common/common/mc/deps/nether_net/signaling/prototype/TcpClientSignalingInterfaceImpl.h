@@ -11,15 +11,12 @@
 #include "mc/deps/nether_net/realms/NetworkID.h"
 #include "mc/deps/nether_net/signaling/prototype/TcpSignalingInterfaceBase.h"
 #include "mc/deps/nether_net/utils/EnableSharedFromThis.h"
+#include "mc/external/sigslot/_signal_base.h"
 #include "mc/external/sigslot/has_slots.h"
 #include "mc/external/sigslot/signal_with_thread_policy.h"
+#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/AsyncPacketSocket.h"
 #include "mc/platform/UUID.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace sigslot { class single_threaded; }
-// clang-format on
 
 namespace NetherNet {
 

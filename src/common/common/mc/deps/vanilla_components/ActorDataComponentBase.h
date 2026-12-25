@@ -3,36 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/math/Vec3.h"
 #include "mc/platform/brstd/bitset.h"
 
 template <typename T0>
-class ActorDataComponentBase {};
-
-template <>
-class ActorDataComponentBase<::Vec3> {
+class ActorDataComponentBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Vec3 mValue;
-    // NOLINTEND
-};
-
-template <>
-class ActorDataComponentBase<::brstd::bitset<131, uint64>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 24> mValue;
-    // NOLINTEND
-};
-
-template <>
-class ActorDataComponentBase<::std::array<float, 3>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::std::array<float, 3> mValue;
+    T0 mValue;
     // NOLINTEND
 };
 

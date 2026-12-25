@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/actor/ScriptActor.h"
 
 // auto generated forward declare list
@@ -13,19 +14,26 @@ class Scoreboard;
 class ServerSoundInstance;
 class Vec3;
 class WeakEntityRef;
+namespace ScriptModuleMinecraft { class ScriptClientSystemInfo; }
+namespace ScriptModuleMinecraft { class ScriptFogSettings; }
+namespace ScriptModuleMinecraft { class ScriptInputInfo; }
+namespace ScriptModuleMinecraft { class ScriptLocatorBar; }
+namespace ScriptModuleMinecraft { class ScriptPlayerAimAssist; }
+namespace ScriptModuleMinecraft { class ScriptPlayerInputPermissions; }
 namespace ScriptModuleMinecraft { struct ScriptActorData; }
+namespace ScriptModuleMinecraft { struct ScriptCamera; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidActorError; }
 namespace ScriptModuleMinecraft { struct ScriptMusicOptions; }
 namespace ScriptModuleMinecraft { struct ScriptPlayerSoundOptions; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageError; }
 namespace ScriptModuleMinecraft { struct ScriptRawMessageInterface; }
+namespace ScriptModuleMinecraft { struct ScriptScreenDisplay; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct UnsupportedAPIError; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct ScoreboardId;
 // clang-format on
 
@@ -35,14 +43,15 @@ class ScriptPlayer : public ::ScriptModuleMinecraft::ScriptActor {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mAimAssist;
-    ::ll::UntypedStorage<8, 32> mInputPermissions;
-    ::ll::UntypedStorage<8, 40> mScreenDisplay;
-    ::ll::UntypedStorage<8, 40> mCamera;
-    ::ll::UntypedStorage<8, 40> mClientSystemInfo;
-    ::ll::UntypedStorage<8, 32> mInputInfo;
-    ::ll::UntypedStorage<8, 32> mLocatorBar;
-    ::ll::UntypedStorage<8, 32> mFogSettings;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayerAimAssist>        mAimAssist;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayerInputPermissions> mInputPermissions;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptScreenDisplay>> mScreenDisplay;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCamera>>        mCamera;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptClientSystemInfo>>
+                                                                                     mClientSystemInfo;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptInputInfo>   mInputInfo;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptLocatorBar>  mLocatorBar;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptFogSettings> mFogSettings;
     // NOLINTEND
 
 public:

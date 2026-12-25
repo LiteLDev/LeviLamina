@@ -5,9 +5,12 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
+#include "mc/client/gui/oreui/binding/FallibleAction_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/LevelDataBindings.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/LevelSummaryBindings.h"
 #include "mc/client/gui/screens/rules/WorldSettingsRules.h"
+#include "mc/client/world/AddWorldFromTemplateError.h"
 #include "mc/client/world/CloseWorldError.h"
 #include "mc/client/world/IWorldStorageHandler.h"
 #include "mc/client/world/SaveWorldError.h"
@@ -51,30 +54,31 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::World::WorldEditor&                                             mWorldEditor;
-    ::World::IWorldCloudSyncer&                                       mWorldCloudSyncer;
-    ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem>                  mNewPlayerSystem;
-    ::TrialManager const&                                             mTrialManager;
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>              mEntitlementManager;
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>        mResourceAllowList;
-    ::World::WorldID                                                  mCurrentWorldID;
-    ::LevelDataWrapper                                                mLevelDataWrapper;
-    ::OreUI::LevelDataBindings                                        mLevelDataBindings;
-    ::LevelSummary                                                    mDefaultLevelSummary;
-    ::OreUI::LevelSummaryBindings                                     mLevelSummaryBindings;
-    ::LevelDataWrapper                                                mDefaultLevelDataWrapper;
-    ::OreUI::LevelDataBindings                                        mLevelDataSnapshot;
-    ::Bedrock::PubSub::Subscription                                   mWorldDirtySubscriber;
-    ::Bedrock::PubSub::Subscription                                   mWorldIconDirtySubscriber;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(64, 72)> mAddWorldFromTemplateFunctor;
-    ::WorldSettingsRules                                              mWorldSettingsRules;
-    bool                                                              mIsDirty;
-    bool                                                              mIsInitialized;
-    bool                                                              mWorldClosedExternally;
-    ::ll::UntypedStorage<4, 12>                                       mSaveWorldTask;
-    ::ll::UntypedStorage<4, 12>                                       mLoadWorldTask;
-    ::std::unique_ptr<::TaskGroup>                                    mTaskGroup;
-    ::std::shared_ptr<bool>                                           mAliveTracker;
+    ::World::WorldEditor&                                      mWorldEditor;
+    ::World::IWorldCloudSyncer&                                mWorldCloudSyncer;
+    ::Bedrock::NotNullNonOwnerPtr<::NewPlayerSystem>           mNewPlayerSystem;
+    ::TrialManager const&                                      mTrialManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>       mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::World::WorldID                                           mCurrentWorldID;
+    ::LevelDataWrapper                                         mLevelDataWrapper;
+    ::OreUI::LevelDataBindings                                 mLevelDataBindings;
+    ::LevelSummary                                             mDefaultLevelSummary;
+    ::OreUI::LevelSummaryBindings                              mLevelSummaryBindings;
+    ::LevelDataWrapper                                         mDefaultLevelDataWrapper;
+    ::OreUI::LevelDataBindings                                 mLevelDataSnapshot;
+    ::Bedrock::PubSub::Subscription                            mWorldDirtySubscriber;
+    ::Bedrock::PubSub::Subscription                            mWorldIconDirtySubscriber;
+    ::OreUI::FallibleAction_DEPRECATED<::World::AddWorldFromTemplateError, ::std::string const&>
+                                                       mAddWorldFromTemplateFunctor;
+    ::WorldSettingsRules                               mWorldSettingsRules;
+    bool                                               mIsDirty;
+    bool                                               mIsInitialized;
+    bool                                               mWorldClosedExternally;
+    ::OreUI::FacetTaskTracker<::World::SaveWorldError> mSaveWorldTask;
+    ::ll::UntypedStorage<4, 12>                        mLoadWorldTask;
+    ::std::unique_ptr<::TaskGroup>                     mTaskGroup;
+    ::std::shared_ptr<bool>                            mAliveTracker;
     // NOLINTEND
 
 public:

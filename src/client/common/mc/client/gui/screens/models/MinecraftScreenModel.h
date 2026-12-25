@@ -53,6 +53,7 @@
 #include "mc/deps/code_builder/CodeBuilderPerformance.h"
 #include "mc/deps/core/http/StatusCode.h"
 #include "mc/deps/core/platform/BuildPlatform.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
@@ -236,7 +237,6 @@ class WebviewInterface;
 class WireframeQueue;
 namespace Bedrock::Http { class Status; }
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Clubs { struct ClubModel; }
 namespace Core { class Path; }
 namespace Core { template <typename T0> class PathBuffer; }
@@ -364,7 +364,7 @@ public:
     ::std::unique_ptr<::TaskGroup>                            mAsyncTaskGroup;
     ::std::shared_ptr<::PlatformUpsellDialog>                 mPlatformUpsellDialog;
     ::std::unique_ptr<::IDlcBatcher>                          mDlcBatcher;
-    ::ll::UntypedStorage<8, 16>                               mStartServerResult;
+    ::Bedrock::Threading::Async<void>                         mStartServerResult;
     ::std::unique_ptr<::IScreenCapabilities>                  mCapabilities;
     ::PlatformStoreIconModel                                  mPlatformStoreIconModel;
     ::std::unique_ptr<::TaskGroup>                            mStorageCheckTaskGroup;

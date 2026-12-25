@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/ChunkBlockPos.h"
 #include "mc/world/level/Tick.h"
 #include "mc/world/level/block/BlockQueuedNamedTickEvent.h"
@@ -15,7 +16,6 @@ class BlockTypeRegistry;
 class BoundingBox;
 class CompoundTag;
 class LevelChunk;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class BlockNamedTickEventManager {

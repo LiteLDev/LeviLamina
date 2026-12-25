@@ -3,8 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
+#endif
 #include "mc/gameplayhandlers/CoordinatorResult.h"
 #include "mc/gameplayhandlers/EventHandlerDispatcher.h"
+#include "mc/gameplayhandlers/ServerNetworkEventHandler.h"
 #include "mc/scripting/event_handlers/ScriptEventHandler.h"
 #if !defined(LL_PLAT_A)
 #include "mc/scripting/event_handlers/ScriptSubHandler.h"
@@ -12,7 +20,6 @@
 
 // auto generated forward declare list
 // clang-format off
-class ServerNetworkEventHandler;
 namespace ScriptModuleMinecraft { class IScriptWorldBeforeEvents; }
 namespace ScriptModuleMinecraftNet { class IScriptNetworkBeforeEvents; }
 #if defined(LL_PLAT_A)

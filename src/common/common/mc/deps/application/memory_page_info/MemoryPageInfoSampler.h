@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/application/memory_page_info/MemoryPageInfo.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class TaskGroup;
-namespace brstd { template <typename T0> class copyable_function; }
 // clang-format on
 
 namespace Memory {
@@ -21,10 +21,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mProvider;
-    ::std::unique_ptr<::TaskGroup>                 mTaskGroup;
-    ::std::atomic<bool>                            mHasCachedInfo;
-    ::std::atomic<::Memory::MemoryPageInfo>        mCachedInfo;
+    ::brstd::copyable_function<::Memory::MemoryPageInfo()> mProvider;
+    ::std::unique_ptr<::TaskGroup>                         mTaskGroup;
+    ::std::atomic<bool>                                    mHasCachedInfo;
+    ::std::atomic<::Memory::MemoryPageInfo>                mCachedInfo;
     // NOLINTEND
 
 public:

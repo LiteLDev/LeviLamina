@@ -6,8 +6,10 @@
 #include "mc/certificates/identity/ServerSupportedAuthenticationTypes.h"
 #include "mc/deps/cereal/ContextArea.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"
+#include "mc/deps/core/threading/AsyncPromise.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/ConnectionType.h"
 #include "mc/network/Nonce.h"
@@ -22,6 +24,7 @@ class AppPlatform;
 class SignalingService;
 class TransportEndpointCache;
 namespace Bedrock::Http { class DispatcherInterface; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 namespace NetherNet { struct NetworkID; }
 namespace cereal { struct ReflectionCtx; }
@@ -49,12 +52,12 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::AsynchronousIPResolver                         mFutureIP;
-        ushort                                           mPort;
-        ::std::deque<::std::string>                      mUrls;
-        ::std::deque<::std::string>                      mFallbackUrls;
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(424, 384)> mPromise;
-        uint64                                           mInFlightRequests;
+        ::AsynchronousIPResolver                                     mFutureIP;
+        ushort                                                       mPort;
+        ::std::deque<::std::string>                                  mUrls;
+        ::std::deque<::std::string>                                  mFallbackUrls;
+        ::Bedrock::Threading::AsyncPromise<::PingedCompatibleServer> mPromise;
+        uint64                                                       mInFlightRequests;
         // NOLINTEND
 
     public:
@@ -80,8 +83,8 @@ public:
             ::std::less<::std::string>,
             ::std::vector<::std::string>,
             ::std::vector<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>>>
-                                                                                      mExternalServers;
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                               mHttpProbePermissions;
+                                                                                               mExternalServers;
+        ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mHttpProbePermissions;
         ::std::deque<::std::shared_ptr<::NetherNetServerLocator::ExternalServerPing>> mPendingExternalServerPings;
         uint64                                                                        mInFlightExternalServerRequests;
         // NOLINTEND

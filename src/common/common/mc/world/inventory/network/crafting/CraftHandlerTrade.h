@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/world/inventory/network/ItemStackNetResult.h"
-#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/inventory/network/crafting/CraftHandlerBase.h"
 
 // auto generated forward declare list
@@ -18,6 +17,7 @@ class MerchantRecipe;
 #endif
 struct FullContainerName;
 struct RecipeNetIdTag;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 // clang-format on
 
 class CraftHandlerTrade : public ::CraftHandlerBase {

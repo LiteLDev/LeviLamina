@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/input/InputMethod.h"
+#include "mc/client/input/KeyboardType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,15 +22,15 @@ class InputQuery : public ::OreUI::QueryBase<::OreUI::InputQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IClientInstance>      mClientInstance;
-    ::Bedrock::PubSub::Subscription                  mEnableTooltipsOptionSubscription;
-    ::Bedrock::PubSub::Subscription                  mKeyboardTypeOptionSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSwapABButtons;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mSwapXYButtons;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCurrentInputType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mEnableControllerHints;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mKeyboardType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mInteractionModelLocked;
+    ::std::reference_wrapper<::IClientInstance>                   mClientInstance;
+    ::Bedrock::PubSub::Subscription                               mEnableTooltipsOptionSubscription;
+    ::Bedrock::PubSub::Subscription                               mKeyboardTypeOptionSubscription;
+    ::OreUI::OptionProperty<bool>                                 mSwapABButtons;
+    ::OreUI::OptionProperty<bool>                                 mSwapXYButtons;
+    ::OreUI::Property<::OreUI::InputMethod, ::OreUI::InputMethod> mCurrentInputType;
+    ::OreUI::Property<bool, bool>                                 mEnableControllerHints;
+    ::OreUI::Property<::KeyboardType, ::KeyboardType>             mKeyboardType;
+    ::OreUI::Property<bool, bool>                                 mInteractionModelLocked;
     // NOLINTEND
 
 public:

@@ -3,9 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/biome/TerrainShaper.h"
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 #include "mc/world/level/levelgen/v1/ChunkLocalNoiseCache.h"
 
@@ -14,20 +12,22 @@
 class BlockPos;
 class XoroshiroPositionalRandomFactory;
 struct TargetPoint;
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 struct OverworldNoises3d {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mTemperatureNoise;
-    ::ll::UntypedStorage<8, 56> mHumidityNoise;
-    ::ll::UntypedStorage<8, 56> mContinentalnessNoise;
-    ::ll::UntypedStorage<8, 56> mErosionNoise;
-    ::ll::UntypedStorage<8, 56> mWeirdnessNoise;
-    ::ll::UntypedStorage<8, 56> mOffsetNoise;
-    ::ll::UntypedStorage<8, 56> mJaggedNoise;
-    ::TerrainShaper const       mTerrainShaper;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mTemperatureNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mHumidityNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mContinentalnessNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mErosionNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mWeirdnessNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mOffsetNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mJaggedNoise;
+    ::TerrainShaper const                                                               mTerrainShaper;
     // NOLINTEND
 
 public:

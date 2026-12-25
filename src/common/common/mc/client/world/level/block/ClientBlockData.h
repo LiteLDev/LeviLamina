@@ -3,13 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/world/level/block/IClientBlockData.h"
 
 // auto generated forward declare list
 // clang-format off
 #if !defined(LL_PLAT_S)
 class BlockGraphics;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 #endif
 // clang-format on
 

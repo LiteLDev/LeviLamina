@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ImageObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LinksToObject.h"
@@ -23,13 +24,13 @@ class StandardMarketplaceItemPreviewObject
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-    ::OreUI::LocalizedStringObject                   mTitle;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mCreatorName;
-    ::OreUI::ImageObject                             mThumbnail;
-    ::OreUI::RatingObject                            mRating;
-    ::OreUI::PriceObject                             mPrice;
-    ::OreUI::LinksToObject                           mLinksTo;
+    ::OreUI::Property<::std::string, ::std::string> mId;
+    ::OreUI::LocalizedStringObject                  mTitle;
+    ::OreUI::Property<::std::string, ::std::string> mCreatorName;
+    ::OreUI::ImageObject                            mThumbnail;
+    ::OreUI::RatingObject                           mRating;
+    ::OreUI::PriceObject                            mPrice;
+    ::OreUI::LinksToObject                          mLinksTo;
     // NOLINTEND
 
 public:

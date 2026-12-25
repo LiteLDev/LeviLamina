@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +18,9 @@ class InvokeActionCommand : public ::OreUI::CommandGroupBase<::OreUI::InvokeActi
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::function<::std::shared_ptr<::Settings::IRegistry>()>         mSettingsRegistryFunc;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mInvokeAction;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancelAsyncAction;
+    ::std::function<::std::shared_ptr<::Settings::IRegistry>()> mSettingsRegistryFunc;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>          mInvokeAction;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>          mCancelAsyncAction;
     // NOLINTEND
 
 public:

@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/AddFriendObject.h"
+#include "mc/client/social/XboxAPICallResult.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -21,12 +25,12 @@ class PlayerFriendListQuery : public ::OreUI::QueryBase<::OreUI::PlayerFriendLis
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mIsLoading;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>           mFriends;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mXboxAPICallResult;
-    ::std::shared_ptr<::Social::PlayerFriendList>              mPlayerFriendList;
-    ::Bedrock::PubSub::Subscription                            mPlayerFriendListSubscriber;
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
+    ::OreUI::Property<bool, bool>                                               mIsLoading;
+    ::OreUI::PropertyVector<::OreUI::AddFriendObject, ::OreUI::AddFriendObject> mFriends;
+    ::OreUI::Property<::XboxAPICallResult, ::XboxAPICallResult>                 mXboxAPICallResult;
+    ::std::shared_ptr<::Social::PlayerFriendList>                               mPlayerFriendList;
+    ::Bedrock::PubSub::Subscription                                             mPlayerFriendListSubscriber;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>                  mResourceAllowList;
     // NOLINTEND
 
 public:

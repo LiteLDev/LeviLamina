@@ -2,14 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if defined(LL_PLAT_A)
-#include "mc/deps/renderer/constant_buffers/AlignmentAllocator.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
 namespace mce { class ConstantBufferContainer; }
+#if defined(LL_PLAT_A)
+namespace mce::AlignmentHelper { template <typename T0, uint64 T1> class AlignmentAllocator; }
+#endif
 // clang-format on
 
 namespace mce {

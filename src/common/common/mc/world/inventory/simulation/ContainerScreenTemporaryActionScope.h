@@ -27,6 +27,9 @@
 // auto generated forward declare list
 // clang-format off
 class ContainerScreenSimulation;
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 // clang-format on
 
 class ContainerScreenTemporaryActionScope : public ::ContainerScreenActionScope {

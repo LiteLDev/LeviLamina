@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,19 +20,19 @@ class TradeOfferQuery : public ::OreUI::QueryBase<::OreUI::TradeOfferQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsOutOfUses;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyAItemName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyBItemName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mSellItemName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBuyAItemAmount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBuyBItemAmount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSellItemAmount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyAItemId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mBuyBItemId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mSellItemId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mHasSecondaryBuyItem;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mPlayerHasItemsForTrade;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mIsSelectedTrade;
+    ::OreUI::Property<bool, bool>                                  mIsOutOfUses;
+    ::OreUI::Property<::std::string, ::std::string>                mBuyAItemName;
+    ::OreUI::Property<::std::string, ::std::string>                mBuyBItemName;
+    ::OreUI::Property<::std::string, ::std::string>                mSellItemName;
+    ::OreUI::Property<int, int>                                    mBuyAItemAmount;
+    ::OreUI::Property<int, int>                                    mBuyBItemAmount;
+    ::OreUI::Property<int, int>                                    mSellItemAmount;
+    ::OreUI::Property<::std::string, ::std::string>                mBuyAItemId;
+    ::OreUI::Property<::std::string, ::std::string>                mBuyBItemId;
+    ::OreUI::Property<::std::string, ::std::string>                mSellItemId;
+    ::OreUI::Property<bool, bool>                                  mHasSecondaryBuyItem;
+    ::OreUI::Property<bool, bool>                                  mPlayerHasItemsForTrade;
+    ::OreUI::Property<bool, bool>                                  mIsSelectedTrade;
     int                                                            mTradeTier;
     int                                                            mTradeIndex;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;

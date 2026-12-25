@@ -20,6 +20,9 @@ class ContainerModel;
 #if !defined(LL_PLAT_S)
 class ItemStackBase;
 #endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 // clang-format on
 
 class TradeIngredientContainerController : public ::ContainerController {

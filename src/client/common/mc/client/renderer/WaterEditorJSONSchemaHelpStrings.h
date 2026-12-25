@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/util/editor/json_schema_annotation/StaticAnnotation.h"
+// auto generated forward declare list
+// clang-format off
+namespace Editor::JSONSchemaAnnotation { template <uint64 T0> struct StaticAnnotation; }
+// clang-format on
 
 namespace WaterEditorJSONSchemaHelpStrings {
 

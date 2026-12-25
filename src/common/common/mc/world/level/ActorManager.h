@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/world/actor/ActorInitializationMethod.h"
@@ -26,6 +27,7 @@ class LevelChunk;
 class WeakEntityRef;
 namespace Bedrock { template <typename T0, typename T1> class Result; }
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 #if defined(LL_PLAT_A)
 struct ActorUniqueID;
 #endif
@@ -38,11 +40,14 @@ public:
     ::std::vector<::OwnerPtr<::EntityContext>>               mEntities;
     ::gsl::not_null<::std::unique_ptr<::IActorManagerProxy>> mActorManagerProxy;
     ::Bedrock::NotNullNonOwnerPtr<::ActorGarbageCollector>   mActorGarbageCollector;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>          mOnActorEntityAdded;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>          mPostReloadActor;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>          mOnRemoveActorEntityReferences;
-    bool                                                     mIsLevelTearingDown;
-    ::Bedrock::PubSub::Subscription                          mOnChunkDiscarded;
+    ::Bedrock::PubSub::Publisher<void(::Actor&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnActorEntityAdded;
+    ::Bedrock::PubSub::
+        Publisher<void(::Actor&, ::ActorInitializationMethod), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mPostReloadActor;
+    ::Bedrock::PubSub::Publisher<void(::Actor&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                    mOnRemoveActorEntityReferences;
+    bool                            mIsLevelTearingDown;
+    ::Bedrock::PubSub::Subscription mOnChunkDiscarded;
     // NOLINTEND
 
 public:

@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/deps/core/container/slot_map_handle.h"
-
 // auto generated forward declare list
 // clang-format off
 class ActorParticleEffect;
@@ -13,6 +10,7 @@ class HashedString;
 class ParticleSystemEngine;
 class StrictEntityContext;
 class Vec3;
+namespace Bedrock { template <typename T0, uint64 T1, uint64 T2> struct slot_map_handle; }
 namespace ParticleSystem { class ParticleEmitter; }
 // clang-format on
 

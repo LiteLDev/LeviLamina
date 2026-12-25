@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 namespace OreUI {
@@ -11,10 +12,10 @@ class SettingsOption : public ::OreUI::PropertyObject<::OreUI::SettingsOption> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mLabel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mDescription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDisabled;
+    ::OreUI::Property<int, int>                                                       mValue;
+    ::OreUI::Property<::std::string, ::std::string>                                   mLabel;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mDescription;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>                   mDisabled;
     // NOLINTEND
 
 public:

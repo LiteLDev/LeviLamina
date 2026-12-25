@@ -2,15 +2,49 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/server/commands/CommandSelectorBase.h"
+
 // auto generated forward declare list
 // clang-format off
-#if !defined(LL_PLAT_A)
 class Actor;
+#if defined(LL_PLAT_A)
+class CommandOrigin;
+template <typename T0> class CommandSelectorResults;
 #endif
 // clang-format on
 
 template <typename T0>
 class WildcardCommandSelector {};
+
+template <>
+class WildcardCommandSelector<::Actor> : public ::CommandSelectorBase {
+public:
+    // member functions
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI WildcardCommandSelector();
+
+    MCNAPI ::CommandSelectorResults<::Actor> results(::CommandOrigin const& origin) const;
+#endif
+    // NOLINTEND
+
+public:
+    // special member functions without symbols
+    // NOLINTBEGIN
+#if !defined(LL_PLAT_A)
+    WildcardCommandSelector() = default;
+#endif
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void* $constructor();
+#endif
+    // NOLINTEND
+};
 #if !defined(LL_PLAT_A)
 
 // clang-format off

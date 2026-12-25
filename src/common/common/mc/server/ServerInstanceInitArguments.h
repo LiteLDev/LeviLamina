@@ -9,9 +9,11 @@
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
+#include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/events/event_data/ServerTelemetryData.h"
 #include "mc/network/ConnectionDefinition.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/server/TextProcessorInitParams.h"
 #include "mc/server/config/server_configuration/ServerConfigurationJoinInfo.h"
@@ -21,21 +23,28 @@
 
 // auto generated forward declare list
 // clang-format off
+class AutomationBehaviorTreeGroup;
+class BehaviorFactory;
 class CDNConfig;
 class CommandManager;
 class DebugEndPoint;
 class EducationOptions;
 class EntityContext;
+class EntitySystemsManager;
 class Experiments;
 class IEducationOptions;
 class IMinecraftEventing;
 class IResourcePackRepository;
 class ItemRegistryRef;
+class LevelCrashDumpManager;
 class LevelData;
+class LevelEventCoordinator;
 class LevelSettings;
+class LevelSoundManager;
 class LevelStorage;
 class LinkedAssetValidator;
 class Minecraft;
+class PauseManager;
 class ResourcePackManager;
 class Scheduler;
 class ScriptPackSettingsCache;
@@ -45,8 +54,10 @@ class ServerTextSettings;
 class TextFilteringProcessor;
 class Timer;
 namespace Core { class FileStorageArea; }
+#if !defined(LL_PLAT_A)
+namespace Editor { class IEditorManager; }
+#endif
 namespace ServerInitialization { class IServerInitializer; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct PlayerMovementSettings;
 struct ScriptSettings;
 // clang-format on
@@ -126,10 +137,14 @@ public:
         bool                                               mIsTrialMode;
         ::std::unique_ptr<::CommandManager>                mCommandManager;
         ::TickingAreaLimitPolicy                           mTickingAreaLimitPolicy;
-        ::ll::UntypedStorage<8, 16>                        mCreateLevelSoundManager;
-        ::ll::UntypedStorage<8, 16>                        mCreateLevelCrashDumpManager;
-        ::ll::UntypedStorage<8, 16>                        mCreateEntitySystemsManager;
-        ::ll::UntypedStorage<8, 16>                        mCreateAutomationTree;
+        ::brstd::function_ref<
+            ::std::unique_ptr<::LevelSoundManager>(::Bedrock::NotNullNonOwnerPtr<::LevelEventCoordinator>, bool)>
+                                                                            mCreateLevelSoundManager;
+        ::brstd::function_ref<::std::unique_ptr<::LevelCrashDumpManager>()> mCreateLevelCrashDumpManager;
+        ::brstd::function_ref<::OwnerPtr<::EntitySystemsManager>(::StackRefResult<::PauseManager>)>
+            mCreateEntitySystemsManager;
+        ::brstd::function_ref<::std::unique_ptr<::AutomationBehaviorTreeGroup>(::BehaviorFactory&)>
+            mCreateAutomationTree;
         // NOLINTEND
 
     public:
@@ -263,18 +278,66 @@ public:
     ::Bedrock::NonOwnerPointer<::ServerTextSettings>                             mServerTextSettings;
     ::TextProcessorInitParams                                                    mTextProcessorInitParams;
     ::std::optional<bool>                                                        mDisableClientVibrantVisuals;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                               mShouldDisableNetworkOnSuspend;
-    bool                                                                         mEnableChatLogFile;
-    ::std::optional<::Core::PathBuffer<::std::string>>                           mChatLogPathOverride;
-    ::std::unique_ptr<::ServerInitialization::IServerInitializer>                mServerInitializer;
-    ::ll::UntypedStorage<8, 16>                                                  mCreateMinecraft;
-    ::ll::UntypedStorage<8, 16>                                                  mCreateLevel;
-    ::ll::UntypedStorage<8, 16>                                                  mCreateNetworkSystem;
 #if !defined(LL_PLAT_A)
-    ::ll::UntypedStorage<8, 16> mCreateEditorManager;
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
 #endif
-    ::ll::UntypedStorage<8, 16>                    mRegisterServerInstanceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mHostMultiplayer;
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
+#endif
+    bool                                                          mEnableChatLogFile;
+    ::std::optional<::Core::PathBuffer<::std::string>>            mChatLogPathOverride;
+    ::std::unique_ptr<::ServerInitialization::IServerInitializer> mServerInitializer;
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>
+        mCreateMinecraft;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&) const,
+        ::std::unique_ptr<::Minecraft>(::ServerInstanceInitArguments::CreateMinecraftArguments&&)>
+        mCreateMinecraft;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>
+        mCreateLevel;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&) const,
+        ::std::unique_ptr<::ServerLevel>(::ServerInstanceInitArguments::CreateLevelArguments&&)>
+        mCreateLevel;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>
+        mCreateNetworkSystem;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&) const,
+        ::std::unique_ptr<::ServerNetworkSystem>(::ServerInstanceInitArguments::CreateNetworkSystemArguments&&)>
+        mCreateNetworkSystem;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::
+        function_ref<::std::unique_ptr<::Editor::IEditorManager>() const, ::std::unique_ptr<::Editor::IEditorManager>()>
+                                                mCreateEditorManager;
+    ::brstd::function_ref<void() const, void()> mRegisterServerInstanceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::function_ref<void() const, void()> mRegisterServerInstanceHandler;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const> mHostMultiplayer;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const> mHostMultiplayer;
+#endif
     // NOLINTEND
 
 public:

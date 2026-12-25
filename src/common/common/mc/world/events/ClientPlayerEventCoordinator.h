@@ -25,6 +25,9 @@ class EntityContext;
 class IClientInstance;
 class LocalPlayer;
 class Player;
+#endif
+class PlayerEventListener;
+#if defined(LL_PLAT_A)
 class Vec2;
 struct ActorUniqueID;
 #endif

@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/item/components/ItemComponent.h"
 
 // auto generated forward declare list
 // clang-format off
-#if !defined(LL_PLAT_A)
 class DefinitionTrigger;
 class ItemStackBase;
 class RenderParams;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ItemOnUseResult;
-#endif
 // clang-format on
 
 class LegacyTriggerItemComponent : public ::ItemComponent {
@@ -25,7 +25,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnTriggerPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::ItemOnUseResult&, ::ItemStackBase&, ::DefinitionTrigger const&, ::RenderParams&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnTriggerPublisher;
     // NOLINTEND
 
 public:

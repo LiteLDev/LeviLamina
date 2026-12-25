@@ -3,9 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ExperienceListingObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
+#include "mc/client/store/services/ExperienceMode.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -24,14 +26,16 @@ class ExperiencePreviewObject : public ::OreUI::PropertyObject<::OreUI::Experien
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mExperienceId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMode;
-    ::OreUI::LocalizedStringObject                   mTitle;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mCreatorName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mCreatorId;
-    ::OreUI::ExperienceListingObject                 mListing;
-    ::std::unique_ptr<::OreUI::LinksToObject>        mLinksTo;
-    ::std::unique_ptr<::OreUI::ActiveBadgeObject>    mBadge;
+    ::OreUI::Property<::std::string, ::std::string> mExperienceId;
+    ::OreUI::
+        Property<::Bedrock::Services::layout::model::ExperienceMode, ::Bedrock::Services::layout::model::ExperienceMode>
+                                                    mMode;
+    ::OreUI::LocalizedStringObject                  mTitle;
+    ::OreUI::Property<::std::string, ::std::string> mCreatorName;
+    ::OreUI::Property<::std::string, ::std::string> mCreatorId;
+    ::OreUI::ExperienceListingObject                mListing;
+    ::std::unique_ptr<::OreUI::LinksToObject>       mLinksTo;
+    ::std::unique_ptr<::OreUI::ActiveBadgeObject>   mBadge;
     ::std::unique_ptr<
         ::OreUI::PropertyVector<::OreUI::ExperiencePdpActivityObject, ::OreUI::ExperiencePdpActivityObject>>
                                                       mActivities;

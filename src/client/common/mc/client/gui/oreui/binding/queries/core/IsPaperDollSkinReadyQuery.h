@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,10 +18,10 @@ class IsPaperDollSkinReadyQuery : public ::OreUI::QueryBase<::OreUI::IsPaperDoll
 public:
     // member variables
     // NOLINTBEGIN
-    ::PersonaClient const&                           mPersonaClient;
-    ::std::optional<::std::string>                   mSkinName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsReady;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mAreAnimationsReady;
+    ::PersonaClient const&         mPersonaClient;
+    ::std::optional<::std::string> mSkinName;
+    ::OreUI::Property<bool, bool>  mIsReady;
+    ::OreUI::Property<bool, bool>  mAreAnimationsReady;
     // NOLINTEND
 
 public:

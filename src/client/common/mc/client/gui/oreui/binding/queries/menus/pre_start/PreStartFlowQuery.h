@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -47,13 +48,13 @@ public:
     ::Bedrock::PubSub::Subscription                                    mMainMenuGateToken;
     ::Bedrock::PubSub::Subscription                                    mIdentitySignInToken;
     ::Bedrock::PubSub::Subscription                                    mIdentitySignOutToken;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mIsPrimaryUserReady;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowAccessibilitySettings;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowSafeAreaWarning;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowAutoSaveWarning;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowPlatformSignInScreen;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowXblFirstLaunchScreen;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                   mShouldShowBrandMoment;
+    ::OreUI::Property<bool, bool>                                      mIsPrimaryUserReady;
+    ::OreUI::Property<bool, bool>                                      mShouldShowAccessibilitySettings;
+    ::OreUI::Property<bool, bool>                                      mShouldShowSafeAreaWarning;
+    ::OreUI::Property<bool, bool>                                      mShouldShowAutoSaveWarning;
+    ::OreUI::Property<bool, bool>                                      mShouldShowPlatformSignInScreen;
+    ::OreUI::Property<bool, bool>                                      mShouldShowXblFirstLaunchScreen;
+    ::OreUI::Property<bool, bool>                                      mShouldShowBrandMoment;
     // NOLINTEND
 
 public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/actor/player/IPlayerDeathManagerConnector.h"
 
 // auto generated forward declare list
@@ -13,13 +14,15 @@ class IPlayerDeathManagerProxy;
 class PacketSender;
 class Player;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class PlayerDeathManager : public ::IPlayerDeathManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnPlayerDeathPublisher;
+    ::Bedrock::PubSub::Publisher<void(::Player&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                   mOnPlayerDeathPublisher;
     ::gsl::not_null<::std::unique_ptr<::IPlayerDeathManagerProxy>> mPlayerDeathManagerProxy;
     ::Bedrock::NonOwnerPointer<::PacketSender>                     mPacketSender;
     // NOLINTEND

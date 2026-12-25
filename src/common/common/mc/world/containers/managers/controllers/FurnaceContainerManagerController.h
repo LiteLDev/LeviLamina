@@ -47,6 +47,11 @@ class HashedString;
 class ItemStack;
 class ItemStackBase;
 struct AutoPlaceItem;
+#endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
+#if !defined(LL_PLAT_S)
 struct ItemStateData;
 #endif
 struct SelectedSlotInfo;

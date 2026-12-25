@@ -4,8 +4,11 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/scripting/modules/minecraft/Listener.h"
 #endif
 #include "mc/world/events/EventListenerDispatcher.h"
@@ -17,8 +20,8 @@ class Actor;
 class Level;
 class LevelEventListener;
 class Player;
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptV010Events; }
 namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 namespace ScriptModuleMinecraft::ScriptGlobalEventListenerUtils { struct Listener; }

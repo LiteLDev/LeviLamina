@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/actor/ActorDamageCause.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -18,8 +20,10 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::vector<::SharedTypes::Legacy::ActorDamageCause> mPanicCauses;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>         mHurtByCauseMemory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(56, 48)>         mHurtByEntityMemory;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Legacy::ActorDamageCause>
+        mHurtByCauseMemory;
+    ::std::optional<::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef>>
+        mHurtByEntityMemory;
     // NOLINTEND
 
 public:

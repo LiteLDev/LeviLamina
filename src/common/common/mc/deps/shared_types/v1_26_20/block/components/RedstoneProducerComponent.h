@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/shared_types/legacy/Facing.h"
 
 // auto generated forward declare list
@@ -16,10 +17,10 @@ struct RedstoneProducerComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    uchar                                  mPower;
-    ::std::optional<::SharedTypes::Facing> mStronglyPoweredFace;
-    ::ll::UntypedStorage<1, 1>             mConnectedFaces;
-    bool                                   mIsTransformRelative;
+    uchar                                                               mPower;
+    ::std::optional<::SharedTypes::Facing>                              mStronglyPoweredFace;
+    ::Bedrock::EnumSet<::SharedTypes::Facing, (::SharedTypes::Facing)6> mConnectedFaces;
+    bool                                                                mIsTransformRelative;
     // NOLINTEND
 
 public:

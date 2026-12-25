@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/shared_types/FloatRange.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace SharedTypes::v1_21_120 { struct ActorDefinitionTrigger; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_20::Brain::MemoryGoals {
@@ -18,12 +20,12 @@ struct MoveToPositionGoalDefinition : public ::SharedTypes::v1_26_10::Brain::Bas
 public:
     // member variables
     // NOLINTBEGIN
-    float                                                           mSpeedMod;
-    float                                                           mGoalRadius;
-    float                                                           mMaximumRange;
-    ::std::variant<float, ::SharedTypes::FloatRange>                mIntervalSeconds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                  mTargetMemory;
-    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnReachTriggers;
+    float                                                                             mSpeedMod;
+    float                                                                             mGoalRadius;
+    float                                                                             mMaximumRange;
+    ::std::variant<float, ::SharedTypes::FloatRange>                                  mIntervalSeconds;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mTargetMemory;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                   mOnReachTriggers;
     // NOLINTEND
 
 public:

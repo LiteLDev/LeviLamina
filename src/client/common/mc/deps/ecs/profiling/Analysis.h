@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
 #include "mc/platform/brstd/flat_map.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityId;
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 namespace Bedrock { template <typename T0> class small_vector_base; }
 namespace ECS::Profiling::Analysis { struct SystemIndexAndTotalCost; }
 // clang-format on

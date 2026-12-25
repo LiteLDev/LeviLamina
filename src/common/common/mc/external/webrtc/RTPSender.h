@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/RTPExtensionType.h"
 #endif
@@ -17,6 +16,7 @@ namespace webrtc { class RtpPacketSender; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { struct RtpExtensionSize; }
 namespace webrtc { struct RtpState; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

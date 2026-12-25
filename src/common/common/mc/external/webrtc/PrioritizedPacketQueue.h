@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/InlinedVector.h"
 #include "mc/external/webrtc/RtpPacketMediaType.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0, uint64 T1, typename T2> class InlinedVector; }
 namespace webrtc { class DataSize; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { class TimeDelta; }

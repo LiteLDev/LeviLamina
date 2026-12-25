@@ -16,12 +16,12 @@ class GenericProgressHandler : public ::ProgressHandler {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mOnStart;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mOnTick;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mOnCancel;
-    bool                                           mIsCancellable;
-    ::std::string                                  mTitleText;
-    ::std::string                                  mMessageText;
+    ::brstd::move_only_function<void()> mOnStart;
+    ::brstd::move_only_function<void()> mOnTick;
+    ::brstd::move_only_function<void()> mOnCancel;
+    bool                                mIsCancellable;
+    ::std::string                       mTitleText;
+    ::std::string                       mMessageText;
     // NOLINTEND
 
 public:

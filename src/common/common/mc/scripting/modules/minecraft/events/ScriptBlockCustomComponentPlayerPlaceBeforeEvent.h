@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
@@ -11,7 +12,11 @@
 // auto generated forward declare list
 // clang-format off
 namespace BlockEvents { class BlockPlayerPlacingEvent; }
+namespace ScriptModuleMinecraft { class ScriptBlock; }
 namespace ScriptModuleMinecraft { class ScriptBlockCustomComponentInterface; }
+namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
+namespace ScriptModuleMinecraft { class ScriptDimension; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { template <typename T0, typename T1> class ScriptCustomComponentToExecute; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -25,10 +30,10 @@ struct ScriptBlockCustomComponentPlayerPlaceBeforeEvent
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                  mCancel;
-    ::ll::UntypedStorage<8, 32>           mPermutationToPlace;
-    ::ScriptModuleMinecraft::ScriptFacing mFace;
-    ::ll::UntypedStorage<8, 40>           mPlayer;
+    bool                                                                                         mCancel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation>        mPermutationToPlace;
+    ::ScriptModuleMinecraft::ScriptFacing                                                        mFace;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mPlayer;
     // NOLINTEND
 
 public:

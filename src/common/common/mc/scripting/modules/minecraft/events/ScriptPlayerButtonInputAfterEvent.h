@@ -3,11 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/input/ScriptingInputButton.h"
 #include "mc/input/ScriptingInputButtonState.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptPlayerButtonInputIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -25,9 +27,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mPlayerHandle;
-    ::ScriptingInputButton      mButton;
-    ::ScriptingInputButtonState mNewState;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
+    ::ScriptingInputButton                                                      mButton;
+    ::ScriptingInputButtonState                                                 mNewState;
     // NOLINTEND
 
 public:

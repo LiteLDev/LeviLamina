@@ -4,7 +4,12 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
@@ -28,14 +33,13 @@ struct SoundEventRequestQueueComponent;
 struct StateVectorComponent;
 struct TriggerJumpRequestComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -52,9 +56,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 104>  mReadAndFilter;
-        ::ll::UntypedStorage<8, 24>   mSoundQueue;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorDataFlagComponent const,
+            ::ActorDefinitionIdentifierComponent const,
+            ::ActorUniqueIDComponent const,
+            ::DimensionTypeComponent const,
+            ::SoundEventPlayerComponent const,
+            ::StateVectorComponent const,
+            ::AABBShapeComponent const,
+            ::Include<::TriggerJumpRequestComponent>,
+            ::Exclude<::LavaSlimeFlagComponent>>
+                                                                          mReadAndFilter;
+        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> mSoundQueue;
+        ::ViewEachWithBlockSourceArgs                                     mBlockSource;
         // NOLINTEND
 
     public:

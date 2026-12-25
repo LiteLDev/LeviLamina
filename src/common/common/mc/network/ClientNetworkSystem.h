@@ -10,6 +10,7 @@
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/IGameConnectionInfoProvider.h"
 #include "mc/network/NetworkSystem.h"
+#include "mc/platform/brstd/function_ref.h"
 #if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/move_only_function.h"
 #endif
@@ -44,7 +45,6 @@ namespace NetherNet { class IIdentityAssertionGenerator; }
 namespace PlayerMessaging { struct NetworkID; }
 #endif
 namespace Social { class GameConnectionInfo; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace flighting { class IFlightReader; }
 #if !defined(LL_PLAT_S)
 struct ClientNetworkSystemOptions;

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/CommonProperties.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,14 +20,14 @@ class SettingsStringQuery : public ::OreUI::QueryBase<::OreUI::SettingsStringQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Settings::IRegistry>         mSettingsRegistry;
-    ::OreUI::CommonProperties                        mCommonProperties;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mPlaceholder;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMaxLength;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsValid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mFallbackValue;
-    ::Bedrock::PubSub::Subscription                  mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry>                                          mSettingsRegistry;
+    ::OreUI::CommonProperties                                                         mCommonProperties;
+    ::OreUI::Property<::std::string, ::std::string>                                   mValue;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mPlaceholder;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>>                     mMaxLength;
+    ::OreUI::Property<bool, bool>                                                     mIsValid;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mFallbackValue;
+    ::Bedrock::PubSub::Subscription                                                   mSettingsChangedSubscription;
     // NOLINTEND
 
 public:

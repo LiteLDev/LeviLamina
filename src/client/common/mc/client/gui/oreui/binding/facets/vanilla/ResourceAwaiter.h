@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/facets/vanilla/IResourceAwaiter.h"
+#include "mc/deps/core/threading/Async.h"
+#include "mc/deps/core/threading/AsyncImplBase.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,9 +18,9 @@ class ResourceAwaiter : public ::OreUI::IResourceAwaiter {
 public:
     // member variables
     // NOLINTBEGIN
-    bool                        mWasLastDone;
-    ::IContentManager&          mContentManager;
-    ::ll::UntypedStorage<8, 16> mRefreshTask;
+    bool                              mWasLastDone;
+    ::IContentManager&                mContentManager;
+    ::Bedrock::Threading::Async<void> mRefreshTask;
     // NOLINTEND
 
 public:

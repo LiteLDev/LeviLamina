@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/platform/ErrorInfo.h"
 
 // auto generated forward declare list
 // clang-format off
 class Scheduler;
 class TaskGroup;
 namespace Bedrock { template <typename T0, typename T1> class Result; }
-namespace Bedrock { template <typename T0> struct ErrorInfo; }
 // clang-format on
 
 class AsyncCommandExecutor : public ::Bedrock::EnableNonOwnerReferences {
@@ -41,7 +41,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mResult;
+        ::std::optional<::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>> mResult;
         // NOLINTEND
     };
 

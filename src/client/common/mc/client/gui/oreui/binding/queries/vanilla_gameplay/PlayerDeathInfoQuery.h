@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class PlayerDeathInfoQuery : public ::OreUI::QueryBase<::OreUI::PlayerDeathInfoQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::IClientInstance const&                         mClient;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mDeathInfo;
+    ::IClientInstance const&                        mClient;
+    ::OreUI::Property<::std::string, ::std::string> mDeathInfo;
     // NOLINTEND
 
 public:

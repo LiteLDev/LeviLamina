@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if !defined(LL_PLAT_A)
-#include "mc/external/webrtc/ArrayView.h"
-#endif
 #include "mc/external/webrtc/RefCountInterface.h"
 
 // auto generated forward declare list
@@ -16,6 +13,7 @@ namespace webrtc { class ProcessingConfig; }
 namespace webrtc { class StreamConfig; }
 namespace webrtc { class TaskQueueBase; }
 namespace webrtc { struct AudioProcessingStats; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 struct _iobuf;
 #endif
 // clang-format on

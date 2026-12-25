@@ -3,14 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/InlinedVector.h"
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RtpPacketizer.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace absl { template <typename T0, uint64 T1, typename T2> class InlinedVector; }
 namespace webrtc { class RtpPacketToSend; }
 namespace webrtc { struct RTPVideoHeaderVP8; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

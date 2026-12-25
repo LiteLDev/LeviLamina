@@ -16,7 +16,12 @@
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #if defined(LL_PLAT_S)
+#include "mc/diagnostics/LogAreaID.h"
+#include "mc/platform/CallStack.h"
 #include "mc/platform/Copyable.h"
+#include "mc/platform/ErrorInfo.h"
+#include "mc/platform/Result.h"
+#include "mc/platform/diagnostics/LogLevel.h"
 #endif
 
 // auto generated forward declare list
@@ -24,7 +29,9 @@
 class Scheduler;
 class TransportEndpointCache;
 class WorkerPool;
+#if !defined(LL_PLAT_S)
 namespace Bedrock { template <typename T0, typename T1> class Result; }
+#endif
 namespace Bedrock::Http { class DispatcherInterface; }
 // clang-format on
 

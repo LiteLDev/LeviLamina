@@ -10,6 +10,7 @@
 #if !defined(LL_PLAT_S)
 #include "mc/molang/MolangVersion.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/util/MolangVariableMap.h"
 #include "mc/world/actor/RenderParams.h"
 #include "mc/world/actor/SkeletalHierarchyIndex.h"
@@ -40,7 +41,6 @@ class ExpressionNode;
 class Matrix;
 class ModelPartLocator;
 namespace Util { struct HashStringHashGreater; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct AnimationComponentArguments;
 #if !defined(LL_PLAT_S)
 struct ApplyAnimationCache;

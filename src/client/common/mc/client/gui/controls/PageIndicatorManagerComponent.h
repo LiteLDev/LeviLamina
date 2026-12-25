@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/controls/ComponentReceiveActionType.h"
 #include "mc/client/gui/controls/UIComponent.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/input/InputMode.h"
 
 // auto generated forward declare list
@@ -16,6 +17,7 @@ class VisualTree;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ScreenEvent;
 // clang-format on
 
@@ -30,14 +32,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::weak_ptr<::UIControl>                    mControlWithManagerToCompare;
-    uint64                                          mSubPage;
-    uint64                                          mNumPages;
-    uint                                            mNextSubPageBinding;
-    uint                                            mPrevSubPageBinding;
-    ::InputMode                                     mInputMode;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mPublisher;
-    bool                                            mConsumeEvents;
+    ::std::weak_ptr<::UIControl> mControlWithManagerToCompare;
+    uint64                       mSubPage;
+    uint64                       mNumPages;
+    uint                         mNextSubPageBinding;
+    uint                         mPrevSubPageBinding;
+    ::InputMode                  mInputMode;
+    ::Bedrock::PubSub::Publisher<void(uint64), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mPublisher;
+    bool                                                                                         mConsumeEvents;
     // NOLINTEND
 
 public:

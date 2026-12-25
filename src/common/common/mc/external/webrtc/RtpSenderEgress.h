@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RtpPacketMediaType.h"
 #include "mc/external/webrtc/RtpPacketSender.h"
 #include "mc/external/webrtc/RtpRtcpInterface.h"
@@ -25,6 +24,7 @@ namespace webrtc { struct PacketOptions; }
 #endif
 namespace webrtc { struct RtpPacketCounter; }
 namespace webrtc { struct StreamDataCounters; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

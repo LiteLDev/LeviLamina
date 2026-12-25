@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/Tick.h"
 #include "mc/world/level/TickNextTickData.h"
 #include "mc/world/level/TickingQueueType.h"
@@ -18,7 +19,6 @@ class BoundingBox;
 class CompoundTag;
 class LevelChunk;
 class ListTag;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct TickDelayBlock;
 // clang-format on
 

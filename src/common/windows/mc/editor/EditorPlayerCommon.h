@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/common/editor/IEditorPlayer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/editor/serviceproviders/EditorPlayerServiceProvider.h"
 #include "mc/editor/services/EditorServiceList.h"
 #include "mc/world/events/EventListenerDispatcher.h"
@@ -16,6 +15,7 @@ class Player;
 class PlayerEventCoordinator;
 class PlayerEventListener;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor { struct EditorInitParams; }

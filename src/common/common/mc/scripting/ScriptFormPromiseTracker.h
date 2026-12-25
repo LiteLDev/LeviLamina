@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/network/NetworkIdentifier.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
@@ -17,6 +18,13 @@ class Player;
 class PlayerEventListener;
 class ServerPlayerEventCoordinator;
 namespace Json { class Value; }
+namespace ScriptModuleMinecraftServerUI { class ScriptActionFormResponse; }
+namespace ScriptModuleMinecraftServerUI { class ScriptFormRejectError; }
+namespace ScriptModuleMinecraftServerUI { class ScriptMessageFormResponse; }
+namespace ScriptModuleMinecraftServerUI { class ScriptMessageFormResponseV2; }
+namespace ScriptModuleMinecraftServerUI { class ScriptModalFormResponse; }
+namespace ScriptModuleMinecraftServerUI { class ScriptModalFormResponseV2; }
+namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct DataDrivenScreenPromise;
 struct PlayerDataDrivenScreenClosedEvent;
 struct PlayerFormCloseEvent;
@@ -38,8 +46,25 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 88> mPromise;
-        ::NetworkIdentifier         mClientNetworkIdentifier;
+        ::std::variant<
+            ::Scripting::Promise<
+                ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageFormResponse>,
+                ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
+            ::Scripting::Promise<
+                ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptMessageFormResponseV2>,
+                ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
+            ::Scripting::Promise<
+                ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptModalFormResponse>,
+                ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
+            ::Scripting::Promise<
+                ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptModalFormResponseV2>,
+                ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
+            ::Scripting::Promise<
+                ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraftServerUI::ScriptActionFormResponse>,
+                ::ScriptModuleMinecraftServerUI::ScriptFormRejectError>,
+            ::std::shared_ptr<::DataDrivenScreenPromise>>
+                            mPromise;
+        ::NetworkIdentifier mClientNetworkIdentifier;
         // NOLINTEND
 
     public:

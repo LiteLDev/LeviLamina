@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/editor/PersistenceGroupType.h"
@@ -14,6 +13,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor::Network { class PersistenceRequestGroupPayload; }

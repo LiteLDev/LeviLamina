@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ class ClientUpdatesSupportQuery : public ::OreUI::QueryBase<::OreUI::ClientUpdat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsLaunchStoreForClientUpdatesSupported;
+    ::OreUI::Property<bool, bool> mIsLaunchStoreForClientUpdatesSupported;
     // NOLINTEND
 
 public:

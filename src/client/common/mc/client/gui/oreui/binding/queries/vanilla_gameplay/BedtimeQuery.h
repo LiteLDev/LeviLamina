@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/queries/vanilla_gameplay/ChatAvailability.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,15 +20,15 @@ class BedtimeQuery : public ::OreUI::QueryBase<::OreUI::BedtimeQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::LocalPlayer const*                             mLocalPlayer;
-    ::Bedrock::PubSub::Subscription                  mLocalPlayerSubscription;
-    bool                                             mIsTrial;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSleepingPlayerCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRequiredSleepingPlayerCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mChatAvailability;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRemotePlayersCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsAbleToSleep;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCanChangeSleepSettings;
+    ::LocalPlayer const*                                                    mLocalPlayer;
+    ::Bedrock::PubSub::Subscription                                         mLocalPlayerSubscription;
+    bool                                                                    mIsTrial;
+    ::OreUI::Property<int, int>                                             mSleepingPlayerCount;
+    ::OreUI::Property<int, int>                                             mRequiredSleepingPlayerCount;
+    ::OreUI::Property<::OreUI::ChatAvailability, ::OreUI::ChatAvailability> mChatAvailability;
+    ::OreUI::Property<int, int>                                             mRemotePlayersCount;
+    ::OreUI::Property<bool, bool>                                           mIsAbleToSleep;
+    ::OreUI::Property<bool, bool>                                           mCanChangeSleepSettings;
     // NOLINTEND
 
 public:

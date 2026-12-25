@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec2.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,9 +19,9 @@ struct LookAtEntityGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseG
 public:
     // member variables
     // NOLINTBEGIN
-    float                                          mLookDistance;
-    ::Vec2                                         mLookAngle;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mTargetEntityMemory;
+    float                                                                                        mLookDistance;
+    ::Vec2                                                                                       mLookAngle;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetEntityMemory;
     // NOLINTEND
 
 public:

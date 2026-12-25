@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/world/level/block/BlockRenderLayer.h"
 #include "mc/world/level/block/TintMethod.h"
 #include "mc/world/level/block/components/BlockMaterialInstancePackedBools.h"
@@ -19,7 +20,7 @@ struct BlockMaterialInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>           mTextureName;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)4>    mTextureName;
     float                                                    mAmbientOcclusion;
     ::BlockRenderLayer                                       mRenderLayer;
     ::BlockMaterialInstancePackedBools                       mPackedBools;

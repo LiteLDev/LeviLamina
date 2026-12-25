@@ -9,15 +9,15 @@
 #endif
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/resource_processing/category/CategoryFileMapping.h"
+#include "mc/deps/resource_processing/category/CategoryMergeStrategyFactory.h"
 #include "mc/deps/resource_processing/category/ResourceCategory.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/resources/ResourceMergeOptions.h"
 
 // auto generated forward declare list
 // clang-format off
 class ContentIdentity;
-#if !defined(LL_PLAT_S)
 class LoadedResourceData;
-#endif
 class PackInstance;
 class ResourceGroup;
 class ResourceLocation;
@@ -33,7 +33,6 @@ namespace Core { class Path; }
 namespace Core { class PathView; }
 #endif
 namespace Core { template <typename T0> class PathBuffer; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 #if !defined(LL_PLAT_S)
 namespace mce { class UUID; }
 namespace mce { struct Image; }
@@ -58,7 +57,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16>                             packInstanceFilter;
+        ::brstd::function_ref<bool(::PackInstance const&)>      packInstanceFilter;
         ::std::optional<::ResourceMergeOptions>                 mergeOptions;
         ::std::optional<::Bedrock::Resources::ResourceCategory> loadAsCategory;
         // NOLINTEND
@@ -106,8 +105,9 @@ public:
         // NOLINTBEGIN
         ::std::unique_ptr<::ResourcePackStack>               stack;
         ::std::function<::Core::PathBuffer<::std::string>()> getPath;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>       mergeStrategyFactory;
-        ::Bedrock::Resources::CategoryFileMapping            categoryFileMapping;
+        ::Bedrock::Resources::CategoryMergeStrategyFactory<::LoadedResourceData, ::ResourceMergeOptions>
+                                                  mergeStrategyFactory;
+        ::Bedrock::Resources::CategoryFileMapping categoryFileMapping;
         // NOLINTEND
 
     public:
@@ -126,10 +126,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::ResourcePackStack>         mFullStack;
-    ::WeakRef<::ResourcePackLoader>                mWeakThis;
-    ::Bedrock::Resources::CategoryFileMapping      mCategoryFileMapping;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mMergeStrategyFactory;
+    ::std::unique_ptr<::ResourcePackStack>    mFullStack;
+    ::WeakRef<::ResourcePackLoader>           mWeakThis;
+    ::Bedrock::Resources::CategoryFileMapping mCategoryFileMapping;
+    ::Bedrock::Resources::CategoryMergeStrategyFactory<::LoadedResourceData, ::ResourceMergeOptions>
+        mMergeStrategyFactory;
     // NOLINTEND
 
 public:

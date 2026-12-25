@@ -3,11 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/game_refs/EnableGetWeakRef.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on

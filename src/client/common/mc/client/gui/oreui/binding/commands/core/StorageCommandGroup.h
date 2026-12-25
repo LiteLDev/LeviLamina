@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
+#include "mc/deps/core/platform/FileStorageDirectory.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +19,8 @@ class StorageCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::StorageCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IOptionRegistry>                         mOptions;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mChangeStorage;
+    ::std::reference_wrapper<::IOptionRegistry>                 mOptions;
+    ::OreUI::Detail::CallableImpl<void, ::FileStorageDirectory> mChangeStorage;
     // NOLINTEND
 
 public:

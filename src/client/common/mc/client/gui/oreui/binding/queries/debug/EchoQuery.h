@@ -8,6 +8,7 @@
 #include "mc/client/gui/oreui/binding/QueryBase.h"
 #include "mc/client/gui/oreui/binding/interface/IPropertyObject.h"
 #include "mc/client/gui/oreui/binding/interface/IQuery.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -19,7 +20,7 @@ class EchoQuery : public ::OreUI::QueryBase<::OreUI::Debug::EchoQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mNumber;
+    ::OreUI::Property<int, int> mNumber;
     // NOLINTEND
 
 public:

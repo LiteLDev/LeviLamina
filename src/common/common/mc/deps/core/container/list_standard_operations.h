@@ -6,37 +6,18 @@
 // clang-format off
 namespace Bedrock::Intrusive { template <typename T0> class list_base_hook; }
 namespace Bedrock::JSONObject { class NodeBase; }
-namespace Bedrock::PubSub::Detail { class SubscriptionBodyBase; }
 // clang-format on
 
 namespace Bedrock::Intrusive {
 
 template <typename T0, typename T1>
-class list_standard_operations {};
-
-template <>
-class list_standard_operations<
-    ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>,
-    ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>> {
+class list_standard_operations {
 public:
-    // list_standard_operations<Bedrock::Intrusive::list_base_hook<Bedrock::PubSub::Detail::SubscriptionBodyBase>,
-    // Bedrock::Intrusive::list_base_hook<Bedrock::PubSub::Detail::SubscriptionBodyBase>> inner types define
-    using hook_type = ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>;
+    // list_standard_operations inner types define
+    using hook_type = T0;
 
 #if !defined(LL_PLAT_A)
-    using traits_type = ::Bedrock::Intrusive::list_base_hook<::Bedrock::PubSub::Detail::SubscriptionBodyBase>;
-#endif
-};
-
-template <>
-class list_standard_operations<::Bedrock::Intrusive::list_base_hook<void>, ::Bedrock::Intrusive::list_base_hook<void>> {
-public:
-    // list_standard_operations<Bedrock::Intrusive::list_base_hook<void>, Bedrock::Intrusive::list_base_hook<void>>
-    // inner types define
-    using hook_type = ::Bedrock::Intrusive::list_base_hook<void>;
-
-#if !defined(LL_PLAT_A)
-    using traits_type = ::Bedrock::Intrusive::list_base_hook<void>;
+    using traits_type = T0;
 #endif
 };
 

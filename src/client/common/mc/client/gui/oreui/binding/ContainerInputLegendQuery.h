@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/ContainerInputLegendEntryPropertyObject.h"
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,7 +21,10 @@ class ContainerInputLegendQuery : public ::OreUI::QueryBase<::OreUI::ContainerIn
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>               mEntries;
+    ::OreUI::PropertyVector<
+        ::OreUI::ContainerInputLegendEntryPropertyObject,
+        ::OreUI::ContainerInputLegendEntryPropertyObject>
+                                                                   mEntries;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

@@ -8,6 +8,7 @@
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
 #include "mc/util/FloatRange.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 #include "mc/world/level/Tick.h"
 
@@ -15,6 +16,7 @@
 // clang-format off
 class ItemDescriptor;
 class Mob;
+class Player;
 struct GoalId;
 // clang-format on
 
@@ -23,7 +25,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Mob&                                 mMob;
-    ::ll::UntypedStorage<8, 40>            mPlayer;
+    ::TempEPtr<::Player>                   mPlayer;
     float                                  mSpeed;
     bool                                   mOldAvoidWater;
     bool                                   mCanTemptVertically;

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 
 // auto generated forward declare list
@@ -18,11 +19,11 @@ class PlayerProfileQuery : public ::OreUI::QueryBase<::OreUI::PlayerProfileQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mGamerScore;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXboxAvatarUrl;
-    ::TaskGroup                                      mTaskGroup;
+    ::OreUI::Property<::std::string, ::std::string> mXuid;
+    ::OreUI::Property<::std::string, ::std::string> mName;
+    ::OreUI::Property<int, int>                     mGamerScore;
+    ::OreUI::Property<::std::string, ::std::string> mXboxAvatarUrl;
+    ::TaskGroup                                     mTaskGroup;
     // NOLINTEND
 
 public:

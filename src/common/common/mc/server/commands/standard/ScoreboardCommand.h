@@ -3,6 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
+#endif
 #include "mc/server/commands/Command.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandFlag.h"
@@ -10,8 +14,17 @@
 #include "mc/server/commands/CommandOperator.h"
 #if !defined(LL_PLAT_A)
 #include "mc/server/commands/CommandPermissionLevel.h"
+#include "mc/server/commands/CommandPosition.h"
+#include "mc/server/commands/CommandSelectionOrder.h"
+#include "mc/server/commands/CommandSelectionType.h"
+#include "mc/server/commands/CommandSelectorBase.h"
 #endif
 #include "mc/server/commands/CommandWildcardInt.h"
+#include "mc/server/commands/WildcardCommandSelector.h"
+#if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
+#include "mc/world/actor/selectors/InvertableFilter.h"
+#endif
 #include "mc/world/scores/ObjectiveSortOrder.h"
 #include "mc/world/scores/PlayerScoreSetFunction.h"
 
@@ -26,7 +39,6 @@ class Scoreboard;
 class ServerLevel;
 struct ActorUniqueID;
 struct ScoreboardId;
-template <typename T0> class WildcardCommandSelector;
 // clang-format on
 
 class ScoreboardCommand : public ::Command {
@@ -126,23 +138,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScoreboardCommand::Category mCategory;
-    ::ScoreboardCommand::Action   mAction;
-    ::std::string                 mObjective;
-    ::std::string                 mSourceObjective;
-    ::ObjectiveSortOrder          mOrder;
-    ::std::string                 mCriteria;
-    ::std::string                 mName;
-    ::std::string                 mDisplayName;
-    ::ll::UntypedStorage<8, 200>  mTargets;
-    ::ll::UntypedStorage<8, 200>  mSources;
-    ::CommandOperator             mOperator;
-    ::CommandWildcardInt          mMin;
-    ::CommandWildcardInt          mMax;
-    int                           mRandMin;
-    int                           mRandMax;
-    int                           mValue;
-    bool                          mTargetsSet;
+    ::ScoreboardCommand::Category      mCategory;
+    ::ScoreboardCommand::Action        mAction;
+    ::std::string                      mObjective;
+    ::std::string                      mSourceObjective;
+    ::ObjectiveSortOrder               mOrder;
+    ::std::string                      mCriteria;
+    ::std::string                      mName;
+    ::std::string                      mDisplayName;
+    ::WildcardCommandSelector<::Actor> mTargets;
+    ::WildcardCommandSelector<::Actor> mSources;
+    ::CommandOperator                  mOperator;
+    ::CommandWildcardInt               mMin;
+    ::CommandWildcardInt               mMax;
+    int                                mRandMin;
+    int                                mRandMax;
+    int                                mValue;
+    bool                               mTargetsSet;
     // NOLINTEND
 
 public:

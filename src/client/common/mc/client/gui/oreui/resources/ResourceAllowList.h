@@ -8,10 +8,12 @@
 #include "mc/client/gui/oreui/interface/ResourceHandlerStatus.h"
 #include "mc/client/social/ProfileImageOptions.h"
 #include "mc/deps/core/file/PathBuffer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Core { class Path; }
 namespace OreUI { class AllowListPath; }
 namespace OreUI { class AllowListProfileImage; }
@@ -30,7 +32,8 @@ public:
     ::std::vector<::std::string>                                                           mQRCodeTargets;
     ::std::vector<::Social::ProfileImageOptions>                                           mProfileImages;
     ::std::unordered_map<::Social::ProfileImageOptions, ::Gameface::ResourceHandlerStatus> mProfileImageStatusMap;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)> mNotifyProfileImageSubscribers;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mNotifyProfileImageSubscribers;
     // NOLINTEND
 
 public:

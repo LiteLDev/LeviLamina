@@ -36,7 +36,6 @@
 #include "mc/deps/core/platform_info/RefreshRate.h"
 #include "mc/deps/core/resource/ResourceFileSystem.h"
 #include "mc/deps/core/secure_storage/ISecureStorageKeySystem.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputMode.h"
 #if !defined(LL_PLAT_S)
@@ -105,6 +104,7 @@ namespace Core { class FileStorageArea; }
 #endif
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace MarketplaceErrorUtils { struct StoreErrorResult; }
 namespace Social { struct UserCreationData; }

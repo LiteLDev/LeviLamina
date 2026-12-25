@@ -12,6 +12,7 @@
 #endif
 #include "mc/network/ServerConnectivityTestResult.h"
 #include "mc/network/StubServerLocator.h"
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/world/level/GameType.h"
 
 // auto generated forward declare list
@@ -30,7 +31,6 @@ namespace Bedrock::Http { class DispatcherInterface; }
 #endif
 namespace Bedrock::PubSub { class Subscription; }
 namespace Social { struct Nonce; }
-namespace brstd { template <typename T0> class copyable_function; }
 #if !defined(LL_PLAT_S)
 struct NetherNetConnector;
 #endif

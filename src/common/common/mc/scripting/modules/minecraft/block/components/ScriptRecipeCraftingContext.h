@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
 #include "mc/world/item/crafting/CraftingContext.h"
 #include "mc/world/level/BlockPos.h"
 
@@ -25,7 +26,7 @@ public:
     // NOLINTBEGIN
     ::Recipes const&                                                                    mRecipes;
     ::CraftingContext const                                                             mCraftingContext;
-    ::ll::UntypedStorage<8, 32>                                                         mPlayer;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>           mPlayer;
     ::std::weak_ptr<::IContainerManager>                                                mContainerManager;
     ::std::shared_ptr<::ScriptModuleMinecraft::ScriptRecipeCraftingContextConfig const> mConfig;
     ::BlockPos                                                                          mPosition;

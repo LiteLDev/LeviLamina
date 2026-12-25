@@ -30,7 +30,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk4f6bc7;
+    ::ll::UntypedStorage<8, LL_PLATVAL_CA(16, 24)> mUnk764e73;
     // NOLINTEND
 
 public:

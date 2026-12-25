@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -13,6 +14,7 @@ class IThirdPartyServerRepository;
 class ProfanityContext;
 class ServerLocator;
 class ServicesManager;
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct NetworkWorldInfo;
 // clang-format on
 
@@ -22,17 +24,17 @@ class ThirdPartyWorldList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ServerLocator&                                             mServerLocator;
-    ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>            mOfferRepository;
-    ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository> mThirdPartyServerRepository;
-    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>            mProfanityContext;
-    bool                                                         mIsEditorMode;
-    ::std::vector<::std::shared_ptr<::NetworkWorldInfo>>         mThirdPartyServerWorldList;
-    double                                                       mLastUpdateMs;
-    uint64                                                       mAutoRefetchAttempsCounter;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>               mListSubscribers;
-    ::Bedrock::PubSub::Subscription                              mServersChangedSubscription;
-    ::Bedrock::PubSub::Subscription                              mMCTokenUpdateSubscription;
+    ::ServerLocator&                                                                        mServerLocator;
+    ::Bedrock::NotNullNonOwnerPtr<::IOfferRepository>                                       mOfferRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::IThirdPartyServerRepository>                            mThirdPartyServerRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>                                       mProfanityContext;
+    bool                                                                                    mIsEditorMode;
+    ::std::vector<::std::shared_ptr<::NetworkWorldInfo>>                                    mThirdPartyServerWorldList;
+    double                                                                                  mLastUpdateMs;
+    uint64                                                                                  mAutoRefetchAttempsCounter;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mListSubscribers;
+    ::Bedrock::PubSub::Subscription                                                         mServersChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                                         mMCTokenUpdateSubscription;
     // NOLINTEND
 
 public:

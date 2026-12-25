@@ -57,6 +57,9 @@ struct HistoricPredictionData;
 #if defined(LL_PLAT_A)
 struct ItemStackLegacyRequestIdTag;
 #endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 struct ItemStackRequestIdTag;
 #if defined(LL_PLAT_A)
 struct ItemStackRequestScope;

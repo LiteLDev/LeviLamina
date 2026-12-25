@@ -57,6 +57,7 @@
 #include "mc/network/connection/DisconnectFailReason.h"
 #include "mc/network/connection/ReconnectionType.h"
 #include "mc/network/services/signaling/SignalServiceConnectStage.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
 #include "mc/server/safety/ChatFloodingAction.h"
@@ -117,7 +118,6 @@ namespace Social::Events { struct OreUIScreenTrackingData; }
 namespace Social::Events { struct PageDisplayRecord; }
 namespace Social::Events { struct ServerTelemetryData; }
 namespace Webview { struct TelemetryCommonProperties; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace dragon::texturestreaming { struct TextureStreamingPerformanceTelemetryData; }
 namespace mce { class UUID; }
 struct AsyncJoinAllow;

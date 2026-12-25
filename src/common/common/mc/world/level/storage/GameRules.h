@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/storage/GameRule.h"
 
 // auto generated forward declare list
@@ -18,6 +19,7 @@ class GameRulesChangedPacketData;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace cereal { struct NullType; }
 struct GameRuleId;
 // clang-format on
@@ -83,9 +85,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::vector<::GameRule>                       mGameRules;
-    ::std::map<::HashedString, ::GameRule>          mWorldPolicies;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mGameRuleChangePublisher;
+    ::std::vector<::GameRule>              mGameRules;
+    ::std::map<::HashedString, ::GameRule> mWorldPolicies;
+    ::Bedrock::PubSub::
+        Publisher<void(::GameRules const&, ::GameRuleId const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mGameRuleChangePublisher;
     // NOLINTEND
 
 public:

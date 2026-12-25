@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/math/IRandom.h"
 #include "mc/deps/core/math/Random.h"
+#include "mc/util/ThreadOwner.h"
 
 class Random : public ::IRandom {
 public:
@@ -25,8 +26,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::optional<::Core::Random> mOwnedRandom;
-    ::ll::UntypedStorage<8, 8>      mRandom;
+    ::std::optional<::Core::Random>                                                                      mOwnedRandom;
+    ::Bedrock::Application::ThreadOwner<::Core::Random&, (::Bedrock::Application::ThreadOwnerBehavior)0> mRandom;
     // NOLINTEND
 
 public:

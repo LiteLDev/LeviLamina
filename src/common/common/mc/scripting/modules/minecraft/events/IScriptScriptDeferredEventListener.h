@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/world/events/ScriptDeferredEventListener.h"
 
@@ -19,23 +20,17 @@ namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 namespace ScriptModuleMinecraftNet { class ScriptWebSocketFactory; }
 namespace ScriptModuleMinecraftRealmsAdmin { class ScriptRealmsAfterEvents; }
 namespace ScriptModuleParties { class ScriptPartiesAfterEvents; }
-namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
 
 template <typename T0>
-class IScriptScriptDeferredEventListener {};
-
-#if !defined(LL_PLAT_A)
-template <>
-class IScriptScriptDeferredEventListener<::Editor::ScriptModule::ScriptDataStoreAfterEvents>
-: public ::ScriptDeferredEventListener {
+class IScriptScriptDeferredEventListener : public ::ScriptDeferredEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    ::Scripting::WeakLifetimeScope     mScope;
+    ::Scripting::TypedObjectHandle<T0> mScriptEventsHandle;
     // NOLINTEND
 
 public:
@@ -51,10 +46,7 @@ public:
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    IScriptScriptDeferredEventListener(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::TypedObjectHandle<::Editor::ScriptModule::ScriptDataStoreAfterEvents>
-    );
+    IScriptScriptDeferredEventListener(::Scripting::WeakLifetimeScope const&, ::Scripting::TypedObjectHandle<T0>);
     // NOLINTEND
 
 public:
@@ -70,100 +62,23 @@ public:
 
     MCNAPI void $onPostFlushAfterEvents();
     // NOLINTEND
-};
+
+public:
+    // destructor thunk
+    // NOLINTBEGIN
+#if defined(LL_PLAT_A)
+    MCNAPI void $destructor();
 #endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class IScriptScriptDeferredEventListener<::Editor::ScriptModule::ScriptExtensionContextAfterEvents>
-: public ::ScriptDeferredEventListener {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
     // NOLINTEND
 
 public:
-    // virtual functions
+    // vftables
     // NOLINTBEGIN
-    virtual void onPreFlushAfterEvents() /*override*/;
-
-    virtual void onPostFlushAfterEvents() /*override*/;
-
-    virtual ~IScriptScriptDeferredEventListener() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::TypedObjectHandle<::Editor::ScriptModule::ScriptExtensionContextAfterEvents>
-    );
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $onPreFlushAfterEvents();
-
-    MCNAPI void $onPostFlushAfterEvents();
+#if defined(LL_PLAT_A)
+    MCNAPI static void** $vftable();
+#endif
     // NOLINTEND
 };
-#endif
-
-#if !defined(LL_PLAT_A)
-template <>
-class IScriptScriptDeferredEventListener<::Editor::ScriptModule::ScriptProjectAfterEvents>
-: public ::ScriptDeferredEventListener {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual void onPreFlushAfterEvents() /*override*/;
-
-    virtual void onPostFlushAfterEvents() /*override*/;
-
-    virtual ~IScriptScriptDeferredEventListener() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::TypedObjectHandle<::Editor::ScriptModule::ScriptProjectAfterEvents>
-    );
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener();
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $onPreFlushAfterEvents();
-
-    MCNAPI void $onPostFlushAfterEvents();
-    // NOLINTEND
-};
-#endif
 
 template <>
 class IScriptScriptDeferredEventListener<::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents>
@@ -172,7 +87,8 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    ::Scripting::TypedObjectHandle<::ScriptLiveEventsUtilities::ScriptLiveEventsUtilitiesAfterEvents>
+        mScriptEventsHandle;
     // NOLINTEND
 
 public:
@@ -200,133 +116,13 @@ public:
 };
 
 template <>
-class IScriptScriptDeferredEventListener<::ScriptModuleMinecraft::ScriptSystemAfterEvents>
-: public ::ScriptDeferredEventListener {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual void onPreFlushAfterEvents() /*override*/;
-
-    virtual void onPostFlushAfterEvents() /*override*/;
-
-    virtual ~IScriptScriptDeferredEventListener() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptSystemAfterEvents>
-    );
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener();
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $onPreFlushAfterEvents();
-
-    MCNAPI void $onPostFlushAfterEvents();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
-class IScriptScriptDeferredEventListener<::ScriptModuleMinecraft::ScriptWorldAfterEvents>
-: public ::ScriptDeferredEventListener {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
-    // NOLINTEND
-
-public:
-    // virtual functions
-    // NOLINTBEGIN
-    virtual void onPreFlushAfterEvents() /*override*/;
-
-    virtual void onPostFlushAfterEvents() /*override*/;
-
-    virtual ~IScriptScriptDeferredEventListener() /*override*/ = default;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener(
-        ::Scripting::WeakLifetimeScope const&,
-        ::Scripting::TypedObjectHandle<::ScriptModuleMinecraft::ScriptWorldAfterEvents>
-    );
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IScriptScriptDeferredEventListener();
-    // NOLINTEND
-
-public:
-    // destructor thunk
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI void $destructor();
-#endif
-    // NOLINTEND
-
-public:
-    // virtual function thunks
-    // NOLINTBEGIN
-    MCNAPI void $onPreFlushAfterEvents();
-
-    MCNAPI void $onPostFlushAfterEvents();
-    // NOLINTEND
-
-public:
-    // vftables
-    // NOLINTBEGIN
-#if defined(LL_PLAT_A)
-    MCNAPI static void** $vftable();
-#endif
-    // NOLINTEND
-};
-
-template <>
 class IScriptScriptDeferredEventListener<::ScriptModuleMinecraftNet::ScriptWebSocketFactory>
 : public ::ScriptDeferredEventListener {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    ::Scripting::WeakLifetimeScope                                                     mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraftNet::ScriptWebSocketFactory> mScriptEventsHandle;
     // NOLINTEND
 
 public:
@@ -381,8 +177,8 @@ class IScriptScriptDeferredEventListener<::ScriptModuleMinecraftRealmsAdmin::Scr
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    ::Scripting::WeakLifetimeScope                                                              mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleMinecraftRealmsAdmin::ScriptRealmsAfterEvents> mScriptEventsHandle;
     // NOLINTEND
 
 public:
@@ -415,8 +211,8 @@ class IScriptScriptDeferredEventListener<::ScriptModuleParties::ScriptPartiesAft
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 16>    mScriptEventsHandle;
+    ::Scripting::WeakLifetimeScope                                                  mScope;
+    ::Scripting::TypedObjectHandle<::ScriptModuleParties::ScriptPartiesAfterEvents> mScriptEventsHandle;
     // NOLINTEND
 
 public:

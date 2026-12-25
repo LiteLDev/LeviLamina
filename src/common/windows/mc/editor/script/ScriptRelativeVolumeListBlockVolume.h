@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/editor/RelativeVolumeListBlockVolumeAction.h"
 #include "mc/scripting/modules/minecraft/ScriptBlockVolumeBase.h"
 
@@ -12,6 +11,7 @@
 class BaseBlockLocationIterator;
 class SimpleBlockVolume;
 class Vec3;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class RelativeVolumeListBlockVolume; }
 namespace ScriptModuleMinecraft { class ScriptBlockLocationIterator; }

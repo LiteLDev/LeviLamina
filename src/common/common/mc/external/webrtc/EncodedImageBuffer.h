@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/EncodedImageBufferInterface.h"
 #if !defined(LL_PLAT_A)
 #include "mc/external/webrtc/RefCountInterface.h"
@@ -11,6 +10,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

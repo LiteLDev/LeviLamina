@@ -6,6 +6,7 @@
 #include "mc/deps/shared_types/beta/data_drivenui/styling/BorderImageRepeatType.h"
 #include "mc/deps/shared_types/beta/data_drivenui/styling/BoxSize2D.h"
 #include "mc/deps/shared_types/beta/data_drivenui/styling/BoxSize4D.h"
+#include "mc/deps/shared_types/util/FileReference.h"
 
 namespace SharedTypes::Beta::DataDrivenUI::Styling {
 
@@ -17,7 +18,7 @@ public:
         ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize2D,
         ::SharedTypes::Beta::DataDrivenUI::Styling::BoxSize4D>>
                                                                                        mPadding;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(40, 32)>                                     mImage;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>        mImage;
     ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mImageRepeatTopBottom;
     ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mImageRepeatRightLeft;
     // NOLINTEND

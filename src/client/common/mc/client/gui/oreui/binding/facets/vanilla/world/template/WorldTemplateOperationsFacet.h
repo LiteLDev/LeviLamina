@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/world/template/DownloadWorldTemplateStatus.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
 #include "mc/client/resources/ImportFailure.h"
@@ -33,8 +34,8 @@ public:
     ::std::string                                                               mDownloadTotalBytes;
     float                                                                       mDownloadProgressPercent;
     ::std::optional<::OreUI::DownloadWorldTemplateStatus>                       mDownloadStatus;
-    ::ll::UntypedStorage<4, 16>                                                 mDownloadTask;
-    ::ll::UntypedStorage<4, 16>                                                 mImportTask;
+    ::OreUI::FacetTaskTracker<::World::DownloadWorldTemplateError>              mDownloadTask;
+    ::OreUI::FacetTaskTracker<::ImportFailure>                                  mImportTask;
     ::std::string                                                               mImportedPackName;
     ::Bedrock::NotNullNonOwnerPtr<::World::OwnedWorldTemplateManager>           mOwnedWorldTemplateManager;
     ::Bedrock::NotNullNonOwnerPtr<::World::MarketplacePassWorldTemplateManager> mMarketplacePassWorldTemplateManager;

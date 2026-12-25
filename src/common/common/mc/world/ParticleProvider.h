@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/ParticleType.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -25,6 +26,7 @@ class Vec3;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace mce { class Color; }
 struct BreakingItemParticleData;
 struct ResolvedItemIconInfo;
@@ -50,12 +52,32 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::ParticleSystemInterface>    mParticleSystemInterface;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mSendServerLegacyParticlePublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mAddTerrainParticleEffectPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mAddTerrainSlideEffectPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mAddBreakingItemParticleEffectPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mAddBiomeTintedParticleEffectPublisher;
+    ::std::unique_ptr<::ParticleSystemInterface> mParticleSystemInterface;
+    ::Bedrock::PubSub::Publisher<
+        void(::ParticleType, ::Vec3 const&, ::Vec3 const&, int),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mSendServerLegacyParticlePublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mAddTerrainParticleEffectPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::BlockPos const&, ::Block const&, ::Vec3 const&, float, float, float),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mAddTerrainSlideEffectPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::Vec3 const&, ::BreakingItemParticleData const&, ::ResolvedItemIconInfo const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mAddBreakingItemParticleEffectPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::HashedString const&, ::BlockPos const&, ::Block const&, ::std::optional<::mce::Color>),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mAddBiomeTintedParticleEffectPublisher;
     // NOLINTEND
 
 public:

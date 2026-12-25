@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/block/components/BaseScriptBlockComponent.h"
 
 // auto generated forward declare list
@@ -14,7 +15,6 @@ namespace Scripting { class WeakLifetimeScope; }
 #if defined(LL_PLAT_A)
 namespace Scripting { struct ClassBinding; }
 #endif
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -23,7 +23,7 @@ class ScriptBlockCustomComponent : public ::ScriptModuleMinecraft::BaseScriptBlo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mParams;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCustomComponentParameters> mParams;
     // NOLINTEND
 
 public:

@@ -4,6 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/social/PlayerReportOption.h"
+#include "mc/client/gui/oreui/binding/queries/menus/social/PlayerReportOptionsStatus.h"
+#include "mc/client/gui/oreui/binding/queries/menus/social/PlayerReportReasonOptionsByArea.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,11 +24,12 @@ class PlayerReportOptionsQuery : public ::OreUI::QueryBase<::OreUI::PlayerReport
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::PlayerReportHandler> mPlayerReportHandler;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>     mStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>     mReportAreaOptions;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>     mReportReasonOptionsByArea;
-    ::Bedrock::PubSub::Subscription                      mReportOptionsChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::PlayerReportHandler>                                      mPlayerReportHandler;
+    ::OreUI::Property<::OreUI::PlayerReportOptionsStatus, ::OreUI::PlayerReportOptionsStatus> mStatus;
+    ::OreUI::PropertyVector<::OreUI::PlayerReportOption, ::OreUI::PlayerReportOption>         mReportAreaOptions;
+    ::OreUI::PropertyVector<::OreUI::PlayerReportReasonOptionsByArea, ::OreUI::PlayerReportReasonOptionsByArea>
+                                    mReportReasonOptionsByArea;
+    ::Bedrock::PubSub::Subscription mReportOptionsChangedSubscription;
     // NOLINTEND
 
 public:

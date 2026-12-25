@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/math/Vec2.h"
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/input/InputMode.h"
@@ -16,6 +15,7 @@
 // auto generated forward declare list
 // clang-format off
 class ItemStackRequestData;
+namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
 struct PackedItemUseLegacyInventoryTransaction;
 struct PlayerActionComponent;
 // clang-format on

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/server/IServerPlayerSleepManagerConnector.h"
 #include "mc/world/level/PlayerSleepManager.h"
@@ -15,6 +16,7 @@ class IPlayerSleepPercentageGetter;
 class LevelEventManager;
 class Player;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class ServerPlayerSleepManager : public ::PlayerSleepManager, public ::IServerPlayerSleepManagerConnector {
@@ -24,11 +26,12 @@ public:
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const               mGameplayUserManager;
     ::gsl::not_null<::std::unique_ptr<::IPlayerSleepPercentageGetter>> const mPlayerSleepPercentageGetter;
     ::Bedrock::NotNullNonOwnerPtr<::LevelEventManager> const                 mLevelEventManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnPlayerWakeUpPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnWakeUpAllPlayersPublisher;
-    ::Bedrock::PubSub::Subscription                                          mOnPlayerDeathSubscription;
-    ::Bedrock::PubSub::Subscription                                          mOnGameplayUserAddedSubscription;
-    ::Bedrock::PubSub::Subscription                                          mOnGameplayUserRemovedSubscription;
+    ::Bedrock::PubSub::Publisher<void(::Player&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                                           mOnPlayerWakeUpPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnWakeUpAllPlayersPublisher;
+    ::Bedrock::PubSub::Subscription                                                        mOnPlayerDeathSubscription;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserAddedSubscription;
+    ::Bedrock::PubSub::Subscription mOnGameplayUserRemovedSubscription;
     ::Bedrock::PubSub::Subscription mOnAnyPlayerChangeDimensionPrepareRegionCompleteSubscription;
     bool                            mEnoughPlayersAreSleeping;
     bool                            mShouldSendSleepMessage;

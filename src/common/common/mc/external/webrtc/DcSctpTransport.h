@@ -7,7 +7,6 @@
 #include "mc/external/dcsctp/ErrorKind.h"
 #include "mc/external/dcsctp/SendPacketStatus.h"
 #include "mc/external/sigslot/has_slots.h"
-#include "mc/external/webrtc/ArrayView.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/DtlsTransportState.h"
 #endif
@@ -35,6 +34,7 @@ namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class Thread; }
 namespace webrtc { struct SctpOptions; }
 namespace webrtc { struct SendDataParams; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

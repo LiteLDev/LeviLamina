@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -18,11 +19,11 @@ struct GameVersionObject : public ::OreUI::PropertyObject<::OreUI::GameVersionOb
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMajor;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMinor;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPatch;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRevision;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsBeta;
+    ::OreUI::Property<int, int>   mMajor;
+    ::OreUI::Property<int, int>   mMinor;
+    ::OreUI::Property<int, int>   mPatch;
+    ::OreUI::Property<int, int>   mRevision;
+    ::OreUI::Property<bool, bool> mIsBeta;
     // NOLINTEND
 
 public:

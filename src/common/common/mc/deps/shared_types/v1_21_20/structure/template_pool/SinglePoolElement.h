@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/FileReference.h"
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_20/structure/template_pool/Projection.h"
 
 namespace SharedTypes::v1_21_20::JigsawStructureTemplatePool {
@@ -11,8 +13,8 @@ struct SinglePoolElement {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mLocation;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                   mProcessors;
+    ::SharedTypes::FileReference<(::SharedTypes::AssetType)22>       mLocation;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)12>           mProcessors;
     ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Projection mProjection;
     // NOLINTEND
 

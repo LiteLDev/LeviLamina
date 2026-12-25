@@ -8,12 +8,12 @@
 #endif
 #include "mc/client/gui/screens/ConstCompositeSceneStackView.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
 class AbstractScene;
 class ISceneStack;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 class CompositeSceneStackView {

@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -16,12 +18,12 @@ class HoldGroundGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ll::UntypedStorage<8, 40> mLookAt;
-    float                       mHostileRadiusSqr;
-    bool                        mBroadcast;
-    float                       mBroadcastRange;
-    ::ActorDefinitionTrigger    mWithinRangeEvent;
+    ::Mob&                   mMob;
+    ::TempEPtr<::Actor>      mLookAt;
+    float                    mHostileRadiusSqr;
+    bool                     mBroadcast;
+    float                    mBroadcastRange;
+    ::ActorDefinitionTrigger mWithinRangeEvent;
     // NOLINTEND
 
 public:

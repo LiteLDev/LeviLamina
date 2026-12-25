@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
 #include "mc/world/level/levelgen/v1/BeardKernel.h"
 #include "mc/world/level/levelgen/v1/OverworldGenerator.h"
 
@@ -24,6 +23,7 @@ class PerlinNoise;
 class PerlinSimplexNoise;
 class Random;
 class XoroshiroPositionalRandomFactory;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
 // clang-format on
 
 class OverworldGenerator2d : public ::OverworldGenerator {

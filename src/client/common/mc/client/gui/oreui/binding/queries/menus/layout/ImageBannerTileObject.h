@@ -3,9 +3,11 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ImageObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
+#include "mc/client/store/services/Theme.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,9 +22,12 @@ class ImageBannerTileObject : public ::OreUI::PropertyObject<::OreUI::ImageBanne
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::LocalizedStringObject                    mParagraph;
-    ::OreUI::ImageObject                              mStaticImage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>  mTheme;
+    ::OreUI::LocalizedStringObject mParagraph;
+    ::OreUI::ImageObject           mStaticImage;
+    ::OreUI::Property<
+        ::std::optional<::Bedrock::Services::layout::model::Theme>,
+        ::std::optional<::Bedrock::Services::layout::model::Theme>>
+                                                      mTheme;
     ::std::unique_ptr<::OreUI::LocalizedStringObject> mCaption;
     ::std::unique_ptr<::OreUI::LocalizedStringObject> mHeader;
     ::std::unique_ptr<::OreUI::LocalizedStringObject> mButtonText;

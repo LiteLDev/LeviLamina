@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/network/NetworkIdentifierWithSubId.h"
 #include "mc/scripting/modules/minecraft/ScriptRGBA.h"
@@ -13,13 +14,10 @@
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptActor; }
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptDimension; }
-#endif
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct PrimitiveShapeDataPayload;
 // clang-format on
 
@@ -56,27 +54,27 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptPrimitiveShapeType                                          mShapeType;
-    ::ll::UntypedStorage<8, 32>                                                                mDimension;
-    ::DimensionType                                                                            mDimensionId;
-    ::Vec3                                                                                     mLocation;
-    ::Vec3                                                                                     mRotationDegrees;
-    float                                                                                      mScale;
-    ::ScriptModuleMinecraft::ScriptRGBA                                                        mColor;
-    ::std::optional<float>                                                                     mTimeLeftSec;
-    ::std::optional<float>                                                                     mTimeLeftTotalSec;
-    ::std::optional<float>                                                                     mMaxRenderDistance;
-    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mVisibleTo;
-    ::std::set<::NetworkIdentifierWithSubId>                                                   mVisibleToClients;
-    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>> mHiddenFrom;
-    ::std::set<::NetworkIdentifierWithSubId>                                                   mHiddenFromClients;
-    bool                                                                                       mDefaultVisibleToAll;
-    ::std::set<::NetworkIdentifierWithSubId>                                                   mSentToClients;
-    uint64                                                                                     mNetworkId;
-    uint                                                                                       mFlags;
-    bool                                                                                       mExistsInWorld;
-    ::ll::UntypedStorage<8, 40>                                                                mAttachedTo;
-    ::ActorUniqueID                                                                            mAttachedToId;
+    ::ScriptModuleMinecraft::ScriptPrimitiveShapeType                                           mShapeType;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension>              mDimension;
+    ::DimensionType                                                                             mDimensionId;
+    ::Vec3                                                                                      mLocation;
+    ::Vec3                                                                                      mRotationDegrees;
+    float                                                                                       mScale;
+    ::ScriptModuleMinecraft::ScriptRGBA                                                         mColor;
+    ::std::optional<float>                                                                      mTimeLeftSec;
+    ::std::optional<float>                                                                      mTimeLeftTotalSec;
+    ::std::optional<float>                                                                      mMaxRenderDistance;
+    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>  mVisibleTo;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mVisibleToClients;
+    ::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>  mHiddenFrom;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mHiddenFromClients;
+    bool                                                                                        mDefaultVisibleToAll;
+    ::std::set<::NetworkIdentifierWithSubId>                                                    mSentToClients;
+    uint64                                                                                      mNetworkId;
+    uint                                                                                        mFlags;
+    bool                                                                                        mExistsInWorld;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>> mAttachedTo;
+    ::ActorUniqueID                                                                             mAttachedToId;
     bool mAttachedEntityWasUnloaded;
     bool mIsDebugShape;
     // NOLINTEND

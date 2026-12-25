@@ -5,22 +5,24 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class LocalProfilerControlBroker;
 class ProfilerUsageEventing;
+namespace Bedrock::Profiling { class ProfilingOrchestrator; }
 // clang-format on
 
 struct GameModuleClientArgs {
 public:
     // member variables
     // NOLINTBEGIN
-    bool                                                     mIsConnectedToRemoteServer;
-    ::SubClientId                                            mSubClientId;
-    ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker> mLocalProfilerControlBroker;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>           mGetProfilingOrchestrator;
-    ::Bedrock::NonOwnerPointer<::ProfilerUsageEventing>      mProfilerUsageEventing;
+    bool                                                                       mIsConnectedToRemoteServer;
+    ::SubClientId                                                              mSubClientId;
+    ::Bedrock::NonOwnerPointer<::LocalProfilerControlBroker>                   mLocalProfilerControlBroker;
+    ::brstd::copyable_function<::Bedrock::Profiling::ProfilingOrchestrator*()> mGetProfilingOrchestrator;
+    ::Bedrock::NonOwnerPointer<::ProfilerUsageEventing>                        mProfilerUsageEventing;
     // NOLINTEND
 
 public:

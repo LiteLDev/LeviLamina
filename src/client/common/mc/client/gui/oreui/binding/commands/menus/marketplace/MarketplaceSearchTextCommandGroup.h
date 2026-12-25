@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,10 +19,10 @@ class MarketplaceSearchTextCommandGroup : public ::OreUI::CommandGroupBase<::Ore
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>             mSearchState;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSubmitSearchText;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCancelSearch;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClearSearchText;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>      mSubmitSearchText;
+    ::OreUI::Detail::CallableImpl<void>                     mCancelSearch;
+    ::OreUI::Detail::CallableImpl<void>                     mClearSearchText;
     // NOLINTEND
 
 public:

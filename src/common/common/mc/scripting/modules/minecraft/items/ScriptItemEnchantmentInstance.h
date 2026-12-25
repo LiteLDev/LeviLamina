@@ -2,11 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class EnchantmentInstance;
 class ItemEnchants;
 namespace ScriptModuleMinecraft { struct ScriptItemEnchantmentLevelOutOfBoundsError; }
+namespace ScriptModuleMinecraft { struct ScriptItemEnchantmentType; }
 namespace ScriptModuleMinecraft { struct ScriptItemEnchantmentTypeNotCompatibleError; }
 namespace ScriptModuleMinecraft { struct ScriptItemEnchantmentUnknownIdError; }
 namespace Scripting { class WeakLifetimeScope; }
@@ -19,8 +23,8 @@ struct ScriptItemEnchantmentInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mEnchantType;
-    int                         mLevel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemEnchantmentType> mEnchantType;
+    int                                                                                      mLevel;
     // NOLINTEND
 
 public:

@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/scripting/modules/minecraft/events/IScriptAfterEventSignal.h"
 #include "mc/scripting/modules/minecraft/events/IScriptItemCustomComponentSignalCollection.h"
+#include "mc/scripting/modules/minecraft/events/ScriptCustomComponentPubSubAdapter.h"
 #include "mc/scripting/modules/minecraft/events/metadata/IScriptCustomComponentAfterEventSignal.h"
 #include "mc/scripting/modules/minecraft/events/metadata/ScriptCustomComponentAfterEventList.h"
 #include "mc/world/events/ScriptDeferredEventListener.h"
@@ -12,12 +16,12 @@
 // auto generated forward declare list
 // clang-format off
 class ComponentItem;
-class HashedString;
 class ScriptDeferredFlushTracker;
 namespace Json { class Value; }
 namespace ScriptModuleMinecraft { class ScriptCustomComponentParameterCache; }
 namespace ScriptModuleMinecraft { class ScriptItemCustomComponentInterface; }
 namespace ScriptModuleMinecraft { template <typename T0> class ScriptCustomComponentEventMetadata; }
+namespace ScriptModuleMinecraft::Detail { struct BeforeEventExecutor; }
 namespace Scripting { class ModuleBindingBuilder; }
 namespace Scripting { struct ModuleDescriptor; }
 struct ItemCustomComponentData;
@@ -31,7 +35,11 @@ public:
     // member variables
     // NOLINTBEGIN
     ::ScriptModuleMinecraft::ScriptCustomComponentAfterEventList mAfterEventSignals;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(96, 72)>               mAdapter;
+    ::ScriptModuleMinecraft::ScriptCustomComponentPubSubAdapter<
+        ::ScriptModuleMinecraft::ScriptItemCustomComponentInterface,
+        ::ComponentItem,
+        ::ScriptModuleMinecraft::Detail::BeforeEventExecutor>
+        mAdapter;
     // NOLINTEND
 
 public:

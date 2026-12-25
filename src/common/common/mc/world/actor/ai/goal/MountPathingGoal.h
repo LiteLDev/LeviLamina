@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -15,12 +17,12 @@ class MountPathingGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ll::UntypedStorage<8, 40> mTarget;
-    float                       mSpeed;
-    float                       mMinTargetDistanceSquared;
-    bool                        mTrackTarget;
-    int                         mTimeToRecalculatePath;
+    ::Mob&              mMob;
+    ::TempEPtr<::Actor> mTarget;
+    float               mSpeed;
+    float               mMinTargetDistanceSquared;
+    bool                mTrackTarget;
+    int                 mTimeToRecalculatePath;
     // NOLINTEND
 
 public:

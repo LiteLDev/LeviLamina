@@ -12,8 +12,10 @@
 #include "mc/world/inventory/network/ItemStackNetIdVariant.h"
 #endif
 #include "mc/world/inventory/network/SparseContainer.h"
+#if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/TypedClientNetId.h"
 #include "mc/world/inventory/network/TypedServerNetId.h"
+#endif
 #include "mc/world/inventory/simulation/SparseContainerBackingSetType.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/item/ItemStack.h"
@@ -29,8 +31,12 @@ class ISparseContainerSetListener;
 class ItemStack;
 class Player;
 namespace Bedrock::Safety { class RedactableString; }
+#endif
 struct ItemStackNetIdTag;
+#if !defined(LL_PLAT_S)
 struct ItemStackRequestIdTag;
+template <typename T0, typename T1, T1 T2> class TypedClientNetId;
+template <typename T0, typename T1, T1 T2> class TypedServerNetId;
 #endif
 template <typename T0, typename T1> class BidirectionalUnorderedMap;
 // clang-format on

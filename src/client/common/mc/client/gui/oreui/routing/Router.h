@@ -8,6 +8,7 @@
 #include "mc/client/gui/oreui/routing/RouterHistory.h"
 #include "mc/client/gui/oreui/routing/RouterLocation.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,6 +17,7 @@ class ISceneStack;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace OreUI { class IRouteMatcher; }
 namespace OreUI { class IRoutePrerequisiteHandler; }
 namespace OreUI { class RouterEventing; }
@@ -87,10 +89,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::RouterHistory                                     mHistory;
-    ::std::unique_ptr<::OreUI::IRouteMatcher const>            mRouteMatcher;
-    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>               mSceneStack;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>            mOnRouteChangedPublisher;
+    ::OreUI::RouterHistory                          mHistory;
+    ::std::unique_ptr<::OreUI::IRouteMatcher const> mRouteMatcher;
+    ::Bedrock::NotNullNonOwnerPtr<::ISceneStack>    mSceneStack;
+    ::Bedrock::PubSub::Publisher<
+        void(
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::std::optional<::OreUI::RouterLocation> const&,
+            ::OreUI::RouterAction
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                               mOnRouteChangedPublisher;
     ::std::unique_ptr<::OreUI::IRoutePrerequisiteHandler>      mPrerequisiteHandler;
     ::std::unique_ptr<::OreUI::RouterEventing>                 mEventing;
     bool                                                       mIsNotifyingListeners;

@@ -34,7 +34,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk44647f;
+    ::ll::UntypedStorage<8, 8> mUnk43f7be;
     // NOLINTEND
 
 public:
@@ -73,7 +73,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk6d25cd;
+    ::ll::UntypedStorage<8, 8> mUnk43f7be;
     // NOLINTEND
 
 public:

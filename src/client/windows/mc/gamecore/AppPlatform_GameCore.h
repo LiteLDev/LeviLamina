@@ -8,6 +8,7 @@
 #include "mc/deps/core/platform/FileStorageDirectory.h"
 #include "mc/deps/core/platform/FullscreenMode.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/win/AppPlatformWindows.h"
 
 // auto generated forward declare list
@@ -20,6 +21,7 @@ class SecureStorageKey;
 namespace Bedrock { class CommonPlatform; }
 namespace Bedrock { class Platform_GameCore; }
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Core { class Path; }
 namespace dragon::platform { struct SurfaceParameters; }
 struct HWND__;
@@ -40,7 +42,8 @@ public:
     ::std::string                                  mAppName;
     ::std::unique_ptr<::ConnectivityHint_GameCore> mConnectivityHint;
     ::gsl::not_null<::Bedrock::Platform_GameCore*> mPlatformGameCore;
-    ::ll::UntypedStorage<8, 128>                   mStorageDirectoryChangedSubscribers;
+    ::Bedrock::PubSub::Publisher<void(::Core::Path const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mStorageDirectoryChangedSubscribers;
     // NOLINTEND
 
 public:

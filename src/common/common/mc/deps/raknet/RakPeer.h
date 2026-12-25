@@ -19,12 +19,15 @@
 #include "mc/deps/raknet/SimpleMutex.h"
 #include "mc/deps/raknet/StartupResult.h"
 #include "mc/deps/raknet/SystemAddress.h"
+#include "mc/deps/raknet/data_structures/List.h"
+#include "mc/deps/raknet/data_structures/MemoryPool.h"
+#include "mc/deps/raknet/data_structures/Queue.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace DataStructures { template <typename T0> class List; }
 namespace RakNet { class PluginInterface2; }
 namespace RakNet { class RakNetSocket2; }
+namespace RakNet { class RakString; }
 namespace RakNet { class ShadowBanList; }
 namespace RakNet { struct Packet; }
 namespace RakNet { struct PublicKey; }
@@ -165,7 +168,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> sockets;
+        ::DataStructures::List<::RakNet::RakNetSocket2*> sockets;
         // NOLINTEND
 
     public:
@@ -182,66 +185,66 @@ public:
     // NOLINTBEGIN
     bool volatile endThreads;
     bool volatile isMainLoopThreadActive;
-    bool                                       occasionalPing;
-    uint                                       maximumNumberOfPeers;
-    uint                                       maximumIncomingConnections;
-    ::RakNet::BitStream                        offlinePingResponse;
-    char                                       incomingPassword[256];
-    uchar                                      incomingPasswordLength;
-    ::RakNet::RakPeer::RemoteSystemStruct*     remoteSystemList;
-    ::RakNet::RakPeer::RemoteSystemStruct**    activeSystemList;
-    uint                                       activeSystemListSize;
-    ::RakNet::RemoteSystemIndex**              remoteSystemLookup;
-    ::ll::UntypedStorage<8, 32>                remoteSystemIndexPool;
-    ::std::unique_ptr<::RakNet::ShadowBanList> shadowBanList;
-    ::RakNet::SimpleMutex                      rakPeerMutexes[2];
-    bool                                       updateCycleIsRunning;
-    uint                                       bytesSentPerSecond;
-    uint                                       bytesReceivedPerSecond;
-    uint                                       validationInteger;
-    ::RakNet::SimpleMutex                      incomingQueueMutex;
-    ::RakNet::SimpleMutex                      banListMutex;
-    ::ll::UntypedStorage<8, 16>                banList;
-    ::ll::UntypedStorage<8, 16>                pluginListTS;
-    ::ll::UntypedStorage<8, 16>                pluginListNTS;
-    ::ll::UntypedStorage<8, 24>                requestedConnectionQueue;
-    ::RakNet::SimpleMutex                      requestedConnectionQueueMutex;
-    ::ll::UntypedStorage<8, 136>               bufferedCommands;
-    ::ll::UntypedStorage<8, 24>                bufferedPacketsFreePool;
-    ::RakNet::SimpleMutex                      bufferedPacketsFreePoolMutex;
-    ::ll::UntypedStorage<8, 24>                bufferedPacketsQueue;
-    ::RakNet::SimpleMutex                      bufferedPacketsQueueMutex;
-    ::ll::UntypedStorage<8, 136>               socketQueryOutput;
-    ::RakNet::SimpleMutex                      securityExceptionMutex;
-    int                                        defaultMTUSize;
-    bool                                       trackFrequencyTable;
-    ::ll::UntypedStorage<8, 16>                socketList;
-    ::RakNet::BitStream*                       replyFromTargetBS;
-    ::RakNet::SystemAddress                    replyFromTargetPlayer;
-    bool                                       replyFromTargetBroadcast;
-    uint                                       defaultTimeoutTime;
-    ::RakNet::RakNetGUID                       myGuid;
-    uint                                       maxOutgoingBPS;
-    bool                                       allowConnectionResponseIPMigration;
-    ::RakNet::SystemAddress                    firstExternalID;
-    int                                        splitMessageProgressInterval;
-    uint                                       unreliableTimeout;
+    bool                                                               occasionalPing;
+    uint                                                               maximumNumberOfPeers;
+    uint                                                               maximumIncomingConnections;
+    ::RakNet::BitStream                                                offlinePingResponse;
+    char                                                               incomingPassword[256];
+    uchar                                                              incomingPasswordLength;
+    ::RakNet::RakPeer::RemoteSystemStruct*                             remoteSystemList;
+    ::RakNet::RakPeer::RemoteSystemStruct**                            activeSystemList;
+    uint                                                               activeSystemListSize;
+    ::RakNet::RemoteSystemIndex**                                      remoteSystemLookup;
+    ::DataStructures::MemoryPool<::RakNet::RemoteSystemIndex>          remoteSystemIndexPool;
+    ::std::unique_ptr<::RakNet::ShadowBanList>                         shadowBanList;
+    ::RakNet::SimpleMutex                                              rakPeerMutexes[2];
+    bool                                                               updateCycleIsRunning;
+    uint                                                               bytesSentPerSecond;
+    uint                                                               bytesReceivedPerSecond;
+    uint                                                               validationInteger;
+    ::RakNet::SimpleMutex                                              incomingQueueMutex;
+    ::RakNet::SimpleMutex                                              banListMutex;
+    ::ll::UntypedStorage<8, 16>                                        banList;
+    ::DataStructures::List<::RakNet::PluginInterface2*>                pluginListTS;
+    ::DataStructures::List<::RakNet::PluginInterface2*>                pluginListNTS;
+    ::ll::UntypedStorage<8, 24>                                        requestedConnectionQueue;
+    ::RakNet::SimpleMutex                                              requestedConnectionQueueMutex;
+    ::ll::UntypedStorage<8, 136>                                       bufferedCommands;
+    ::DataStructures::Queue<::RakNet::RNS2RecvStruct*>                 bufferedPacketsFreePool;
+    ::RakNet::SimpleMutex                                              bufferedPacketsFreePoolMutex;
+    ::DataStructures::Queue<::RakNet::RNS2RecvStruct*>                 bufferedPacketsQueue;
+    ::RakNet::SimpleMutex                                              bufferedPacketsQueueMutex;
+    ::ll::UntypedStorage<8, 136>                                       socketQueryOutput;
+    ::RakNet::SimpleMutex                                              securityExceptionMutex;
+    int                                                                defaultMTUSize;
+    bool                                                               trackFrequencyTable;
+    ::DataStructures::List<::std::shared_ptr<::RakNet::RakNetSocket2>> socketList;
+    ::RakNet::BitStream*                                               replyFromTargetBS;
+    ::RakNet::SystemAddress                                            replyFromTargetPlayer;
+    bool                                                               replyFromTargetBroadcast;
+    uint                                                               defaultTimeoutTime;
+    ::RakNet::RakNetGUID                                               myGuid;
+    uint                                                               maxOutgoingBPS;
+    bool                                                               allowConnectionResponseIPMigration;
+    ::RakNet::SystemAddress                                            firstExternalID;
+    int                                                                splitMessageProgressInterval;
+    uint                                                               unreliableTimeout;
     bool (*incomingDatagramEventHandler)(::RakNet::RNS2RecvStruct*);
-    ::ll::UntypedStorage<8, 16> securityExceptionList;
-    ::RakNet::SystemAddress     ipList[21];
-    ::RakNet::NetworkAdapter    adapterList[11];
-    bool                        allowInternalRouting;
-    bool                        allowUnconnectedPings;
+    ::DataStructures::List<::RakNet::RakString> securityExceptionList;
+    ::RakNet::SystemAddress                     ipList[21];
+    ::RakNet::NetworkAdapter                    adapterList[11];
+    bool                                        allowInternalRouting;
+    bool                                        allowUnconnectedPings;
     void (*userUpdateThreadPtr)(::RakNet::RakPeerInterface*, void*);
-    void*                       userUpdateThreadData;
-    ::RakNet::SignaledEvent     quitAndDataEvents;
-    bool                        limitConnectionFrequencyFromTheSameIP;
-    ::RakNet::SimpleMutex       packetAllocationPoolMutex;
-    ::ll::UntypedStorage<8, 32> packetAllocationPool;
-    ::RakNet::SimpleMutex       packetReturnMutex;
-    ::ll::UntypedStorage<8, 24> packetReturnQueue;
-    ::RakNet::SimpleMutex       sendReceiptSerialMutex;
-    uint                        sendReceiptSerial;
+    void*                                          userUpdateThreadData;
+    ::RakNet::SignaledEvent                        quitAndDataEvents;
+    bool                                           limitConnectionFrequencyFromTheSameIP;
+    ::RakNet::SimpleMutex                          packetAllocationPoolMutex;
+    ::DataStructures::MemoryPool<::RakNet::Packet> packetAllocationPool;
+    ::RakNet::SimpleMutex                          packetReturnMutex;
+    ::DataStructures::Queue<::RakNet::Packet*>     packetReturnQueue;
+    ::RakNet::SimpleMutex                          sendReceiptSerialMutex;
+    uint                                           sendReceiptSerial;
     // NOLINTEND
 
 public:

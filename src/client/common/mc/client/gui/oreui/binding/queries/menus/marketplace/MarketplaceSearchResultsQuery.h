@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/FetchStatus.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,11 +22,11 @@ class MarketplaceSearchResultsQuery : public ::OreUI::QueryBase<::OreUI::Marketp
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mFetchStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>        mFabIds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mResultCount;
-    ::Bedrock::PubSub::Subscription                         mResultsChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>       mSearchState;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus> mFetchStatus;
+    ::OreUI::PropertyVector<::std::string, ::std::string>         mFabIds;
+    ::OreUI::Property<uint64, uint>                               mResultCount;
+    ::Bedrock::PubSub::Subscription                               mResultsChangedSubscription;
     // NOLINTEND
 
 public:

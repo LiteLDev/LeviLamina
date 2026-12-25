@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
 // clang-format off
 class ActorOwnerComponent;
+class StrictEntityContext;
 struct PlayerComponent;
+struct ServerPlayerComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
@@ -20,6 +23,7 @@ template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -49,7 +53,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 56> mView;
+        ::ViewT<::StrictEntityContext, ::Include<::ServerPlayerComponent>, ::StateVectorComponent> mView;
         // NOLINTEND
 
     public:

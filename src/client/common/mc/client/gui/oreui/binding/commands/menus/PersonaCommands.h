@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class PersonaCommands : public ::OreUI::CommandGroupBase<::OreUI::PersonaCommand
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mEquipDefaultSkin;
-    ::PersonaClient&                                                    mPersonaClient;
+    ::OreUI::Detail::CallableImpl<void> mEquipDefaultSkin;
+    ::PersonaClient&                    mPersonaClient;
     // NOLINTEND
 
 public:

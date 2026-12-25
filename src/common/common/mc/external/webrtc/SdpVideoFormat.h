@@ -3,11 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/absl/InlinedVector.h"
-#if defined(LL_PLAT_A)
-#include "mc/external/webrtc/ArrayView.h"
-#endif
 #include "mc/external/webrtc/ScalabilityMode.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace absl { template <typename T0, uint64 T1, typename T2> class InlinedVector; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#endif
+// clang-format on
 
 namespace webrtc {
 

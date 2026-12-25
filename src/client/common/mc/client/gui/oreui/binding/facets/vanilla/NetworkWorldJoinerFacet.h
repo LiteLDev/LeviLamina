@@ -38,7 +38,7 @@ public:
     ::DateManager const&                                     mDateManager;
     ::IEntitlementManager&                                   mEntitlementManager;
     ::std::unique_ptr<::PlatformMultiplayerRestrictions>     mPlatformMultiplayerRestrictions;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>           mIsUsingUnifiedJoinRealmFlow;
+    ::brstd::move_only_function<bool()>                      mIsUsingUnifiedJoinRealmFlow;
     ::std::optional<::OreUI::RealmJoinFailureData>           mRealmJoinFailureData;
     ::Bedrock::NonOwnerPointer<::Editor::IEditorManager>     mEditorManager;
     ::Bedrock::NonOwnerPointer<::Parties::PartySystem>       mPartySystem;

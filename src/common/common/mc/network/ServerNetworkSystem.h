@@ -8,6 +8,7 @@
 #include "mc/deps/nether_net/LogSeverity.h"
 #include "mc/network/NetworkSystem.h"
 #include "mc/network/PacketGroupDefinition.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -28,7 +29,6 @@ namespace NetherNet { struct NetworkID; }
 #if !defined(LL_PLAT_S)
 namespace PlayerMessaging { struct NetworkID; }
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ConnectionDefinition;
 struct NetworkSettingOptions;
 struct NetworkSystemToggles;

@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/script_engine/scripting/Closure.h"
 #include "mc/scripting/modules/gametest/BaseScriptGameTestFunction.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace ScriptModuleGameTest { class ScriptGameTestHelper; }
 namespace Scripting { class WeakLifetimeScope; }
-namespace Scripting { template <typename T0, typename... T1> class Closure; }
 namespace Scripting { template <typename T0> class Future; }
 namespace Scripting { template <typename T0> struct TypedObjectHandle; }
 namespace gametest { class BaseGameTestHelper; }
@@ -23,7 +23,9 @@ class ScriptAsyncGameTestFunction : public ::ScriptModuleGameTest::BaseScriptGam
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 112> mFunction;
+    ::Scripting::Closure<
+        ::Scripting::Future<void>(::Scripting::TypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper>)>
+        mFunction;
     // NOLINTEND
 
 public:

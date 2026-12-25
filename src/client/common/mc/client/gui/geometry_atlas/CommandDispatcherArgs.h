@@ -2,6 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/move_only_function.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace GeometryAtlas { struct RenderableUpdateCommand; }
+// clang-format on
+
 namespace GeometryAtlas {
 
 struct CommandDispatcherArgs {
@@ -18,7 +26,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mDispatch;
+        ::brstd::move_only_function<void(::GeometryAtlas::RenderableUpdateCommand&&)> mDispatch;
         // NOLINTEND
     };
 

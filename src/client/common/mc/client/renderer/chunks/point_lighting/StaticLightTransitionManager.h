@@ -13,6 +13,7 @@
 #include "mc/common/Brightness.h"
 #include "mc/deps/minecraft_renderer/game/VoxelLightingBuffer.h"
 #include "mc/platform/brstd/bitset.h"
+#include "mc/platform/brstd/detail/bitset_base.h"
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/platform/brstd/flat_set.h"
 #include "mc/util/NewType.h"
@@ -101,7 +102,7 @@ public:
         bool                                                           mDeferred;
         ::std::unique_ptr<::LightPropagation::LightAccumulationVolume> mCurrentVolume;
         ::std::unique_ptr<::LightPropagation::LightAccumulationVolume> mNextVolume;
-        ::ll::UntypedStorage<4, 4>                                     mModified;
+        ::brstd::bitset<27, uint>                                      mModified;
         // NOLINTEND
 
     public:

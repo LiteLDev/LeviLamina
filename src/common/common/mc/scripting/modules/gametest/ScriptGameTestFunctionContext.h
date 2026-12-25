@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/gametest/framework/IGameTestFunctionContext.h"
 
@@ -18,9 +19,9 @@ class ScriptGameTestFunctionContext : public ::gametest::IGameTestFunctionContex
 public:
     // member variables
     // NOLINTBEGIN
-    ::Scripting::WeakLifetimeScope                                  mScope;
-    ::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestHelper> mScriptGameTestHelper;
-    ::ll::UntypedStorage<8, 32>                                     mScriptGameTestHelperHandle;
+    ::Scripting::WeakLifetimeScope                                                     mScope;
+    ::std::unique_ptr<::ScriptModuleGameTest::ScriptGameTestHelper>                    mScriptGameTestHelper;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleGameTest::ScriptGameTestHelper> mScriptGameTestHelperHandle;
     // NOLINTEND
 
 public:

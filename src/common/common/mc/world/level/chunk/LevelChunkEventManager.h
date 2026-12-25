@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/chunk/ILevelChunkEventManagerConnector.h"
 
 // auto generated forward declare list
@@ -11,15 +12,20 @@ class ChunkSource;
 class ILevelChunkEventManagerProxy;
 class LevelChunk;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class LevelChunkEventManager : public ::ILevelChunkEventManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnChunkLoadedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnChunkReloadedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnChunkDiscardedPublisher;
+    ::Bedrock::PubSub::
+        Publisher<void(::ChunkSource&, ::LevelChunk&, int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnChunkLoadedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::ChunkSource&, ::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnChunkReloadedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::LevelChunk&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                             mOnChunkDiscardedPublisher;
     ::gsl::not_null<::std::unique_ptr<::ILevelChunkEventManagerProxy>> const mLevelChunkEventManagerProxy;
     // NOLINTEND
 

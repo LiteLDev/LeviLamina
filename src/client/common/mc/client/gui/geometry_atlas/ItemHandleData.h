@@ -4,9 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
+#include "mc/platform/brstd/function_ref.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
+class InventoryItemRenderer;
 class PropertyBag;
 // clang-format on
 
@@ -16,11 +19,20 @@ struct ItemHandleData {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::PropertyBag>               mBag;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mVisitItem;
-    uint64                                         mHash;
-    ::ItemRenderChunkType                          mRenderType;
-    bool                                           mIsAnimated;
+    ::std::unique_ptr<::PropertyBag> mBag;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        void(::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>) const>
+        mVisitItem;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        void(::brstd::function_ref<void(::InventoryItemRenderer&) const, void(::InventoryItemRenderer&)>) const>
+        mVisitItem;
+#endif
+    uint64                mHash;
+    ::ItemRenderChunkType mRenderType;
+    bool                  mIsAnimated;
     // NOLINTEND
 
 public:

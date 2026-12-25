@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class ReceivedGiftCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Recei
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NonOwnerPointer<::Marketplace::ReceivedGiftsManager>     mReceivedGiftsManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mAcceptGift;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mDeclineGift;
+    ::Bedrock::NonOwnerPointer<::Marketplace::ReceivedGiftsManager> mReceivedGiftsManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>              mAcceptGift;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>              mDeclineGift;
     // NOLINTEND
 
 public:

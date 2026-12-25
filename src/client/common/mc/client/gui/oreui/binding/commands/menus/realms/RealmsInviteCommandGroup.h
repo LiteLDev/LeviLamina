@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class RealmsInviteCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Realm
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::RealmsPlayerList>                       mPlayerListManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFetchInvitedPlayers;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>                     mPlayerListManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>> mFetchInvitedPlayers;
     // NOLINTEND
 
 public:

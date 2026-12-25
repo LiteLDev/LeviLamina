@@ -3,12 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/world/level/block/CopperType.h"
 
 // auto generated forward declare list
 // clang-format off
 class HashedString;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 // clang-format on
 
 struct CopperBlockSet {

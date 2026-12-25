@@ -2,10 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
+// auto generated forward declare list
+// clang-format off
 #if defined(LL_PLAT_A)
-#include "mc/external/webrtc/ArrayView.h"
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 #endif
+// clang-format on
 
 namespace webrtc {
 

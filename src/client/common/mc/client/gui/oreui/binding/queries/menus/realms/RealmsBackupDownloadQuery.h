@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/realms/BackupDownloadState.h"
+#include "mc/client/realms/DownloadBackupFailureReason.h"
+#include "mc/client/realms/DownloadBackupState.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,14 +23,17 @@ class RealmsBackupDownloadQuery : public ::OreUI::QueryBase<::OreUI::RealmsBacku
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader> mBackupDownloader;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                mState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                mProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                mDownloadState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                mDownloadFailureReason;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>                mDownloadProgress;
-    ::Bedrock::PubSub::Subscription                                 mChangedSubscription;
-    ::Bedrock::PubSub::Subscription                                 mDownloadStateChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::Realms::RealmsBackupDownloader>                 mBackupDownloader;
+    ::OreUI::Property<::Realms::BackupDownloadState, ::Realms::BackupDownloadState> mState;
+    ::OreUI::Property<float, float>                                                 mProgress;
+    ::OreUI::Property<::Realms::DownloadBackupState, ::Realms::DownloadBackupState> mDownloadState;
+    ::OreUI::Property<
+        ::std::optional<::Realms::DownloadBackupFailureReason>,
+        ::std::optional<::Realms::DownloadBackupFailureReason>>
+                                    mDownloadFailureReason;
+    ::OreUI::Property<float, float> mDownloadProgress;
+    ::Bedrock::PubSub::Subscription mChangedSubscription;
+    ::Bedrock::PubSub::Subscription mDownloadStateChangedSubscription;
     // NOLINTEND
 
 public:

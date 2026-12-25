@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
 #if !defined(LL_PLAT_S)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #endif
@@ -13,6 +12,7 @@
 #if !defined(LL_PLAT_S)
 class EntityId;
 #endif
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 #if !defined(LL_PLAT_A)
 namespace Bedrock::Profiling { class PerfClock; }
 #endif

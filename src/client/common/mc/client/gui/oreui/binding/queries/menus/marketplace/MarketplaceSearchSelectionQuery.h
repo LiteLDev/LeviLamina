@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/store/MarketplaceSearchDropdown.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -19,14 +22,14 @@ class MarketplaceSearchSelectionQuery : public ::OreUI::QueryBase<::OreUI::Marke
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState> mSearchState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mSelectedSortId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>        mSelectedFilterTags;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>        mAppliedFilterTags;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mSelectedFilterCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mHasUnappliedFilterChanges;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>        mExpandedDropdown;
-    ::Bedrock::PubSub::Subscription                         mSelectionChangedSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::MarketplaceSearchState>                     mSearchState;
+    ::OreUI::Property<int, int>                                                 mSelectedSortId;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                       mSelectedFilterTags;
+    ::OreUI::PropertyVector<::std::string, ::std::string>                       mAppliedFilterTags;
+    ::OreUI::Property<uint, uint>                                               mSelectedFilterCount;
+    ::OreUI::Property<bool, bool>                                               mHasUnappliedFilterChanges;
+    ::OreUI::Property<::MarketplaceSearchDropdown, ::MarketplaceSearchDropdown> mExpandedDropdown;
+    ::Bedrock::PubSub::Subscription                                             mSelectionChangedSubscription;
     // NOLINTEND
 
 public:

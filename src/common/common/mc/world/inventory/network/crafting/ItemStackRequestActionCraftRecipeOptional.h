@@ -18,8 +18,8 @@ class ItemStackRequestActionCraftRecipeOptional : public ::ItemStackRequestActio
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mRecipeNetId;
-    int                        mFilteredStringIndex;
+    ::RecipeNetId mRecipeNetId;
+    int           mFilteredStringIndex;
     // NOLINTEND
 
 public:

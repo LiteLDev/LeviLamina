@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -15,11 +16,11 @@ class FollowParentGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ll::UntypedStorage<8, 40> mParent;
-    float                       mSpeed;
-    int                         mTimeToRecalcPath;
-    bool const                  mStopNavigationOnStop;
+    ::Mob&            mMob;
+    ::TempEPtr<::Mob> mParent;
+    float             mSpeed;
+    int               mTimeToRecalcPath;
+    bool const        mStopNavigationOnStop;
     // NOLINTEND
 
 public:

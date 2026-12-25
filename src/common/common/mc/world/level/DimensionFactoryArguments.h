@@ -2,6 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/game_refs/OwnerPtr.h"
+#include "mc/platform/brstd/move_only_function.h"
+
+// auto generated forward declare list
+// clang-format off
+class Dimension;
+struct DerivedDimensionArguments;
+template <typename T0, typename T1> class OwnerPtrFactory;
+// clang-format on
+
 struct DimensionFactoryArguments {
 public:
     // DimensionFactoryArguments inner types declare
@@ -44,8 +55,22 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreate;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mInit;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::OwnerPtr<
+        ::Dimension>(::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> const&, ::std::string const&) const>
+        mCreate;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::OwnerPtr<
+        ::Dimension>(::OwnerPtrFactory<::Dimension, ::DerivedDimensionArguments&&> const&, ::std::string const&) const>
+        mCreate;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<void(::Dimension&) const> mInit;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void(::Dimension&) const> mInit;
+#endif
     // NOLINTEND
 
 public:

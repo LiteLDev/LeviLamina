@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,12 +18,12 @@ class OptionsCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::OptionsCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::IOptionRegistry&                                                  mOptions;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetFloatOption;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetBoolOption;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetIntOption;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetStringOption;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mResetOption;
+    ::IOptionRegistry&                                                mOptions;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, float>         mSetFloatOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, bool>          mSetBoolOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, int>           mSetIntOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string> mSetStringOption;
+    ::OreUI::Detail::CallableImpl<void, ::std::string>                mResetOption;
     // NOLINTEND
 
 public:

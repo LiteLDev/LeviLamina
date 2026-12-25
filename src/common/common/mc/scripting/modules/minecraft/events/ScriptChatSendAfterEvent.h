@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
 class Player;
@@ -10,7 +13,6 @@ namespace ScriptModuleMinecraft { struct ScriptChatSendIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct ChatEvent;
 // clang-format on
 
@@ -28,8 +30,8 @@ public:
     // NOLINTBEGIN
     ::std::string mMessage;
     ::std::optional<::std::vector<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>>>
-                                mTargets;
-    ::ll::UntypedStorage<8, 32> mSender;
+                                                                                mTargets;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mSender;
     // NOLINTEND
 
 public:

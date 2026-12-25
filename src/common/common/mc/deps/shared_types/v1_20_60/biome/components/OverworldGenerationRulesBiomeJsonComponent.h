@@ -36,7 +36,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(80, 64)> mValues;
+        ::std::array<::std::variant<::SharedTypes::Reference<(::SharedTypes::AssetType)3>, uint>, 2> mValues;
         // NOLINTEND
 
     public:

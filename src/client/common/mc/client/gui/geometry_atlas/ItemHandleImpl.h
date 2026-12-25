@@ -8,12 +8,12 @@
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
 #include "mc/deps/core/utility/PropertyBag.h"
 #include "mc/deps/json/Value.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class InventoryItemRenderer;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace GeometryAtlas {

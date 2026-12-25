@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/DiffServCodePoint.h"
 #include "mc/external/webrtc/MediaChannelNetworkInterface.h"
@@ -21,6 +20,7 @@ namespace webrtc { class TaskQueueBase; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 #endif
 namespace webrtc { struct PacketOptions; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

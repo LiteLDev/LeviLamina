@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/persona/defaults/DefaultSkinType.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/shared_types/persona/ArmSizeType.h"
@@ -22,6 +21,7 @@ class Skin;
 class SkinHandle;
 class SkinPack;
 class TaskGroup;
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace mce { class UUID; }
 struct SkinPackMeta;

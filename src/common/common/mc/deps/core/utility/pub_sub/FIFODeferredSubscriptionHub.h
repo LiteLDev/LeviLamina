@@ -20,7 +20,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 560> mQueue;
+    ::Bedrock::
+        MPSCQueue<::brstd::move_only_function<void()>, 64, ::std::allocator<::brstd::move_only_function<void()>>, 0>
+            mQueue;
     // NOLINTEND
 
 public:

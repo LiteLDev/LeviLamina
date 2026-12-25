@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -16,16 +18,16 @@ class LookAtActorGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mLookAt;
-    float                       mLookDistance;
-    int                         mAngleOfViewX;
-    int                         mAngleOfViewY;
-    int                         mLookTime;
-    int                         mMinLookTime;
-    int                         mMaxLookTime;
-    float                       mProbability;
-    ::ActorFilterGroup          mTargetFilter;
-    ::Mob&                      mMob;
+    ::TempEPtr<::Actor> mLookAt;
+    float               mLookDistance;
+    int                 mAngleOfViewX;
+    int                 mAngleOfViewY;
+    int                 mLookTime;
+    int                 mMinLookTime;
+    int                 mMaxLookTime;
+    float               mProbability;
+    ::ActorFilterGroup  mTargetFilter;
+    ::Mob&              mMob;
     // NOLINTEND
 
 public:

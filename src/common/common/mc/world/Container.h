@@ -3,16 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/platform/brstd/copyable_function.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/safety/RedactableString.h"
 #include "mc/world/ContainerCloseListener.h"
 #include "mc/world/ContainerContentChangeListener.h"
 #include "mc/world/ContainerOwner.h"
 #include "mc/world/ContainerSizeChangeListener.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/TypedRuntimeId.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -25,10 +25,8 @@ class ItemStack;
 class Random;
 class Vec3;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#if defined(LL_PLAT_A)
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct ContainerRuntimeIdTag;
-#endif
 template <typename T0, typename T1> class BidirectionalUnorderedMap;
 // clang-format on
 
@@ -46,7 +44,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)> mPublisher;
+        ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mPublisher;
         // NOLINTEND
 
     public:
@@ -74,7 +72,7 @@ public:
     ::Bedrock::Safety::RedactableString mName;
     bool                                mCustomName;
     ::ContainerOwner                    mContainerOwner;
-    ::ll::UntypedStorage<4, 4>          mContainerRuntimeId;
+    ::ContainerRuntimeId                mContainerRuntimeId;
     // NOLINTEND
 
 public:

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/container/EnumSet.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/script_core/scripting/Version.h"
@@ -72,7 +73,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<2, 2>                                                    mEventsUsed;
+        ::Bedrock::EnumSet<
+            ::ScriptModuleMinecraft::ScriptBlockCustomComponentEventTypes,
+            (::ScriptModuleMinecraft::ScriptBlockCustomComponentEventTypes)16>
+                                                                                      mEventsUsed;
         ::std::optional<::ScriptModuleMinecraft::ScriptBlockCustomComponentInterface> mClosures;
         ::Scripting::Version                                                          mVersionBoundWith;
         bool                                                                          mInitialized;
@@ -112,9 +116,12 @@ public:
     ::std::unordered_map<
         ::HashedString,
         ::ScriptModuleMinecraft::ScriptBlockCustomComponentsRegistry::ScriptBlockCustomComponentData>
-                                                                  mComponents;
-    ::ScriptModuleMinecraft::ScriptCustomComponentAfterEventList  mAsyncEventQueues;
-    ::ll::UntypedStorage<2, 2>                                    mV1EventSubscriptionList;
+                                                                 mComponents;
+    ::ScriptModuleMinecraft::ScriptCustomComponentAfterEventList mAsyncEventQueues;
+    ::Bedrock::EnumSet<
+        ::ScriptModuleMinecraft::ScriptBlockCustomComponentEventTypes,
+        (::ScriptModuleMinecraft::ScriptBlockCustomComponentEventTypes)16>
+                                                                  mV1EventSubscriptionList;
     ::ScriptModuleMinecraft::ScriptCustomComponentParameterCache& mCustomComponentParameterCache;
     // NOLINTEND
 

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/util/MultidimensionalArray.h"
 #include "mc/world/level/levelgen/v1/NoiseCellInterpolator.h"
 
 // auto generated forward declare list
@@ -18,16 +19,16 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::NoodleCavifierNoises const& mNoises;
-    short const                   mNoodlesMinHeight;
-    ::NoiseCellInterpolator       mToggleInterpolator;
-    ::NoiseCellInterpolator       mThicknessInterpolator;
-    ::NoiseCellInterpolator       mRidgeAInterpolator;
-    ::NoiseCellInterpolator       mRidgeBInterpolator;
-    ::ll::UntypedStorage<4, 4100> mToggleNoiseBuffer;
-    ::ll::UntypedStorage<4, 4100> mThicknessNoiseBuffer;
-    ::ll::UntypedStorage<4, 4100> mRidgeANoiseBuffer;
-    ::ll::UntypedStorage<4, 4100> mRidgeBNoiseBuffer;
+    ::NoodleCavifierNoises const&                  mNoises;
+    short const                                    mNoodlesMinHeight;
+    ::NoiseCellInterpolator                        mToggleInterpolator;
+    ::NoiseCellInterpolator                        mThicknessInterpolator;
+    ::NoiseCellInterpolator                        mRidgeAInterpolator;
+    ::NoiseCellInterpolator                        mRidgeBInterpolator;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mToggleNoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mThicknessNoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mRidgeANoiseBuffer;
+    ::Util::MultidimensionalArray<float, 5, 5, 41> mRidgeBNoiseBuffer;
     // NOLINTEND
 
 public:

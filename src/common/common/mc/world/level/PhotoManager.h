@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/level/IPhotoManagerConnector.h"
 
 // auto generated forward declare list
@@ -14,6 +15,7 @@ class AppPlatform;
 class LevelStorage;
 class PhotoStorage;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace cg { class ImageBuffer; }
 struct ScreenshotOptions;
 // clang-format on
@@ -26,7 +28,17 @@ public:
     ::Bedrock::NonOwnerPointer<::LevelStorage> const mLevelStorage;
     ::Core::PathBuffer<::std::string>                mScreenshotsFolder;
     bool const                                       mIsClientSide;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>  mPictureTakenPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(
+            ::cg::ImageBuffer&,
+            ::Actor*,
+            ::Actor*,
+            ::ScreenshotOptions&,
+            ::std::function<void(::cg::ImageBuffer&, ::ScreenshotOptions&)>
+        ),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mPictureTakenPublisher;
     // NOLINTEND
 
 public:

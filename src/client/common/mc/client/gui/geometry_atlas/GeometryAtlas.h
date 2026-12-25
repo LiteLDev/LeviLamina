@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/brstd/move_only_function.h"
 #endif
 
@@ -25,7 +26,6 @@ namespace GeometryAtlas { class IRenderContext; }
 namespace GeometryAtlas { struct ItemHandleData; }
 namespace GeometryAtlas { struct RenderContextArgs; }
 namespace OreUI { class IItemHandleFactory; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 #endif
 #if defined(LL_PLAT_C)
 namespace mce { struct Image; }

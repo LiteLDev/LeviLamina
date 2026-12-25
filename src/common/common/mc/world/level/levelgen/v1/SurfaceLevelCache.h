@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/level/DividedPos2d.h"
+#include "mc/world/level/Pos2d.h"
 #include "mc/world/level/levelgen/v1/IPreliminarySurfaceProvider.h"
 
 class SurfaceLevelCache : public ::IPreliminarySurfaceProvider {
@@ -11,7 +12,7 @@ public:
     // member variables
     // NOLINTBEGIN
     uint64                               mBufferSizeXZ;
-    ::ll::UntypedStorage<4, 8>           mMinPos;
+    ::DividedPos2d<4> const              mMinPos;
     ::IPreliminarySurfaceProvider const& mPreliminarySurfaceProvider;
     ::std::vector<short>                 mSurfaceLevelBuffer;
     // NOLINTEND

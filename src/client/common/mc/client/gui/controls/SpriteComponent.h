@@ -9,9 +9,6 @@
 #include "mc/client/gui/UITextureInfoPtr.h"
 #include "mc/client/gui/controls/RenderableComponent.h"
 #include "mc/client/gui/controls/UIMaterialType.h"
-#if defined(LL_PLAT_A)
-#include "mc/deps/core/container/small_vector.h"
-#endif
 #include "mc/deps/core/file/PathBuffer.h"
 #include "mc/deps/core/math/Color.h"
 #include "mc/deps/core/resource/BackwardsCompatTextureInfo.h"
@@ -24,6 +21,9 @@
 class UIComponent;
 class UIControl;
 class UIRenderContext;
+#if defined(LL_PLAT_A)
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+#endif
 namespace Core { class PathView; }
 #if defined(LL_PLAT_A)
 struct ImageInfo;

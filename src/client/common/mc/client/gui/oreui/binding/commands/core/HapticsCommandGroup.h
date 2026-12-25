@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class HapticsCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::HapticsCom
 public:
     // member variables
     // NOLINTBEGIN
-    ::AppPlatform&                                                      mAppPlatform;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mVibrate;
+    ::AppPlatform&                           mAppPlatform;
+    ::OreUI::Detail::CallableImpl<void, int> mVibrate;
     // NOLINTEND
 
 public:

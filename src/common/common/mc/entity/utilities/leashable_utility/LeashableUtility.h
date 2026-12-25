@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/entity/utilities/leashable_utility/UnleashReason.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/item/HandSlot.h"
 
 // auto generated forward declare list
@@ -14,7 +15,6 @@ class LeashableComponent;
 class Player;
 class Vec3;
 namespace brstd { template <typename T0, typename T1, typename T2> class flat_set; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ActorUniqueID;
 struct LeashablePreset;
 // clang-format on

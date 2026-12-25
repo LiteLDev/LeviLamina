@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/absl/InlinedVector.h"
+// auto generated forward declare list
+// clang-format off
+namespace absl { template <typename T0, uint64 T1, typename T2> class InlinedVector; }
+// clang-format on
 
 namespace webrtc {
 

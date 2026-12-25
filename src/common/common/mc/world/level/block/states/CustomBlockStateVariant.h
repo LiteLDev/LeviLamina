@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/util/BidirectionalUnorderedMap.h"
 #include "mc/world/level/block/states/BlockState.h"
 
 // auto generated forward declare list
@@ -15,8 +16,8 @@ class CustomBlockStateVariant : public ::BlockState {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::unique_ptr<::ListTag>                    mEnumValues;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 80)> mHashIndexMap;
+    ::std::unique_ptr<::ListTag>             mEnumValues;
+    ::BidirectionalUnorderedMap<int, uint64> mHashIndexMap;
     // NOLINTEND
 
 public:

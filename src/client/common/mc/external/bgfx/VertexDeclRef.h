@@ -16,8 +16,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 776> m_vertexDeclMap;
-    ushort                       m_vertexDeclRef[64];
+    ::bx::HandleHashMapT<128, uint> m_vertexDeclMap;
+    ushort                          m_vertexDeclRef[64];
 #if defined(LL_PLAT_C)
     ::bgfx::VertexDeclHandle m_vertexBufferRef[4096];
 #endif

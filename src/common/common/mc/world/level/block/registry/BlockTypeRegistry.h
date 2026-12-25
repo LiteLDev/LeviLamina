@@ -8,6 +8,9 @@
 #if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #endif
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/util/BaseGameVersion.h"
 
 // auto generated forward declare list
@@ -23,9 +26,6 @@ class LinkedAssetValidator;
 class ServerScriptManager;
 namespace Bedrock { template <typename T0> class Owner; }
 namespace VoxelShapes { class VoxelShapeRegistry; }
-#if !defined(LL_PLAT_S)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 // clang-format on
 
 class BlockTypeRegistry {

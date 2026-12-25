@@ -4,9 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptDimension; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -16,9 +18,9 @@ struct ScriptTickingAreaOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Vec3                      mTo;
-    ::Vec3                      mFrom;
-    ::ll::UntypedStorage<8, 32> mDimension;
+    ::Vec3                                                                         mTo;
+    ::Vec3                                                                         mFrom;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptDimension> mDimension;
     // NOLINTEND
 
 public:

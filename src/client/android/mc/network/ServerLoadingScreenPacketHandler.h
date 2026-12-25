@@ -5,13 +5,13 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/network/connection/DisconnectFailReason.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
 class EntityContext;
 class NetworkIdentifier;
 class ServerboundLoadingScreenPacket;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace ServerLoadingScreenPacketHandler {

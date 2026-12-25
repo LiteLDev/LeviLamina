@@ -10,6 +10,7 @@
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/network/NetworkIdentifier.h"
 #include "mc/network/connection/DisconnectFailReason.h"
+#include "mc/platform/brstd/move_only_function.h"
 #include "mc/world/actor/player/SkinMemThresholds.h"
 #include "mc/world/level/LevelListener.h"
 #include "mc/world/level/dimension/DimensionDefinitionGroup.h"
@@ -29,6 +30,7 @@ class BlockEventPacket;
 class BlockPos;
 class ChangeDimensionPacket;
 class ClientCacheMissResponsePacket;
+class ClientLevel;
 class ContainerClosePacket;
 class ContainerOpenPacket;
 class ContainerRegistryCleanupPacket;
@@ -87,6 +89,7 @@ namespace Parties { class PartySystem; }
 namespace cereal { struct ReflectionCtx; }
 namespace mce { class UUID; }
 struct ActorBlockSyncMessage;
+struct ClientCreateLevelArguments;
 struct LegacyClientNetworkHandlerArguments;
 // clang-format on
 
@@ -110,10 +113,20 @@ public:
     bool                                                   mIsConnectedToApplicationLayer;
     ::Bedrock::NotNullNonOwnerPtr<::cereal::ReflectionCtx> mCtx;
     ::std::unique_ptr<::EntityOverrides>                   mEntityOverrides;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>         mCreateLevel;
-    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>           mAppPlatform;
-    ::Bedrock::NonOwnerPointer<::Parties::PartySystem>     mPartySystem;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>         mDidLocalPlayerCancelJoin;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::std::unique_ptr<::ClientLevel>(::ClientCreateLevelArguments&&) const> mCreateLevel;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::std::unique_ptr<::ClientLevel>(::ClientCreateLevelArguments&&) const> mCreateLevel;
+#endif
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>       mAppPlatform;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem> mPartySystem;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<bool() const> mDidLocalPlayerCancelJoin;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mDidLocalPlayerCancelJoin;
+#endif
     // NOLINTEND
 
 public:

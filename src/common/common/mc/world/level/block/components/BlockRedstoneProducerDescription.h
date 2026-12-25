@@ -20,12 +20,12 @@ struct BlockRedstoneProducerDescription
 public:
     // member variables
     // NOLINTBEGIN
-    schar                                  mPower;
-    ::std::optional<::SharedTypes::Facing> mStronglyPoweredFace;
-    ::ll::UntypedStorage<1, 1>             mConnectedFaces;
-    bool                                   mIsTransformRelative;
-    bool                                   mAllowPowerUp;
-    bool                                   mAllowPowerDown;
+    schar                                                 mPower;
+    ::std::optional<::SharedTypes::Facing>                mStronglyPoweredFace;
+    ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> mConnectedFaces;
+    bool                                                  mIsTransformRelative;
+    bool                                                  mAllowPowerUp;
+    bool                                                  mAllowPowerDown;
     // NOLINTEND
 
 public:

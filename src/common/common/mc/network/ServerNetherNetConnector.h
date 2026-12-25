@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/network/Connector.h"
 #include "mc/network/NetherNetConnector.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,7 +14,6 @@ class NetherNetTransportFactory;
 class PrivateKeyManager;
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace NetherNet { struct NetworkID; }
-namespace brstd { template <typename T0> class copyable_function; }
 struct ConnectionDefinition;
 // clang-format on
 

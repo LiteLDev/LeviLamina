@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,11 +19,11 @@ class XALEnvironmentQuery : public ::OreUI::QueryBase<::OreUI::XALEnvironmentQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IOptionRegistry>      mOptions;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mCurrentSandbox;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTargetSandbox;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsRetailSandbox;
-    ::Bedrock::PubSub::Subscription                  mSubscription;
+    ::std::reference_wrapper<::IOptionRegistry>     mOptions;
+    ::OreUI::Property<::std::string, ::std::string> mCurrentSandbox;
+    ::OreUI::Property<::std::string, ::std::string> mTargetSandbox;
+    ::OreUI::Property<bool, bool>                   mIsRetailSandbox;
+    ::Bedrock::PubSub::Subscription                 mSubscription;
     // NOLINTEND
 
 public:

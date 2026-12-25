@@ -2,8 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+// clang-format on
 
 namespace webrtc {
 
@@ -42,10 +44,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI ::webrtc::SimpleStringBuilder& operator<<(long double f);
-
-    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(int64 i);
-
-    MCNAPI ::webrtc::SimpleStringBuilder& operator<<(uint64 i);
 #endif
     // NOLINTEND
 

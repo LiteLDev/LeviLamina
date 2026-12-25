@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock { template <typename T0, typename T1> class Result; }
@@ -9,7 +12,6 @@ namespace Core { class PathView; }
 #if !defined(LL_PLAT_A)
 namespace Core { template <typename T0> class PathBuffer; }
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace Bedrock {

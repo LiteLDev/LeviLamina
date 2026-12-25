@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/cereal/ReflectionCtx.h"
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -14,6 +13,7 @@ class PackSettings;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Core { class Path; }
 namespace Core { class PathView; }

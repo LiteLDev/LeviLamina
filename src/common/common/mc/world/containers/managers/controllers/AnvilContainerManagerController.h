@@ -23,7 +23,9 @@
 #include "mc/world/containers/managers/controllers/ItemResultPreview.h"
 #if defined(LL_PLAT_S)
 #include "mc/world/inventory/network/ContainerScreenContext.h"
+#endif
 #include "mc/world/inventory/network/TypedServerNetId.h"
+#if defined(LL_PLAT_S)
 #include "mc/world/inventory/simulation/AutoPlaceTarget.h"
 #endif
 #include "mc/world/inventory/simulation/ContainerScreenRequestActionType.h"
@@ -51,6 +53,7 @@ struct ContainerScreenActionResult;
 struct CreateContainerItemScope;
 struct ItemStackRequestScope;
 struct ItemTransferAmount;
+struct RecipeNetIdTag;
 struct SelectedSlotInfo;
 // clang-format on
 
@@ -66,7 +69,7 @@ public:
     ::ItemResultPreview                           mResultPreview;
     bool                                          mIsEnchantingBookRecipe;
     int                                           mRepairItemCountCost;
-    ::ll::UntypedStorage<4, 4>                    mCurrentRecipeNetId;
+    ::RecipeNetId                                 mCurrentRecipeNetId;
     ::Recipe const*                               mMapCraftingRecipe;
     ::SlotData const                              mCreatedItemOutputSlot;
     // NOLINTEND

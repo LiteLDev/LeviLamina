@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,10 +19,10 @@ class XALEnvironmentCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::XAL
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IOptionRegistry>                         mOptions;
-    ::std::reference_wrapper<::Social::IUserManager>                    mUserManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetUseRetailSandbox;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mClearUserCredentials;
+    ::std::reference_wrapper<::IOptionRegistry>      mOptions;
+    ::std::reference_wrapper<::Social::IUserManager> mUserManager;
+    ::OreUI::Detail::CallableImpl<void, bool>        mSetUseRetailSandbox;
+    ::OreUI::Detail::CallableImpl<void>              mClearUserCredentials;
     // NOLINTEND
 
 public:

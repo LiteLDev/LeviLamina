@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/world/actor/ActorFilterGroup.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -17,16 +18,16 @@ class FollowMobGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ActorFilterGroup          mFilters;
-    ::ll::UntypedStorage<8, 40> mFollowingMob;
-    ::std::string               mPreferredActorType;
-    float                       mSpeedMultiplier;
-    float                       mStopDistance;
-    int                         mTimeToRecalcPath;
-    int                         mSearchRange;
-    bool                        mUseHomePositionRestriction;
-    bool                        mAbortNavigationOnStop;
+    ::Mob&             mMob;
+    ::ActorFilterGroup mFilters;
+    ::TempEPtr<::Mob>  mFollowingMob;
+    ::std::string      mPreferredActorType;
+    float              mSpeedMultiplier;
+    float              mStopDistance;
+    int                mTimeToRecalcPath;
+    int                mSearchRange;
+    bool               mUseHomePositionRestriction;
+    bool               mAbortNavigationOnStop;
     // NOLINTEND
 
 public:

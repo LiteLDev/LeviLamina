@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/ClientBiomeComponentVersion.h"
 #include "mc/deps/shared_types/v1_21_40/clientbiome/components/IClientBiomeJsonComponent.h"
 
@@ -17,7 +18,7 @@ struct ColorGradingIdentifierClientBiomeJsonComponent : public ::SharedTypes::v1
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mColorGradingIdentifier;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)8> mColorGradingIdentifier;
     // NOLINTEND
 
 public:

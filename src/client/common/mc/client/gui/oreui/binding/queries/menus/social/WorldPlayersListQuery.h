@@ -4,6 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/WorldPlayerInfoObject.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/properties/menus/SocialPlayerObject.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
@@ -26,18 +30,18 @@ class WorldPlayersListQuery : public ::OreUI::QueryBase<::OreUI::WorldPlayersLis
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mPlayerList;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mPlayersInMyWorld;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mLocalPlayerID;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsLocalPlayerHosting;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsEnableInviteToPlayButton;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsInRealm;
-    ::Bedrock::PubSub::Subscription                  mPlayersRefreshedSubscription;
-    ::Bedrock::PubSub::Subscription                  mPlayerPermissionSubscription;
-    ::Bedrock::PubSub::Subscription                  mPlayerInfoSubscription;
-    ::Bedrock::PubSub::Subscription                  mLocalPlayerDataChangeSubscription;
-    ::std::shared_ptr<::Social::WorldPlayersList>    mWorldPlayerList;
-    ::TaskGroup                                      mTaskGroup;
+    ::OreUI::PropertyVector<::OreUI::WorldPlayerInfoObject, ::OreUI::WorldPlayerInfoObject> mPlayerList;
+    ::OreUI::PropertyVector<::OreUI::SocialPlayerObject, ::OreUI::SocialPlayerObject>       mPlayersInMyWorld;
+    ::OreUI::Property<::std::string, ::std::string>                                         mLocalPlayerID;
+    ::OreUI::Property<bool, bool>                                                           mIsLocalPlayerHosting;
+    ::OreUI::Property<bool, bool>                                                           mIsEnableInviteToPlayButton;
+    ::OreUI::Property<bool, bool>                                                           mIsInRealm;
+    ::Bedrock::PubSub::Subscription               mPlayersRefreshedSubscription;
+    ::Bedrock::PubSub::Subscription               mPlayerPermissionSubscription;
+    ::Bedrock::PubSub::Subscription               mPlayerInfoSubscription;
+    ::Bedrock::PubSub::Subscription               mLocalPlayerDataChangeSubscription;
+    ::std::shared_ptr<::Social::WorldPlayersList> mWorldPlayerList;
+    ::TaskGroup                                   mTaskGroup;
     // NOLINTEND
 
 public:

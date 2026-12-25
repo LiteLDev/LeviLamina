@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/editor/selection/PayloadServiceProvider.h"
 #include "mc/editor/services/IEditorService.h"
 
@@ -15,6 +14,7 @@ class EditorNetworkPacket;
 class PacketSender;
 class WeakEntityRef;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor::Network { class INetworkPayload; }

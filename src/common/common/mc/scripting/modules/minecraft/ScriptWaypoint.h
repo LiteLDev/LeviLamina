@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/scripting/modules/minecraft/ScriptRGB.h"
 #include "mc/scripting/modules/minecraft/ScriptWaypointTextureSelector.h"
@@ -13,6 +14,7 @@ class ServerWaypoint;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidWaypointError; }
 namespace ScriptModuleMinecraft { struct ScriptInvalidWaypointTextureSelectorError; }
@@ -38,8 +40,16 @@ public:
     ::std::optional<::ScriptModuleMinecraft::ScriptRGB>    mColor;
     bool                                                   mIsEnabled;
     ::Scripting::WeakLifetimeScope const                   mScope;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>        mOnSetPropertyEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>        mOnRemoveEvent;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::variant<
+             bool,
+             ::std::optional<::ScriptModuleMinecraft::ScriptRGB>,
+             ::ScriptModuleMinecraft::ScriptWaypointTextureSelector,
+             ::ScriptModuleMinecraft::ScriptDimensionLocation> const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                                                                           mOnSetPropertyEvent;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnRemoveEvent;
     // NOLINTEND
 
 public:

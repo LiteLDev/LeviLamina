@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/marketplace/SearchFilterToggleObject.h"
 #include "mc/client/services/catalog/store_filter/FilterSectionType.h"
 
 // auto generated forward declare list
@@ -17,10 +20,10 @@ class SearchFilterCollectionObject : public ::OreUI::PropertyObject<::OreUI::Sea
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPrefix;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSectionType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsSingleSelect;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mToggles;
+    ::OreUI::Property<::std::string, ::std::string>                                               mPrefix;
+    ::OreUI::Property<::StoreFilter::FilterSectionType, ::StoreFilter::FilterSectionType>         mSectionType;
+    ::OreUI::Property<bool, bool>                                                                 mIsSingleSelect;
+    ::OreUI::PropertyVector<::OreUI::SearchFilterToggleObject, ::OreUI::SearchFilterToggleObject> mToggles;
     // NOLINTEND
 
 public:

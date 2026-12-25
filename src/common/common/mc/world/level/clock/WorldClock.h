@@ -6,15 +6,19 @@
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/platform/brstd/flat_map.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class LevelEventCoordinator;
 class PacketSender;
 class TimeMarker;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 #if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace cereal { struct ReflectionCtx; }
 struct TimeMarkerData;
 #endif
@@ -63,12 +67,19 @@ public:
     ::std::vector<uint64>                               mTimeMarkersToAdd;
     ::std::vector<uint64>                               mTimeMarkersToRemove;
     ::ll::UntypedStorage<1, 1>                          mDirtyFlags;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>     mOnPause;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>     mOnResume;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>     mOnRestart;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>     mOnTimeMarker;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>     mOnTimeModified;
-    bool                                                mTimeMarkerEventsRanThisTick;
+    ::Bedrock::PubSub::Publisher<void(::std::string const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnPause;
+    ::Bedrock::PubSub::Publisher<void(::std::string const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnResume;
+    ::Bedrock::PubSub::Publisher<void(::std::string const&, int&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnRestart;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::string const&, ::Bedrock::NonOwnerPointer<::TimeMarker const>),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnTimeMarker;
+    ::Bedrock::PubSub::Publisher<void(::std::string const&, int), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+         mOnTimeModified;
+    bool mTimeMarkerEventsRanThisTick;
     // NOLINTEND
 
 public:

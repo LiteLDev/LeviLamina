@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,8 +19,8 @@ class MatchmakingCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Matchm
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::MatchmakingRequestSender>           mMatchmakingRequestSender;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mExitQueue;
+    ::Bedrock::NotNullNonOwnerPtr<::MatchmakingRequestSender> mMatchmakingRequestSender;
+    ::OreUI::Detail::CallableImpl<void>                       mExitQueue;
     // NOLINTEND
 
 public:

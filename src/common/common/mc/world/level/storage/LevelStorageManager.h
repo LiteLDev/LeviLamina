@@ -7,6 +7,7 @@
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #endif
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/world/level/storage/ILevelStorageManagerConnector.h"
 #include "mc/world/level/storage/SavedDataStorage.h"
@@ -22,6 +23,7 @@ class LevelStorage;
 class Player;
 class UserStorageChecker;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class LevelStorageManager : public ::ILevelStorageManagerConnector {
@@ -32,17 +34,22 @@ public:
     ::SavedDataStorage                                                   mSavedDataStorage;
     ::gsl::not_null<::std::unique_ptr<::GameDataSaveTimer>>              mGameDataSaveTimer;
     ::gsl::not_null<::std::unique_ptr<::UserStorageChecker>>             mUserStorageChecker;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSavePublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSaveGameDataPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mSaveLevelDataPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mCanStartSaveTimerCheckPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mOnStartLeaveGamePublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                      mOnAppSuspendPublisher;
-    ::Bedrock::PubSub::Subscription                                      mOnPlayerDeathSubscription;
-    ::Bedrock::PubSub::Subscription                                      mOnDimensionCreatedSubscription;
-    bool                                                                 mIsLevelTearingDown;
-    ::IMinecraftEventing&                                                mEventing;
-    uint                                                                 mPollSaveGameStatisticsCount;
+    ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mSavePublisher;
+    ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mSaveGameDataPublisher;
+    ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mSaveLevelDataPublisher;
+    ::Bedrock::PubSub::Publisher<void(bool&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mCanStartSaveTimerCheckPublisher;
+    ::Bedrock::PubSub::Publisher<void(::LevelStorage&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                                           mOnStartLeaveGamePublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnAppSuspendPublisher;
+    ::Bedrock::PubSub::Subscription                                                        mOnPlayerDeathSubscription;
+    ::Bedrock::PubSub::Subscription mOnDimensionCreatedSubscription;
+    bool                            mIsLevelTearingDown;
+    ::IMinecraftEventing&           mEventing;
+    uint                            mPollSaveGameStatisticsCount;
     // NOLINTEND
 
 public:

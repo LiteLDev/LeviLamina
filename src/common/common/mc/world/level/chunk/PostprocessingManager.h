@@ -2,12 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/threading/UniqueLock.h"
+
 // auto generated forward declare list
 // clang-format off
 class ChunkPos;
 class ChunkSource;
 class LevelChunk;
-namespace Bedrock::Threading { template <typename T0> class UniqueLock; }
 // clang-format on
 
 class PostprocessingManager {
@@ -22,8 +24,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::shared_ptr<::LevelChunk> mChunk;
-        ::ll::UntypedStorage<8, 16>     mChunkLock;
+        ::std::shared_ptr<::LevelChunk>                mChunk;
+        ::Bedrock::Threading::UniqueLock<::std::mutex> mChunkLock;
         // NOLINTEND
 
     public:

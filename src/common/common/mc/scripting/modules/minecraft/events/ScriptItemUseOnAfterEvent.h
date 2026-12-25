@@ -4,16 +4,17 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/events/ScriptItemUseOnEvent.h"
 
 // auto generated forward declare list
 // clang-format off
 class Player;
 namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptItemUseOnIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 struct ItemUseOnEvent;
 // clang-format on
 
@@ -29,9 +30,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mSource;
-    bool                        mIsFirstEvent;
-    ::Vec3                      mBlockPositionV010;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mSource;
+    bool                                                                        mIsFirstEvent;
+    ::Vec3                                                                      mBlockPositionV010;
     // NOLINTEND
 
 public:

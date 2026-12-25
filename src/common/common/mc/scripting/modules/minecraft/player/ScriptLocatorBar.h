@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/world/WaypointGroup.h"
 #include "mc/world/actor/player/ServerLocatorBar.h"
 
@@ -16,7 +17,6 @@ namespace ScriptModuleMinecraft { class ScriptWaypoint; }
 namespace ScriptModuleMinecraft { struct ScriptDimensionLocation; }
 namespace ScriptModuleMinecraft { struct ScriptWaypointTextureSelector; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -33,9 +33,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 32>     mScriptWaypoint;
-        ::Bedrock::PubSub::Subscription mOnWaypointSetProperty;
-        ::Bedrock::PubSub::Subscription mOnRemove;
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptWaypoint> mScriptWaypoint;
+        ::Bedrock::PubSub::Subscription                                               mOnWaypointSetProperty;
+        ::Bedrock::PubSub::Subscription                                               mOnRemove;
         // NOLINTEND
 
     public:

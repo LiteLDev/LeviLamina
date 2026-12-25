@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/store/services/layout/model/LinkType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +19,8 @@ class LinksToObject : public ::OreUI::PropertyObject<::OreUI::LinksToObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
+    ::OreUI::Property<::std::string, ::std::string>                                                               mId;
+    ::OreUI::Property<::Bedrock::Services::layout::model::LinkType, ::Bedrock::Services::layout::model::LinkType> mType;
     // NOLINTEND
 
 public:

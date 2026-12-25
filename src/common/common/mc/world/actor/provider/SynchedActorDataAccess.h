@@ -3,9 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
-#include "mc/platform/brstd/bitset.h"
-#endif
 #include "mc/world/actor/ActorFlags.h"
 
 // auto generated forward declare list
@@ -14,6 +11,7 @@ class EntityContext;
 class Vec2;
 #if defined(LL_PLAT_A)
 class Vec3;
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
 struct ActorDataBoundingBoxComponent;
 struct ActorDataDirtyFlagsComponent;
 struct ActorDataFlagComponent;

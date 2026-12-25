@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/world/item/HandSlot.h"
 #include "mc/world/item/ItemDescriptor.h"
@@ -24,6 +23,7 @@ class ItemStack;
 class Level;
 class Player;
 class SemVersion;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,8 +20,8 @@ class FurnaceQuery : public ::OreUI::QueryBase<::OreUI::FurnaceQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mLitProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBurnProgress;
+    ::OreUI::Property<int, int>                                    mLitProgress;
+    ::OreUI::Property<int, int>                                    mBurnProgress;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

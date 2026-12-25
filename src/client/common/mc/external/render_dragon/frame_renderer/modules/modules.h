@@ -3,14 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/memory/CheckedRingBuffer.h"
-#include "mc/deps/core/memory/CpuRingBufferAllocator.h"
 #include "mc/deps/core_graphics/Resolution.h"
 #include "mc/deps/core_graphics/Viewport.h"
 #include "mc/external/render_dragon/frame_renderer/modules/IBLConvolutionType.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Core { template <typename T0, uint64 T1, bool T2, typename T3> class CpuRingBufferAllocator; }
+namespace Core { template <uint64 T0, bool T1> class CheckedRingBuffer; }
 namespace cg::math { template <typename T0> struct Rect; }
 namespace dragon { class ResolvedMaterialResource; }
 namespace dragon { class ResolvedTextureResource; }

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/actor/v2/DataDrivenRendererPool.h"
+#include "mc/client/renderer/actor/v2/ddrv2/PoolItemHandle.h"
 #include "mc/common/GameVersion.h"
 
 // auto generated forward declare list
@@ -11,8 +12,8 @@
 class ActorRenderer;
 #if defined(LL_PLAT_A)
 namespace ddrv2 { template <typename T0> struct PoolHandle; }
-struct AttachableRendererPool;
 #endif
+struct AttachableRendererPool;
 // clang-format on
 
 class DataDrivenRendererRegistry {
@@ -28,7 +29,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mHandle;
+        ::ddrv2::PoolItemHandle<::AttachableRendererPool> mHandle;
         // NOLINTEND
     };
 
@@ -36,9 +37,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8> mHandle;
-        bool                       mAttachablesSupported;
-        bool                       mHideArmor;
+        ::ddrv2::PoolItemHandle<::DataDrivenRendererPool> mHandle;
+        bool                                              mAttachablesSupported;
+        bool                                              mHideArmor;
         // NOLINTEND
     };
 

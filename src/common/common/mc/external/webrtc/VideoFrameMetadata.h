@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/DecodeTargetIndication.h"
 #include "mc/external/webrtc/VideoCodecType.h"
 #include "mc/external/webrtc/VideoContentType.h"
@@ -15,6 +14,7 @@
 namespace webrtc { struct RTPVideoHeaderH264; }
 namespace webrtc { struct RTPVideoHeaderVP8; }
 namespace webrtc { struct RTPVideoHeaderVP9; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

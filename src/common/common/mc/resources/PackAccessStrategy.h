@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #if defined(LL_PLAT_A)
 #include "mc/deps/resource_processing/PreloadState.h"
 #endif
@@ -24,6 +23,7 @@ namespace Bedrock::Resources::Archive { class Reader; }
 namespace Core { class FileHandlePool; }
 namespace Core { class Path; }
 namespace Core { class PathView; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 #if defined(LL_PLAT_A)
 struct EncryptedAssetInfo;

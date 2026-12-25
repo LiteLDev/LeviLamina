@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,10 +19,10 @@ class SocialSystemCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::Socia
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Social::SocialDrawerManager>                    mSocialDrawerManager;
-    ::std::shared_ptr<::Social::ReceivedFriendRequestsList>             mReceivedFriendRequestsList;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReportIsDrawerVisible;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetPollingForReceivedRequests;
+    ::std::shared_ptr<::Social::SocialDrawerManager>        mSocialDrawerManager;
+    ::std::shared_ptr<::Social::ReceivedFriendRequestsList> mReceivedFriendRequestsList;
+    ::OreUI::Detail::CallableImpl<void, bool>               mReportIsDrawerVisible;
+    ::OreUI::Detail::CallableImpl<void, bool>               mSetPollingForReceivedRequests;
     // NOLINTEND
 
 public:

@@ -2,14 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#if !defined(LL_PLAT_A)
-#include "mc/external/webrtc/BufferT.h"
-#endif
-
 // auto generated forward declare list
 // clang-format off
 #if !defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 namespace webrtc { template <typename T0> class FinalRefCountedObject; }
 #endif
 // clang-format on

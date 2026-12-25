@@ -8,6 +8,7 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/minecraft_renderer/resources/OffscreenCaptureDescription.h"
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/world/phys/AABB.h"
 #endif
 
@@ -51,7 +52,6 @@ class Vec2;
 #endif
 #if !defined(LL_PLAT_S)
 namespace LightPropagation { class LightVolumeManager; }
-namespace brstd { template <typename T0> class copyable_function; }
 #endif
 #if defined(LL_PLAT_A)
 namespace mce { class TextureGroup; }

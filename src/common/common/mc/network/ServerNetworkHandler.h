@@ -10,6 +10,8 @@
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/resource/PackIdVersion.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/ServiceReference.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/events/event_data/ServerTelemetryData.h"
 #include "mc/network/IncomingPacketFilterResult.h"
@@ -175,6 +177,7 @@ class Vec3;
 namespace Automation { class AutomationClient; }
 #endif
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Bedrock::Safety { class RedactableString; }
 namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
 namespace ClientBlobCache::Server { class ActiveTransfersManager; }
@@ -189,7 +192,6 @@ struct AsyncJoinDeny;
 struct DimensionType;
 struct IServerNetworkController;
 struct MessToken;
-template <typename T0> class ServiceReference;
 template <typename T0> class optional_ref;
 // clang-format on
 
@@ -344,16 +346,23 @@ public:
     ::std::unordered_map<::NetworkIdentifier, ::std::unique_ptr<::ServerNetworkHandler::TransferBuilderBatcher>>
                                                                         mTransferBuilderBatcher;
     ::std::unique_ptr<::GameTestNetworkAdapter>                         mGameTestAdapter;
-    ::ll::UntypedStorage<8, 40>                                         mAppConfigs;
+    ::ServiceReference<::AppConfigs>                                    mAppConfigs;
     ::std::unique_ptr<::BiomeDefinitionListPacket const>                mBiomeDefinitionListWithoutCSCG;
     ::std::unique_ptr<::BiomeDefinitionListPacket const>                mBiomeDefinitionListWithCSCG;
     ::Bedrock::NonOwnerPointer<::IEduSystems>                           mEduSystems;
     ::std::optional<::ServerConfiguration::ServerConfigurationJoinInfo> mServerConfigurationJoinInfo;
     ::Social::Events::ServerTelemetryData                               mServerTelemetryData;
     ::ServerNetworkHandlerDependencies const                            mDependencies;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                     mOnPlayerDisconnected;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                     mOnPlayerNetworkDisconnected;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                     mOnPlayerNetworkConnected;
+    ::Bedrock::PubSub::Publisher<void(::ActorUniqueID), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnPlayerDisconnected;
+    ::Bedrock::PubSub::
+        Publisher<void(::NetworkIdentifierWithSubId const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnPlayerNetworkDisconnected;
+    ::Bedrock::PubSub::Publisher<
+        void(::NetworkIdentifierWithSubId const&, ::BlockPos const&, uint, ::DimensionType),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnPlayerNetworkConnected;
     // NOLINTEND
 
 public:

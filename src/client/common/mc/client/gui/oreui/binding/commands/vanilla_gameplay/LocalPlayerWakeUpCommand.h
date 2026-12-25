@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class LocalPlayerWakeUpCommand : public ::OreUI::CommandGroupBase<::OreUI::Local
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::reference_wrapper<::IClientInstance>                         mClient;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mWakeUp;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::OreUI::Detail::CallableImpl<void>         mWakeUp;
     // NOLINTEND
 
 public:

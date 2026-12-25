@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
 // clang-format off
+class Actor;
 class Mob;
 struct GoalId;
 // clang-format on
@@ -23,7 +25,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Mob&                                  mMob;
-    ::ll::UntypedStorage<8, 40>             mTarget;
+    ::TempEPtr<::Actor>                     mTarget;
     bool                                    mIsChargedAttack;
     bool                                    mUsingChargedItem;
     bool                                    mSetPersistent;

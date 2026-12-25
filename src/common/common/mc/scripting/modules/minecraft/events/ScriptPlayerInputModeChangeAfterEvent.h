@@ -4,9 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/input/InputMode.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptPlayerInputModeChangeIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -24,9 +26,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mPlayerHandle;
-    ::InputMode                 mNewInputModeUsed;
-    ::InputMode                 mPreviousInputModeUsed;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
+    ::InputMode                                                                 mNewInputModeUsed;
+    ::InputMode                                                                 mPreviousInputModeUsed;
     // NOLINTEND
 
 public:

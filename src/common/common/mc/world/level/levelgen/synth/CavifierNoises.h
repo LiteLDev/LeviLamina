@@ -3,34 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
 #include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 
 // auto generated forward declare list
 // clang-format off
 class XoroshiroPositionalRandomFactory;
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
 // clang-format on
 
 class CavifierNoises {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mPillarNoiseSource;
-    ::ll::UntypedStorage<8, 56> mPillarRarenessModulator;
-    ::ll::UntypedStorage<8, 56> mPillarThicknessModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghetti2DNoiseSource;
-    ::ll::UntypedStorage<8, 56> mSpaghetti2DElevationModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghetti2DRarityModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghetti2DThicknessModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghetti3DNoiseSource1;
-    ::ll::UntypedStorage<8, 56> mSpaghetti3DNoiseSource2;
-    ::ll::UntypedStorage<8, 56> mSpaghetti3DRarityModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghetti3DThicknessModulator;
-    ::ll::UntypedStorage<8, 56> mSpaghettiRoughnessNoise;
-    ::ll::UntypedStorage<8, 56> mSpaghettiRoughnessModulator;
-    ::ll::UntypedStorage<8, 56> mBigEntranceNoiseSource;
-    ::ll::UntypedStorage<8, 56> mLayerNoiseSource;
-    ::ll::UntypedStorage<8, 56> mCheeseNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mPillarNoiseSource;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mPillarRarenessModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mPillarThicknessModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti2DNoiseSource;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti2DElevationModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti2DRarityModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti2DThicknessModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti3DNoiseSource1;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti3DNoiseSource2;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti3DRarityModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghetti3DThicknessModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghettiRoughnessNoise;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mSpaghettiRoughnessModulator;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mBigEntranceNoiseSource;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mLayerNoiseSource;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mCheeseNoise;
     // NOLINTEND
 
 public:

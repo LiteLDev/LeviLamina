@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/network/realms/ServerSettings.h"
 
@@ -17,10 +18,10 @@ class RealmsServerSettingsSliderData : public ::OreUI::PropertyObject<::OreUI::R
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMin;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMax;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDefaultValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCurrent;
+    ::OreUI::Property<int, int> mMin;
+    ::OreUI::Property<int, int> mMax;
+    ::OreUI::Property<int, int> mDefaultValue;
+    ::OreUI::Property<int, int> mCurrent;
     // NOLINTEND
 
 public:

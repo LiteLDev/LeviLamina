@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/properties/menus/SocialPlayerObject.h"
 
@@ -18,9 +19,9 @@ class PartyReceivedInviteObject : public ::OreUI::PropertyObject<::OreUI::PartyR
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::SocialPlayerObject                      mInviter;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPartyId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mConnectionString;
+    ::OreUI::SocialPlayerObject                     mInviter;
+    ::OreUI::Property<::std::string, ::std::string> mPartyId;
+    ::OreUI::Property<::std::string, ::std::string> mConnectionString;
     // NOLINTEND
 
 public:

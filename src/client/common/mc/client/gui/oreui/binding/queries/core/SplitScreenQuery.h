@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/options/SplitScreenDirection.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -19,11 +21,11 @@ class SplitScreenQuery : public ::OreUI::QueryBase<::OreUI::SplitScreenQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsPrimaryUser;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSplitScreenPosition;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mActivePlayers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSplitScreenDirection;
-    ::Bedrock::PubSub::Subscription                  mChangeToken;
+    ::OreUI::Property<bool, bool>                                     mIsPrimaryUser;
+    ::OreUI::Property<int, int>                                       mSplitScreenPosition;
+    ::OreUI::Property<int, int>                                       mActivePlayers;
+    ::OreUI::Property<::SplitScreenDirection, ::SplitScreenDirection> mSplitScreenDirection;
+    ::Bedrock::PubSub::Subscription                                   mChangeToken;
     // NOLINTEND
 
 public:

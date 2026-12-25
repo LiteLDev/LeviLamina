@@ -2,148 +2,146 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace Details { template <typename T0> class ValueOrRef; }
-struct ActorAcquiredItemEvent;
-struct ActorAddEffectEvent;
-struct ActorAnimationChangedEvent;
-struct ActorAttackEvent;
-struct ActorBeforeAcquireItemEvent;
-struct ActorBeforeHealEvent;
-struct ActorBeforeHurtEvent;
-struct ActorCarriedItemChangedEvent;
-struct ActorDefinitionEndedEvent;
-struct ActorDefinitionStartedEvent;
-struct ActorDefinitionTriggeredEvent;
-struct ActorDiedEvent;
-struct ActorDroppedItemEvent;
-struct ActorEquippedArmorEvent;
-struct ActorGriefingBlockEvent;
-struct ActorHealEvent;
-struct ActorHealthChangedEvent;
-struct ActorHurtEvent;
-struct ActorInsideBlockEvent;
-struct ActorItemEventAfterDroppedItem;
-struct ActorItemEventBeforeDroppedItem;
-struct ActorKilledEvent;
-struct ActorPlacedItemEvent;
-struct ActorRemoveEffectEvent;
-struct ActorRemovedEvent;
-struct ActorStandOnBlockEvent;
-struct ActorStartRidingEvent;
-struct ActorStopRidingEvent;
-struct ActorUpgradeEndedEvent;
-struct ActorUpgradeStartedEvent;
-struct ActorUpgradeTriggeredEvent;
-struct ActorUseItemEvent;
-struct BeforeMountTamingEvent;
-struct BeforeTamingEvent;
-struct BeforeWatchdogTerminateEvent;
-struct BlockPatternPostEvent;
-struct BlockPatternPreEvent;
-struct BlockRandomTickEvent;
-struct BlockTryDestroyByPlayerEvent;
-struct BlockTryPlaceByPlayerEvent;
-struct ButtonPushEvent;
-struct ChatEvent;
-struct ChestBlockTryPairEvent;
-struct CraftUISetResultNameEvent;
-struct CraftUpdateResultItemClientEvent;
-struct ExplosionStartedEvent;
-struct IncomingPacketEvent;
-struct ItemCompleteUseEvent;
-struct ItemDefinitionEventTriggeredEvent;
-struct ItemReleaseUseEvent;
-struct ItemStartUseEvent;
-struct ItemStartUseOnEvent;
-struct ItemStopUseEvent;
-struct ItemStopUseOnEvent;
-struct ItemUseEvent;
-struct ItemUseOnEvent;
-struct ItemUsedOnEvent;
-struct KnockBackEvent;
-struct LevelAddedActorEvent;
-struct LevelBroadcastEvent;
-struct LevelDayCycleEvent;
-struct LevelGameRuleChangeEvent;
-struct LevelSoundBroadcastEvent;
-struct LevelStartLeaveGameEvent;
-struct LevelTickingAreaFinishedLoadingEvent;
-struct LevelWeatherChangedEvent;
-struct LeverActionEvent;
-struct MountTamingEvent;
-struct OutgoingPacketEvent;
-struct PistonActionEvent;
-struct PlayerAddEvent;
-struct PlayerAddExpEvent;
-struct PlayerAddLevelEvent;
-struct PlayerArmorExchangeEvent;
-struct PlayerCloseContainerEvent;
-struct PlayerClosedContainerEvent;
-struct PlayerCraftRecipeAfterEvent;
-struct PlayerCursorItemGrabEvent;
-struct PlayerCursorItemReleaseEvent;
-struct PlayerDamageEvent;
-struct PlayerDataDrivenScreenClosedEvent;
-struct PlayerDestroyBlockEvent;
-struct PlayerDimensionChangeAfterEvent;
-struct PlayerDimensionChangeBeforeEvent;
-struct PlayerDisconnectEvent;
-struct PlayerDropItemEvent;
-struct PlayerEatFoodEvent;
-struct PlayerEmoteEvent;
-struct PlayerFormCloseEvent;
-struct PlayerFormResponseEvent;
-struct PlayerGameModeChangeEvent;
-struct PlayerGetExperienceOrbEvent;
-struct PlayerHasInvalidContainerEvent;
-struct PlayerHotbarSelectedSlotChangeEvent;
-struct PlayerInitialSpawnEvent;
-struct PlayerInputModeChangeEvent;
-struct PlayerInputPermissionCategoryChangeEvent;
-struct PlayerInteractEvent;
-struct PlayerInteractWithBlockAfterEvent;
-struct PlayerInteractWithBlockBeforeEvent;
-struct PlayerInteractWithEntityAfterEvent;
-struct PlayerInteractWithEntityBeforeEvent;
-struct PlayerInventoryItemChangeEvent;
-struct PlayerItemAttackEntityBeforeEvent;
-struct PlayerMeCommandEvent;
-struct PlayerOpenContainerEvent;
-struct PlayerOpenedContainerEvent;
-struct PlayerRespawnEvent;
-struct PlayerSayCommandEvent;
-struct PlayerScriptInputEvent;
-struct PlayerSelectedItemChangedEvent;
-struct PlayerShootArrowEvent;
-struct PlayerSkinLoadedClientEvent;
-struct PlayerSleepStateChangeEvent;
-struct PlayerStopLoadingEvent;
-struct PlayerSwingStartEvent;
-struct PlayerTellCommandEvent;
-struct PlayerTellRawCommandEvent;
-struct PlayerTitleCommandEvent;
-struct PlayerTitleRawCommandEvent;
-struct PlayerUpdateInteractionEvent;
-struct PlayerUseNameTagEvent;
-struct PlayerViewPerspectiveChangedEvent;
-struct PressurePlatePopEvent;
-struct PressurePlatePushEvent;
-struct ProjectileHitEvent;
-struct ScreenSizeChangedEvent;
-struct ScriptCommandMessageEvent;
-struct ScriptModuleShutdownEvent;
-struct ScriptModuleStartupEvent;
-struct ScriptingWorldInitializeEvent;
-struct ServerInstanceLeaveGameDoneEvent;
-struct ServerInstanceRequestResourceReload;
-struct ShapedRecipeTriggeredEvent;
-struct TamingEvent;
-struct TargetBlockHitEvent;
-struct TripWireTripEvent;
-struct WorldClockRestartEvent;
-// clang-format on
+// auto generated inclusion list
+#include "mc/world/events/ActorAcquiredItemEvent.h"
+#include "mc/world/events/ActorAddEffectEvent.h"
+#include "mc/world/events/ActorAnimationChangedEvent.h"
+#include "mc/world/events/ActorAttackEvent.h"
+#include "mc/world/events/ActorBeforeAcquireItemEvent.h"
+#include "mc/world/events/ActorBeforeHealEvent.h"
+#include "mc/world/events/ActorBeforeHurtEvent.h"
+#include "mc/world/events/ActorCarriedItemChangedEvent.h"
+#include "mc/world/events/ActorDefinitionEndedEvent.h"
+#include "mc/world/events/ActorDefinitionStartedEvent.h"
+#include "mc/world/events/ActorDefinitionTriggeredEvent.h"
+#include "mc/world/events/ActorDiedEvent.h"
+#include "mc/world/events/ActorDroppedItemEvent.h"
+#include "mc/world/events/ActorEquippedArmorEvent.h"
+#include "mc/world/events/ActorGriefingBlockEvent.h"
+#include "mc/world/events/ActorHealEvent.h"
+#include "mc/world/events/ActorHealthChangedEvent.h"
+#include "mc/world/events/ActorHurtEvent.h"
+#include "mc/world/events/ActorInsideBlockEvent.h"
+#include "mc/world/events/ActorItemEventAfterDroppedItem.h"
+#include "mc/world/events/ActorItemEventBeforeDroppedItem.h"
+#include "mc/world/events/ActorKilledEvent.h"
+#include "mc/world/events/ActorPlacedItemEvent.h"
+#include "mc/world/events/ActorRemoveEffectEvent.h"
+#include "mc/world/events/ActorRemovedEvent.h"
+#include "mc/world/events/ActorStandOnBlockEvent.h"
+#include "mc/world/events/ActorStartRidingEvent.h"
+#include "mc/world/events/ActorStopRidingEvent.h"
+#include "mc/world/events/ActorUpgradeEndedEvent.h"
+#include "mc/world/events/ActorUpgradeStartedEvent.h"
+#include "mc/world/events/ActorUpgradeTriggeredEvent.h"
+#include "mc/world/events/ActorUseItemEvent.h"
+#include "mc/world/events/BeforeMountTamingEvent.h"
+#include "mc/world/events/BeforeTamingEvent.h"
+#include "mc/world/events/BeforeWatchdogTerminateEvent.h"
+#include "mc/world/events/BlockPatternPostEvent.h"
+#include "mc/world/events/BlockPatternPreEvent.h"
+#include "mc/world/events/BlockRandomTickEvent.h"
+#include "mc/world/events/BlockTryDestroyByPlayerEvent.h"
+#include "mc/world/events/BlockTryPlaceByPlayerEvent.h"
+#include "mc/world/events/ButtonPushEvent.h"
+#include "mc/world/events/ChatEvent.h"
+#include "mc/world/events/ChestBlockTryPairEvent.h"
+#include "mc/world/events/CraftUISetResultNameEvent.h"
+#include "mc/world/events/CraftUpdateResultItemClientEvent.h"
+#include "mc/world/events/ExplosionStartedEvent.h"
+#include "mc/world/events/IncomingPacketEvent.h"
+#include "mc/world/events/ItemCompleteUseEvent.h"
+#include "mc/world/events/ItemDefinitionEventTriggeredEvent.h"
+#include "mc/world/events/ItemReleaseUseEvent.h"
+#include "mc/world/events/ItemStartUseEvent.h"
+#include "mc/world/events/ItemStartUseOnEvent.h"
+#include "mc/world/events/ItemStopUseEvent.h"
+#include "mc/world/events/ItemStopUseOnEvent.h"
+#include "mc/world/events/ItemUseEvent.h"
+#include "mc/world/events/ItemUseOnEvent.h"
+#include "mc/world/events/ItemUsedOnEvent.h"
+#include "mc/world/events/KnockBackEvent.h"
+#include "mc/world/events/LevelAddedActorEvent.h"
+#include "mc/world/events/LevelBroadcastEvent.h"
+#include "mc/world/events/LevelDayCycleEvent.h"
+#include "mc/world/events/LevelGameRuleChangeEvent.h"
+#include "mc/world/events/LevelStartLeaveGameEvent.h"
+#include "mc/world/events/LevelTickingAreaFinishedLoadingEvent.h"
+#include "mc/world/events/LevelWeatherChangedEvent.h"
+#include "mc/world/events/LeverActionEvent.h"
+#include "mc/world/events/MountTamingEvent.h"
+#include "mc/world/events/OutgoingPacketEvent.h"
+#include "mc/world/events/PistonActionEvent.h"
+#include "mc/world/events/PlayerAddEvent.h"
+#include "mc/world/events/PlayerAddExpEvent.h"
+#include "mc/world/events/PlayerAddLevelEvent.h"
+#include "mc/world/events/PlayerArmorExchangeEvent.h"
+#include "mc/world/events/PlayerCloseContainerEvent.h"
+#include "mc/world/events/PlayerClosedContainerEvent.h"
+#include "mc/world/events/PlayerCraftRecipeAfterEvent.h"
+#include "mc/world/events/PlayerCursorItemGrabEvent.h"
+#include "mc/world/events/PlayerCursorItemReleaseEvent.h"
+#include "mc/world/events/PlayerDamageEvent.h"
+#include "mc/world/events/PlayerDataDrivenScreenClosedEvent.h"
+#include "mc/world/events/PlayerDestroyBlockEvent.h"
+#include "mc/world/events/PlayerDimensionChangeAfterEvent.h"
+#include "mc/world/events/PlayerDimensionChangeBeforeEvent.h"
+#include "mc/world/events/PlayerDisconnectEvent.h"
+#include "mc/world/events/PlayerDropItemEvent.h"
+#include "mc/world/events/PlayerEatFoodEvent.h"
+#include "mc/world/events/PlayerEmoteEvent.h"
+#include "mc/world/events/PlayerFormCloseEvent.h"
+#include "mc/world/events/PlayerFormResponseEvent.h"
+#include "mc/world/events/PlayerGameModeChangeEvent.h"
+#include "mc/world/events/PlayerGetExperienceOrbEvent.h"
+#include "mc/world/events/PlayerHasInvalidContainerEvent.h"
+#include "mc/world/events/PlayerHotbarSelectedSlotChangeEvent.h"
+#include "mc/world/events/PlayerInitialSpawnEvent.h"
+#include "mc/world/events/PlayerInputModeChangeEvent.h"
+#include "mc/world/events/PlayerInputPermissionCategoryChangeEvent.h"
+#include "mc/world/events/PlayerInteractEvent.h"
+#include "mc/world/events/PlayerInteractWithBlockAfterEvent.h"
+#include "mc/world/events/PlayerInteractWithBlockBeforeEvent.h"
+#include "mc/world/events/PlayerInteractWithEntityAfterEvent.h"
+#include "mc/world/events/PlayerInteractWithEntityBeforeEvent.h"
+#include "mc/world/events/PlayerInventoryItemChangeEvent.h"
+#include "mc/world/events/PlayerItemAttackEntityBeforeEvent.h"
+#include "mc/world/events/PlayerMeCommandEvent.h"
+#include "mc/world/events/PlayerOpenContainerEvent.h"
+#include "mc/world/events/PlayerOpenedContainerEvent.h"
+#include "mc/world/events/PlayerRespawnEvent.h"
+#include "mc/world/events/PlayerSayCommandEvent.h"
+#include "mc/world/events/PlayerScriptInputEvent.h"
+#include "mc/world/events/PlayerSelectedItemChangedEvent.h"
+#include "mc/world/events/PlayerShootArrowEvent.h"
+#include "mc/world/events/PlayerSkinLoadedClientEvent.h"
+#include "mc/world/events/PlayerSleepStateChangeEvent.h"
+#include "mc/world/events/PlayerStopLoadingEvent.h"
+#include "mc/world/events/PlayerSwingStartEvent.h"
+#include "mc/world/events/PlayerTellCommandEvent.h"
+#include "mc/world/events/PlayerTellRawCommandEvent.h"
+#include "mc/world/events/PlayerTitleCommandEvent.h"
+#include "mc/world/events/PlayerTitleRawCommandEvent.h"
+#include "mc/world/events/PlayerUpdateInteractionEvent.h"
+#include "mc/world/events/PlayerUseNameTagEvent.h"
+#include "mc/world/events/PlayerViewPerspectiveChangedEvent.h"
+#include "mc/world/events/PressurePlatePopEvent.h"
+#include "mc/world/events/PressurePlatePushEvent.h"
+#include "mc/world/events/ProjectileHitEvent.h"
+#include "mc/world/events/ScreenSizeChangedEvent.h"
+#include "mc/world/events/ScriptCommandMessageEvent.h"
+#include "mc/world/events/ScriptModuleShutdownEvent.h"
+#include "mc/world/events/ScriptModuleStartupEvent.h"
+#include "mc/world/events/ScriptingWorldInitializeEvent.h"
+#include "mc/world/events/ServerInstanceLeaveGameDoneEvent.h"
+#include "mc/world/events/ServerInstanceRequestResourceReload.h"
+#include "mc/world/events/ShapedRecipeTriggeredEvent.h"
+#include "mc/world/events/TamingEvent.h"
+#include "mc/world/events/TargetBlockHitEvent.h"
+#include "mc/world/events/TripWireTripEvent.h"
+#include "mc/world/events/WorldClockRestartEvent.h"
+#include "mc/world/events/details/ValueOrRef.h"
+#include "mc/world/level/LevelSoundBroadcastEvent.h"
 
 template <typename... T0>
 class EventVariantImpl {};
@@ -278,7 +276,44 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(304, 320)> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::ActorAcquiredItemEvent const>,
+        ::Details::ValueOrRef<::ActorAnimationChangedEvent const>,
+        ::Details::ValueOrRef<::ActorAttackEvent const>,
+        ::Details::ValueOrRef<::ActorCarriedItemChangedEvent const>,
+        ::Details::ValueOrRef<::ActorDefinitionTriggeredEvent const>,
+        ::Details::ValueOrRef<::ActorDefinitionEndedEvent const>,
+        ::Details::ValueOrRef<::ActorDiedEvent const>,
+        ::Details::ValueOrRef<::ActorDroppedItemEvent const>,
+        ::Details::ValueOrRef<::ActorEquippedArmorEvent const>,
+        ::Details::ValueOrRef<::ActorHealEvent const>,
+        ::Details::ValueOrRef<::ActorHurtEvent const>,
+        ::Details::ValueOrRef<::ActorHealthChangedEvent const>,
+        ::Details::ValueOrRef<::ActorKilledEvent const>,
+        ::Details::ValueOrRef<::ActorPlacedItemEvent const>,
+        ::Details::ValueOrRef<::ActorRemovedEvent const>,
+        ::Details::ValueOrRef<::ActorRemoveEffectEvent const>,
+        ::Details::ValueOrRef<::ActorStartRidingEvent const>,
+        ::Details::ValueOrRef<::ActorUpgradeTriggeredEvent const>,
+        ::Details::ValueOrRef<::ActorUpgradeEndedEvent const>,
+        ::Details::ValueOrRef<::ActorUseItemEvent const>,
+        ::Details::ValueOrRef<::KnockBackEvent const>,
+        ::Details::ValueOrRef<::MountTamingEvent const>,
+        ::Details::ValueOrRef<::TamingEvent const>,
+        ::Details::ValueOrRef<::ActorItemEventAfterDroppedItem const>,
+        ::Details::ValueOrRef<::ProjectileHitEvent const>,
+        ::Details::ValueOrRef<::ActorGriefingBlockEvent const>,
+        ::Details::ValueOrRef<::ActorStopRidingEvent const>,
+        ::Details::ValueOrRef<::ActorItemEventBeforeDroppedItem const>,
+        ::Details::ValueOrRef<::ActorDefinitionStartedEvent const>,
+        ::Details::ValueOrRef<::ActorAddEffectEvent const>,
+        ::Details::ValueOrRef<::ActorBeforeAcquireItemEvent const>,
+        ::Details::ValueOrRef<::ActorBeforeHealEvent const>,
+        ::Details::ValueOrRef<::ActorBeforeHurtEvent const>,
+        ::Details::ValueOrRef<::BeforeTamingEvent const>,
+        ::Details::ValueOrRef<::BeforeMountTamingEvent const>,
+        ::Details::ValueOrRef<::ActorUpgradeStartedEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -415,7 +450,12 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(152, 136)> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::BeforeWatchdogTerminateEvent const>,
+        ::Details::ValueOrRef<::ScriptCommandMessageEvent const>,
+        ::Details::ValueOrRef<::ScriptModuleStartupEvent const>,
+        ::Details::ValueOrRef<::ScriptModuleShutdownEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -530,7 +570,25 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(248, 216)> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::BlockPatternPostEvent const>,
+        ::Details::ValueOrRef<::ActorInsideBlockEvent const>,
+        ::Details::ValueOrRef<::ActorStandOnBlockEvent const>,
+        ::Details::ValueOrRef<::BlockPatternPreEvent const>,
+        ::Details::ValueOrRef<::BlockRandomTickEvent const>,
+        ::Details::ValueOrRef<::ChestBlockTryPairEvent const>,
+        ::Details::ValueOrRef<::PistonActionEvent const>,
+        ::Details::ValueOrRef<::LeverActionEvent const>,
+        ::Details::ValueOrRef<::ButtonPushEvent const>,
+        ::Details::ValueOrRef<::PressurePlatePushEvent const>,
+        ::Details::ValueOrRef<::PressurePlatePopEvent const>,
+        ::Details::ValueOrRef<::TargetBlockHitEvent const>,
+        ::Details::ValueOrRef<::TripWireTripEvent const>,
+        ::Details::ValueOrRef<::BlockTryPlaceByPlayerEvent const>,
+        ::Details::ValueOrRef<::CraftUISetResultNameEvent const>,
+        ::Details::ValueOrRef<::ExplosionStartedEvent const>,
+        ::Details::ValueOrRef<::BlockTryDestroyByPlayerEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -620,7 +678,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(184, 160)> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::ChatEvent const>,
+        ::Details::ValueOrRef<::IncomingPacketEvent const>,
+        ::Details::ValueOrRef<::OutgoingPacketEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -703,7 +765,18 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 64> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::LevelTickingAreaFinishedLoadingEvent const>,
+        ::Details::ValueOrRef<::LevelAddedActorEvent const>,
+        ::Details::ValueOrRef<::LevelBroadcastEvent const>,
+        ::Details::ValueOrRef<::LevelSoundBroadcastEvent const>,
+        ::Details::ValueOrRef<::LevelDayCycleEvent const>,
+        ::Details::ValueOrRef<::LevelStartLeaveGameEvent const>,
+        ::Details::ValueOrRef<::LevelGameRuleChangeEvent const>,
+        ::Details::ValueOrRef<::ScriptingWorldInitializeEvent const>,
+        ::Details::ValueOrRef<::LevelWeatherChangedEvent const>,
+        ::Details::ValueOrRef<::WorldClockRestartEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -947,7 +1020,60 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 384> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::PlayerSkinLoadedClientEvent const>,
+        ::Details::ValueOrRef<::PlayerAddEvent const>,
+        ::Details::ValueOrRef<::PlayerAddExpEvent const>,
+        ::Details::ValueOrRef<::PlayerAddLevelEvent const>,
+        ::Details::ValueOrRef<::PlayerArmorExchangeEvent const>,
+        ::Details::ValueOrRef<::PlayerCraftRecipeAfterEvent const>,
+        ::Details::ValueOrRef<::PlayerDestroyBlockEvent const>,
+        ::Details::ValueOrRef<::PlayerUseNameTagEvent const>,
+        ::Details::ValueOrRef<::PlayerDropItemEvent const>,
+        ::Details::ValueOrRef<::PlayerEatFoodEvent const>,
+        ::Details::ValueOrRef<::PlayerDamageEvent const>,
+        ::Details::ValueOrRef<::PlayerDisconnectEvent const>,
+        ::Details::ValueOrRef<::PlayerFormCloseEvent const>,
+        ::Details::ValueOrRef<::PlayerFormResponseEvent const>,
+        ::Details::ValueOrRef<::PlayerDataDrivenScreenClosedEvent const>,
+        ::Details::ValueOrRef<::PlayerInputModeChangeEvent const>,
+        ::Details::ValueOrRef<::PlayerInitialSpawnEvent const>,
+        ::Details::ValueOrRef<::PlayerOpenContainerEvent const>,
+        ::Details::ValueOrRef<::PlayerOpenedContainerEvent const>,
+        ::Details::ValueOrRef<::PlayerCloseContainerEvent const>,
+        ::Details::ValueOrRef<::PlayerClosedContainerEvent const>,
+        ::Details::ValueOrRef<::PlayerHasInvalidContainerEvent const>,
+        ::Details::ValueOrRef<::PlayerShootArrowEvent const>,
+        ::Details::ValueOrRef<::PlayerSwingStartEvent const>,
+        ::Details::ValueOrRef<::PlayerRespawnEvent const>,
+        ::Details::ValueOrRef<::PlayerSleepStateChangeEvent const>,
+        ::Details::ValueOrRef<::PlayerStopLoadingEvent const>,
+        ::Details::ValueOrRef<::PlayerUpdateInteractionEvent const>,
+        ::Details::ValueOrRef<::PlayerSelectedItemChangedEvent const>,
+        ::Details::ValueOrRef<::PlayerDimensionChangeBeforeEvent const>,
+        ::Details::ValueOrRef<::PlayerDimensionChangeAfterEvent const>,
+        ::Details::ValueOrRef<::PlayerInteractWithEntityAfterEvent const>,
+        ::Details::ValueOrRef<::PlayerInteractWithBlockAfterEvent const>,
+        ::Details::ValueOrRef<::PlayerEmoteEvent const>,
+        ::Details::ValueOrRef<::PlayerScriptInputEvent const>,
+        ::Details::ValueOrRef<::PlayerInventoryItemChangeEvent const>,
+        ::Details::ValueOrRef<::PlayerCursorItemGrabEvent const>,
+        ::Details::ValueOrRef<::PlayerCursorItemReleaseEvent const>,
+        ::Details::ValueOrRef<::PlayerHotbarSelectedSlotChangeEvent const>,
+        ::Details::ValueOrRef<::PlayerInputPermissionCategoryChangeEvent const>,
+        ::Details::ValueOrRef<::PlayerMeCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerSayCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerTellCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerTellRawCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerTitleCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerTitleRawCommandEvent const>,
+        ::Details::ValueOrRef<::PlayerGetExperienceOrbEvent const>,
+        ::Details::ValueOrRef<::PlayerInteractEvent const>,
+        ::Details::ValueOrRef<::PlayerItemAttackEntityBeforeEvent const>,
+        ::Details::ValueOrRef<::PlayerInteractWithEntityBeforeEvent const>,
+        ::Details::ValueOrRef<::PlayerInteractWithBlockBeforeEvent const>,
+        ::Details::ValueOrRef<::PlayerGameModeChangeEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -1106,7 +1232,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::PlayerViewPerspectiveChangedEvent const>,
+        ::Details::ValueOrRef<::ScreenSizeChangedEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -1160,7 +1289,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::ServerInstanceLeaveGameDoneEvent const>,
+        ::Details::ValueOrRef<::ServerInstanceRequestResourceReload const>>
+        mVariant;
     // NOLINTEND
 
 public:
@@ -1251,7 +1383,20 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 328> mVariant;
+    ::std::variant<
+        ::Details::ValueOrRef<::ShapedRecipeTriggeredEvent const>,
+        ::Details::ValueOrRef<::CraftUpdateResultItemClientEvent const>,
+        ::Details::ValueOrRef<::ItemDefinitionEventTriggeredEvent const>,
+        ::Details::ValueOrRef<::ItemUseOnEvent const>,
+        ::Details::ValueOrRef<::ItemUseEvent const>,
+        ::Details::ValueOrRef<::ItemUsedOnEvent const>,
+        ::Details::ValueOrRef<::ItemStartUseOnEvent const>,
+        ::Details::ValueOrRef<::ItemStopUseOnEvent const>,
+        ::Details::ValueOrRef<::ItemStartUseEvent const>,
+        ::Details::ValueOrRef<::ItemCompleteUseEvent const>,
+        ::Details::ValueOrRef<::ItemReleaseUseEvent const>,
+        ::Details::ValueOrRef<::ItemStopUseEvent const>>
+        mVariant;
     // NOLINTEND
 
 public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/events/ScriptPlayerInteractEvent.h"
 
@@ -11,7 +12,6 @@
 // clang-format off
 namespace ScriptModuleMinecraft { class ScriptBlock; }
 namespace ScriptModuleMinecraft { class ScriptPlayer; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,11 +20,11 @@ struct ScriptPlayerInteractWithBlockEvent : public ::ScriptModuleMinecraft::Scri
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>           mBlock;
-    ::ScriptModuleMinecraft::ScriptFacing mBlockFace;
-    ::Vec3                                mFaceLocationAbsolute;
-    ::Vec3                                mFaceLocationRelative;
-    bool                                  mIsFirstEvent;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlock> mBlock;
+    ::ScriptModuleMinecraft::ScriptFacing                                      mBlockFace;
+    ::Vec3                                                                     mFaceLocationAbsolute;
+    ::Vec3                                                                     mFaceLocationRelative;
+    bool                                                                       mIsFirstEvent;
     // NOLINTEND
 
 public:

@@ -32,7 +32,8 @@ public:
     // NOLINTBEGIN
     ::ll::UntypedStorage<8, LL_PLATVAL_SC(192, 56)> mTiles;
     uchar                                           mGCTimer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>  mFactory;
+    ::brstd::move_only_function<::std::shared_ptr<::GeometryAtlas::IAtlasTile>(::GeometryAtlas::TileDefinition const&)>
+        mFactory;
     // NOLINTEND
 
 public:

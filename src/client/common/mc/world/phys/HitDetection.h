@@ -2,6 +2,11 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
 class Actor;
@@ -10,9 +15,6 @@ class BlockSource;
 #endif
 class HitResult;
 class Vec3;
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 // clang-format on
 
 namespace HitDetection {

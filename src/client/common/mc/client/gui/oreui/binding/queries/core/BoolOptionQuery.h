@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,8 +18,8 @@ class BoolOptionQuery : public ::OreUI::QueryBase<::OreUI::BoolOptionQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(112, 128)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(160, 184)> mDefault;
+    ::std::optional<::OreUI::OptionProperty<bool>> mValue;
+    ::std::optional<::OreUI::Property<bool, bool>> mDefault;
     // NOLINTEND
 
 public:

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/RtpTransport.h"
 
 // auto generated forward declare list
@@ -15,6 +14,7 @@ namespace webrtc { class ReceivedIpPacket; }
 namespace webrtc { class RtpPacketSinkInterface; }
 namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct NetworkRoute; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 // clang-format on
 
 namespace webrtc {

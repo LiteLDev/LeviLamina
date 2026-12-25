@@ -4,9 +4,19 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#endif
 #include "mc/deps/ecs/strict/EntityModifier.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/strict/EntityModifierBase.h"
+#include "mc/deps/ecs/strict/Global.h"
+#endif
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -14,6 +24,7 @@
 
 // auto generated forward declare list
 // clang-format off
+class StrictEntityContext;
 struct AABBShapeComponent;
 struct ActorDataFlagComponent;
 struct ActorGameTypeComponent;
@@ -42,11 +53,14 @@ struct VanillaOffsetComponent;
 struct VehicleComponent;
 struct WasInWaterFlagComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -65,12 +79,23 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 96> mView;
-        ::ll::UntypedStorage<8, 8>  mExternalData;
-        ::GetAttachPositionViews    mAttachPos;
-        ::ll::UntypedStorage<8, 24> mDimensionType;
-        ::ll::UntypedStorage<8, 8>  mBlockSourceFactory;
-        ::ll::UntypedStorage<8, 8>  mModifier;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Exclude<::PassengerComponent>,
+            ::Include<::ActorMovementTickNeededComponent, ::PlayerComponent>,
+            ::Optional<::OnGroundFlagComponent const>,
+            ::Optional<::WasInWaterFlagComponent const>,
+            ::ExhaustionComponent const,
+            ::ActorGameTypeComponent const,
+            ::ServerPlayerCurrentMovementComponent const,
+            ::StateVectorComponent const,
+            ::ActorDataFlagComponent const>
+                                                                        mView;
+        ::OptionalGlobal<::ExternalDataComponent const>                 mExternalData;
+        ::GetAttachPositionViews                                        mAttachPos;
+        ::ViewT<::StrictEntityContext, ::DimensionTypeComponent const>  mDimensionType;
+        ::OptionalGlobal<::LocalConstBlockSourceFactoryComponent const> mBlockSourceFactory;
+        ::EntityModifier<::AttributeRequestComponent>                   mModifier;
         // NOLINTEND
 
     public:

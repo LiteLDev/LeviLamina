@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/world/lists/ExternalServerWorldError.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +13,7 @@ class IExternalServerFile;
 class ProfanityContext;
 class ServerLocator;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct NetworkWorldInfo;
 // clang-format on
 
@@ -21,13 +23,13 @@ class ExternalServerWorldList {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NonOwnerPointer<::IExternalServerFile> mExternalServerFile;
-    ::ServerLocator&                                  mServerLocator;
-    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityContext;
-    ::std::vector<::NetworkWorldInfo>                 mExternalServerWorldList;
-    double                                            mLastUpdateMs;
-    bool                                              mIsDirtyOperation;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>    mListSubscribers;
+    ::Bedrock::NonOwnerPointer<::IExternalServerFile>                                       mExternalServerFile;
+    ::ServerLocator&                                                                        mServerLocator;
+    ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext>                                       mProfanityContext;
+    ::std::vector<::NetworkWorldInfo>                                                       mExternalServerWorldList;
+    double                                                                                  mLastUpdateMs;
+    bool                                                                                    mIsDirtyOperation;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mListSubscribers;
     // NOLINTEND
 
 public:

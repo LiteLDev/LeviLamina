@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -22,10 +23,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface>               mPlayer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mPlay;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFadeOut;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mIsPlaying;
+    ::Bedrock::NotNullNonOwnerPtr<::SoundPlayerInterface>              mPlayer;
+    ::OreUI::Detail::CallableImpl<uint64, ::std::string, float, float> mPlay;
+    ::OreUI::Detail::CallableImpl<void, uint64, float>                 mFadeOut;
+    ::OreUI::Detail::CallableImpl<bool, uint64>                        mIsPlaying;
     // NOLINTEND
 
 public:

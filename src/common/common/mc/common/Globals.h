@@ -161,10 +161,10 @@
 #endif
 #if !defined(LL_PLAT_S)
 #include "mc/options/option_types/OptionID.h"
-#include "mc/platform/ConstexprString.h"
 #endif
-#if defined(LL_PLAT_A)
-#include "mc/platform/brstd/bitset.h"
+#include "mc/platform/brstd/copyable_function.h"
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
 #endif
 #include "mc/platform/brstd/move_only_function.h"
 #include "mc/platform/diagnostics/bedrock_log/LogCategory.h"
@@ -378,6 +378,9 @@ namespace Bedrock { class WorkerPoolHandleInterface; }
 #if defined(LL_PLAT_C)
 namespace Bedrock { template <typename T0, typename T1> class Result; }
 #endif
+#if !defined(LL_PLAT_S)
+namespace Bedrock { template <typename T0, uint64 T1> struct ConstexprString; }
+#endif
 #if defined(LL_PLAT_S)
 namespace Bedrock::Http { class DispatcherInterface; }
 #endif
@@ -435,11 +438,8 @@ namespace Social { class MultiplayerServiceManager; }
 namespace Social::Events { class Event; }
 #if defined(LL_PLAT_A)
 namespace absl { class Duration; }
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
 #endif
-#if !defined(LL_PLAT_S)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
-namespace brstd { template <typename T0> class copyable_function; }
 #if defined(LL_PLAT_C)
 namespace bx { struct ErrorResult; }
 #endif

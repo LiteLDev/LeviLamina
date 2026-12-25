@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/realms/RealmsManageMembersAction.h"
+#include "mc/client/realms/RealmsManageMembersStatus.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,8 +19,8 @@ class RealmsManageMembersState : public ::OreUI::PropertyObject<::OreUI::RealmsM
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> status;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> action;
+    ::OreUI::Property<::Realms::RealmsManageMembersStatus, ::Realms::RealmsManageMembersStatus> status;
+    ::OreUI::Property<::Realms::RealmsManageMembersAction, ::Realms::RealmsManageMembersAction> action;
     // NOLINTEND
 
 public:

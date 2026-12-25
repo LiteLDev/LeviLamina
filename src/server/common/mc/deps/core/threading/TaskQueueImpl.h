@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/comprehensive/Api.h"
+#include "mc/deps/core/threading/ITaskQueue.h"
 #include "mc/deps/core/threading/XTaskQueueDispatchMode.h"
 #include "mc/deps/core/threading/XTaskQueuePort.h"
 
 // auto generated forward declare list
 // clang-format off
-struct ITaskQueue;
 struct ITaskQueuePortContext;
 struct XTaskQueueObject;
 struct XTaskQueuePortObject;

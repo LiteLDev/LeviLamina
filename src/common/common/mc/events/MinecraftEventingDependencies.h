@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/move_only_function.h"
+
 // auto generated forward declare list
 // clang-format off
 class IBrazeEventListener;
@@ -11,6 +14,7 @@ class IEventRecorder;
 class IEventTime;
 #endif
 class IPurchaseEventing;
+class IRealmsTelemetry;
 class IWorldLoadPerformanceEventing;
 namespace Social::Events { class EventManager; }
 // clang-format on
@@ -24,7 +28,12 @@ public:
     ::std::shared_ptr<::IBrazeEventListener>                           mBraze;
     ::std::unique_ptr<::IPurchaseEventing>                             mPurchaseEventing;
     ::std::unique_ptr<::IWorldLoadPerformanceEventing>                 mWorldLoadPerformanceEventing;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                     mRealmsTelemetryFactory;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::std::unique_ptr<::IRealmsTelemetry>() const> mRealmsTelemetryFactory;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::std::unique_ptr<::IRealmsTelemetry>() const> mRealmsTelemetryFactory;
+#endif
     // NOLINTEND
 
 public:

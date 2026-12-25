@@ -10,18 +10,18 @@
 #include "mc/deps/core/file/WriteOperation.h"
 #include "mc/deps/core/file/file_system/TransactionFlags.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/Subject.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::Threading { template <typename T0, typename T1> class BasicLockbox; }
 namespace Core { class FileIndexLru; }
-#if !defined(LL_PLAT_S)
 namespace Core { class FileStorageAreaObserver; }
-#endif
 namespace Core { class FileSystemImpl; }
 namespace Core { class FlatFileManifestTracker; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { class SingleThreadedLock; }
 namespace Core { class StorageAreasTree; }
 // clang-format on
 
@@ -64,23 +64,23 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::recursive_mutex                             mLock;
-    ::std::vector<::Core::FileSystemImpl*>             mAllTransactions;
-    bool                                               mCanAttemptExtendSave;
-    bool                                               mCachedFileUsageSize;
-    ::Core::FileStats                                  mTransactionStats;
-    ::Core::FileStats                                  mTotalStats;
-    ::std::shared_ptr<::Core::FileStorageArea>         mParent;
-    ::Core::FileAccessType                             mAccessType;
-    ::Core::PathBuffer<::std::string>                  mRootPath;
-    ::std::vector<::Core::FileSystemImpl*>             mWriteTransactions;
-    ::ll::UntypedStorage<8, 32>                        mSubject;
-    ::Core::StorageAreaState                           mState;
-    ::std::atomic<bool>                                mFileIOSuspended;
-    ::std::condition_variable_any                      mResumeSignal;
-    bool                                               mLoggingEnabled;
-    ::std::shared_ptr<::Core::FlatFileManifestTracker> mManifestTracker;
-    bool                                               mIsAccessedDirectly;
+    ::std::recursive_mutex                                                       mLock;
+    ::std::vector<::Core::FileSystemImpl*>                                       mAllTransactions;
+    bool                                                                         mCanAttemptExtendSave;
+    bool                                                                         mCachedFileUsageSize;
+    ::Core::FileStats                                                            mTransactionStats;
+    ::Core::FileStats                                                            mTotalStats;
+    ::std::shared_ptr<::Core::FileStorageArea>                                   mParent;
+    ::Core::FileAccessType                                                       mAccessType;
+    ::Core::PathBuffer<::std::string>                                            mRootPath;
+    ::std::vector<::Core::FileSystemImpl*>                                       mWriteTransactions;
+    ::Core::Subject<::Core::FileStorageAreaObserver, ::Core::SingleThreadedLock> mSubject;
+    ::Core::StorageAreaState                                                     mState;
+    ::std::atomic<bool>                                                          mFileIOSuspended;
+    ::std::condition_variable_any                                                mResumeSignal;
+    bool                                                                         mLoggingEnabled;
+    ::std::shared_ptr<::Core::FlatFileManifestTracker>                           mManifestTracker;
+    bool                                                                         mIsAccessedDirectly;
     // NOLINTEND
 
 public:

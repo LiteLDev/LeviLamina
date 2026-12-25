@@ -4,11 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/threading/BackgroundTaskBase.h"
-#include "mc/deps/core/threading/SPSCQueue.h"
 
 // auto generated forward declare list
 // clang-format off
 template <typename T0, typename T1> class MovePriorityQueue;
+template <typename T0, uint64 T1> class SPSCQueue;
 // clang-format on
 
 class BackgroundTaskQueue {

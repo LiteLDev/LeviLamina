@@ -8,6 +8,7 @@
 #include "mc/client/multiplayer/SubChunkChange.h"
 #include "mc/client/network/SubChunkInsertManager.h"
 #include "mc/deps/core/math/PairHash.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/world/level/SubChunkPos.h"
 #include "mc/world/level/chunk/SubChunkRequestManager.h"
@@ -21,6 +22,7 @@ class ChunkSource;
 class LevelChunk;
 class Player;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 #endif
 // clang-format on
 
@@ -39,11 +41,13 @@ public:
         ::std::vector<::SubChunkChange>,
         ::mce::Math::PairHash,
         ::std::equal_to<::std::pair<::SubChunkPos, ::DimensionType>>>
-                                                    mPendingSubChunkChanges;
-    ::SubChunkInsertManager                         mSubChunkInsertManager;
-    ::SubChunkRequestManager                        mSubChunkRequestManager;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mSubChunkLoaded;
-    ::Bedrock::PubSub::Subscription                 mOnChangeDimensionSubscription;
+                             mPendingSubChunkChanges;
+    ::SubChunkInsertManager  mSubChunkInsertManager;
+    ::SubChunkRequestManager mSubChunkRequestManager;
+    ::Bedrock::PubSub::
+        Publisher<void(::ChunkSource&, ::LevelChunk&, short, bool), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                    mSubChunkLoaded;
+    ::Bedrock::PubSub::Subscription mOnChangeDimensionSubscription;
 #endif
     // NOLINTEND
 

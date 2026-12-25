@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/realms/PlayerInfoData.h"
 #include "mc/client/gui/oreui/binding/queries/menus/realms/RealmsManageMembersState.h"
+#include "mc/client/realms/PlayerListState.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,17 +24,17 @@ class RealmsPlayerListQuery : public ::OreUI::QueryBase<::OreUI::RealmsPlayerLis
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::RealmsPlayerList>       mRealmsPlayerList;
-    ::std::shared_ptr<::Realms::RealmsPlayerManagement> mRealmsManagePlayer;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>    mPlayerList;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>    mBlockedPlayers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>    mState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>    mBlocklistState;
-    ::OreUI::RealmsManageMembersState                   mManageMembersState;
-    ::Bedrock::PubSub::Subscription                     mPlayerListChangedSubscription;
-    ::Bedrock::PubSub::Subscription                     mBlockedPlayerListChangedSubscription;
-    ::Bedrock::PubSub::Subscription                     mRealmPlayerManagementSubscriber;
-    ::Bedrock::PubSub::Subscription                     mRealmPlayerManagementActionSubscriber;
+    ::std::shared_ptr<::Realms::RealmsPlayerList>                             mRealmsPlayerList;
+    ::std::shared_ptr<::Realms::RealmsPlayerManagement>                       mRealmsManagePlayer;
+    ::OreUI::PropertyVector<::OreUI::PlayerInfoData, ::OreUI::PlayerInfoData> mPlayerList;
+    ::OreUI::PropertyVector<::OreUI::PlayerInfoData, ::OreUI::PlayerInfoData> mBlockedPlayers;
+    ::OreUI::Property<::Realms::PlayerListState, ::Realms::PlayerListState>   mState;
+    ::OreUI::Property<::Realms::PlayerListState, ::Realms::PlayerListState>   mBlocklistState;
+    ::OreUI::RealmsManageMembersState                                         mManageMembersState;
+    ::Bedrock::PubSub::Subscription                                           mPlayerListChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                           mBlockedPlayerListChangedSubscription;
+    ::Bedrock::PubSub::Subscription                                           mRealmPlayerManagementSubscriber;
+    ::Bedrock::PubSub::Subscription                                           mRealmPlayerManagementActionSubscriber;
     // NOLINTEND
 
 public:

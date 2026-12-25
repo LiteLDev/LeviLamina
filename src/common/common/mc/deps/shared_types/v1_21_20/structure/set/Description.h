@@ -2,13 +2,16 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/util/Identifier.h"
+
 namespace SharedTypes::v1_21_20::JigsawStructureSet {
 
 struct Description {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mIdentifier;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)14> mIdentifier;
     // NOLINTEND
 
 public:

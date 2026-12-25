@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/typeid_t.h"
+#include "mc/platform/brstd/copyable_function.h"
 #include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandLexer.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
@@ -30,7 +31,6 @@ class PlayerListEntry;
 #if defined(LL_PLAT_S)
 namespace Json { class Value; }
 #endif
-namespace brstd { template <typename T0> class copyable_function; }
 namespace mce { class UUID; }
 struct ActorSelectorArgs;
 struct AutoCompleteInformation;
@@ -260,8 +260,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::string              name;
-        ::ll::UntypedStorage<2, 2> type;
+        ::std::string                          name;
+        ::Bedrock::typeid_t<::CommandRegistry> type;
 #if !defined(LL_PLAT_A)
         ::ll::UntypedStorage<8, 8> parse;
 #endif
@@ -341,8 +341,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::std::string              name;
-        ::ll::UntypedStorage<2, 2> type;
+        ::std::string                          name;
+        ::Bedrock::typeid_t<::CommandRegistry> type;
 #if !defined(LL_PLAT_A)
         ::ll::UntypedStorage<8, 8> parse;
 #endif
@@ -692,12 +692,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::CommandVersion                               version;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> alloc;
-        ::std::vector<::CommandParameterData>          params;
-        int                                            versionOffset;
-        bool                                           isChaining;
-        ::std::vector<::CommandRegistry::Symbol>       paramsSymbol;
+        ::CommandVersion version;
+#if !defined(LL_PLAT_A)
+        ::brstd::copyable_function<::std::unique_ptr<::Command>() const> alloc;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::copyable_function<::std::unique_ptr<::Command>() const> alloc;
+#endif
+        ::std::vector<::CommandParameterData>    params;
+        int                                      versionOffset;
+        bool                                     isChaining;
+        ::std::vector<::CommandRegistry::Symbol> paramsSymbol;
         // NOLINTEND
 
     public:

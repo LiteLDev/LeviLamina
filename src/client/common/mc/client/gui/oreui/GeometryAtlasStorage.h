@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/GeometryProtocolType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -39,7 +40,7 @@ public:
         ::Bedrock::PubSub::Subscription                                  mTileChangeSubscription;
         ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>       mKnownItems;
         ::std::shared_ptr<::OreUI::IGeometryAtlasKnownTilesReader>       mKnownDolls;
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                   mClearItemCache;
+        ::brstd::move_only_function<void()>                              mClearItemCache;
         // NOLINTEND
 
     public:

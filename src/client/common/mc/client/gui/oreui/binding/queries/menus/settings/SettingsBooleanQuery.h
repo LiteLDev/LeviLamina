@@ -4,7 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/CommonProperties.h"
+#include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsBooleanConfirmationRequest.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -19,11 +22,12 @@ class SettingsBooleanQuery : public ::OreUI::QueryBase<::OreUI::SettingsBooleanQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Settings::IRegistry>         mSettingsRegistry;
-    ::OreUI::CommonProperties                        mCommonProperties;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mValue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mConfirmationRequests;
-    ::Bedrock::PubSub::Subscription                  mSettingsChangedSubscription;
+    ::std::shared_ptr<::Settings::IRegistry> mSettingsRegistry;
+    ::OreUI::CommonProperties                mCommonProperties;
+    ::OreUI::Property<bool, bool>            mValue;
+    ::OreUI::PropertyVector<::OreUI::SettingsBooleanConfirmationRequest, ::OreUI::SettingsBooleanConfirmationRequest>
+                                    mConfirmationRequests;
+    ::Bedrock::PubSub::Subscription mSettingsChangedSubscription;
     // NOLINTEND
 
 public:

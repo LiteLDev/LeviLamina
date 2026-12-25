@@ -4,23 +4,26 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/sem_ver/SemVersion.h"
+#include "mc/deps/puv/ComponentStorageLoadDataRefVariant.h"
 #include "mc/resources/MinEngineVersion.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace SharedTypes::Beta { struct ActorDefinitions; }
 namespace SharedTypes::v1_26_60 { struct ActorDefinitions; }
-template <typename T0, typename T1> class ComponentStorageLoadDataRefVariant;
 // clang-format on
 
 struct ActorDocumentDataParams {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 16> mValue;
-    ::SemVersion const          mFormatVersion;
-    ::MinEngineVersion const    mMinEngineVersion;
-    bool const                  mIsBaseGamePack;
+    ::ComponentStorageLoadDataRefVariant<
+        ::SharedTypes::v1_26_60::ActorDefinitions,
+        ::SharedTypes::Beta::ActorDefinitions>
+                             mValue;
+    ::SemVersion const       mFormatVersion;
+    ::MinEngineVersion const mMinEngineVersion;
+    bool const               mIsBaseGamePack;
     // NOLINTEND
 
 public:

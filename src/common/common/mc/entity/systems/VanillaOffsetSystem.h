@@ -3,11 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
+class StrictEntityContext;
 class Vec3;
 struct ActorDataFlagComponent;
 struct ActorMovementTickNeededComponent;
@@ -27,11 +30,13 @@ template <typename T0, typename T1, typename T2, typename T3, typename T4, typen
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
+template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -59,8 +64,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 80> mView;
-        ::ll::UntypedStorage<8, 8>  mBaseGameVersion;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::PlayerComponent, ::ActorMovementTickNeededComponent>,
+            ::VanillaOffsetComponent,
+            ::OffsetsComponent const,
+            ::ActorDataFlagComponent const,
+            ::Optional<::PlayerIsSleepingFlagComponent const>,
+            ::Optional<::IsHorizontalPoseFlagComponent const>>
+                                                     mView;
+        ::OptionalGlobal<::BaseGameVersionComponent> mBaseGameVersion;
         // NOLINTEND
 
     public:

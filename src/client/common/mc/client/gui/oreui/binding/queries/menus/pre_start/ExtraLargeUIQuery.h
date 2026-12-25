@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/OptionProperty.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ class ExtraLargeUIQuery : public ::OreUI::QueryBase<::OreUI::ExtraLargeUIQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mEnabled;
+    ::OreUI::OptionProperty<bool> mEnabled;
     // NOLINTEND
 
 public:

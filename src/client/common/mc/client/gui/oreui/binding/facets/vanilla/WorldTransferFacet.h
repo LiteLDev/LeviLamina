@@ -3,14 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/AsyncStatefulFunction_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/world/IWorldStorageHandler.h"
 #include "mc/client/world/TransferResult.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { template <typename T0> class AsyncStatefulFunction_DEPRECATED; }
 namespace World { class WorldTransferer; }
 // clang-format on
 
@@ -20,10 +21,10 @@ class WorldTransferFacet : public ::OreUI::FacetBase_DEPRECATED<::OreUI::WorldTr
 public:
     // member variables
     // NOLINTBEGIN
-    ::World::WorldTransferer&                                           mWorldTransferer;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(128, 152)> mImportWorldFunctor_DEPRECATED;
-    ::ll::UntypedStorage<4, 12>                                         mBackupWorldTask;
-    ::ll::UntypedStorage<4, 16>                                         mImportWorldTask;
+    ::World::WorldTransferer&                                            mWorldTransferer;
+    ::OreUI::AsyncStatefulFunction_DEPRECATED<::World::TransferResult()> mImportWorldFunctor_DEPRECATED;
+    ::ll::UntypedStorage<4, 12>                                          mBackupWorldTask;
+    ::OreUI::FacetTaskTracker<::World::TransferResult>                   mImportWorldTask;
     // NOLINTEND
 
 public:

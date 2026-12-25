@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -18,20 +19,20 @@ class FollowOwnerGoal : public ::BaseGoal {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Mob&                      mMob;
-    ::ll::UntypedStorage<8, 40> mOwner;
-    int                         mTimeToRecalculatePath;
-    float                       mSpeed;
-    float                       mStartDistance;
-    float                       mStopDistance;
-    float                       mMaxDistance;
-    bool                        mOldAvoidWater;
-    bool                        mOldAvoidPortals;
-    bool                        mCanTeleport;
-    bool                        mIgnoreVibrations;
-    int                         mPostTeleportDistance;
-    bool                        mRandomizeAndCheckForClearanceWhenTeleporting;
-    bool                        mKeepFollowingAfterTeleporting;
+    ::Mob&            mMob;
+    ::TempEPtr<::Mob> mOwner;
+    int               mTimeToRecalculatePath;
+    float             mSpeed;
+    float             mStartDistance;
+    float             mStopDistance;
+    float             mMaxDistance;
+    bool              mOldAvoidWater;
+    bool              mOldAvoidPortals;
+    bool              mCanTeleport;
+    bool              mIgnoreVibrations;
+    int               mPostTeleportDistance;
+    bool              mRandomizeAndCheckForClearanceWhenTeleporting;
+    bool              mKeepFollowingAfterTeleporting;
     // NOLINTEND
 
 public:

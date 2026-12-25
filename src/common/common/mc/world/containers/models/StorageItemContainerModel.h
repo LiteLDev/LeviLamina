@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/containers/models/ContainerModel.h"
 
 // auto generated forward declare list
@@ -12,6 +13,7 @@ class ContainerWeakRef;
 class ItemStack;
 class StorageItemComponent;
 class StorageWeightLimitItemComponent;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct FullContainerName;
 // clang-format on
 
@@ -19,10 +21,12 @@ class StorageItemContainerModel : public ::ContainerModel {
 public:
     // member variables
     // NOLINTBEGIN
-    ::StorageItemComponent const*                   mStorageItemComponent;
-    ::StorageWeightLimitItemComponent const*        mStorageWeightLimitComponent;
-    ::std::weak_ptr<::Container>                    mContainer;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mContainerChangedPublisher;
+    ::StorageItemComponent const*            mStorageItemComponent;
+    ::StorageWeightLimitItemComponent const* mStorageWeightLimitComponent;
+    ::std::weak_ptr<::Container>             mContainer;
+    ::Bedrock::PubSub::
+        Publisher<void(int, ::ItemStack const&, ::ItemStack const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mContainerChangedPublisher;
     // NOLINTEND
 
 public:

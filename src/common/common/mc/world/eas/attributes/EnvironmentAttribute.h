@@ -38,9 +38,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk732bb8;
-    ::ll::UntypedStorage<4, 4> mUnk29ab40;
-    ::ll::UntypedStorage<1, 2> mUnkf0c25f;
+    ::ll::UntypedStorage<1, 1> mUnk3da967;
+    ::ll::UntypedStorage<4, 4> mUnk3f3e05;
+    ::ll::UntypedStorage<1, 2> mUnk6c9fab;
     // NOLINTEND
 
 public:
@@ -81,9 +81,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 16> mUnke60a50;
-    ::ll::UntypedStorage<4, 4>  mUnk9c0a4d;
-    ::ll::UntypedStorage<1, 2>  mUnkc11bc3;
+    ::ll::UntypedStorage<4, 16> mUnk3da967;
+    ::ll::UntypedStorage<4, 4>  mUnk3f3e05;
+    ::ll::UntypedStorage<1, 2>  mUnk6c9fab;
     // NOLINTEND
 
 public:
@@ -123,9 +123,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4>  mUnk7baa06;
-    ::ll::UntypedStorage<4, 4>  mUnk594af6;
-    ::ll::UntypedStorage<4, 12> mUnkb12cb6;
+    ::ll::UntypedStorage<4, 4>  mUnk3da967;
+    ::ll::UntypedStorage<4, 4>  mUnk3f3e05;
+    ::ll::UntypedStorage<4, 12> mUnk6c9fab;
     // NOLINTEND
 
 public:

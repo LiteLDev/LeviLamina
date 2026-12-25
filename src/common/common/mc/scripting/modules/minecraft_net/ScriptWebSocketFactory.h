@@ -5,11 +5,14 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #if !defined(LL_PLAT_A)
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #endif
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 #if !defined(LL_PLAT_A)
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #endif
 #include "mc/scripting/modules/minecraft/events/IScriptScriptDeferredEventListener.h"
 #if !defined(LL_PLAT_A)

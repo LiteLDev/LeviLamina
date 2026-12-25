@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/json/Value.h"
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 
 // auto generated forward declare list
@@ -36,13 +37,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::SharedTypes::v1_21_30::TradeItem::Quantity   mQuantity;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mItem;
-    ::std::vector<::cereal::DynamicValue>          mFunctions;
-    ::SharedTypes::v1_21_20::FilterGroupData       mFilters;
-    float                                          mPriceMultiplier;
-    ::Json::Value                                  mLegacyFunctions;
-    ::Json::Value                                  mLegacyFilters;
+    ::SharedTypes::v1_21_30::TradeItem::Quantity           mQuantity;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)10> mItem;
+    ::std::vector<::cereal::DynamicValue>                  mFunctions;
+    ::SharedTypes::v1_21_20::FilterGroupData               mFilters;
+    float                                                  mPriceMultiplier;
+    ::Json::Value                                          mLegacyFunctions;
+    ::Json::Value                                          mLegacyFilters;
     // NOLINTEND
 
 public:

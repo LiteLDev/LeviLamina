@@ -2,11 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/container/MovePriorityQueue.h"
+
 // auto generated forward declare list
 // clang-format off
-#if defined(LL_PLAT_A)
 struct FileChunk;
-#endif
 struct FileChunkInfo;
 // clang-format on
 
@@ -14,14 +15,14 @@ class FileChunkManager {
 public:
     // member variables
     // NOLINTBEGIN
-    uint64                         mTotalSize;
-    uint                           mChunkSize;
-    uint64                         mTotalNbChunks;
-    uint64                         mRequestedChunks;
-    uint64                         mReceivedChunks;
-    uint64                         mWrittenChunks;
-    ::std::vector<::FileChunkInfo> mChunkInfo;
-    ::ll::UntypedStorage<8, 24>    mChunkQueue;
+    uint64                                                     mTotalSize;
+    uint                                                       mChunkSize;
+    uint64                                                     mTotalNbChunks;
+    uint64                                                     mRequestedChunks;
+    uint64                                                     mReceivedChunks;
+    uint64                                                     mWrittenChunks;
+    ::std::vector<::FileChunkInfo>                             mChunkInfo;
+    ::MovePriorityQueue<::FileChunk, ::std::less<::FileChunk>> mChunkQueue;
     // NOLINTEND
 
 public:

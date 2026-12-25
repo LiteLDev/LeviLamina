@@ -33,7 +33,7 @@ public:
     ::Vec3                           mLocalMovementVelocity;
     ::std::array<float, 2>           mPaddleForces;
     ::std::array<bool, 2>            mIsPaddling;
-    ::ll::UntypedStorage<1, 1>       mDoControllers;
+    ::brstd::bitset<3, uchar>        mDoControllers;
     ::StrictActorIDEntityContextPair mControllingEntity;
     uint64                           mCurrentTick;
     // NOLINTEND

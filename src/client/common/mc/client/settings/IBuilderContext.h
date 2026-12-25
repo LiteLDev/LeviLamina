@@ -8,7 +8,6 @@
 #include "mc/client/gui/SettingsTabIndex.h"
 #include "mc/client/realms/PlayerRoleActions.h"
 #include "mc/client/storagemanager/ContentType.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/input/InputBindingMode.h"
 #include "mc/deps/input/InputMode.h"
@@ -37,6 +36,7 @@ class TrialManager;
 class WorldSettingsRules;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace SDL { class SessionBinaries; }
 namespace Settings { class Eventing; }

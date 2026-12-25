@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/MediaType.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 #include "mc/external/webrtc/RtpTransceiverDirection.h"
@@ -15,6 +14,7 @@ namespace webrtc { class RtpReceiverInterface; }
 namespace webrtc { class RtpSenderInterface; }
 namespace webrtc { struct RtpCodecCapability; }
 namespace webrtc { struct RtpHeaderExtensionCapability; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

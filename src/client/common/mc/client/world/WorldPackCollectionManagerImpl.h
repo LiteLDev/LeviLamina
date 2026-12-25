@@ -10,6 +10,7 @@
 #include "mc/client/world/PackAction.h"
 #include "mc/client/world/PackActionError.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,6 +19,7 @@ class ContentItemCollection;
 class IContentTierManager;
 class IEntitlementManager;
 class MutableContentItemCollection;
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace ContentItemCollectionViewUtils { struct SelectedReloadProps; }
 namespace World { struct PendingPackAction; }
 struct PackContentItem;
@@ -31,13 +33,14 @@ class WorldPackCollectionManagerImpl : public ::World::IWorldPackCollectionManag
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                     mEntitlementManager;
-    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const>               mContentTierManager;
-    ::std::unique_ptr<::IMarketplacePackDownloader>                          mMarketplacePackDownloader;
-    ::Bedrock::PubSub::Subscription                                          mMarketplacePackDownloaderStatusSub;
-    ::std::unique_ptr<::ContentSource>                                       mContentSource;
-    ::std::shared_ptr<::MutableContentItemCollection>                        mContentItemCollection;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>                           mContentItemCollectionDirtyPublisher;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>       mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IContentTierManager const> mContentTierManager;
+    ::std::unique_ptr<::IMarketplacePackDownloader>            mMarketplacePackDownloader;
+    ::Bedrock::PubSub::Subscription                            mMarketplacePackDownloaderStatusSub;
+    ::std::unique_ptr<::ContentSource>                         mContentSource;
+    ::std::shared_ptr<::MutableContentItemCollection>          mContentItemCollection;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+                                                                             mContentItemCollectionDirtyPublisher;
     ::std::shared_ptr<::ContentItemCollectionViewUtils::SelectedReloadProps> mSelectedReloadProps;
     bool                                                                     mIsEditorEnabled;
     ::ll::UntypedStorage<8, 96>                                              mWorldContentItemCollectionsModel;

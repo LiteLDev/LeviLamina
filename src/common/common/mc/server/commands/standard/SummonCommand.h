@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/server/commands/Command.h"
 #include "mc/server/commands/CommandFlag.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
@@ -23,6 +24,7 @@
 #include "mc/server/commands/ServerCommand.h"
 #include "mc/util/rotation_command_utils/FacingResult.h"
 #if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/actor/selectors/InvertableFilter.h"
 #endif
 
@@ -32,7 +34,9 @@ class Actor;
 class CommandOrigin;
 class CommandOutput;
 class CommandRegistry;
+#if defined(LL_PLAT_A)
 struct ActorDefinitionIdentifier;
+#endif
 // clang-format on
 
 class SummonCommand : public ::ServerCommand {

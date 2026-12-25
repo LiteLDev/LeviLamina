@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/network/AsyncJoinAllow.h"
 #include "mc/network/AsyncJoinDeny.h"
@@ -15,7 +16,7 @@
 class AsyncVerdictPromise;
 class NetworkIdentifier;
 class TaskGroup;
-namespace Bedrock::Threading { template <typename T0> class Async; }
+namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
 struct PlayerAuthenticationInfo;
 // clang-format on
 
@@ -31,9 +32,11 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 16> pendingVerdict;
-        bool                        disconnected;
-        ::SourceClientHash          sourceClientHash;
+        ::Bedrock::Threading::Async<::std::vector<
+            ::Bedrock::Threading::SharedAsync<::std::variant<::std::monostate, ::AsyncJoinAllow, ::AsyncJoinDeny>>>>
+                           pendingVerdict;
+        bool               disconnected;
+        ::SourceClientHash sourceClientHash;
         // NOLINTEND
 
     public:

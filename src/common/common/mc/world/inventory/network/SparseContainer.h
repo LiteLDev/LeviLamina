@@ -34,6 +34,9 @@ class ItemStack;
 class ItemStackBase;
 struct FullContainerName;
 #endif
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 // clang-format on
 
 class SparseContainer : public ::Container, public ::ContainerContentChangeListener {

@@ -4,7 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/molang/MolangVersion.h"
-#include "mc/platform/brstd/bitset.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/util/MolangCompileResult.h"
 #if !defined(LL_PLAT_S)
 #include "mc/util/molang/ExpressionNode.h"
@@ -23,7 +23,7 @@ namespace Molang::details { struct MolangProgramBuildState; }
 #if !defined(LL_PLAT_S)
 namespace brstd { template <typename T0, typename T1, typename T2> class flat_set; }
 #endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
 struct MolangEvalParams;
 struct MolangParseConfig;
 struct MolangScriptArg;

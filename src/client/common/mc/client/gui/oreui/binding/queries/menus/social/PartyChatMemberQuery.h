@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 
 // auto generated forward declare list
@@ -18,10 +19,10 @@ class PartyChatMemberQuery : public ::OreUI::QueryBase<::OreUI::PartyChatMemberQ
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerTag;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
-    ::TaskGroup                                      mTaskGroup;
+    ::OreUI::Property<::std::string, ::std::string> mXuid;
+    ::OreUI::Property<::std::string, ::std::string> mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string> mGamerIcon;
+    ::TaskGroup                                     mTaskGroup;
     // NOLINTEND
 
 public:

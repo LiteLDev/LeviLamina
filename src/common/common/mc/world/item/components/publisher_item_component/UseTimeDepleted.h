@@ -15,6 +15,7 @@
 class ItemStack;
 class Level;
 class Player;
+namespace Bedrock::PubSub::Detail { template <typename T0, auto T1> class SubscriptionBody; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
 

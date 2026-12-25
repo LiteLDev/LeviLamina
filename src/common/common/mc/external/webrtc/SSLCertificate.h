@@ -2,12 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { struct SSLCertificateStats; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 // clang-format on
 
 namespace webrtc {

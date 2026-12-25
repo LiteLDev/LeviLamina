@@ -11,6 +11,11 @@
 #include "mc/world/item/ItemStack.h"
 #include "mc/world/item/ItemStackBase.h"
 
+// auto generated forward declare list
+// clang-format off
+struct ItemStackNetIdTag;
+// clang-format on
+
 class ClientScratchContainer : public ::SimpleContainer {
 public:
     // virtual functions

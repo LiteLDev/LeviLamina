@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_20/filter_groups/FilterGroupData.h"
 #include "mc/deps/shared_types/v1_21_20/structure/ConstantHeight.h"
 #include "mc/deps/shared_types/v1_21_20/structure/DimensionPaddingRange.h"
@@ -35,7 +36,7 @@ public:
     ::SharedTypes::v1_21_20::FilterGroupData                                                        mBiomeFilters;
     ::SharedTypes::v1_21_20::JigsawStructureDefinition::GenerationStep                              mStep;
     ::SharedTypes::v1_21_20::JigsawStructureDefinition::TerrainAdaptation                           mTerrainAdaptation;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                                  mStartPool;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)15>                                          mStartPool;
     uchar                                                                                           mMaxDepth;
     ::std::variant<::SharedTypes::v1_21_20::UniformHeight, ::SharedTypes::v1_21_20::ConstantHeight> mStartHeight;
     ::SharedTypes::v1_21_20::JigsawStructureDefinition::HeightmapProjection               mHeightmapProjection;

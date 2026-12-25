@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/queries/menus/CloudSyncFlowStatus.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,13 +20,13 @@ class CloudSyncFlowQuery : public ::OreUI::QueryBase<::OreUI::CloudSyncFlowQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::CloudSyncTrigger*                              mCloudSyncTrigger;
-    ::Bedrock::PubSub::Subscription                  mStateChangedSubscription;
-    ::std::chrono::steady_clock::time_point          mSyncStartTimestamp;
-    bool                                             mIsSyncRunning;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mShowCancelButton;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsBlocking;
+    ::CloudSyncTrigger*                                                           mCloudSyncTrigger;
+    ::Bedrock::PubSub::Subscription                                               mStateChangedSubscription;
+    ::std::chrono::steady_clock::time_point                                       mSyncStartTimestamp;
+    bool                                                                          mIsSyncRunning;
+    ::OreUI::Property<::OreUI::CloudSyncFlowStatus, ::OreUI::CloudSyncFlowStatus> mStatus;
+    ::OreUI::Property<bool, bool>                                                 mShowCancelButton;
+    ::OreUI::Property<bool, bool>                                                 mIsBlocking;
     // NOLINTEND
 
 public:

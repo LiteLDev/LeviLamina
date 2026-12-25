@@ -5,12 +5,13 @@
 // auto generated inclusion list
 #include "mc/common/SubClientId.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/ecs/gamerefs_entity/IEntityRegistryOwner.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/game_refs/StackRefResult.h"
 #include "mc/network/ClientOrServerNetworkSystemRef.h"
 #include "mc/network/connection/DisconnectFailReason.h"
+#include "mc/platform/brstd/move_only_function.h"
+#include "mc/world/MinecraftArguments.h"
 #if defined(LL_PLAT_A)
 #include "mc/world/level/GameType.h"
 #endif
@@ -27,6 +28,7 @@ class EntityRegistry;
 class EntitySystems;
 #endif
 class Experiments;
+class FileArchiver;
 class GameCallbacks;
 class GameModuleServer;
 class GameSession;
@@ -59,9 +61,9 @@ class Timer;
 #if !defined(LL_PLAT_S)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct ConnectionDefinition;
-struct MinecraftArguments;
 struct NetworkServerConfig;
 struct PackIdVersion;
 struct ServerNetworkHandlerDependencies;
@@ -113,11 +115,32 @@ public:
     ::gsl::not_null<::OwnerPtr<::EntityRegistry>>         mEntityRegistry;
     ::std::unique_ptr<::ITickingSystem>                   mAddMovementTickForCatchup;
     ::std::unique_ptr<::Bedrock::PubSub::Publisher<void(::Level*), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>>
-                                                   mLevelSubscribers;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mRequestServerShutdown;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateServerNetworkHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mGetFileArchiver;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateMinecraftCommands;
+        mLevelSubscribers;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<void() const> mRequestServerShutdown;
+#endif
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::ServerNetworkHandler>(::MinecraftArguments::CreateServerNetworkHandlerArgs&&)>
+        mCreateServerNetworkHandler;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::Bedrock::NotNullNonOwnerPtr<::FileArchiver>() const> mGetFileArchiver;
+#endif
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+        mCreateMinecraftCommands;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::MinecraftCommands>(::MinecraftArguments::CreateMinecraftCommandsArgs&&) const>
+        mCreateMinecraftCommands;
+#endif
     // NOLINTEND
 
 public:

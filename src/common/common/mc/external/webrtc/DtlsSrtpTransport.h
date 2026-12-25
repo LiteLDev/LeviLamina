@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/DtlsTransportState.h"
 #endif
@@ -14,6 +13,7 @@
 namespace webrtc { class DtlsTransportInternal; }
 namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class PacketTransportInternal; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 // clang-format on
 
 namespace webrtc {

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/editor/script/ServerScriptPackType.h"
 #include "mc/editor/services/IEditorService.h"
 #include "mc/server/editor/api/EditorExtensionServiceProvider.h"
@@ -12,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor::API { class EditorExtension; }

@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/components/ScriptComponent.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Mob;
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct Error; }
 // clang-format on
@@ -20,8 +22,8 @@ class ScriptActorComponent : public ::ScriptModuleMinecraft::ScriptComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::WeakEntityRef             mEntityRef;
-    ::ll::UntypedStorage<8, 32> mHandle;
+    ::WeakEntityRef                                                            mEntityRef;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mHandle;
     // NOLINTEND
 
 public:

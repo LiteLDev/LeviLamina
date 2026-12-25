@@ -5,9 +5,6 @@
 // auto generated inclusion list
 #if defined(LL_PLAT_C)
 #include "mc/client/settings/GameRuleCategory.h"
-#endif
-#include "mc/client/settings/NumberComponent.h"
-#if defined(LL_PLAT_C)
 #include "mc/world/level/storage/GameRules.h"
 #endif
 
@@ -20,6 +17,7 @@ namespace Settings { class GroupInfoComponent; }
 namespace Settings { class OptionComponent; }
 namespace Settings { class StringComponent; }
 namespace Settings { class TextComponent; }
+namespace Settings { template <typename T0> class NumberComponent; }
 namespace Settings::RegistryBuilder { class IBuilderContext; }
 // clang-format on
 

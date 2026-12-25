@@ -4,7 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #include "mc/scripting/modules/minecraft/IScriptSerializable.h"
 
 // auto generated forward declare list
@@ -20,7 +25,6 @@ namespace Scripting { struct EnumBinding; }
 #if !defined(LL_PLAT_A)
 namespace Scripting { struct InvalidArgumentError; }
 #endif
-namespace Scripting { template <typename T0> class WeakTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -29,11 +33,11 @@ class ScriptStructureTemplate : public ::ScriptModuleMinecraft::IScriptSerializa
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string const                               mId;
-    ::Bedrock::NotNullNonOwnerPtr<::StructureManager> mStructureManager;
-    ::Scripting::WeakLifetimeScope                    mScope;
-    ::LevelStorage&                                   mLevelStorage;
-    ::ll::UntypedStorage<8, 32>                       mScriptStructureManager;
+    ::std::string const                                                                 mId;
+    ::Bedrock::NotNullNonOwnerPtr<::StructureManager>                                   mStructureManager;
+    ::Scripting::WeakLifetimeScope                                                      mScope;
+    ::LevelStorage&                                                                     mLevelStorage;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptStructureManager> mScriptStructureManager;
     // NOLINTEND
 
 public:

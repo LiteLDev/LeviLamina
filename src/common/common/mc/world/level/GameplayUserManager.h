@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/world/level/IGameplayUserManagerConnector.h"
@@ -24,22 +25,29 @@ class Random;
 #endif
 class WeakEntityRef;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class GameplayUserManager : public ::IGameplayUserManagerConnector {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::vector<::WeakEntityRef>                                 mActiveGameplayUsers;
-    ::std::vector<::WeakEntityRef>                                 mSuspendedGameplayUsers;
-    ::std::vector<::OwnerPtr<::EntityContext>>                     mGameplayUserEntities;
-    ::std::vector<::GameplayUserSuspension>                        mSuspendResumeList;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnGameplayUserAdded;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnGameplayUserResumedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnGameplayUserSuspendedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnPlayerRenamedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnGameplayUserRemovedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                mOnAnyGameplayUsersRemovedPublisher;
+    ::std::vector<::WeakEntityRef>             mActiveGameplayUsers;
+    ::std::vector<::WeakEntityRef>             mSuspendedGameplayUsers;
+    ::std::vector<::OwnerPtr<::EntityContext>> mGameplayUserEntities;
+    ::std::vector<::GameplayUserSuspension>    mSuspendResumeList;
+    ::Bedrock::PubSub::Publisher<void(::EntityContext&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnGameplayUserAdded;
+    ::Bedrock::PubSub::Publisher<void(::EntityContext const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnGameplayUserResumedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::EntityContext const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnGameplayUserSuspendedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::Player const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnPlayerRenamedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::EntityContext&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnGameplayUserRemovedPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                   mOnAnyGameplayUsersRemovedPublisher;
     ::Bedrock::PubSub::Subscription                                mOnSaveGameDataSubscription;
     ::Bedrock::PubSub::Subscription                                mOnCanStartGameSaveTimerCheckSubscription;
     ::Bedrock::PubSub::Subscription                                mOnCreateMapSavedDataSubscription;

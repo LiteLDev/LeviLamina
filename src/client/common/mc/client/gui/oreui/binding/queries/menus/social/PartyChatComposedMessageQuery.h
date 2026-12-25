@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -17,8 +18,8 @@ class PartyChatComposedMessageQuery : public ::OreUI::QueryBase<::OreUI::PartyCh
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mComposedMessage;
-    ::Bedrock::PubSub::Subscription                  mComposedMessageChangedToken;
+    ::OreUI::Property<::std::string, ::std::string> mComposedMessage;
+    ::Bedrock::PubSub::Subscription                 mComposedMessageChangedToken;
     // NOLINTEND
 
 public:

@@ -7,10 +7,10 @@
 #include "mc/deps/cereal/schema/SerializationTraits.h"
 #include "mc/deps/cereal/schema/VariantPriorityLevel.h"
 #include "mc/external/cereal/StringViewHash.h"
+#include "mc/platform/brstd/flat_set.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace brstd { template <typename T0, typename T1, typename T2> class flat_set; }
 namespace cereal { class Constraint; }
 namespace cereal { struct DescriptionConfig; }
 namespace cereal { struct MetaVisitor; }
@@ -104,8 +104,12 @@ public:
             ::std::pair<::entt::meta_type (*)(::entt::meta_ctx const&), ::entt::basic_any<16, 8>>,
             ::cereal::util::internal::StringViewHash,
             ::std::equal_to<void>>
-                                      mUserPropertiesMap;
-        ::ll::UntypedStorage<8, 24>   mOverridingTypes;
+            mUserPropertiesMap;
+        ::brstd::flat_set<
+            ::cereal::internal::OverrideState,
+            ::std::less<void>,
+            ::std::vector<::cereal::internal::OverrideState>>
+                                      mOverridingTypes;
         ::std::string                 mErrorMessage;
         ::cereal::SerializationTraits mSerializationTraits;
         ::cereal::ContextArea         mAllowedAreas;

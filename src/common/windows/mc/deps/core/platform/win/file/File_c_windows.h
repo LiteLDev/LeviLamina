@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/file_system/FileImpl.h"
-#include "mc/deps/core/string/BasicStackString.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -12,6 +11,7 @@ namespace Core { class FileOpenMode; }
 namespace Core { class FileSystem_windows; }
 namespace Core { class PathView; }
 namespace Core { class Result; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 struct _iobuf;
 // clang-format on

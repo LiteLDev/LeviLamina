@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 #include "mc/client/storagemanager/ContentType.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -24,7 +25,7 @@ public:
     ::std::shared_ptr<::StorageManager::ContentItemProvider> mStorageContentItemProvider;
     ::StorageManager::ContentType                            mType;
     ::ILevelListCache&                                       mLevelListCache;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>         mAffectedWorlds;
+    ::OreUI::PropertyVector<::std::string, ::std::string>    mAffectedWorlds;
     // NOLINTEND
 
 public:

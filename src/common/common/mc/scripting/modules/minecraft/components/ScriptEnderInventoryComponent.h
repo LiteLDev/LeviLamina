@@ -3,11 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/components/ScriptActorComponent.h"
 
 // auto generated forward declare list
 // clang-format off
 class WeakEntityRef;
+namespace ScriptModuleMinecraft { class ScriptContainerWrapper; }
 namespace Scripting { class WeakLifetimeScope; }
 // clang-format on
 
@@ -17,7 +19,8 @@ class ScriptEnderInventoryComponent : public ::ScriptModuleMinecraft::ScriptActo
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 40> mScriptContainer;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptContainerWrapper>>
+        mScriptContainer;
     // NOLINTEND
 
 public:

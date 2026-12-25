@@ -6,6 +6,9 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/shared_types/item/CreativeItemCategory.h"
 #include "mc/platform/brstd/flat_map.h"
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/world/inventory/network/TypedServerNetId.h"
 
 // auto generated forward declare list
@@ -18,9 +21,6 @@ class CreativeGroupInfo;
 class CreativeItemEntry;
 class CreativeItemGroupCategory;
 class ItemInstance;
-#if !defined(LL_PLAT_S)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 struct CreativeItemNetIdTag;
 // clang-format on
 

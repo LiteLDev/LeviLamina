@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/properties/RedactableStringProperty.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -21,11 +22,11 @@ class ChatMessageObject : public ::OreUI::PropertyObject<::OreUI::ChatMessageObj
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mOrder;
-    ::OreUI::RedactableStringProperty                mMessage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mSenderXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
+    ::OreUI::Property<::std::string, ::std::string>                         mId;
+    ::OreUI::Property<uint, uint>                                           mOrder;
+    ::OreUI::RedactableStringProperty                                       mMessage;
+    ::OreUI::Property<::std::string, ::std::string>                         mSenderXuid;
+    ::OreUI::Property<::Social::ChatMessageType, ::Social::ChatMessageType> mType;
     // NOLINTEND
 
 public:

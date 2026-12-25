@@ -4,8 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/core/utility/pub_sub/Connector.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
+#include "mc/deps/core/utility/pub_sub/detail/DispatchingPublisherBase.h"
+#include "mc/deps/core/utility/pub_sub/detail/ThreadingPublisherBase.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/editor/EditorHotbarCollectionService.h"
@@ -15,6 +18,8 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::PubSub::Detail { template <typename T0, auto T1> class SubscriptionBody; }
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor { struct EditorHotbarCollectionEventActiveCollectionChanged; }
 namespace Editor { struct EditorHotbarCollectionEventActiveHotbarChanged; }

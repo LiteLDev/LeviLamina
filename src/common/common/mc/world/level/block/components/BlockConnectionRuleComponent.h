@@ -3,9 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
+#include "mc/deps/core/container/EnumSet.h"
+#include "mc/legacy/facing/Name.h"
 #include "mc/world/level/block/components/ConnectionID.h"
-#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -18,8 +18,8 @@ struct BlockConnectionRuleComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mConnectionsFromMask;
-    ::ll::UntypedStorage<1, 1> mEnabledDirectionsMask;
+    ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> mConnectionsFromMask;
+    ::Bedrock::EnumSet<::Facing::Name, (::Facing::Name)6> mEnabledDirectionsMask;
     // NOLINTEND
 
 public:

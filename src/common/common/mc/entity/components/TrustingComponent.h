@@ -3,12 +3,14 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/flat_set.h"
 #include "mc/world/item/HandSlot.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Interaction;
+class Item;
 #if !defined(LL_PLAT_A)
 class ItemStack;
 #endif
@@ -19,8 +21,8 @@ struct TrustingComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    float                       mChance;
-    ::ll::UntypedStorage<8, 24> mTrustItems;
+    float                                                                                      mChance;
+    ::brstd::flat_set<::Item const*, ::std::less<::Item const*>, ::std::vector<::Item const*>> mTrustItems;
     // NOLINTEND
 
 public:

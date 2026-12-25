@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,8 +18,8 @@ class AdminLogCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::AdminLogC
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::AdminLogManager>                        mAdminLogManager;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mFetchAdminLogs;
+    ::std::shared_ptr<::Realms::AdminLogManager>       mAdminLogManager;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mFetchAdminLogs;
     // NOLINTEND
 
 public:

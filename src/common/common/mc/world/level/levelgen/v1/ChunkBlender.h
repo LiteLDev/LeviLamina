@@ -3,10 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/world/level/DividedPos.h"
 #include "mc/world/level/DividedPos2d.h"
-#include "mc/world/level/levelgen/synth/MultiOctaveNoiseImpl.h"
-#include "mc/world/level/levelgen/synth/NormalNoiseImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +12,9 @@ class BiomeRegistry;
 class ChunkPos;
 namespace ChunkBlenderUtil { struct AttenuationData; }
 struct TerrainInfo;
+template <bool T0, typename T1> class MultiOctaveNoiseImpl;
+template <bool T0, typename T1> class NormalNoiseImpl;
+template <uint T0> class DividedPos;
 // clang-format on
 
 class ChunkBlender {
@@ -22,7 +22,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::vector<::std::array<::ChunkBlenderUtil::AttenuationData, 4>> mChunkAttenuationData;
-    ::ll::UntypedStorage<4, 8>                                          mMinPos;
+    ::DividedPos2d<4> const                                             mMinPos;
     short const                                                         mMinHeight;
     // NOLINTEND
 

@@ -4,14 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/string/HashedString.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
 class CompoundTag;
 class Tag;
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 // clang-format on
 
 class BlockState {

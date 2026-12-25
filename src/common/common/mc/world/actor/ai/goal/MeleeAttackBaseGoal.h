@@ -6,6 +6,7 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/world/actor/ActorCategory.h"
 #include "mc/world/actor/ActorDefinitionTrigger.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -71,7 +72,7 @@ public:
     // NOLINTBEGIN
     ::MeleeAttackBaseGoal::NavigationSettings mNavigation;
     ::Mob&                                    mMob;
-    ::ll::UntypedStorage<8, 40>               mTarget;
+    ::TempEPtr<::Actor>                       mTarget;
     ::Vec3                                    mLastCachedTargetPosition;
     ::ActorCategory                           mAttackTypes;
     ::ActorDefinitionTrigger                  mOnAttack;

@@ -6,6 +6,7 @@
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/network/Connector.h"
 #include "mc/network/NetworkEnableDisableListener.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -13,7 +14,6 @@ class NetworkIdentifier;
 class PrivateKeyManager;
 namespace NetherNet { class IIdentityAssertionGenerator; }
 namespace Social { class GameConnectionInfo; }
-namespace brstd { template <typename T0> class copyable_function; }
 struct ConnectionDefinition;
 // clang-format on
 

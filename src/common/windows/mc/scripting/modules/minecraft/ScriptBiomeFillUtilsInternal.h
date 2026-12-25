@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 class Biome;
@@ -12,7 +15,6 @@ namespace Editor::ScriptModule { class ScriptRelativeVolumeListBlockVolume; }
 namespace ScriptModuleMinecraft { class ScriptBlockVolumeBase; }
 namespace Scripting { struct EngineError; }
 namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace ScriptModuleMinecraft::ScriptBiomeFillUtilsInternal {

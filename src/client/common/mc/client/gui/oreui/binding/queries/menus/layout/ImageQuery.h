@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/FetchStatus.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -20,11 +22,11 @@ class ImageQuery : public ::OreUI::QueryBase<::OreUI::ImageQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mFetchStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mLocalPath;
-    ::Bedrock::NotNullNonOwnerPtr<::ILayoutImageSource>        mImageSource;
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
-    ::TaskGroup                                                mTaskGroup;
+    ::OreUI::Property<::OreUI::FetchStatus, ::OreUI::FetchStatus> mFetchStatus;
+    ::OreUI::Property<::std::string, ::std::string>               mLocalPath;
+    ::Bedrock::NotNullNonOwnerPtr<::ILayoutImageSource>           mImageSource;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>    mResourceAllowList;
+    ::TaskGroup                                                   mTaskGroup;
     // NOLINTEND
 
 public:

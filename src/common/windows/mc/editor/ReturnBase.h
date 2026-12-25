@@ -4,13 +4,7 @@
 
 // auto generated forward declare list
 // clang-format off
-namespace Editor { class RelativeVolumeListBlockVolume; }
-namespace Editor::BlockUtils::FloodLevel { struct FloodResult; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityExtrudeResult; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityFillResult; }
-namespace Editor::BlockUtils::Task { struct BlockUtilityManifest; }
 namespace Editor::InteractiveTools { struct ExtrudeResultStream; }
-namespace Editor::InteractiveTools { struct FloodCommitResult; }
 namespace Editor::InteractiveTools { struct FloodEntryBatch; }
 namespace Editor::InteractiveTools { struct FloodResultStream; }
 namespace Editor::InteractiveTools { struct SmartFillResultStream; }
@@ -25,181 +19,24 @@ namespace Scripting { template <typename T0> class Result_deprecated; }
 namespace Editor::detail {
 
 template <typename T0>
-struct ReturnBase {};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume>> {
+struct ReturnBase {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk492057;
+    ::ll::UntypedStorage<8, 80> mUnkebd30f;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::RelativeVolumeListBlockVolume> value);
+    MCNAPI void return_value(T0 value);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
 
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::BlockUtils::FloodLevel::FloodResult>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkce6116;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::FloodLevel::FloodResult> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityExtrudeResult>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk78d92a;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void
-    return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityExtrudeResult> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityFillResult>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk501b84;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityFillResult> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityManifest>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnkc11ea0;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::BlockUtils::Task::BlockUtilityManifest> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<::Editor::InteractiveTools::FloodCommitResult>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk60e93a;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<::Editor::InteractiveTools::FloodCommitResult> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<uint>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnka303f6;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<uint> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
-    ReturnBase();
-    // NOLINTEND
-};
-
-template <>
-struct ReturnBase<::Scripting::Result_deprecated<void>> {
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 80> mUnk886b60;
-    // NOLINTEND
-
-public:
-    // member functions
-    // NOLINTBEGIN
-    MCNAPI void return_value(::Scripting::Result_deprecated<void> value);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    ReturnBase& operator=(ReturnBase const&);
     ReturnBase();
     // NOLINTEND
 };
@@ -209,7 +46,7 @@ struct ReturnBase<::nonstd::expected<bool, ::Editor::Rpc::RpcRejection>> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk9319e6;
+    ::ll::UntypedStorage<8, 56> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -231,7 +68,7 @@ struct ReturnBase<::nonstd::expected<::Editor::InteractiveTools::ExtrudeResultSt
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 160> mUnke51a13;
+    ::ll::UntypedStorage<8, 160> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -247,7 +84,7 @@ struct ReturnBase<::nonstd::expected<::Editor::InteractiveTools::FloodResultStre
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 152> mUnk73233b;
+    ::ll::UntypedStorage<8, 152> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -263,7 +100,7 @@ struct ReturnBase<::nonstd::expected<::Editor::InteractiveTools::SmartFillResult
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 88> mUnkfb21ac;
+    ::ll::UntypedStorage<8, 88> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -279,7 +116,7 @@ struct ReturnBase<::nonstd::expected<::Editor::Rpc::RpcResultStreamBatch, ::Edit
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk86d4cb;
+    ::ll::UntypedStorage<8, 56> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -295,7 +132,7 @@ struct ReturnBase<::nonstd::expected<::Editor::Rpc::RpcResultStreamPayload, ::Ed
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnkd3712e;
+    ::ll::UntypedStorage<8, 56> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -313,7 +150,7 @@ struct ReturnBase<::nonstd::expected<
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnkd2e378;
+    ::ll::UntypedStorage<8, 56> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -341,7 +178,7 @@ struct ReturnBase<::nonstd::expected<
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 56> mUnk324e75;
+    ::ll::UntypedStorage<8, 56> mUnkebd30f;
     // NOLINTEND
 
 public:
@@ -367,7 +204,7 @@ struct ReturnBase<void> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1> mUnk723fdc;
+    ::ll::UntypedStorage<1, 1> mUnkebd30f;
     // NOLINTEND
 };
 

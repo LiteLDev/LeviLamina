@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
-#endif
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/legacy/ActorUniqueID.h"
 #include "mc/server/commands/PlayerPermissionLevel.h"
@@ -20,9 +18,7 @@ class PlayerAbilitiesManager;
 class PlayerListEntry;
 #endif
 class PlayerListManager;
-#if defined(LL_PLAT_A)
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
-#endif
 // clang-format on
 
 class PlayerPermissionsManager {
@@ -37,8 +33,13 @@ public:
     ::std::vector<::std::pair<::AbilitiesIndex, bool>>   mCurrentPlayerPermissionsList;
     ::std::vector<::std::pair<::AbilitiesIndex, bool>>   mLocalPlayerPermissionsList;
     ::Bedrock::PubSub::Subscription                      mPlayerAbilitiesSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>       mPlayerPermissionsChangedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>       mCachedPlayerPermissionLevelChangedPublisher;
+    ::Bedrock::PubSub::Publisher<void(::ActorUniqueID const&, bool), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+        mPlayerPermissionsChangedPublisher;
+    ::Bedrock::PubSub::Publisher<
+        void(::ActorUniqueID const&, ::std::optional<::PlayerPermissionLevel>),
+        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
+        0>
+        mCachedPlayerPermissionLevelChangedPublisher;
     // NOLINTEND
 
 public:

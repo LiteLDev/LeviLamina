@@ -2,6 +2,9 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace cereal { struct ReflectionCtx; }
@@ -13,8 +16,8 @@ struct ProjectileItemComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    float                                          mMinimumCriticalPower;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mProjectileEntity;
+    float                                                 mMinimumCriticalPower;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)1> mProjectileEntity;
     // NOLINTEND
 
 public:

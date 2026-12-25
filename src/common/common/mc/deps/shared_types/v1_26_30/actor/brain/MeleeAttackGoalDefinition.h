@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/v1_21_120/actor/ActorDefinitionTrigger.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -17,12 +19,12 @@ struct MeleeAttackGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGe
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>   mTargetMemory;
-    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnAttack;
-    ::SharedTypes::v1_21_120::ActorDefinitionTrigger mOnKill;
-    float                                            mReachMultiplier;
-    float                                            mMeleeFov;
-    bool                                             mCanSpreadOnFire;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetMemory;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                             mOnAttack;
+    ::SharedTypes::v1_21_120::ActorDefinitionTrigger                                             mOnKill;
+    float                                                                                        mReachMultiplier;
+    float                                                                                        mMeleeFov;
+    bool                                                                                         mCanSpreadOnFire;
     // NOLINTEND
 
 public:

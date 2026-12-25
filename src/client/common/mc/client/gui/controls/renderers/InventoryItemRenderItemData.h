@@ -6,8 +6,14 @@
 #include "mc/client/gui/controls/UIMaterialType.h"
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
 #include "mc/client/renderer/texture/TextureUVCoordinateSet.h"
+#include "mc/common/WeakPtr.h"
 #include "mc/deps/core/resource/ResourceFileSystem.h"
 #include "mc/world/item/ItemStack.h"
+
+// auto generated forward declare list
+// clang-format off
+class Item;
+// clang-format on
 
 struct InventoryItemRenderItemData {
 public:
@@ -28,7 +34,7 @@ public:
     ::UIMaterialType                        mUIMaterialType;
     ::ResourceFileSystem                    mTextureFileSystem;
     ::TextureUVCoordinateSet                mIcon;
-    ::ll::UntypedStorage<8, 8>              mItem;
+    ::WeakPtr<::Item>                       mItem;
     ::ItemStack                             mItemInstance;
     ::ItemRenderChunkType                   mItemRenderType;
     // NOLINTEND

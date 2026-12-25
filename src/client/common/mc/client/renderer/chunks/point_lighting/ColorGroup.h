@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/renderer/chunks/point_lighting/PassState.h"
-#include "mc/platform/brstd/bitset.h"
 #include "mc/platform/brstd/flat_map.h"
 
 // auto generated forward declare list
@@ -12,6 +11,7 @@
 class BlockPos;
 class SubChunkPos;
 namespace PointLighting::Detail { struct TransitioningStaticLight; }
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
 // clang-format on
 
 namespace PointLighting::Detail {

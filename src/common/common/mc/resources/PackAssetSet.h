@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #if defined(LL_PLAT_A)
 #include "mc/resources/PackAccessState.h"
 #endif
@@ -11,7 +12,6 @@
 // clang-format off
 namespace Core { class Path; }
 namespace Core { class PathView; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct EncryptedAssetInfo;
 // clang-format on
 

@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/IdType.h"
 #include "mc/client/gui/oreui/binding/interface/IPropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -21,7 +22,7 @@ class PageableDataBaseObject : public ::OreUI::PropertyObject<::OreUI::PageableD
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mContinuationToken;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mContinuationToken;
     // NOLINTEND
 
 public:

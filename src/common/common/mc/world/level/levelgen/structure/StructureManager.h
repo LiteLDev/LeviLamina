@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #if defined(LL_PLAT_A)
 #include "mc/network/packet/StructureTemplateResponseType.h"
@@ -34,6 +33,7 @@ class StructureTemplateDataResponsePacket;
 #if !defined(LL_PLAT_S)
 namespace Core { class Path; }
 #endif
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace SharedTypes::v1_21_80 { struct JigsawStructureMetadata; }
 namespace cereal { struct ReflectionCtx; }

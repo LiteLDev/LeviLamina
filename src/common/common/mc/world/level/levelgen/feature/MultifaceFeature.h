@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/small_vector.h"
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/shared_types/legacy/BlockDescriptor.h"
@@ -17,6 +16,7 @@
 class BlockPos;
 class BlockSource;
 class Random;
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
 // clang-format on
 
 class MultifaceFeature : public ::IFeature {

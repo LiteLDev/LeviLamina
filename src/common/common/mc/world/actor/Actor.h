@@ -21,9 +21,6 @@
 #include "mc/deps/shared_types/v1_26_20/block/MaterialType.h"
 #include "mc/input/NewInteractionModel.h"
 #include "mc/legacy/ActorUniqueID.h"
-#if !defined(LL_PLAT_S)
-#include "mc/platform/brstd/bitset.h"
-#endif
 #include "mc/platform/brstd/flat_map.h"
 #include "mc/server/commands/CommandPermissionLevel.h"
 #include "mc/util/MolangVariableMap.h"
@@ -119,6 +116,11 @@ namespace Bedrock::Safety { class RedactableString; }
 namespace MovementDataExtractionUtility { class SnapshotAccessor; }
 #if defined(LL_PLAT_A)
 namespace VehicleUtils { struct VehicleRootInfo; }
+#endif
+#if !defined(LL_PLAT_S)
+namespace brstd { template <uint64 T0, typename T1> class bitset; }
+#endif
+#if defined(LL_PLAT_A)
 struct AABBShapeComponent;
 #endif
 struct ActorDefinitionIdentifier;

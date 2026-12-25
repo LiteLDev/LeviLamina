@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/GeometryProtocolType.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
@@ -29,15 +30,98 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateHybridResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreatePackResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateRegisteredResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateQRCodeResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateStructureResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateProfileImageResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateHTTPResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateGeometryAtlasResourceHandler;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mCreateMinimapResourceHandler;
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateHybridResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateHybridResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreatePackResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreatePackResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateRegisteredResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateRegisteredResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateQRCodeResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateQRCodeResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateStructureResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateStructureResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateProfileImageResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateProfileImageResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateHTTPResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateHTTPResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<::std::unique_ptr<
+        ::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&, ::OreUI::GeometryProtocolType)
+                                    const>
+        mCreateGeometryAtlasResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<::std::unique_ptr<
+        ::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&, ::OreUI::GeometryProtocolType)
+                                    const>
+        mCreateGeometryAtlasResourceHandler;
+#endif
+#if defined(LL_PLAT_C)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateMinimapResourceHandler;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<
+        ::std::unique_ptr<::Gameface::IResourceHandler>(::OreUI::RegisterResourceHandlersArguments const&) const>
+        mCreateMinimapResourceHandler;
+#endif
     // NOLINTEND
 
 public:

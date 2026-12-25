@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ class XboxLiveUserQuery : public ::OreUI::QueryBase<::OreUI::XboxLiveUserQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamertag;
+    ::OreUI::Property<::std::string, ::std::string> mGamertag;
     // NOLINTEND
 
 public:

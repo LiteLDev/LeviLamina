@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class GameInviteCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::GameInv
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager>  mMultiplayerService;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mInviteXboxPlayers;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mInvitePlatformPlayers;
+    ::Bedrock::NotNullNonOwnerPtr<::Social::MultiplayerServiceManager> mMultiplayerService;
+    ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>>  mInviteXboxPlayers;
+    ::OreUI::Detail::CallableImpl<void, ::std::vector<::std::string>>  mInvitePlatformPlayers;
     // NOLINTEND
 
 public:

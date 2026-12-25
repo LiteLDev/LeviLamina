@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/CreateOnRealmsError.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/CreateWorldError.h"
 #include "mc/client/gui/screens/ProgressScreenNavigation.h"
@@ -69,7 +70,7 @@ public:
     ::std::shared_ptr<::OreUI::WorldSettingsProvider_DEPRECATED> mWorldSettingsProvider;
     ::ui::ProgressScreenNavigation                               mProgressScreenNavigation;
     ::ll::UntypedStorage<8, LL_PLATVAL_SC(608, 720)>             mRealmWorld;
-    ::ll::UntypedStorage<4, 12>                                  mApplyTemplateTask;
+    ::OreUI::FacetTaskTracker<::std::monostate>                  mApplyTemplateTask;
     bool                                                         mCreatingOnRealms;
     bool                                                         mInWorldCreation;
     ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>   mResourceAllowList;

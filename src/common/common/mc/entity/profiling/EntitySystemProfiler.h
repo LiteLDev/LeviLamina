@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_S)
-#include "mc/deps/core/container/small_vector.h"
 #include "mc/platform/brstd/flat_map.h"
 #endif
 
@@ -15,6 +14,9 @@ class EntityId;
 #endif
 class EntityRegistry;
 class EntitySystems;
+#if !defined(LL_PLAT_S)
+namespace Bedrock { template <typename T0, uint T1> class small_vector; }
+#endif
 // clang-format on
 
 namespace ECS::Profiling {

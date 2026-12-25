@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/network/services/signaling/player_messaging/NetworkID.h"
 
 // auto generated forward declare list
@@ -17,11 +18,11 @@ class SignalingConsumerSignInOwner {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::SignalingService> const    mSignalingService;
-    ::std::shared_ptr<::SignalingConsumerRefCount> mSignalingConsumerRefCount;
-    ::std::unique_ptr<::TaskGroup> const           mTaskGroup;
-    ::PlayerMessaging::NetworkID                   mId;
-    ::ll::UntypedStorage<8, 16>                    mPlayerMessagingIdAsync;
+    ::std::shared_ptr<::SignalingService> const                                      mSignalingService;
+    ::std::shared_ptr<::SignalingConsumerRefCount>                                   mSignalingConsumerRefCount;
+    ::std::unique_ptr<::TaskGroup> const                                             mTaskGroup;
+    ::PlayerMessaging::NetworkID                                                     mId;
+    ::Bedrock::Threading::SharedAsync<::std::optional<::PlayerMessaging::NetworkID>> mPlayerMessagingIdAsync;
     // NOLINTEND
 
 public:

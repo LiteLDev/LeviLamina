@@ -26,8 +26,8 @@ public:
     // member variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    ::ll::UntypedStorage<8, 56> mNoise;
-    ::Vec3 const                mScale;
+    ::NormalNoiseImpl<0, ::MultiOctaveNoiseImpl<0, ::ParityImprovedNoiseImpl<0>>> const mNoise;
+    ::Vec3 const                                                                        mScale;
 #endif
     // NOLINTEND
 

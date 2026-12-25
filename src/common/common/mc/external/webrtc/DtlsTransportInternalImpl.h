@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/DtlsTransportInternal.h"
 #include "mc/external/webrtc/DtlsTransportState.h"
 #if defined(LL_PLAT_A)
@@ -30,6 +28,8 @@ namespace webrtc { struct AsyncSocketPacketOptions; }
 namespace webrtc { struct CryptoOptions; }
 namespace webrtc { struct NetworkRoute; }
 namespace webrtc { struct SentPacketInfo; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

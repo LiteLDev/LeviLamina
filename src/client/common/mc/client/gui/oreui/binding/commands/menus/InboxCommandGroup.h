@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class InboxCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::InboxCommand
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NonOwnerPointer<::InboxSurface>                          mInboxSurface;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReportClick;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mReportSubmit;
+    ::Bedrock::NonOwnerPointer<::InboxSurface>                                       mInboxSurface;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string> mReportClick;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string> mReportSubmit;
     // NOLINTEND
 
 public:

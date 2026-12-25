@@ -9,6 +9,7 @@
 #endif
 #include "mc/client/persona/SkinHandle.h"
 #include "mc/client/persona/defaults/DefaultSkinType.h"
+#include "mc/deps/core/threading/SharedAsync.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #if defined(LL_PLAT_A)
@@ -151,7 +152,7 @@ public:
     ::persona::PersonaCharacterHandle                                 mSendPacketForCharacterAfterSave;
     int                                                               mControllerId;
     ::std::string                                                     mXuid;
-    ::ll::UntypedStorage<8, 16>                                       mLastQueuedSync;
+    ::Bedrock::Threading::SharedAsync<void>                           mLastQueuedSync;
     ::std::shared_ptr<bool>                                           mExistanceTracker;
     bool                                                              mUserUpdateInProcess;
     int64                                                             mPersonaSyncStartTime;

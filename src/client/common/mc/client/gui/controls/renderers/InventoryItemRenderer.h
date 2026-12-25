@@ -11,6 +11,7 @@
 #if defined(LL_PLAT_C)
 #include "mc/client/renderer/actor/ItemRenderChunkType.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -76,10 +77,21 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::glm::vec2                 mOwnerPosition;
-        ::PropertyBag const*        mOwnerPropertyBag;
-        ::ItemRegistryRef const&    mItemRegistry;
-        ::ll::UntypedStorage<8, 16> mGetAnimationFrame;
+        ::glm::vec2              mOwnerPosition;
+        ::PropertyBag const*     mOwnerPropertyBag;
+        ::ItemRegistryRef const& mItemRegistry;
+#if defined(LL_PLAT_C)
+        ::brstd::function_ref<
+            ::std::optional<int>(bool, ::ItemStack const&) const,
+            ::std::optional<int>(bool, ::ItemStack const&)>
+            mGetAnimationFrame;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::function_ref<
+            ::std::optional<int>(bool, ::ItemStack const&) const,
+            ::std::optional<int>(bool, ::ItemStack const&)>
+            mGetAnimationFrame;
+#endif
         // NOLINTEND
 
     public:

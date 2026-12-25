@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 
 // auto generated forward declare list
@@ -20,7 +21,7 @@ class TileObject : public ::OreUI::PropertyObject<::OreUI::TileObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>    mType;
+    ::OreUI::Property<::std::string, ::std::string>     mType;
     ::std::unique_ptr<::OreUI::Detail::IPropertyObject> mDerivedTile;
     // NOLINTEND
 

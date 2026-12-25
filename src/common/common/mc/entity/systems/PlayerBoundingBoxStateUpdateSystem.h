@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetCollisionShapeViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
@@ -17,6 +19,7 @@ struct ActorDataFlagComponent;
 struct ActorGameTypeComponent;
 struct ActorRotationComponent;
 struct ActorTypeComponent;
+struct BaseGameVersionComponent;
 struct CamelFlagComponent;
 struct CanStandOnPowderSnowComponent;
 struct CanStandOnPowderSnowFromEquipmentComponent;
@@ -101,10 +104,10 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 56>   mView;
-        ::ll::UntypedStorage<8, 8>    mVersion;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
-        ::GetCollisionShapeViews      mCollisionViews;
+        ::ViewT<::StrictEntityContext, ::AABBShapeComponent const, ::PlayerInputRequestComponent> mView;
+        ::OptionalGlobal<::BaseGameVersionComponent const>                                        mVersion;
+        ::ViewEachWithBlockSourceArgs                                                             mBlockSource;
+        ::GetCollisionShapeViews                                                                  mCollisionViews;
         // NOLINTEND
 
     public:

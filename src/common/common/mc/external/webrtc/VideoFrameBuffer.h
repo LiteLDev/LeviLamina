@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/RefCountInterface.h"
 
 // auto generated forward declare list
@@ -20,6 +19,7 @@ namespace webrtc { class I422BufferInterface; }
 namespace webrtc { class I444BufferInterface; }
 namespace webrtc { class NV12BufferInterface; }
 #endif
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

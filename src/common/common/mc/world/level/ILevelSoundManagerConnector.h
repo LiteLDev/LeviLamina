@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
 class ActorSoundIdentifier;
 class Vec3;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct PlaySoundOptions;

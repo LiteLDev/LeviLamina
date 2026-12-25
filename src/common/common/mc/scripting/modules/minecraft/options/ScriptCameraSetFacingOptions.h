@@ -4,10 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/options/ScriptEaseOptions.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptActor; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -17,9 +19,9 @@ struct ScriptCameraSetFacingOptions {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>                                 mFacingEntity;
-    ::std::optional<::Vec3>                                     mLocation;
-    ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions> mEaseOptions;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor> mFacingEntity;
+    ::std::optional<::Vec3>                                                    mLocation;
+    ::std::optional<::ScriptModuleMinecraft::ScriptEaseOptions>                mEaseOptions;
     // NOLINTEND
 
 public:

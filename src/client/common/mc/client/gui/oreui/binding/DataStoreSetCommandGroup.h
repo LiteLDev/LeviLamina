@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,16 +21,16 @@ class DataStoreSetCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::DataS
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::GameDependencies const*                                    mGame;
-    ::OreUI::ClientDependencies const*                                  mClient;
-    ::Bedrock::DDUI::DataStoreSyncClient*                               mDataStore;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetString;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetNumber;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetBool;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mButtonPress;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mCloseButtonPress;
-    ::PacketSender*                                                     mPacketSender;
-    ::GameplayUI::DataDrivenScreenAPI*                                  mDataDrivenScreenAPI;
+    ::OreUI::GameDependencies const*                                                                mGame;
+    ::OreUI::ClientDependencies const*                                                              mClient;
+    ::Bedrock::DDUI::DataStoreSyncClient*                                                           mDataStore;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, ::std::string> mSetString;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, double>        mSetNumber;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string, bool>          mSetBool;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>                mButtonPress;
+    ::OreUI::Detail::CallableImpl<void, ::std::string, ::std::string, ::std::string>                mCloseButtonPress;
+    ::PacketSender*                                                                                 mPacketSender;
+    ::GameplayUI::DataDrivenScreenAPI* mDataDrivenScreenAPI;
     // NOLINTEND
 
 public:

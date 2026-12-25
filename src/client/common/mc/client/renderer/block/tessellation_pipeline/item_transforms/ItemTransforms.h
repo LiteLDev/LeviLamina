@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/model/Geometry.h"
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/world/item/ItemTransformType.h"
 
 // auto generated forward declare list
 // clang-format off
 class Matrix;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 namespace Json { class Value; }
 // clang-format on
 

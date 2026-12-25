@@ -6,9 +6,7 @@
 #include "mc/deps/core/sem_ver/SemVersion.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/platform/UUID.h"
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/crafting/RecipeUnlockingRequirement.h"
 
 // auto generated forward declare list
@@ -30,9 +28,7 @@ class RecipeIngredient;
 #if !defined(LL_PLAT_S)
 struct IngredientSearchResults;
 #endif
-#if defined(LL_PLAT_A)
 struct RecipeNetIdTag;
-#endif
 // clang-format on
 
 class Recipe {
@@ -146,7 +142,7 @@ public:
     int                               mWidth;
     int                               mHeight;
     int                               mPriority;
-    ::ll::UntypedStorage<4, 4>        mRecipeNetId;
+    ::RecipeNetId                     mRecipeNetId;
     ::std::vector<::RecipeIngredient> mMyIngredients;
     ::Recipe::Results                 mResults;
     ::RecipeUnlockingRequirement      mUnlockingRequirement;

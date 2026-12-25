@@ -5,14 +5,11 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/interface/IFacet.h"
+#include "mc/client/network/realms/World.h"
 #include "mc/client/realms/RealmsMembership.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
-
-// auto generated forward declare list
-// clang-format off
-namespace Realms { struct World; }
-// clang-format on
 
 namespace OreUI {
 
@@ -24,10 +21,10 @@ public:
     ::std::shared_ptr<bool>                                      mLifeTimeTracker;
     ::std::optional<::Realms::RealmsMembership::FetchRealmError> mFetchRealmError;
     ::std::optional<::Realms::RealmsMembership::JoinRealmError>  mJoinRealmError;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(624, 736)>             mFetchRealmTaskTracker;
+    ::OreUI::FacetTaskTracker<::Realms::World>                   mFetchRealmTaskTracker;
     ::ll::UntypedStorage<8, LL_PLATVAL_SC(64, 80)>               mJoinRealmTaskTracker;
     ::Realms::RealmsMembership::LeaveRealmResult                 mLeaveRealmResult;
-    ::ll::UntypedStorage<4, 12>                                  mLeaveRealmTaskTracker;
+    ::OreUI::FacetTaskTracker<::std::monostate>                  mLeaveRealmTaskTracker;
     // NOLINTEND
 
 public:

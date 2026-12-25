@@ -2,8 +2,12 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
+
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace ScriptModuleMinecraft { struct ScriptServerMessageIntermediateData; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
@@ -21,9 +25,9 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string               mId;
-    ::std::string               mValue;
-    ::ll::UntypedStorage<8, 32> mPlayerHandle;
+    ::std::string                                                               mId;
+    ::std::string                                                               mValue;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer> mPlayerHandle;
     // NOLINTEND
 
 public:

@@ -4,12 +4,12 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 

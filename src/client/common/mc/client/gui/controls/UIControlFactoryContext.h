@@ -2,16 +2,28 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#if defined(LL_PLAT_C)
+#include "mc/platform/threading/SharedLock.h"
+#endif
+
 // auto generated forward declare list
 // clang-format off
+#if defined(LL_PLAT_A)
 namespace Bedrock::Threading { template <typename T0> class SharedLock; }
+#endif
 // clang-format on
 
 class UIControlFactoryContext {
 public:
     // member variables
     // NOLINTBEGIN
+#if defined(LL_PLAT_C)
+    ::Bedrock::Threading::SharedLock<::std::shared_mutex> mLock;
+#endif
+#if defined(LL_PLAT_A)
     ::ll::UntypedStorage<8, 16> mLock;
+#endif
     // NOLINTEND
 
 public:

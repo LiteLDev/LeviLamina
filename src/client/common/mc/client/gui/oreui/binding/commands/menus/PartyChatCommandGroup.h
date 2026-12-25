@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/CommandGroupBase.h"
+#include "mc/client/gui/oreui/binding/methods/CallableImpl.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -18,10 +19,10 @@ class PartyChatCommandGroup : public ::OreUI::CommandGroupBase<::OreUI::PartyCha
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NonOwnerPointer<::Parties::PartySystem>                  mPartySystem;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSendComposedMessage;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetComposedMessage;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), LL_PLATVAL_SC(144, 168)> mSetIsOpen;
+    ::Bedrock::NonOwnerPointer<::Parties::PartySystem> mPartySystem;
+    ::OreUI::Detail::CallableImpl<void>                mSendComposedMessage;
+    ::OreUI::Detail::CallableImpl<void, ::std::string> mSetComposedMessage;
+    ::OreUI::Detail::CallableImpl<void, bool>          mSetIsOpen;
     // NOLINTEND
 
 public:

@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/shared_types/legacy/ContainerType.h"
 #include "mc/world/ContainerContentChangeListener.h"
 #include "mc/world/ContainerID.h"
@@ -16,6 +15,7 @@ class DynamicContainerTracker;
 class ItemStack;
 class Player;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 struct PlayerContainerRefresher;
 // clang-format on

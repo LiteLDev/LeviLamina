@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/containers/ContainerEnumName.h"
 
@@ -20,7 +21,7 @@ class ContainerSizeQuery : public ::OreUI::QueryBase<::OreUI::ContainerSizeQuery
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSize;
+    ::OreUI::Property<int, int>                                    mSize;
     ::ContainerEnumName                                            mContainerName;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND

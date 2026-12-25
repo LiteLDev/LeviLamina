@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -23,7 +24,7 @@ public:
     // NOLINTBEGIN
     ::std::weak_ptr<::IContentManager>                                                        mContentManager;
     ::std::vector<::std::shared_ptr<::ContentItem>>                                           mItems;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>                                            mPredicate;
+    ::brstd::move_only_function<bool(::std::shared_ptr<::ContentItem>)>                       mPredicate;
     ::std::function<bool(::std::shared_ptr<::ContentItem>, ::std::shared_ptr<::ContentItem>)> mSortFunction;
     ::std::function<void()>                                                                   mOnReload;
     ::std::vector<::ContentView const*>                                                       mContentViewSources;

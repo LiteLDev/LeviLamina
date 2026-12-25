@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
@@ -19,11 +20,11 @@ class RealmsEntitlementQuery : public ::OreUI::QueryBase<::OreUI::RealmsEntitlem
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>             mExpirationDate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>             mFriendlyId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mRealmId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mIsActive;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>             mIsValid;
+    ::OreUI::Property<::std::string, ::std::string>              mExpirationDate;
+    ::OreUI::Property<::std::string, ::std::string>              mFriendlyId;
+    ::OreUI::Property<int64, int64>                              mRealmId;
+    ::OreUI::Property<bool, bool>                                mIsActive;
+    ::OreUI::Property<bool, bool>                                mIsValid;
     ::Bedrock::NotNullNonOwnerPtr<::Realms::IRealmsEntitlements> mRealmsEntitlements;
     ::TaskGroup                                                  mTaskGroup;
     // NOLINTEND

@@ -8,8 +8,11 @@
 #include "mc/deps/ecs/WeakEntityRef.h"
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/WeakRef.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandle.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/ObjectHandleValue.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/TypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/runtime/scripting/ContextId.h"
 #endif
 #include "mc/legacy/ActorUniqueID.h"
 #if !defined(LL_PLAT_A)
@@ -29,8 +32,8 @@
 // clang-format off
 class Player;
 class PlayerEventListener;
-#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class IScriptWorldAfterEvents; }
+#if defined(LL_PLAT_A)
 namespace ScriptModuleMinecraft { class ScriptV010Events; }
 namespace ScriptModuleMinecraft { class ScriptWorldAfterEvents; }
 namespace ScriptModuleMinecraft { struct ScriptActorContainerAccessAfterEventIntermediateData; }

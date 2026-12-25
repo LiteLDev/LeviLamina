@@ -17,12 +17,12 @@ struct ItemStackRequestHandlerSlotInfo {
 public:
     // member variables
     // NOLINTBEGIN
-    ::FullContainerName const  mOpenContainerNetId;
-    uchar const                mRequestSlot;
-    uchar const                mSlot;
-    ::ItemStack const&         mOldItem;
-    ::ll::UntypedStorage<4, 4> mOldServerNetId;
-    ::SimpleSparseContainer*   mSparseContainer;
+    ::FullContainerName const mOpenContainerNetId;
+    uchar const               mRequestSlot;
+    uchar const               mSlot;
+    ::ItemStack const&        mOldItem;
+    ::ItemStackNetId const    mOldServerNetId;
+    ::SimpleSparseContainer*  mSparseContainer;
     // NOLINTEND
 
 public:

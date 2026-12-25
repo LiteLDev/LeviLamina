@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -22,9 +23,6 @@ struct ActorDataJumpDurationComponent;
 struct ActorDataSeatOffsetComponent;
 struct InterpolateMovementNeededComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
@@ -69,8 +67,19 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 56> mView;
-        ::ll::UntypedStorage<8, 24> mTracked;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ClientRewind::ApplyReplayStateTrackerRequestComponent,
+            ::ActorDataDirtyFlagsComponent>
+            mView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorDataFlagComponent,
+            ::Optional<::ActorDataHorseFlagComponent>,
+            ::Optional<::ActorDataJumpDurationComponent>,
+            ::Optional<::ActorDataBoundingBoxComponent>,
+            ::Optional<::ActorDataSeatOffsetComponent>>
+            mTracked;
         // NOLINTEND
 
     public:

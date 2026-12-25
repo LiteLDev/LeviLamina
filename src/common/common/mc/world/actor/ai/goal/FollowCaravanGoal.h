@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -17,7 +18,7 @@ public:
     // member variables
     // NOLINTBEGIN
     ::Mob&                         mMob;
-    ::ll::UntypedStorage<8, 40>    mParent;
+    ::TempEPtr<::Mob>              mParent;
     float                          mSpeedModifier;
     float                          mSpeedModifierO;
     int                            mDistanceCheckCounter;

@@ -11,12 +11,12 @@
 #include "mc/external/bgfx/RendererContextI.h"
 #include "mc/external/bgfx/RendererType.h"
 #include "mc/external/bgfx/Resolution.h"
-#include "mc/external/bgfx/RingBufferAllocator.h"
 #include "mc/external/bgfx/TextureFormat.h"
 #include "mc/external/bgfx/UniformType.h"
 #include "mc/external/bgfx/VertexBufferHandle.h"
 #include "mc/external/bgfx/VertexDecl.h"
 #include "mc/external/bgfx/VertexDeclHandle.h"
+#include "mc/external/bgfx/ViewProfilerManager.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -49,6 +49,8 @@ namespace bgfx::d3d12 { struct CommandContextD3D12; }
 namespace bgfx::d3d12 { struct CommandList; }
 namespace bgfx::d3d12 { struct CommandListD3D12; }
 namespace bgfx::d3d12 { struct ResourceCreate; }
+namespace bgfx::d3d12 { struct TimerQueryD3D12; }
+namespace bgfx::d3d12 { template <int T0> struct RingBufferAllocator; }
 struct D3D12_CPU_DESCRIPTOR_HANDLE;
 struct ID3D12CommandSignature;
 struct ID3D12DescriptorHeap;
@@ -190,7 +192,7 @@ public:
     ::ID3D12Device5*                                                          m_device5;
     ::ll::UntypedStorage<8, 30880>                                            m_gpuTimer;
     ::ll::UntypedStorage<8, 552>                                              m_occlusionQuery;
-    ::ll::UntypedStorage<8, 73768>                                            m_profiler;
+    ::bgfx::ViewProfilerManager<::bgfx::d3d12::TimerQueryD3D12>               m_profiler;
     ::ll::UntypedStorage<1, 1>                                                m_profilerEvents;
     ::bgfx::d3d12::BufferHeap*                                                m_bufferHeaps[7];
     ::ID3D12CommandSignature*                                                 m_commandSignature[3];

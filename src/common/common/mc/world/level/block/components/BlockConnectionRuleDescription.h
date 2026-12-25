@@ -18,9 +18,9 @@ struct BlockConnectionRuleDescription : public ::NetworkedBlockComponentDescript
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 1>                        mConnectionsFromMask;
-    ::SharedTypes::v1_26_20::ConnectionType           mConnectionsFrom;
-    ::std::vector<::SharedTypes::v1_26_20::Direction> mEnabledDirections;
+    ::Bedrock::EnumSet<::ConnectionID, (::ConnectionID)5> mConnectionsFromMask;
+    ::SharedTypes::v1_26_20::ConnectionType               mConnectionsFrom;
+    ::std::vector<::SharedTypes::v1_26_20::Direction>     mEnabledDirections;
     // NOLINTEND
 
 public:

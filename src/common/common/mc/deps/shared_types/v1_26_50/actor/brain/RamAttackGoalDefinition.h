@@ -4,12 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/deps/shared_types/legacy/LevelSoundEvent.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_10/actor/BaseGenericGoalDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace SharedTypes::v1_21_120 { struct ActorDefinitionTrigger; }
 namespace cereal { struct ReflectionCtx; }
+struct WorldBlockPosition;
 // clang-format on
 
 namespace SharedTypes::v1_26_50::Brain::MemoryGoals {
@@ -18,13 +20,13 @@ struct RamAttackGoalDefinition : public ::SharedTypes::v1_26_10::Brain::BaseGene
 public:
     // member variables
     // NOLINTBEGIN
-    float                                                           mKnockbackForce;
-    float                                                           mKnockbackHeight;
-    float                                                           mBabyKnockbackModifier;
-    ::SharedTypes::Legacy::LevelSoundEvent                          mPreRamSound;
-    ::SharedTypes::Legacy::LevelSoundEvent                          mRamImpactSound;
-    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger> mOnCollideTriggers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                  mRamPositionMemory;
+    float                                                                             mKnockbackForce;
+    float                                                                             mKnockbackHeight;
+    float                                                                             mBabyKnockbackModifier;
+    ::SharedTypes::Legacy::LevelSoundEvent                                            mPreRamSound;
+    ::SharedTypes::Legacy::LevelSoundEvent                                            mRamImpactSound;
+    ::std::vector<::SharedTypes::v1_21_120::ActorDefinitionTrigger>                   mOnCollideTriggers;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::WorldBlockPosition> mRamPositionMemory;
     // NOLINTEND
 
 public:

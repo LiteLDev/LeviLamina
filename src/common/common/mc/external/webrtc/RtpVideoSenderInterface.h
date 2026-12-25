@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/EncodedImageCallback.h"
 #include "mc/external/webrtc/FecControllerOverride.h"
 #include "mc/external/webrtc/RtpSequenceNumberMap.h"
@@ -15,6 +14,7 @@ namespace webrtc { struct BitrateAllocationUpdate; }
 namespace webrtc { struct RtpPayloadState; }
 namespace webrtc { struct RtpState; }
 namespace webrtc { struct VideoLayersAllocation; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 // clang-format on
 
 namespace webrtc {

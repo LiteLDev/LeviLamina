@@ -2,12 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
+
 // auto generated forward declare list
 // clang-format off
 class EntityRegistry;
 namespace Bedrock { template <typename T0> class typeid_t; }
 namespace VariableTickRateSystem { struct VariableTickController; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct SystemCategory;
 #if defined(LL_PLAT_A)
 struct TickingSystemWithInfo;

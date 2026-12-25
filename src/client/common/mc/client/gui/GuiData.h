@@ -14,6 +14,7 @@
 #include "mc/deps/application/AppPlatformListener.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/input/RectangleArea.h"
 #include "mc/deps/minecraft_renderer/renderer/MaterialPtr.h"
 #include "mc/deps/minecraft_renderer/renderer/Mesh.h"
@@ -39,6 +40,7 @@ class Vec2;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace cg::math { template <typename T0> struct Rect; }
 struct ContentLogMessage;
 // clang-format on
@@ -185,8 +187,8 @@ public:
     bool                                                   mUseEditorGuiScale;
     ::RectangleArea                                        mHUDHotbarRectangle;
     ::CoordinateCaptureType                                mCoordinateCaptureType;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>        mOnGuiScaleUpdatedPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>        mServerFormDataAvailable;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnGuiScaleUpdatedPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mServerFormDataAvailable;
     // NOLINTEND
 
 public:

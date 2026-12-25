@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/core/string/HashedString.h"
 #endif
 #include "mc/server/commands/Command.h"
 #if !defined(LL_PLAT_A)
@@ -21,6 +22,7 @@
 #include "mc/server/commands/standard/HudOptions.h"
 #include "mc/util/HudVisibility.h"
 #if !defined(LL_PLAT_A)
+#include "mc/world/actor/ActorDefinitionIdentifier.h"
 #include "mc/world/actor/selectors/InvertableFilter.h"
 #endif
 

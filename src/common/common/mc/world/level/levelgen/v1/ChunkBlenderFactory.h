@@ -3,12 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/utility/SmallOptional.h"
 #include "mc/world/level/ChunkPos.h"
 
 // auto generated forward declare list
 // clang-format off
 class ChunkBlender;
 class ChunkSource;
+namespace Bedrock { template <typename T0> struct DefaultSmallOptionalTraits; }
+struct BiomeIdType;
 // clang-format on
 
 class ChunkBlenderFactory {
@@ -36,15 +39,18 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        float                        mDistanceToBlendTarget;
-        float                        mWeightedHeight;
-        float                        mTotalHeightWeight;
-        float                        mTotalDensityWeight;
-        ::ll::UntypedStorage<4, 164> mWeightedDensities;
-        ::ll::UntypedStorage<1, 41>  mBlockTypeWeights;
-        ::ll::UntypedStorage<2, 192> mBiome;
-        bool                         mHaveBlockTypes;
-        bool                         mSyncPoint;
+        float mDistanceToBlendTarget;
+        float mWeightedHeight;
+        float mTotalHeightWeight;
+        float mTotalDensityWeight;
+        ::std::array<::Bedrock::SmallOptional<float, ::Bedrock::DefaultSmallOptionalTraits<float>>, 41>
+            mWeightedDensities;
+        ::std::array<::Bedrock::SmallOptional<schar, ::Bedrock::DefaultSmallOptionalTraits<schar>>, 41>
+            mBlockTypeWeights;
+        ::std::array<::Bedrock::SmallOptional<::BiomeIdType, ::Bedrock::DefaultSmallOptionalTraits<::BiomeIdType>>, 96>
+             mBiome;
+        bool mHaveBlockTypes;
+        bool mSyncPoint;
         // NOLINTEND
     };
 

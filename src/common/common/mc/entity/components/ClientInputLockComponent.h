@@ -3,17 +3,16 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
+#include "mc/deps/core/container/EnumSet.h"
 #include "mc/entity/components/ClientInputLockType.h"
-#endif
 #include "mc/entity/enums/ClientInputLockCategory.h"
 
 struct ClientInputLockComponent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<2, 2> mActiveCategories;
-    ::ll::UntypedStorage<2, 2> mClientInputLocks;
+    ::Bedrock::EnumSet<::ClientInputLockCategory, (::ClientInputLockCategory)13> mActiveCategories;
+    ::Bedrock::EnumSet<::ClientInputLockType, (::ClientInputLockType)11>         mClientInputLocks;
     // NOLINTEND
 
 public:

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/pre_start/QRCode.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -22,13 +23,13 @@ class AccountQuery : public ::OreUI::QueryBase<::OreUI::AccountQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList> mResourceAllowList;
-    ::std::shared_ptr<::Social::AccountSystem>                 mAccountSystem;
-    ::std::optional<::OreUI::QRCode>                           mQRCode;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mIsSignInInProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mIsNewAccount;
-    ::Bedrock::PubSub::Subscription                            mAccountSubscription;
-    ::Bedrock::PubSub::Subscription                            mStateSubscription;
+    ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>      mResourceAllowList;
+    ::std::shared_ptr<::Social::AccountSystem>                      mAccountSystem;
+    ::std::optional<::OreUI::QRCode>                                mQRCode;
+    ::OreUI::Property<bool, bool>                                   mIsSignInInProgress;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mIsNewAccount;
+    ::Bedrock::PubSub::Subscription                                 mAccountSubscription;
+    ::Bedrock::PubSub::Subscription                                 mStateSubscription;
     // NOLINTEND
 
 public:

@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/common/WeakPtr.h"
 #include "mc/deps/shared_types/item/ItemCooldownType.h"
 #include "mc/deps/shared_types/legacy/actor/ArmorSlot.h"
 #if defined(LL_PLAT_A)
@@ -89,7 +90,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8>              mItem;
+    ::WeakPtr<::Item>                       mItem;
     ::std::unique_ptr<::CompoundTag>        mUserData;
     ::Block const*                          mBlock;
     short                                   mAuxValue;

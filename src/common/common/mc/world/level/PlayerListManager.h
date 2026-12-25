@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/platform/UUID.h"
 
@@ -19,6 +20,7 @@ class PlayerLocationSender;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 // clang-format on
 
 class PlayerListManager {
@@ -29,12 +31,20 @@ public:
     ::Bedrock::NonOwnerPointer<::PacketSender>           mPacketSender;
     ::Bedrock::NonOwnerPointer<::PlayerLocationReceiver> mPlayerLocationReceiver;
     ::Bedrock::NonOwnerPointer<::PlayerLocationSender>   mPlayerLocationSender;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>      mOnPlayerListEntryAdded;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>      mOnPlayerListEntryRemoved;
-    ::Bedrock::PubSub::Subscription                      mOnGameplayUserAddedSubscription;
-    ::Bedrock::PubSub::Subscription                      mOnGameplayUserRemovedSubscription;
-    ::Bedrock::PubSub::Subscription                      mOnAnyGameplayUsersRemovedSubscription;
-    ::std::unique_ptr<::PlayerListPacket>                mPendingPlayerListRemovePacket;
+    ::Bedrock::PubSub::Publisher<
+        void(::PlayerListEntry const&, ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnPlayerListEntryAdded;
+    ::Bedrock::PubSub::Publisher<
+        void(::PlayerListEntry const&, ::std::unordered_map<::mce::UUID, ::PlayerListEntry> const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+                                          mOnPlayerListEntryRemoved;
+    ::Bedrock::PubSub::Subscription       mOnGameplayUserAddedSubscription;
+    ::Bedrock::PubSub::Subscription       mOnGameplayUserRemovedSubscription;
+    ::Bedrock::PubSub::Subscription       mOnAnyGameplayUsersRemovedSubscription;
+    ::std::unique_ptr<::PlayerListPacket> mPendingPlayerListRemovePacket;
     // NOLINTEND
 
 public:

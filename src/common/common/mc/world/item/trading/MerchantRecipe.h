@@ -3,38 +3,34 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
 #include "mc/world/inventory/network/TypedServerNetId.h"
-#endif
 #include "mc/world/item/ItemInstance.h"
 
 // auto generated forward declare list
 // clang-format off
 class BaseGameVersion;
 class CompoundTag;
-#if defined(LL_PLAT_A)
 struct RecipeNetIdTag;
-#endif
 // clang-format on
 
 class MerchantRecipe {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ItemInstance             mBuyA;
-    ::ItemInstance             mBuyB;
-    ::ItemInstance             mSell;
-    int                        mTier;
-    int                        mUses;
-    int                        mMaxUses;
-    uint                       mTraderExp;
-    bool                       mRewardExp;
-    int                        mDemand;
-    int                        mBuyCountA;
-    int                        mBuyCountB;
-    float                      mPriceMultiplierA;
-    float                      mPriceMultiplierB;
-    ::ll::UntypedStorage<4, 4> mRecipeNetId;
+    ::ItemInstance mBuyA;
+    ::ItemInstance mBuyB;
+    ::ItemInstance mSell;
+    int            mTier;
+    int            mUses;
+    int            mMaxUses;
+    uint           mTraderExp;
+    bool           mRewardExp;
+    int            mDemand;
+    int            mBuyCountA;
+    int            mBuyCountB;
+    float          mPriceMultiplierA;
+    float          mPriceMultiplierB;
+    ::RecipeNetId  mRecipeNetId;
     // NOLINTEND
 
 public:

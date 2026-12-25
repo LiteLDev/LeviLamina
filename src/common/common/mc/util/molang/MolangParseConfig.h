@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/molang/MolangVersion.h"
+#include "mc/platform/brstd/bitset.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,7 @@ public:
     // NOLINTBEGIN
     ::MolangVersion                   mVersion;
     ::gsl::span<::HashedString const> mAllowedQuerySets;
-    ::ll::UntypedStorage<8, 16>       mAllowedOperations;
+    ::brstd::bitset<109, uint64>      mAllowedOperations;
     ::std::vector<::std::string>      mAllowedSpecificQueries;
     bool                              mPreserveSource;
     // NOLINTEND

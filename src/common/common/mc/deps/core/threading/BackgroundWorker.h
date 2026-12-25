@@ -9,9 +9,6 @@
 #include "mc/deps/core/threading/BackgroundTaskQueue.h"
 #include "mc/deps/core/threading/ITaskExecutionContext.h"
 #include "mc/deps/core/threading/ResetEventObj.h"
-#if !defined(LL_PLAT_A)
-#include "mc/deps/core/threading/SPSCQueue.h"
-#endif
 #include "mc/deps/profiler/ThreadFrameType.h"
 #include "mc/platform/threading/OSThreadPriority.h"
 
@@ -24,6 +21,7 @@ class WorkerPool;
 struct RunTaskOptions;
 #if !defined(LL_PLAT_A)
 template <typename T0, typename T1> class MovePriorityQueue;
+template <typename T0, uint64 T1> class SPSCQueue;
 #endif
 // clang-format on
 

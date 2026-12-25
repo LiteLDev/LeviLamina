@@ -4,6 +4,8 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/layout/ExperiencePdpActivityObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/ImageObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/LocalizedStringObject.h"
 
@@ -20,11 +22,11 @@ class ExperiencePdpObject : public ::OreUI::PropertyObject<::OreUI::ExperiencePd
 public:
     // member variables
     // NOLINTBEGIN
-    ::OreUI::LocalizedStringObject                      mTitle;
-    ::OreUI::LocalizedStringObject                      mDescription;
-    ::OreUI::ImageObject                                mBanner;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>    mActivities;
-    ::std::unique_ptr<::OreUI::ExperiencePdpNewsObject> mNews;
+    ::OreUI::LocalizedStringObject                                                                      mTitle;
+    ::OreUI::LocalizedStringObject                                                                      mDescription;
+    ::OreUI::ImageObject                                                                                mBanner;
+    ::OreUI::PropertyVector<::OreUI::ExperiencePdpActivityObject, ::OreUI::ExperiencePdpActivityObject> mActivities;
+    ::std::unique_ptr<::OreUI::ExperiencePdpNewsObject>                                                 mNews;
     // NOLINTEND
 
 public:

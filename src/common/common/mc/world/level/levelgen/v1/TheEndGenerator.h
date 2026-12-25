@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/util/MultidimensionalArray.h"
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
 
 // auto generated forward declare list
@@ -27,6 +25,8 @@ class PerlinNoise;
 class PerlinSimplexNoise;
 class Random;
 class SimplexNoise;
+namespace Util { template <typename T0, uint64 T1, uint64 T2, uint64 T3> class MultidimensionalArray; }
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 class TheEndGenerator : public ::WorldGenerator {

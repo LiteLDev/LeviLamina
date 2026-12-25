@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -28,13 +29,13 @@ public:
     ::Bedrock::PubSub::Subscription                  mMobileDataOnceToken;
     ::Bedrock::PubSub::Subscription                  mMobileDataModalToken;
     uint64                                           mFrameCount;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsOnline;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCellularDataFee;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mOnlyCellularAvailable;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mSupportsManualAddedServers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsLANAllowed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsAdHocModeActive;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDefaultNetworkMaxPlayers;
+    ::OreUI::Property<bool, bool>                    mIsOnline;
+    ::OreUI::Property<bool, bool>                    mCellularDataFee;
+    ::OreUI::Property<bool, bool>                    mOnlyCellularAvailable;
+    ::OreUI::Property<bool, bool>                    mSupportsManualAddedServers;
+    ::OreUI::Property<bool, bool>                    mIsLANAllowed;
+    ::OreUI::Property<bool, bool>                    mIsAdHocModeActive;
+    ::OreUI::Property<int, int>                      mDefaultNetworkMaxPlayers;
     // NOLINTEND
 
 public:

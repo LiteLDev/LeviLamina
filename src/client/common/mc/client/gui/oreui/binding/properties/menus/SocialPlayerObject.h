@@ -3,8 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/PartyPresence.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/SocialPlayerData.h"
+#include "mc/client/gui/oreui/binding/facets/vanilla/data/SocialPresence.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/social/RelationToCurrentUser.h"
+#include "mc/client/social/RelationshipStatus.h"
+#include "mc/client/social/TitleHistory.h"
+#include "mc/server/commands/PlayerPermissionLevel.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -18,25 +25,26 @@ class SocialPlayerObject : public ::OreUI::PropertyObject<::OreUI::SocialPlayerO
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mMaybeActorId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mMaybeXuid;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mMaybePlatformId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerTag;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mGamerIcon;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mPlayingOnServerId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mPlayingOnRealmId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPresence;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPartyPresence;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPresenceTitleName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPresenceMessage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mTitleHistory;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsCurrentlyPlaying;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsInSameGame;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mFavoriteStatus;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPermissionLevel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsBlocked;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsMuted;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRelation;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybeActorId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybeXuid;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mMaybePlatformId;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGamerTag;
+    ::OreUI::Property<::std::string, ::std::string>                                   mGamerIcon;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mPlayingOnServerId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mPlayingOnRealmId;
+    ::OreUI::Property<::OreUI::SocialPresence, ::OreUI::SocialPresence>               mPresence;
+    ::OreUI::Property<::OreUI::PartyPresence, ::OreUI::PartyPresence>                 mPartyPresence;
+    ::OreUI::Property<::std::string, ::std::string>                                   mPresenceTitleName;
+    ::OreUI::Property<::std::string, ::std::string>                                   mPresenceMessage;
+    ::OreUI::Property<::Social::TitleHistory, ::Social::TitleHistory>                 mTitleHistory;
+    ::OreUI::Property<bool, bool>                                                     mIsCurrentlyPlaying;
+    ::OreUI::Property<bool, bool>                                                     mIsInSameGame;
+    ::OreUI::Property<::RelationshipStatus, ::RelationshipStatus>                     mFavoriteStatus;
+    ::OreUI::Property<::std::optional<::PlayerPermissionLevel>, ::std::optional<::PlayerPermissionLevel>>
+                                                                                        mPermissionLevel;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>                     mIsBlocked;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>>                     mIsMuted;
+    ::OreUI::Property<::Social::RelationToCurrentUser, ::Social::RelationToCurrentUser> mRelation;
     // NOLINTEND
 
 public:

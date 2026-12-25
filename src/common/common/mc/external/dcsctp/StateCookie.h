@@ -2,15 +2,13 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class TSNTag; }
 namespace dcsctp { class TieTagTag; }
 namespace dcsctp { class VerificationTagTag; }
 namespace dcsctp { struct Capabilities; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

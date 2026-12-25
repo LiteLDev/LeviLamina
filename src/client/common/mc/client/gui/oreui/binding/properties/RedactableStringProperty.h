@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/safety/RedactableString.h"
@@ -23,7 +24,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>  mProperty;
+    ::OreUI::Property<::std::string, ::std::string>   mProperty;
     ::Bedrock::Safety::RedactableString               mRedactableString;
     ::Bedrock::NotNullNonOwnerPtr<::ProfanityContext> mProfanityContext;
     ::Bedrock::PubSub::Subscription                   mProfanityToggleSubscription;

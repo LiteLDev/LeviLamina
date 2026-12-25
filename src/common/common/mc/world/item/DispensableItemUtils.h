@@ -7,6 +7,7 @@
 #if defined(LL_PLAT_A)
 #include "mc/deps/shared_types/legacy/actor/ArmorSlot.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -16,7 +17,6 @@ class BlockSource;
 class Container;
 class Level;
 class Mob;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace DispensableItemUtils {

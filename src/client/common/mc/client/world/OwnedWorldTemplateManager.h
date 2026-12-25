@@ -7,6 +7,7 @@
 #include "mc/client/world/DownloadWorldTemplateError.h"
 #include "mc/client/world/DownloadableTemplateManagerBase.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -25,6 +26,7 @@ class IToastManager;
 class ImportContext;
 class ResourcePackManager;
 class WorldTemplateManager;
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace World { struct OwnedWorldTemplateData; }
 // clang-format on
@@ -36,17 +38,17 @@ public:
     // member variables
     // NOLINTBEGIN
     ::std::map<::std::string, ::std::function<void(::std::optional<::World::DownloadWorldTemplateError>)>>
-                                                            mDownloadCallbacks;
-    ::IStoreCatalogRepository&                              mStoreCatalogRepository;
-    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>   mWorldTemplateManager;
-    ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>           mFileArchiver;
-    ::Bedrock::NotNullNonOwnerPtr<::ExternalContentManager> mContentManager;
-    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>    mEntitlementManager;
-    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>            mAppPlatform;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(88, 128)>         mRefreshPublishder;
-    ::Bedrock::PubSub::Subscription                         mTemplateManagerModificationSubscription;
-    ::std::vector<::World::OwnedWorldTemplateData>          mOwnedTemplateDataList;
-    ::std::vector<::World::OwnedWorldTemplateData>          mTemporaryOwnedTemplateDataList;
+                                                                                           mDownloadCallbacks;
+    ::IStoreCatalogRepository&                                                             mStoreCatalogRepository;
+    ::Bedrock::NotNullNonOwnerPtr<::WorldTemplateManager>                                  mWorldTemplateManager;
+    ::Bedrock::NotNullNonOwnerPtr<::FileArchiver>                                          mFileArchiver;
+    ::Bedrock::NotNullNonOwnerPtr<::ExternalContentManager>                                mContentManager;
+    ::Bedrock::NotNullNonOwnerPtr<::IEntitlementManager>                                   mEntitlementManager;
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform>                                           mAppPlatform;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mRefreshPublishder;
+    ::Bedrock::PubSub::Subscription                mTemplateManagerModificationSubscription;
+    ::std::vector<::World::OwnedWorldTemplateData> mOwnedTemplateDataList;
+    ::std::vector<::World::OwnedWorldTemplateData> mTemporaryOwnedTemplateDataList;
     ::std::function<void(::std::optional<::ImportFailure>, ::std::string const&)> mImportTemplateCallback;
     ::std::shared_ptr<::CatalogCollection>                                        mCatalogCollection;
     ::std::shared_ptr<::ImportContext>                                            mImportContext;

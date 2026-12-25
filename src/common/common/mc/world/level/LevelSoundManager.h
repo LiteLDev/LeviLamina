@@ -9,6 +9,7 @@
 #include "mc/deps/core/math/Vec3.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/Owner.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/nether_net/NetworkID.h"
@@ -31,7 +32,9 @@
 #include "mc/network/packet/sound_data_event/SetVolume.h"
 #include "mc/network/packet/sound_data_event/Stop.h"
 #include "mc/platform/UUID.h"
+#include "mc/platform/brstd/associative_adapter.h"
 #include "mc/platform/brstd/flat_set.h"
+#include "mc/platform/brstd/no_mapped_container_t.h"
 #include "mc/sound/SoundEventIdentifier.h"
 #include "mc/world/level/ILevelSoundManagerConnector.h"
 #include "mc/world/level/ServerAudioContentRegistry.h"
@@ -49,12 +52,11 @@ class IPlayerDimensionTransferConnector;
 class LevelEventCoordinator;
 class PacketSender;
 class Player;
-#if defined(LL_PLAT_A)
 class ServerSoundDefinitionRegistry;
-#endif
 class ServerSoundInstance;
 class SoundPlayerInterface;
 namespace Bedrock::PubSub { template <typename T0> class Connector; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct BroadcastOptions;
 #if defined(LL_PLAT_A)
 struct ClientboundUpdateSoundDataPacketPayload;
@@ -177,7 +179,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 88)>              mServerSoundDefinitionRegistry;
+    ::Bedrock::Owner<::ServerSoundDefinitionRegistry>            mServerSoundDefinitionRegistry;
     ::ServerAudioContentRegistry                                 mServerAudioContentRegistry;
     ::ServerSoundInstanceManager                                 mServerSoundInstanceManager;
     ::Bedrock::NonOwnerPointer<::SoundPlayerInterface>           mSoundPlayer;
@@ -190,18 +192,27 @@ public:
         ::LevelSoundManager::QueuedSoundBroadcastPacket,
         ::LevelSoundManager::QueuedSoundBroadcastUserIdPacket,
         ::LevelSoundManager::QueuedSoundBroadcastMultipleUserIdsPacket>>
-                                                    mSoundPacketQueue;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnLevelSoundEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnLevelSoundEventWithVolumeAndPitch;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnStopLevelSoundEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnStopAllLevelSoundsEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnStopMusicEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnRecordStartedEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnRecordStoppedEvent;
-    ::Bedrock::PubSub::Subscription                 mOnPlayerDisconnectedSubscription;
-    ::Bedrock::PubSub::Subscription                 mOnPlayerConnectedSubscription;
-    ::Bedrock::PubSub::Subscription                 mOnPlayerLeftDimensionSubscription;
-    ::Bedrock::PubSub::Subscription                 mOnPauseStateChangeSubscription;
+        mSoundPacketQueue;
+    ::Bedrock::PubSub::Publisher<
+        void(::SoundEventIdentifier const&, ::Vec3 const&, int, ::ActorSoundIdentifier const&, bool),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnLevelSoundEvent;
+    ::Bedrock::PubSub::Publisher<void(::PlaySoundOptions const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnLevelSoundEventWithVolumeAndPitch;
+    ::Bedrock::PubSub::Publisher<void(::std::string const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                                                                           mOnStopLevelSoundEvent;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnStopAllLevelSoundsEvent;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0> mOnStopMusicEvent;
+    ::Bedrock::PubSub::
+        Publisher<void(::BlockPos const&, ::ServerSoundHandle), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnRecordStartedEvent;
+    ::Bedrock::PubSub::Publisher<void(::ServerSoundHandle), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                                    mOnRecordStoppedEvent;
+    ::Bedrock::PubSub::Subscription mOnPlayerDisconnectedSubscription;
+    ::Bedrock::PubSub::Subscription mOnPlayerConnectedSubscription;
+    ::Bedrock::PubSub::Subscription mOnPlayerLeftDimensionSubscription;
+    ::Bedrock::PubSub::Subscription mOnPauseStateChangeSubscription;
     // NOLINTEND
 
 public:

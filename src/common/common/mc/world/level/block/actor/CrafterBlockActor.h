@@ -23,6 +23,7 @@ class DataLoadHelper;
 class ILevel;
 class Level;
 class SaveContext;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class CrafterBlockActor : public ::DispenserBlockActor {

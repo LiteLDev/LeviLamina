@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/FacetBase_DEPRECATED.h"
 #include "mc/client/gui/oreui/binding/FacetTaskState.h"
+#include "mc/client/gui/oreui/binding/FacetTaskTracker.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/SeeMoreRouteData.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/MarketplaceWorldTemplateDataBindings.h"
 #include "mc/client/gui/oreui/binding/facets/vanilla/data/RatingDataBindings.h"
@@ -34,7 +35,7 @@ public:
     ::Bedrock::NotNullNonOwnerPtr<::OreUI::IResourceAllowList>   mResourceAllowList;
     ::std::vector<::OreUI::MarketplaceWorldTemplateDataBindings> mFeaturedWorldTemplates;
     ::std::optional<::OreUI::SeeMoreRouteData>                   mSeeMoreRouteData;
-    ::ll::UntypedStorage<4, 12>                                  mRefreshTask;
+    ::OreUI::FacetTaskTracker<::std::monostate>                  mRefreshTask;
     // NOLINTEND
 
 public:

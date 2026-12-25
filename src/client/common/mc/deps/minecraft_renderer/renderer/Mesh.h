@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/debug/brstd/static_vector.h"
 #include "mc/deps/core_graphics/enums/PrimitiveMode.h"
 #include "mc/deps/minecraft_renderer/renderer/MeshData.h"
 #include "mc/deps/minecraft_renderer/renderer/MeshDebugString.h"
@@ -14,6 +13,7 @@
 
 // auto generated forward declare list
 // clang-format off
+namespace brstd { template <typename T0, uint64 T1> class static_vector; }
 namespace dragon { struct RenderMetadata; }
 namespace dragon::mesh { class Mesh; }
 namespace mce { class MaterialPtr; }

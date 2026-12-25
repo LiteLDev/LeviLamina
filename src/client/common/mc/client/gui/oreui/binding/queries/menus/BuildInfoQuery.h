@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/threading/EnableQueueForThread.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -21,9 +22,9 @@ class BuildInfoQuery : public ::OreUI::QueryBase<::OreUI::BuildInfoQuery>,
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mTreatments;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mCanCopyToClipboard;
-    ::Bedrock::PubSub::Subscription                  mTreatmentChangedSubscription;
+    ::OreUI::Property<::std::string, ::std::string> mTreatments;
+    ::OreUI::Property<bool, bool>                   mCanCopyToClipboard;
+    ::Bedrock::PubSub::Subscription                 mTreatmentChangedSubscription;
     // NOLINTEND
 
 public:

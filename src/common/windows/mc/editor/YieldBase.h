@@ -17,7 +17,7 @@ struct YieldBase<::Editor::CoroutineStatus> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 48> mUnk495860;
+    ::ll::UntypedStorage<8, 48> mUnk67f93c;
     // NOLINTEND
 
 public:

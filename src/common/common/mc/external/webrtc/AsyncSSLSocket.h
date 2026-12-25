@@ -3,15 +3,15 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_A)
-#include "mc/external/webrtc/ArrayView.h"
-#endif
 #include "mc/external/webrtc/BufferedReadAdapter.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class Socket; }
 namespace webrtc { class SocketAddress; }
+#if defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#endif
 // clang-format on
 
 namespace webrtc {

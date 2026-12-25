@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/v1_19_40/item/ItemCategory.h"
 
 // auto generated forward declare list
@@ -16,7 +17,7 @@ struct ItemDescription {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                               mIdentifier;
+    ::SharedTypes::Identifier<(::SharedTypes::AssetType)10>                      mIdentifier;
     ::std::optional<::SharedTypes::v1_19_40::ItemCategory::CreativeItemCategory> mCategory;
     // NOLINTEND
 

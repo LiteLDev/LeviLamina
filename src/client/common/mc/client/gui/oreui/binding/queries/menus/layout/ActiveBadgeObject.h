@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/store/services/BadgeType.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,7 +19,10 @@ class ActiveBadgeObject : public ::OreUI::PropertyObject<::OreUI::ActiveBadgeObj
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mType;
+    ::OreUI::Property<
+        ::std::optional<::Bedrock::Services::layout::model::BadgeType>,
+        ::std::optional<::Bedrock::Services::layout::model::BadgeType>>
+        mType;
     // NOLINTEND
 
 public:

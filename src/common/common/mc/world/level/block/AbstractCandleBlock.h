@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/block/BlockType.h"
 
 // auto generated forward declare list
@@ -14,7 +15,6 @@ class BlockSource;
 class Material;
 class Vec3;
 namespace BlockEvents { class BlockQueuedTickEvent; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct BlockAnimateTickData;
 struct Brightness;
 // clang-format on

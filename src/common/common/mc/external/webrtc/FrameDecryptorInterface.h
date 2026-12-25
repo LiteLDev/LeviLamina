@@ -4,10 +4,16 @@
 
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
-#include "mc/external/webrtc/ArrayView.h"
 #include "mc/external/webrtc/MediaType.h"
 #endif
 #include "mc/external/webrtc/RefCountInterface.h"
+
+// auto generated forward declare list
+// clang-format off
+#if !defined(LL_PLAT_A)
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+#endif
+// clang-format on
 
 namespace webrtc {
 

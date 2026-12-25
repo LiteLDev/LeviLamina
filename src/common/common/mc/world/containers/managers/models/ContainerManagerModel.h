@@ -59,7 +59,8 @@ public:
                                                                              mInformControllerOfDestructionCallbacks;
     ::ContainerScreenContext                                                 mScreenContext;
     ::std::unordered_map<::std::string, ::std::shared_ptr<::ContainerModel>> mContainers;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)>                          mOnDynamicContainerChangePublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnDynamicContainerChangePublisher;
     // NOLINTEND
 
 public:

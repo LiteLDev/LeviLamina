@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakHandleFromThis.h"
 
 // auto generated forward declare list
@@ -10,7 +11,6 @@
 class BaseBlockLocationIterator;
 namespace ScriptModuleMinecraft { class ScriptBlockVolumeIterable; }
 namespace Scripting { struct ClassBinding; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -20,8 +20,8 @@ class ScriptBlockLocationIterator
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>                    mStrongTypedIterableHandle;
-    ::std::unique_ptr<::BaseBlockLocationIterator> mIterator;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockVolumeIterable> mStrongTypedIterableHandle;
+    ::std::unique_ptr<::BaseBlockLocationIterator>                                           mIterator;
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/util/Random.h"
 #include "mc/util/random/XoroshiroRandom.h"
-#include "mc/world/level/DividedPos2d.h"
 #include "mc/world/level/levelgen/WorldGenerator.h"
 #include "mc/world/level/levelgen/density/DensityCalculators.h"
 #include "mc/world/level/levelgen/synth/PerlinSimplexNoise.h"
@@ -27,6 +26,7 @@ class DensityFunctionRegistry;
 class Dimension;
 class LevelChunk;
 struct DensityFunctionPtr;
+template <uint T0> class DividedPos2d;
 // clang-format on
 
 class DensityFunctionWorldGenerator : public ::WorldGenerator {

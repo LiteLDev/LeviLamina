@@ -3,16 +3,22 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/world/inventory/network/TypedServerNetId.h"
 #include "mc/world/item/enchanting/ItemEnchants.h"
+
+// auto generated forward declare list
+// clang-format off
+struct RecipeNetIdTag;
+// clang-format on
 
 struct ItemEnchantOption {
 public:
     // member variables
     // NOLINTBEGIN
-    int                        mCost;
-    ::ItemEnchants             mEnchants;
-    ::std::string              mEnchantName;
-    ::ll::UntypedStorage<4, 4> mEnchantNetId;
+    int            mCost;
+    ::ItemEnchants mEnchants;
+    ::std::string  mEnchantName;
+    ::RecipeNetId  mEnchantNetId;
     // NOLINTEND
 
 public:

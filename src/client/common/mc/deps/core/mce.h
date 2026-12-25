@@ -23,6 +23,7 @@
 #if defined(LL_PLAT_A)
 #include "mc/external/render_dragon/texture_decoder/texd/CompressionScheme.h"
 #endif
+#include "mc/external/render_dragon/texture_streaming/texture_cache/TextureCache.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -31,6 +32,7 @@ namespace Json { class Value; }
 namespace dragon { class ResolvedTextureResource; }
 namespace dragon { struct ResolvedIndexBufferResource; }
 namespace dragon { struct ResolvedVertexBufferResource; }
+namespace dragon::texturestreaming { struct DragonTextureCacheContext; }
 namespace mce { class Buffer; }
 namespace mce { class RenderDevice; }
 namespace mce { struct BufferResourceService; }
@@ -122,6 +124,10 @@ MCNAPI ::std::string MakeBuiltInPropertyAlias(::std::string const& alias);
 MCNAPI ::std::string getGraphicsCapabilitiesJsonString();
 
 MCNAPI ::mce::GraphicsDeviceInformation getGraphicsDeviceInformation();
+
+MCNAPI ::dragon::texturestreaming::TextureCache<
+    ::dragon::texturestreaming::DragonTextureCacheContext>::TextureCacheDiskStats
+getTextureCacheDiskStats();
 
 MCNAPI bool getTextureCacheEnabled();
 

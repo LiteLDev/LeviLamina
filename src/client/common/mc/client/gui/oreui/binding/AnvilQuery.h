@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,11 +20,11 @@ class AnvilQuery : public ::OreUI::QueryBase<::OreUI::AnvilQuery> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mCostText;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mCostSentiment;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mShouldCrossOutIconBeVisible;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>               mPreviewItemName;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mHasInputItem;
+    ::OreUI::Property<::std::string, ::std::string>                mCostText;
+    ::OreUI::Property<::std::string, ::std::string>                mCostSentiment;
+    ::OreUI::Property<bool, bool>                                  mShouldCrossOutIconBeVisible;
+    ::OreUI::Property<::std::string, ::std::string>                mPreviewItemName;
+    ::OreUI::Property<bool, bool>                                  mHasInputItem;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

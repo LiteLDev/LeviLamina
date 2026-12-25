@@ -3,8 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-#include "mc/external/webrtc/BufferT.h"
 #if defined(LL_PLAT_A)
 #include "mc/external/webrtc/KeyType.h"
 #endif
@@ -24,6 +22,8 @@ namespace webrtc { class FieldTrialsView; }
 namespace webrtc { class SSLCertChain; }
 namespace webrtc { class SSLIdentity; }
 namespace webrtc { class StreamInterface; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
 #if defined(LL_PLAT_A)
 struct ssl_ctx_st;
 #endif

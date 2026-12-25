@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
 #include "mc/deps/shared_types/v1_21_20/structure/template_pool/Description.h"
 
 // auto generated forward declare list
@@ -20,7 +21,7 @@ public:
     // NOLINTBEGIN
     ::SharedTypes::v1_21_20::JigsawStructureTemplatePool::Description                        mDescription;
     ::std::vector<::SharedTypes::v1_21_20::JigsawStructureTemplatePool::TemplatePoolElement> mElements;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)>                                           mFallback;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)15>                                   mFallback;
     // NOLINTEND
 
 public:

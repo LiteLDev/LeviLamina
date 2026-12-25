@@ -72,7 +72,7 @@ public:
         // member variables
         // NOLINTBEGIN
         ::ContainerEnumName const                                                mContainerName;
-        ::ll::UntypedStorage<4, 4>                                               mContainerRuntimeId;
+        ::ContainerRuntimeId const                                               mContainerRuntimeId;
         ::std::vector<::std::pair<::ItemStackLegacyRequestId, ::ItemStackNetId>> mSlots;
         // NOLINTEND
 
@@ -123,8 +123,8 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        uchar                      mSlot;
-        ::ll::UntypedStorage<4, 4> mServerNetId;
+        uchar            mSlot;
+        ::ItemStackNetId mServerNetId;
         // NOLINTEND
     };
 
@@ -170,9 +170,9 @@ public:
     // NOLINTBEGIN
     ::Player&                    mPlayer;
     ::ItemStackNetManagerServer& mItemStackNetManager;
-    ::ll::UntypedStorage<4, 4>   mPlayerArmorContainerRuntimeId;
-    ::ll::UntypedStorage<4, 4>   mPlayerHandContainerRuntimeId;
-    ::ll::UntypedStorage<4, 4>   mPlayerUIContainerRuntimeId;
+    ::ContainerRuntimeId const   mPlayerArmorContainerRuntimeId;
+    ::ContainerRuntimeId const   mPlayerHandContainerRuntimeId;
+    ::ContainerRuntimeId const   mPlayerUIContainerRuntimeId;
     ::std::array<::ItemStackRequestActionHandler::PlayerLegacyRequestSlotIdAssignment, 3> mPlayerLegacyRequests;
     ::std::chrono::steady_clock::time_point                                               mLastTime;
     ::WeakRef<::EntityContext>                                                            mCurrentRequestScreen;

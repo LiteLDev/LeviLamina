@@ -2,14 +2,17 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/shared_types/util/Reference.h"
+
 namespace SharedTypes::v1_21_20::PoolAliases {
 
 struct Direct {
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::string                                  mAlias;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mTarget;
+    ::std::string                                          mAlias;
+    ::SharedTypes::Reference<(::SharedTypes::AssetType)15> mTarget;
     // NOLINTEND
 
 public:

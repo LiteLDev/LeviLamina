@@ -6,6 +6,7 @@
 #include "mc/client/sound/LoopSoundStage.h"
 #include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/ecs/WeakEntityRef.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/actor/player/PlayerListener.h"
 #include "mc/world/level/biome/BiomeIdType.h"
 
@@ -15,7 +16,6 @@ class BlockPos;
 class Player;
 class SoundMapping;
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct BrightnessPair;
 #if defined(LL_PLAT_A)
 struct Sound;

@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/copyable_function.h"
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/ContainerID.h"
 #include "mc/world/gamemode/entity_attack/ValidationMode.h"
 #include "mc/world/item/HandSlot.h"
@@ -18,8 +20,6 @@ class InventoryAction;
 class ItemStack;
 class NetworkItemStackDescriptor;
 class Vec3;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-namespace brstd { template <typename T0> class copyable_function; }
 struct DepenetrationComponent;
 struct PlayerInventorySlotData;
 // clang-format on

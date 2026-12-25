@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/shared_types/util/Identifier.h"
 #include "mc/deps/shared_types/v1_21_110/biome/BiomeComponents.h"
 
 // auto generated forward declare list
@@ -33,7 +34,7 @@ public:
         public:
             // member variables
             // NOLINTBEGIN
-            ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mIdentifier;
+            ::SharedTypes::Identifier<(::SharedTypes::AssetType)3> mIdentifier;
             // NOLINTEND
 
         public:

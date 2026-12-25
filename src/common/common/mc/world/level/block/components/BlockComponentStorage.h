@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/platform/brstd/flat_map.h"
+#include "mc/platform/brstd/flat_set.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -53,8 +54,12 @@ public:
         ::std::less<::Bedrock::typeid_t<void>>,
         ::std::vector<::Bedrock::typeid_t<void>>,
         ::std::vector<::std::unique_ptr<::BlockComponentStorage::ComponentBase>>>
-                                                     mComponents;
-    ::ll::UntypedStorage<8, 24>                      mStatelessComponents;
+        mComponents;
+    ::brstd::flat_set<
+        ::Bedrock::typeid_t<void>,
+        ::std::less<::Bedrock::typeid_t<void>>,
+        ::std::vector<::Bedrock::typeid_t<void>>>
+                                                     mStatelessComponents;
     bool                                             mAllowModifyingComponents;
     bool                                             mAllowComponentReplacement;
     bool                                             mAllowTryGetComponentBeforeFinalization;

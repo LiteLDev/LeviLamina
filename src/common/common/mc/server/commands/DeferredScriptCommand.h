@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/script_engine/scripting/Promise.h"
 #include "mc/server/commands/DeferredCommandBase.h"
 
 // auto generated forward declare list
@@ -13,7 +14,6 @@ class MinecraftCommands;
 class ScriptCommandOutput;
 namespace ScriptModuleMinecraft { struct ScriptCommandError; }
 namespace ScriptModuleMinecraft { struct ScriptCommandResult; }
-namespace Scripting { template <typename T0, typename... T1> class Promise; }
 namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
@@ -24,7 +24,10 @@ public:
     ::std::unique_ptr<::ScriptCommandOutput> mScriptCommandOutput;
     ::std::unique_ptr<::CommandContext>      mCommandContext;
     ::Scripting::WeakLifetimeScope           mScope;
-    ::ll::UntypedStorage<8, 80>              mPromise;
+    ::Scripting::Promise<
+        ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptCommandResult>,
+        ::ScriptModuleMinecraft::ScriptCommandError>
+        mPromise;
     // NOLINTEND
 
 public:

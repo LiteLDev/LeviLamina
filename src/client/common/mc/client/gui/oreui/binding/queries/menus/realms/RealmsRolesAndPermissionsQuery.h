@@ -4,6 +4,14 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
+#include "mc/client/gui/oreui/binding/queries/menus/realms/PlayerRoleWithActionsListData.h"
+#include "mc/client/realms/FetchAllRealmsRolesAndActionsForCurrentUserState.h"
+#include "mc/client/realms/PlayerPermission.h"
+#include "mc/client/realms/PlayerRole.h"
+#include "mc/client/realms/PlayerRoleActions.h"
+#include "mc/client/realms/RolesAndPermissionsState.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,14 +26,18 @@ class RealmsRolesAndPermissionsQuery : public ::OreUI::QueryBase<::OreUI::Realms
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Realms::RealmsRolesAndPermissions> mRolesAndPermissions;
-    ::Bedrock::PubSub::Subscription                        mStateChangedSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mState;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mSelectedPlayerRole;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>       mSelectedPlayerActions;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mSelectedPlayerPermission;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)>       mCurrentUserRolesAndActionsForAllRealms;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>       mFetchCurrentUserRolesAndActionsForAllRealmsState;
+    ::std::shared_ptr<::Realms::RealmsRolesAndPermissions>                                    mRolesAndPermissions;
+    ::Bedrock::PubSub::Subscription                                                           mStateChangedSubscription;
+    ::OreUI::Property<::Realms::RolesAndPermissionsState, ::Realms::RolesAndPermissionsState> mState;
+    ::OreUI::Property<::Realms::PlayerRole, ::Realms::PlayerRole>                             mSelectedPlayerRole;
+    ::OreUI::PropertyVector<::Realms::PlayerRoleActions, ::Realms::PlayerRoleActions>         mSelectedPlayerActions;
+    ::OreUI::Property<::Realms::PlayerPermission, ::Realms::PlayerPermission>                 mSelectedPlayerPermission;
+    ::OreUI::PropertyVector<::OreUI::PlayerRoleWithActionsListData, ::OreUI::PlayerRoleWithActionsListData>
+        mCurrentUserRolesAndActionsForAllRealms;
+    ::OreUI::Property<
+        ::Realms::FetchAllRealmsRolesAndActionsForCurrentUserState,
+        ::Realms::FetchAllRealmsRolesAndActionsForCurrentUserState>
+        mFetchCurrentUserRolesAndActionsForAllRealmsState;
     // NOLINTEND
 
 public:

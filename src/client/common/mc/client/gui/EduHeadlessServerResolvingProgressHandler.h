@@ -23,18 +23,18 @@ class EduHeadlessServerResolvingProgressHandler : public ::EmptyProgressHandler 
 public:
     // member variables
     // NOLINTBEGIN
-    ::LoadingState                                 mLoadingState;
-    ::Social::EduDedicatedServerDetails            mDetails;
-    ::std::string                                  mPasscode;
-    ::std::shared_ptr<::PlayScreenModel>           mPlayScreenModel;
-    ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64> mReopenPasscodeEntry;
-    ::TaskGroup                                    mTaskGroup;
-    ::Social::EduResponseError                     mError;
-    ::Social::EduJoinServerResponse                mJoinResponse;
-    ::Social::EduServerProgressRetryResult         mRetryResult;
-    ::std::string                                  mTitleText;
-    ::std::string                                  mProgressText;
-    ::std::string                                  mPreviousProgressText;
+    ::LoadingState                         mLoadingState;
+    ::Social::EduDedicatedServerDetails    mDetails;
+    ::std::string                          mPasscode;
+    ::std::shared_ptr<::PlayScreenModel>   mPlayScreenModel;
+    ::brstd::move_only_function<void()>    mReopenPasscodeEntry;
+    ::TaskGroup                            mTaskGroup;
+    ::Social::EduResponseError             mError;
+    ::Social::EduJoinServerResponse        mJoinResponse;
+    ::Social::EduServerProgressRetryResult mRetryResult;
+    ::std::string                          mTitleText;
+    ::std::string                          mProgressText;
+    ::std::string                          mPreviousProgressText;
     // NOLINTEND
 
 public:

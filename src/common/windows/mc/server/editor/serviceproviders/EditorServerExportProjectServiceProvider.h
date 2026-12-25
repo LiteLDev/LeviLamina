@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/world/level/FileArchiver.h"
 
 // auto generated forward declare list
@@ -11,6 +10,7 @@
 class LevelData;
 namespace Bedrock::PubSub { class Subscription; }
 namespace Core { class Path; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 // clang-format on
 

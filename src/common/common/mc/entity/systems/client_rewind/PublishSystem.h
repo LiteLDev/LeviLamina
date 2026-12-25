@@ -3,8 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -12,9 +13,7 @@
 // auto generated forward declare list
 // clang-format off
 class ReplayStateComponent;
-#if !defined(LL_PLAT_S)
 class StrictEntityContext;
-#endif
 class StrictExecutionContextBase;
 struct ActorDataBoundingBoxComponent;
 struct ActorDataFlagComponent;
@@ -24,20 +23,16 @@ struct ActorDataSeatOffsetComponent;
 struct InterpolateMovementNeededComponent;
 struct ReplayStateTrackerComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
-#if !defined(LL_PLAT_S)
 template <typename T0> class Optional;
-#endif
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -72,8 +67,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 64> mView;
-        ::ll::UntypedStorage<8, 24> mTracked;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::InterpolateMovementNeededComponent>,
+            ::ReplayStateComponent,
+            ::ReplayStateTrackerComponent>
+            mView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::ActorDataFlagComponent const,
+            ::Optional<::ActorDataHorseFlagComponent const>,
+            ::Optional<::ActorDataJumpDurationComponent const>,
+            ::Optional<::ActorDataBoundingBoxComponent const>,
+            ::Optional<::ActorDataSeatOffsetComponent const>>
+            mTracked;
         // NOLINTEND
 
     public:

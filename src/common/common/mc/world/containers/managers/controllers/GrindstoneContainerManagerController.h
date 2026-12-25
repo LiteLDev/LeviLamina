@@ -43,6 +43,9 @@ class ItemStackBase;
 struct AutoPlaceItem;
 struct AutoPlaceResult;
 struct CreateContainerItemScope;
+#if defined(LL_PLAT_S)
+struct ItemStackNetIdTag;
+#endif
 struct ItemTransferAmount;
 struct SelectedSlotInfo;
 // clang-format on

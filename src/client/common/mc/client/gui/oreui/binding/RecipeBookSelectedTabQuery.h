@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/world/containers/ContainerEnumName.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -19,7 +21,7 @@ class RecipeBookSelectedTabQuery : public ::OreUI::QueryBase<::OreUI::RecipeBook
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mSelectedContainer;
+    ::OreUI::Property<::ContainerEnumName, ::ContainerEnumName>    mSelectedContainer;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

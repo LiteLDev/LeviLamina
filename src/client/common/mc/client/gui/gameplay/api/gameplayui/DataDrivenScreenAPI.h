@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/gameplay/api/gameplayui/DataDrivenScreenInfo.h"
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #if defined(LL_PLAT_C)
 #include "mc/ui/DataDrivenScreenClosedReason.h"
 #endif
@@ -14,6 +15,7 @@ class PacketSender;
 #if defined(LL_PLAT_A)
 namespace Bedrock::PubSub { class Subscription; }
 #endif
+namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
 // clang-format on
 
 namespace GameplayUI {
@@ -40,10 +42,14 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>      mShowDataDrivenScreenPublisher;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(40, 48)>      mClientSideClosePublisher;
-    ::std::optional<::GameplayUI::DataDrivenScreenInfo> mCurrentScreen;
-    ::PacketSender*                                     mPacketSender;
+    ::Bedrock::PubSub::Publisher<
+        void(::std::optional<::std::string>, ::std::optional<uint>),
+        ::Bedrock::PubSub::ThreadModel::SingleThreaded,
+        0>
+        mShowDataDrivenScreenPublisher;
+    ::Bedrock::PubSub::Publisher<void(), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0> mClientSideClosePublisher;
+    ::std::optional<::GameplayUI::DataDrivenScreenInfo>                                     mCurrentScreen;
+    ::PacketSender*                                                                         mPacketSender;
     // NOLINTEND
 
 public:

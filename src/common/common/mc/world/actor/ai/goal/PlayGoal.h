@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/world/actor/TempEPtr.h"
 #include "mc/world/actor/ai/goal/BaseGoal.h"
 
 // auto generated forward declare list
@@ -27,7 +28,7 @@ public:
     int                            mFollowDistanceInBlocksSquared;
     int                            mCurrentPlayDurationTicks;
     ::Mob&                         mMob;
-    ::ll::UntypedStorage<8, 40>    mFollowFriend;
+    ::TempEPtr<::Mob>              mFollowFriend;
     // NOLINTEND
 
 public:

@@ -8,121 +8,33 @@
 namespace ApplicationSignal { struct ClipboardCopyData; }
 namespace ApplicationSignal { struct ClipboardData; }
 #endif
-namespace PlayerReportingSignal { struct GetReportJsonFunctionData; }
-namespace PlayerReportingSignal { struct JsonData; }
-namespace PlayerReportingSignal { struct ReportFunctionData; }
-namespace PlayerReportingSignal { struct StringData; }
 // clang-format on
 
 namespace Bedrock {
 
 template <typename T0>
-class SignalPayloadRef {};
-
-template <>
-class SignalPayloadRef<::PlayerReportingSignal::GetReportJsonFunctionData>
-: public ::ll::IndirectReturn<SignalPayloadRef<::PlayerReportingSignal::GetReportJsonFunctionData>> {
+class SignalPayloadRef : public ::ll::IndirectReturn<SignalPayloadRef<T0>> {
 public:
-    // SignalPayloadRef<PlayerReportingSignal::GetReportJsonFunctionData> inner types define
-    using PayloadType = ::PlayerReportingSignal::GetReportJsonFunctionData;
+    // SignalPayloadRef inner types define
+    using PayloadType = T0;
 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk49709d;
+    ::ll::UntypedStorage<8, 8> mUnkacc096;
     // NOLINTEND
 
 public:
     // special member functions without symbols
     // NOLINTBEGIN
-    explicit SignalPayloadRef(::PlayerReportingSignal::GetReportJsonFunctionData const*);
+    explicit SignalPayloadRef(T0 const*);
     // NOLINTEND
 
 public:
     // prevent constructor by default
     // NOLINTBEGIN
     SignalPayloadRef& operator=(SignalPayloadRef const&);
-    SignalPayloadRef();
-    // NOLINTEND
-};
 
-template <>
-class SignalPayloadRef<::PlayerReportingSignal::JsonData>
-: public ::ll::IndirectReturn<SignalPayloadRef<::PlayerReportingSignal::JsonData>> {
-public:
-    // SignalPayloadRef<PlayerReportingSignal::JsonData> inner types define
-    using PayloadType = ::PlayerReportingSignal::JsonData;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkdf897d;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit SignalPayloadRef(::PlayerReportingSignal::JsonData const*);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    SignalPayloadRef& operator=(SignalPayloadRef const&);
-    SignalPayloadRef();
-    // NOLINTEND
-};
-
-template <>
-class SignalPayloadRef<::PlayerReportingSignal::ReportFunctionData>
-: public ::ll::IndirectReturn<SignalPayloadRef<::PlayerReportingSignal::ReportFunctionData>> {
-public:
-    // SignalPayloadRef<PlayerReportingSignal::ReportFunctionData> inner types define
-    using PayloadType = ::PlayerReportingSignal::ReportFunctionData;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnkec0a02;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit SignalPayloadRef(::PlayerReportingSignal::ReportFunctionData const*);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    SignalPayloadRef& operator=(SignalPayloadRef const&);
-    SignalPayloadRef();
-    // NOLINTEND
-};
-
-template <>
-class SignalPayloadRef<::PlayerReportingSignal::StringData>
-: public ::ll::IndirectReturn<SignalPayloadRef<::PlayerReportingSignal::StringData>> {
-public:
-    // SignalPayloadRef<PlayerReportingSignal::StringData> inner types define
-    using PayloadType = ::PlayerReportingSignal::StringData;
-
-public:
-    // member variables
-    // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnka8e9e7;
-    // NOLINTEND
-
-public:
-    // special member functions without symbols
-    // NOLINTBEGIN
-    explicit SignalPayloadRef(::PlayerReportingSignal::StringData const*);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    SignalPayloadRef& operator=(SignalPayloadRef const&);
     SignalPayloadRef();
     // NOLINTEND
 };
@@ -164,7 +76,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnke558e7;
+    ::ll::UntypedStorage<8, 8> mUnkacc096;
     // NOLINTEND
 
 public:
@@ -193,7 +105,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 8> mUnk7cf318;
+    ::ll::UntypedStorage<8, 8> mUnkacc096;
     // NOLINTEND
 
 public:

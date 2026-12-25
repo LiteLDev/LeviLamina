@@ -3,6 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 #include "mc/platform/threading/SpinLockImpl.h"
 #include "mc/world/level/chunk/DirtyTicksCounter.h"
 #if !defined(LL_PLAT_S)
@@ -26,9 +29,6 @@ class SubChunkBrightnessStorage;
 #endif
 class SubChunkPos;
 namespace ChunkVolume { template <typename T0> class SubVolumeViewOf; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 struct DeserializationChanges;
 #if defined(LL_PLAT_A)
 template <typename T0> class BlockDataFetchResult;

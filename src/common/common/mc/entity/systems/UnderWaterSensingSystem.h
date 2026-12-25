@@ -3,6 +3,8 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
+#include "mc/deps/ecs/strict/EntityModifier.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/GetAttachPositionViews.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
@@ -38,7 +40,6 @@ struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
 template <typename T0> class Optional;
-template <typename... T0> class EntityModifier;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
@@ -60,10 +61,15 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 56>   mView;
-        ::ll::UntypedStorage<8, 16>   mModifier;
-        ::GetAttachPositionViews      mAttachPos;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::StateVectorComponent const,
+            ::UpdateWaterStateRequestComponent const,
+            ::Optional<::ActorHeadInWaterFlagComponent const>>
+                                                                                              mView;
+        ::EntityModifier<::ActorHeadInWaterFlagComponent, ::ActorHeadWasInWaterFlagComponent> mModifier;
+        ::GetAttachPositionViews                                                              mAttachPos;
+        ::ViewEachWithBlockSourceArgs                                                         mBlockSource;
         // NOLINTEND
 
     public:

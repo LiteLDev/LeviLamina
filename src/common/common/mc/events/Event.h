@@ -5,6 +5,9 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/platform/brstd/flat_map.h"
+#if defined(LL_PLAT_A)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +20,6 @@ namespace Social::Events { class CompoundMeasurement; }
 #endif
 namespace Social::Events { class Measurement; }
 namespace Social::Events { class Property; }
-#if defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 #if !defined(LL_PLAT_S)
 namespace cereal { struct ReflectionCtx; }
 #endif

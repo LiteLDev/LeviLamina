@@ -4,7 +4,12 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_S)
+#include "mc/deps/ecs/EntityId.h"
+#endif
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
@@ -56,9 +61,11 @@ template <typename T0> class IStrictTickingSystem;
 template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
+template <typename... T0> struct Exclude;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -114,7 +121,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 88>   mView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorMovementTickNeededComponent, ::MoveTowardsClosestSpaceFlagComponent>,
+            ::Exclude<::PassengerComponent>,
+            ::ActorDataFlagComponent const,
+            ::AABBShapeComponent const,
+            ::DepenetrationComponent const,
+            ::Optional<::MovementInterpolatorComponent const>,
+            ::StateVectorComponent>
+                                      mView;
         ::ViewEachWithBlockSourceArgs mBlockSource;
         ::GetCollisionShapeViews      mCollisionViews;
         // NOLINTEND

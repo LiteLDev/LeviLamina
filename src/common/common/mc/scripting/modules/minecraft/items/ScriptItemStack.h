@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/WeakTypedObjectHandle.h"
 #include "mc/world/item/ItemInstance.h"
 
 // auto generated forward declare list
@@ -21,7 +23,6 @@ namespace Scripting { struct UnsupportedAPIError; }
 namespace Scripting { struct Version; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
 namespace Scripting { template <typename T0> class Result_deprecated; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -30,10 +31,10 @@ class ScriptItemStack {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ItemInstance                 mItemInstance;
-    ::Scripting::WeakLifetimeScope mScope;
-    ::ll::UntypedStorage<8, 32>    mScriptStack;
-    ::ll::UntypedStorage<8, 32>    mItemType;
+    ::ItemInstance                                                                mItemInstance;
+    ::Scripting::WeakLifetimeScope                                                mScope;
+    ::Scripting::WeakTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>  mScriptStack;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemType> mItemType;
     ::std::
         unordered_map<::std::string, ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemComponent>>
             mAttachedComponents;

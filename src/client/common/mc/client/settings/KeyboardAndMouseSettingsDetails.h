@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/client/input/KeyboardType.h"
-#include "mc/client/settings/NumberComponent.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,6 +16,7 @@ namespace Settings { class GroupInfoComponent; }
 namespace Settings { class OptionComponent; }
 namespace Settings { class StringComponent; }
 namespace Settings { class TextComponent; }
+namespace Settings { template <typename T0> class NumberComponent; }
 namespace Settings::KeyboardAndMouseSettingsDetails { struct AdvancedLayoutConfig; }
 // clang-format on
 

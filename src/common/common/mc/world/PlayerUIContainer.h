@@ -16,6 +16,7 @@
 class ListTag;
 class SaveContext;
 class SemVersion;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class PlayerUIContainer : public ::SimpleContainer {

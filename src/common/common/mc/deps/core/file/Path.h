@@ -4,7 +4,11 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/PathBuffer.h"
-#include "mc/deps/core/string/BasicStackString.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
+// clang-format on
 
 namespace Core {
 

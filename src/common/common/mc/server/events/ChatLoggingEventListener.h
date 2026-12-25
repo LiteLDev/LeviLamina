@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/file/OutputFileStream.h"
 #include "mc/deps/core/file/PathBuffer.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/TaskGroup.h"
 #include "mc/world/events/EventListenerDispatcher.h"
 #include "mc/world/events/EventResult.h"
@@ -37,7 +38,7 @@ public:
     ::Core::PathBuffer<::std::string> mLogFilePath;
     ::Core::OutputFileStream          mLogFile;
     ::TaskGroup                       mTaskGroup;
-    ::ll::UntypedStorage<8, 16>       mPreviousFileWriteTask;
+    ::Bedrock::Threading::Async<void> mPreviousFileWriteTask;
     // NOLINTEND
 
 public:

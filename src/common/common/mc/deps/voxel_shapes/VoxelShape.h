@@ -20,10 +20,10 @@ class VoxelShape {
 public:
     // member variables
     // NOLINTBEGIN
-    ::VoxelShapes::Cells        mCells;
-    ::ll::UntypedStorage<8, 64> mXCoords;
-    ::ll::UntypedStorage<8, 64> mYCoords;
-    ::ll::UntypedStorage<8, 64> mZCoords;
+    ::VoxelShapes::Cells               mCells;
+    ::Bedrock::small_vector<float, 12> mXCoords;
+    ::Bedrock::small_vector<float, 12> mYCoords;
+    ::Bedrock::small_vector<float, 12> mZCoords;
     // NOLINTEND
 
 public:

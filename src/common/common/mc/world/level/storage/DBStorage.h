@@ -6,7 +6,9 @@
 #include "mc/common/CompactionStatus.h"
 #include "mc/deps/core/file/LevelStorageResult.h"
 #include "mc/deps/core/file/PathBuffer.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/platform/brstd/flat_set.h"
 #include "mc/world/level/storage/DBStoragePerformanceTelemetry.h"
 #include "mc/world/level/storage/LevelStorage.h"
 #include "mc/world/level/storage/LevelStorageWriteBatch.h"
@@ -18,6 +20,7 @@
 class ChunkSource;
 class CompoundTag;
 class ContentIdentity;
+class DBChunkStorage;
 class DBStorageEnvironmentChain;
 class DBStorageFolderWatcher;
 class LevelData;
@@ -27,7 +30,6 @@ class LevelStorageObserver;
 class SaveTransactionManager;
 class TaskGroup;
 class TaskResult;
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Core { class Path; }
 struct DBStorageConfig;
 struct SnapshotFilenameAndLength;
@@ -156,8 +158,8 @@ public:
     ::std::unique_ptr<::leveldb::DB>                  mDb;
     ::std::unique_ptr<::TaskGroup>                    mIOTaskGroup;
     ::std::unique_ptr<::TaskGroup>                    mCompactionTaskGroup;
-    ::ll::UntypedStorage<8, 16>                       mCompactionTask;
-    ::ll::UntypedStorage<8, 16>                       mWriteTask;
+    ::Bedrock::Threading::Async<void>                 mCompactionTask;
+    ::Bedrock::Threading::Async<void>                 mWriteTask;
     ::Core::LevelStorageResult                        mState;
     ::ContentIdentity const*                          mContentIdentity;
     ::Core::PathBuffer<::std::string>                 mFullPath;
@@ -165,21 +167,22 @@ public:
     ::std::string                                     mLevelId;
     ::std::mutex                                      mCompactionMutex;
     LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mWriteCacheMutex;
-    ::std::mutex                                                 mCacheFlushMutex;
-    ::std::chrono::steady_clock::time_point                      mLastCompactionStartTime;
-    ::std::chrono::nanoseconds                                   mCompactionInterval;
-    ::std::chrono::nanoseconds                                   mWriteFlushInterval;
-    ::std::atomic<bool>                                          mAllowFlush;
-    ::std::atomic<bool>                                          mSavingInProgress;
-    ::std::atomic<bool>                                          mSnapshotInProgress;
-    ::std::atomic<bool>                                          mShutdownStarted;
-    ::std::atomic<bool>                                          mNoMoreWrites;
-    ::std::atomic<bool>                                          mShutdownDone;
-    ::std::atomic<int>                                           mOutstandingJobs;
-    ::Bedrock::NonOwnerPointer<::SaveTransactionManager>         mSaveTransactionManager;
-    ::std::function<void()>                                      mCriticalSyncSaveCallback;
-    ::std::function<void(::CompactionStatus)>                    mExternallyRegisteredCompactionCallback;
-    ::ll::UntypedStorage<8, 24>                                  mChunkStorages;
+    ::std::mutex                                         mCacheFlushMutex;
+    ::std::chrono::steady_clock::time_point              mLastCompactionStartTime;
+    ::std::chrono::nanoseconds                           mCompactionInterval;
+    ::std::chrono::nanoseconds                           mWriteFlushInterval;
+    ::std::atomic<bool>                                  mAllowFlush;
+    ::std::atomic<bool>                                  mSavingInProgress;
+    ::std::atomic<bool>                                  mSnapshotInProgress;
+    ::std::atomic<bool>                                  mShutdownStarted;
+    ::std::atomic<bool>                                  mNoMoreWrites;
+    ::std::atomic<bool>                                  mShutdownDone;
+    ::std::atomic<int>                                   mOutstandingJobs;
+    ::Bedrock::NonOwnerPointer<::SaveTransactionManager> mSaveTransactionManager;
+    ::std::function<void()>                              mCriticalSyncSaveCallback;
+    ::std::function<void(::CompactionStatus)>            mExternallyRegisteredCompactionCallback;
+    ::brstd::flat_set<::DBChunkStorage*, ::std::less<::DBChunkStorage*>, ::std::vector<::DBChunkStorage*>>
+                                                                 mChunkStorages;
     ::std::vector<::std::unique_ptr<::LevelStorageObserver>>     mObservers;
     ::std::atomic<bool>                                          mDestructorInProgress;
     bool                                                         mForceCorrupt;

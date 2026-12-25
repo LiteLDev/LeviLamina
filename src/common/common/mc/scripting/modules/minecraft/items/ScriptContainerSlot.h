@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/deps/script_core/lifetime_registry/scripting/WeakLifetimeScope.h"
 #include "mc/world/item/ItemContext.h"
 
@@ -17,7 +18,6 @@ namespace Scripting { struct ContextConfig; }
 namespace Scripting { struct Error; }
 namespace Scripting { struct UnsupportedAPIError; }
 namespace Scripting { template <typename T0, typename... T1> class Result; }
-namespace Scripting { template <typename T0> class StrongTypedObjectHandle; }
 // clang-format on
 
 namespace ScriptModuleMinecraft {
@@ -26,8 +26,9 @@ class ScriptContainerSlot {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ItemContext                  mItemContext;
-    ::ll::UntypedStorage<8, 40>    mScriptContainerHandle;
+    ::ItemContext mItemContext;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptContainerWrapper>>
+                                   mScriptContainerHandle;
     ::Scripting::WeakLifetimeScope mScope;
     // NOLINTEND
 

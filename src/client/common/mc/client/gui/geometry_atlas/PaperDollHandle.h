@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/platform/brstd/move_only_function.h"
 
 // auto generated forward declare list
 // clang-format off
 class PaperDollRenderer;
 class PropertyBag;
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 // clang-format on
 
 namespace GeometryAtlas {
@@ -26,7 +26,16 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<LL_PLATVAL_SC(16, 8), 64>    mVisitorImpl;
+#if defined(LL_PLAT_C)
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+            mVisitorImpl;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<
+            void(::brstd::function_ref<void(::PaperDollRenderer&) const, void(::PaperDollRenderer&)>) const>
+            mVisitorImpl;
+#endif
         ::gsl::not_null<::std::unique_ptr<::PropertyBag>> mBag;
         // NOLINTEND
 

@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 #include "mc/scripting/modules/minecraft/events/ScriptBlockEvent.h"
 
@@ -13,6 +14,8 @@ class Block;
 class BlockPos;
 class Dimension;
 class Player;
+namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 // clang-format on
@@ -23,11 +26,11 @@ struct ScriptPlayerPlaceBlockBeforeEvent : public ::ScriptModuleMinecraft::Scrip
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32>           mPlayer;
-    ::ScriptModuleMinecraft::ScriptFacing mFace;
-    ::Vec3                                mFaceLocation;
-    bool                                  mCancel;
-    ::ll::UntypedStorage<8, 32>           mPermutation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>           mPlayer;
+    ::ScriptModuleMinecraft::ScriptFacing                                                 mFace;
+    ::Vec3                                                                                mFaceLocation;
+    bool                                                                                  mCancel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> mPermutation;
     // NOLINTEND
 
 public:

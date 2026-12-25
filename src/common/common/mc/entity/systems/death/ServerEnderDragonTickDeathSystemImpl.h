@@ -3,9 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
+#endif
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -30,15 +34,13 @@ struct StateVectorComponent;
 struct TickDeathNeededComponent;
 struct WingFlapDataComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-#if !defined(LL_PLAT_S)
-template <typename T0, typename... T1> class ViewT;
-#endif
 template <typename T0> class Optional;
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -55,9 +57,22 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 136> mDeathView;
-        ::ll::UntypedStorage<8, 8>   mExperienceOrbRequest;
-        ::ll::UntypedStorage<8, 24>  mSoundEventRequestView;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorTickedComponent, ::TickDeathNeededComponent, ::EnderDragonFlagComponent>,
+            ::ActorDataFlagComponent const,
+            ::ActorDefinitionIdentifierComponent const,
+            ::ActorUniqueIDComponent const,
+            ::DeathTickingComponent const,
+            ::DimensionTypeComponent const,
+            ::SoundEventPlayerComponent const,
+            ::ActorOwnerComponent,
+            ::StateVectorComponent,
+            ::WingFlapDataComponent,
+            ::Optional<::BossComponent>>
+                                                                          mDeathView;
+        ::OptionalGlobal<::SpawnExperienceOrbRequestQueueComponent>       mExperienceOrbRequest;
+        ::ViewT<::StrictEntityContext, ::SoundEventRequestQueueComponent> mSoundEventRequestView;
         // NOLINTEND
 
     public:

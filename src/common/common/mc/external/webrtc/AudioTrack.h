@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/webrtc/AudioTrackInterface.h"
 #include "mc/external/webrtc/MediaStreamTrack.h"
 #include "mc/external/webrtc/ObserverInterface.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class AudioSourceInterface; }
-namespace webrtc { class AudioTrackInterface; }
 namespace webrtc { class AudioTrackSinkInterface; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on

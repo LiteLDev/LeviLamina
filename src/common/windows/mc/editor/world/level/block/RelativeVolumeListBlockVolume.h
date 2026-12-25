@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/platform/brstd/function_ref.h"
 #include "mc/world/level/block/BlockVolumeBase.h"
 
 // auto generated forward declare list
@@ -17,7 +18,6 @@ class Vec3;
 namespace Editor { class BlockAdjacencyItem; }
 #endif
 namespace Editor { class BlockAdjacencyMap; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 

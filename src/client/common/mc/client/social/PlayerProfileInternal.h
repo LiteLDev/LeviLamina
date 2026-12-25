@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/client/social/PlayerProfile.h"
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Social { struct PlayerIdentifier; }
 // clang-format on

@@ -6,7 +6,7 @@
 #include "mc/client/persona/ISkinRepository.h"
 #include "mc/client/persona/defaults/DefaultSkinType.h"
 #include "mc/deps/core/sem_ver/SemVersion.h"
-#include "mc/deps/core/string/BasicStackString.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/shared_types/persona/ArmSizeType.h"
 #include "mc/platform/ImagePickingCallback.h"
@@ -34,6 +34,7 @@ class SkinPackDiskLRUIndex;
 class SkinPackPin;
 class TaskGroup;
 namespace Core { class FilePathManager; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace mce { class TextureGroup; }
 #if defined(LL_PLAT_C)
@@ -160,7 +161,7 @@ public:
     ::std::weak_ptr<::IToastManager>                                   mToastManager;
     ::std::vector<::SkinRepository::LoadListener>                      mLoadListeners;
     bool                                                               mInitialized;
-    ::ll::UntypedStorage<8, 16>                                        mLocRefreshTask;
+    ::Bedrock::Threading::Async<void>                                  mLocRefreshTask;
     ::std::unique_ptr<::TaskGroup>                                     mTaskGroup;
     ::std::unique_ptr<::TaskGroup>                                     mDiskTaskGroup;
     // NOLINTEND

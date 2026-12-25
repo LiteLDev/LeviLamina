@@ -4,11 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/shared_types/v1_21_130/actor/brain/MemoryIdentifierDefinition.h"
 #include "mc/deps/shared_types/v1_26_0/actor/brain/BaseSensorEntryDefinition.h"
 #include "mc/deps/shared_types/v1_26_20/actor/brain/SensorResponseDefinition.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace SharedTypes::Brain { struct EntityRef; }
 namespace cereal { struct ReflectionCtx; }
 // clang-format on
 
@@ -20,12 +22,12 @@ struct InRangeOfEntitySensorEntryDefinition
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>                                           mTargetEntityMemory;
-    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mEnteredRangeResponse;
-    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mExitedRangeResponse;
-    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mWithinRangeResponse;
-    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition> mOutOfRangeResponse;
-    ::Vec3                                                                                   mSearchRange;
+    ::SharedTypes::v1_21_130::Brain::MemoryIdentifierDefinition<::SharedTypes::Brain::EntityRef> mTargetEntityMemory;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>     mEnteredRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>     mExitedRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>     mWithinRangeResponse;
+    ::std::optional<::SharedTypes::v1_26_20::Brain::MemorySensors::SensorResponseDefinition>     mOutOfRangeResponse;
+    ::Vec3                                                                                       mSearchRange;
     // NOLINTEND
 
 public:

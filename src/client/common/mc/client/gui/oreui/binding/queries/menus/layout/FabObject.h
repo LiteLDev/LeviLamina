@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
 #include "mc/client/gui/oreui/binding/queries/menus/layout/RefreshPolicyObject.h"
 
@@ -30,11 +31,11 @@ class FabObject : public ::OreUI::PropertyObject<::OreUI::FabObject> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>    mId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)>    mType;
-    ::OreUI::RefreshPolicyObject                        mRefreshPolicy;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)>    mVariant;
-    ::std::unique_ptr<::OreUI::Detail::IPropertyObject> mDerivedFab;
+    ::OreUI::Property<::std::string, ::std::string>                                   mId;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mType;
+    ::OreUI::RefreshPolicyObject                                                      mRefreshPolicy;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>> mVariant;
+    ::std::unique_ptr<::OreUI::Detail::IPropertyObject>                               mDerivedFab;
     // NOLINTEND
 
 public:

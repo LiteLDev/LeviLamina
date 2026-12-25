@@ -10,6 +10,7 @@
 #if !defined(LL_PLAT_S)
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
+#include "mc/deps/resource_processing/category/CategoryLoader.h"
 #include "mc/deps/resource_processing/category/SharedSlicesTraits.h"
 #endif
 
@@ -24,7 +25,6 @@ class EntityRegistry;
 class Experiments;
 class IMinecraftEventing;
 class ResourcePackManager;
-namespace Bedrock::Resources { template <typename T0> class CategoryLoader; }
 namespace MinecraftCamera { struct RegisteredCamera; }
 namespace SharedTypes::v1_21_100 { struct CameraDefinitions; }
 namespace SharedTypes::v1_26_50 { struct CameraPreset; }
@@ -51,8 +51,10 @@ public:
     // member variables
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    ::cereal::ReflectionCtx                                             mReflectionCtx;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), LL_PLATVAL_CA(272, 256)> mLoader;
+    ::cereal::ReflectionCtx mReflectionCtx;
+    ::Bedrock::Resources::CategoryLoader<
+        ::Bedrock::Resources::SharedSlicesTraits<(::Bedrock::Resources::ResourceCategory)2>>
+        mLoader;
     ::std::vector<void (*)(::EntityContext&, ::SharedTypes::v1_21_100::CameraDefinitions const&)>
                                                        mComponentInitializers;
     ::std::vector<::MinecraftCamera::RegisteredCamera> mCameras;

@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/social/CurrentPartyQuery.h"
+#include "mc/client/party/parties/PartyPrivacy.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -20,11 +22,11 @@ class CurrentPartyDataQuery : public ::OreUI::QueryBase<::OreUI::CurrentPartyDat
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsInParty;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mPartyId;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPrivacy;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mRestrictInvitesToLeader;
-    ::IOptionRegistry&                               mOptions;
+    ::OreUI::Property<bool, bool>                                       mIsInParty;
+    ::OreUI::Property<::std::string, ::std::string>                     mPartyId;
+    ::OreUI::Property<::Parties::PartyPrivacy, ::Parties::PartyPrivacy> mPrivacy;
+    ::OreUI::Property<bool, bool>                                       mRestrictInvitesToLeader;
+    ::IOptionRegistry&                                                  mOptions;
     // NOLINTEND
 
 public:

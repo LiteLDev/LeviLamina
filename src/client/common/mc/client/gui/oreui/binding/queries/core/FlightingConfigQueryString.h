@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/minecraft/threading/EnableFIFOQueueForMainThread.h"
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/threading/EnableQueueForThread.h"
@@ -21,8 +22,8 @@ class FlightingConfigQueryString : public ::OreUI::QueryBase<::OreUI::FlightingC
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::PubSub::Subscription                  mToken;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mValue;
+    ::Bedrock::PubSub::Subscription                 mToken;
+    ::OreUI::Property<::std::string, ::std::string> mValue;
     // NOLINTEND
 
 public:

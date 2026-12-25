@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace dcsctp { class Context; }
@@ -22,6 +19,7 @@ namespace dcsctp { struct DcSctpSocketHandoverState; }
 namespace dcsctp { struct ParameterDescriptor; }
 namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
 namespace webrtc { class TimeDelta; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

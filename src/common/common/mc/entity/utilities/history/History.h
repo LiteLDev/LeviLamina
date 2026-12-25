@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/EnumSet.h"
 #include "mc/world/effect/MovementEffectType.h"
 
 // auto generated forward declare list
@@ -18,6 +17,7 @@ class UpdateAttributesPacket;
 #if !defined(LL_PLAT_S)
 class Vec3;
 #endif
+namespace Bedrock { template <typename T0, T0 T1> class EnumSet; }
 namespace History { struct EntityWithCache; }
 #if !defined(LL_PLAT_S)
 struct IMovementCorrection;

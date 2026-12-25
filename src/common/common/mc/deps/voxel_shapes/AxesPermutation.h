@@ -13,8 +13,8 @@ class AxesPermutation : public ::ll::IndirectReturn<AxesPermutation> {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<1, 3> mAxisPermutation;
-    ::ll::UntypedStorage<1, 1> mIsAxisInverted;
+    ::Bedrock::DenseEnumMap<::VoxelShapes::Axis, ::VoxelShapes::Axis, (::VoxelShapes::Axis)3> mAxisPermutation;
+    ::Bedrock::EnumSet<::VoxelShapes::Axis, (::VoxelShapes::Axis)3>                           mIsAxisInverted;
     // NOLINTEND
 
 public:

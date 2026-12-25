@@ -4,13 +4,13 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/ProgressHandler.h"
+#include "mc/platform/ErrorInfo.h"
 #include "mc/util/CallbackToken.h"
 #include "mc/world/actor/player/LoadingState.h"
 
 // auto generated forward declare list
 // clang-format off
 class MinecraftScreenModel;
-namespace Bedrock { template <typename T0> struct ErrorInfo; }
 // clang-format on
 
 class RemoteStorageProviderSyncProgressHandler : public ::ProgressHandler {
@@ -33,7 +33,7 @@ public:
         // member variables
         // NOLINTBEGIN
         ::std::atomic<::RemoteStorageProviderSyncProgressHandler::State>                         mState;
-        ::ll::UntypedStorage<8, 72>                                                              mSyncSuccess;
+        ::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>                        mSyncSuccess;
         ::std::function<void(::nonstd::expected<void, ::Bedrock::ErrorInfo<::std::error_code>>)> mCompletedCallback;
         ::std::atomic<bool> mCompletedCallbackCalled;
         // NOLINTEND

@@ -3,8 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/external/sigslot/_signal_base.h"
 #include "mc/external/sigslot/has_slots.h"
 #include "mc/external/sigslot/signal_with_thread_policy.h"
+#include "mc/external/sigslot/single_threaded.h"
 #include "mc/external/webrtc/AsyncListenSocket.h"
 
 // auto generated forward declare list

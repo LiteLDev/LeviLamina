@@ -26,8 +26,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::vector<::ItemStack>                      mLastSlots;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnDynamicContainerRemovalPublisher;
+    ::std::vector<::ItemStack> mLastSlots;
+    ::Bedrock::PubSub::
+        Publisher<void(::std::vector<::std::string> const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mOnDynamicContainerRemovalPublisher;
     // NOLINTEND
 
 public:

@@ -4,10 +4,10 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/ReadOnlyBinaryStream.h"
+#include "mc/platform/brstd/function_ref.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 #if defined(LL_PLAT_A)
 template <typename T0> class buffer_span;
 #endif
@@ -25,9 +25,9 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        bool                        controlValue;
-        ::ll::UntypedStorage<8, 16> writeCondition;
-        char const*                 docFieldName;
+        bool                                         controlValue;
+        ::brstd::function_ref<void(::BinaryStream&)> writeCondition;
+        char const*                                  docFieldName;
         // NOLINTEND
 
     public:

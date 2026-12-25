@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,15 +18,15 @@ class CloudStorageInformationQuery : public ::OreUI::QueryBase<::OreUI::CloudSto
 public:
     // member variables
     // NOLINTBEGIN
-    ::Social::IUserManager&                          mUserManager;
-    ::std::chrono::steady_clock::time_point          mLastUpdate;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsCloudStorageSupported;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStorageSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStorageUsed;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> mStorageAvailableSize;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mStoragePercentage;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsStorageFull;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsStorageLow;
+    ::Social::IUserManager&                         mUserManager;
+    ::std::chrono::steady_clock::time_point         mLastUpdate;
+    ::OreUI::Property<bool, bool>                   mIsCloudStorageSupported;
+    ::OreUI::Property<uint64, uint64>               mStorageSize;
+    ::OreUI::Property<uint64, uint64>               mStorageUsed;
+    ::OreUI::Property<::std::string, ::std::string> mStorageAvailableSize;
+    ::OreUI::Property<float, float>                 mStoragePercentage;
+    ::OreUI::Property<bool, bool>                   mIsStorageFull;
+    ::OreUI::Property<bool, bool>                   mIsStorageLow;
     // NOLINTEND
 
 public:

@@ -5,7 +5,6 @@
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/minecraft_renderer/game/CloudRenderSideRelative.h"
-#include "mc/deps/renderer/constant_buffers/AlignmentAllocator.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ namespace dragon::frameobject::components { struct ViewSetId; }
 namespace mce { class MeshContext; }
 namespace mce { class PerFrameConstants; }
 namespace mce { class ShaderConstants; }
+namespace mce::AlignmentHelper { template <typename T0, uint64 T1> class AlignmentAllocator; }
 namespace mce::framebuilder { class FrameBuilder; }
 struct ChunkLayerRenderObject;
 struct ChunkRenderData;

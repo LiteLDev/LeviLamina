@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -18,9 +19,9 @@ class IsLocalPlayerAliveQuery : public ::OreUI::QueryBase<::OreUI::IsLocalPlayer
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsAlive;
-    ::LocalPlayer const*                             mLocalPlayer;
-    ::Bedrock::PubSub::Subscription                  mLocalPlayerSubscription;
+    ::OreUI::Property<bool, bool>   mIsAlive;
+    ::LocalPlayer const*            mLocalPlayer;
+    ::Bedrock::PubSub::Subscription mLocalPlayerSubscription;
     // NOLINTEND
 
 public:

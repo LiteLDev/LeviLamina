@@ -4,6 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/file/Path.h"
+#if !defined(LL_PLAT_S)
+#include "mc/deps/core/file/PathBuffer.h"
+#endif
 #include "mc/deps/core/resource/PackIdVersion.h"
 #include "mc/deps/shared_types/persona/BodySizeType.h"
 #include "mc/deps/shared_types/persona/PieceType.h"
@@ -16,6 +19,7 @@ class ILocalizationDictionary;
 class Pack;
 #if !defined(LL_PLAT_S)
 class TintMapColor;
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Json { class Value; }
 #endif
 struct PersonaAnimationDefinition;
@@ -36,10 +40,10 @@ public:
         // member variables
         // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-        ::ll::UntypedStorage<8, 1032> metaFilePath;
-        ::ll::UntypedStorage<8, 1032> geoFilePath;
-        ::ll::UntypedStorage<8, 1032> storeInfoFilePath;
-        ::ll::UntypedStorage<8, 1032> locFilePath;
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> metaFilePath;
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> geoFilePath;
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> storeInfoFilePath;
+        ::Core::PathBuffer<::Core::BasicStackString<char, 1024>> locFilePath;
 #endif
         // NOLINTEND
     };

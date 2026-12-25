@@ -18,7 +18,7 @@ struct CssBackgroundTextureProperty : public ::OreUI::Styling::BaseCssProperty {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(32, 40)>                                     mFilePath;
+    ::std::optional<::SharedTypes::FileReference<(::SharedTypes::AssetType)21>>        mFilePath;
     ::std::array<int, 2>                                                               mBaseSize;
     ::std::array<int, 4>                                                               mNinesliceSize;
     ::std::optional<::SharedTypes::Beta::DataDrivenUI::Styling::BorderImageRepeatType> mBorderImageRepeatTopBottom;

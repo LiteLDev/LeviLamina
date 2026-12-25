@@ -2,16 +2,14 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated forward declare list
-// clang-format off
-namespace Core { template <typename T0, typename T1> struct Keyframes; }
-// clang-format on
+// auto generated inclusion list
+#include "mc/deps/core/utility/Keyframes.h"
 
 struct FogVolumetricHenyeyGreensteinGSetting {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mHenyeyGreensteinG;
+    ::Core::Keyframes<float, float> mHenyeyGreensteinG;
     // NOLINTEND
 
 public:

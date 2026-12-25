@@ -3,7 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#if !defined(LL_PLAT_A)
+#include "mc/deps/core/threading/BasicLockbox.h"
+#include "mc/deps/core/threading/LockboxBase.h"
+#include "mc/deps/core/threading/SharedLockbox.h"
+#endif
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/Subject.h"
 #include "mc/locale/I18n.h"
 #include "mc/locale/ImmutableLocalization.h"
 
@@ -15,7 +21,9 @@ class PackAccessStrategy;
 class PackManifest;
 class ResourceLoadManager;
 class ResourcePackManager;
+#if defined(LL_PLAT_A)
 namespace Bedrock::Threading { template <typename T0, typename T1> class SharedLockbox; }
+#endif
 namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Json { class Value; }
 // clang-format on
@@ -53,14 +61,20 @@ public:
     ::std::vector<::std::shared_ptr<::ImmutableLocalization>> mLanguages;
     ::std::vector<::std::string>                              mLanguageCodes;
     ::std::unordered_map<::std::string, ::std::string>        mLanguageNames;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 168)>           mPackKeywordLanguages;
-    ::std::vector<::std::string> const                        mPackReservedKeys;
-    bool                                                      mLanguageSupportsHypenSplitting;
-    ::ResourcePackManager*                                    mResourcePackManager;
+#if !defined(LL_PLAT_A)
+    ::Bedrock::Threading::SharedLockbox<::std::vector<::std::shared_ptr<::ImmutableLocalization>>, ::std::shared_mutex>
+        mPackKeywordLanguages;
+#endif
+#if defined(LL_PLAT_A)
+    ::ll::UntypedStorage<8, 168> mPackKeywordLanguages;
+#endif
+    ::std::vector<::std::string> const mPackReservedKeys;
+    bool                               mLanguageSupportsHypenSplitting;
+    ::ResourcePackManager*             mResourcePackManager;
     LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mAdditionalTranslationsBackupMutex;
     ::std::vector<::ImmutableLocalization> mAdditionalTranslationsBackup;
     LL_PLATVAL_CA(::std::shared_mutex, ::std::shared_timed_mutex) mLocalizationMutex;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(104, 64)> mSubject;
+    ::Core::Subject<::I18nObserver, ::std::mutex> mSubject;
     // NOLINTEND
 
 public:

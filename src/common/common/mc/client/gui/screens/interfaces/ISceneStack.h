@@ -9,6 +9,9 @@
 #include "mc/client/gui/oreui/routing/RouteAction.h"
 #endif
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#if !defined(LL_PLAT_S)
+#include "mc/platform/brstd/function_ref.h"
+#endif
 
 // auto generated forward declare list
 // clang-format off
@@ -17,7 +20,6 @@ class AbstractScene;
 class OptionRegistry;
 class SceneStackProxy;
 namespace Bedrock::PubSub { class Subscription; }
-namespace brstd { template <typename T0, typename T1> class function_ref; }
 struct ScreenThreshold;
 #endif
 // clang-format on

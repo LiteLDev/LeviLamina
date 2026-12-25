@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #include "mc/external/dcsctp/AnyForwardTsnChunk.h"
-#include "mc/external/webrtc/ArrayView.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,6 +14,7 @@ namespace dcsctp { class TSNTag; }
 namespace dcsctp { struct Data; }
 namespace dcsctp { struct DcSctpSocketHandoverState; }
 namespace dcsctp { template <typename T0> class UnwrappedSequenceNumber; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0, typename T1> class StrongAlias; }
 // clang-format on
 

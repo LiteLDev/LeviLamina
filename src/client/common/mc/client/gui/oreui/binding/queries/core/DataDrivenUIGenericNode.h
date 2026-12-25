@@ -3,11 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 
 // auto generated forward declare list
 // clang-format off
-namespace OreUI { template <typename T0, typename T1> class PropertyVector; }
 namespace OreUI::Detail { class IPropertyObject; }
 // clang-format on
 
@@ -23,10 +24,10 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mComponent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mText;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(176, 208)> mDynamicAttribs;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mChildrenNodes;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mComponent;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mText;
+    ::OreUI::Property<::std::optional<::std::string>, ::std::optional<::std::string>>           mDynamicAttribs;
+    ::OreUI::PropertyVector<::OreUI::DataDrivenUIGenericNode, ::OreUI::DataDrivenUIGenericNode> mChildrenNodes;
     // NOLINTEND
 
 public:

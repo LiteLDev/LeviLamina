@@ -9,6 +9,7 @@
 #include "mc/deps/core/file/StorageAreaStateListener.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/ServiceRegistrationToken.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/deps/ecs/gamerefs_entity/GameRefsEntity.h"
 #include "mc/deps/game_refs/OwnerPtr.h"
@@ -121,11 +122,24 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ServerInstance&                              mInstance;
-        bool                                           mServerAuthSound;
-        ::IMinecraftEventing&                          mEventing;
-        ::ResourcePackManager&                         mClientResourcePackManager;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64> mCreateDimensionFactoryAndManager;
+        ::ServerInstance&      mInstance;
+        bool                   mServerAuthSound;
+        ::IMinecraftEventing&  mEventing;
+        ::ResourcePackManager& mClientResourcePackManager;
+#if !defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::DimensionFactoryAndManager>(
+            ::Bedrock::NotNullNonOwnerPtr<::ILevel>,
+            ::br::worldgen::StructureSetRegistry&
+        ) const>
+            mCreateDimensionFactoryAndManager;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<::std::unique_ptr<::DimensionFactoryAndManager>(
+            ::Bedrock::NotNullNonOwnerPtr<::ILevel>,
+            ::br::worldgen::StructureSetRegistry&
+        ) const>
+            mCreateDimensionFactoryAndManager;
+#endif
         // NOLINTEND
 
     public:
@@ -196,7 +210,14 @@ public:
         ::OwnerPtr<::EntityContext>                              mLevelEntityContext;
         ::std::shared_ptr<::ScriptPackSettingsCache>             mPackSettingsCache;
         bool                                                     mEnableItemStackNetManager;
-        ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>           mHostMultiplayer;
+#if !defined(LL_PLAT_A)
+        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>
+            mHostMultiplayer;
+#endif
+#if defined(LL_PLAT_A)
+        ::brstd::move_only_function<bool(::ServerInstanceInitArguments::HostMultiplayerArguments&&) const>
+            mHostMultiplayer;
+#endif
         // NOLINTEND
 
     public:
@@ -257,7 +278,7 @@ public:
     bool                                                                      mEnableItemStackNetManager;
     bool                                                                      mEnableRealmsStories;
     bool                                                                      mbFlaggedForEarlyDestruction;
-    ::ll::UntypedStorage<8, 8>                                                mServiceRegistrationToken;
+    ::ServiceRegistrationToken<::ServerInstance>                              mServiceRegistrationToken;
     bool                                                                      mHasScheduledLeaveGame;
     ::std::optional<::std::vector<::WorldSaveAndExitPackTelemetryData>>       mWorldSaveAndExitPackTelemetry;
     bool                                                                      mCriticalDiskErrorTelemetrySent;
@@ -268,14 +289,19 @@ public:
     ::std::unique_ptr<::LinkedAssetValidator>                                 mLinkedAssetValidator;
     ::ServerGraphicsSettings                                                  mGraphicsSettings;
     ::gsl::not_null<::std::unique_ptr<::ServerInstanceMessenger::IMessenger>> mMessenger;
-    ::ll::UntypedStorage<LL_PLATVAL_CA(8, 16), 64>                            mShouldDisableNetworkOnSuspend;
-    ::std::unique_ptr<::ChatLoggingEventListener>                             mChatLoggingEventListener;
-    ::Bedrock::UniqueOwnerPointer<::LocalProfilerControlBroker>               mLocalProfilerControlBroker;
-    ::std::unique_ptr<::ServerInitialization::IServerInitializer>             mInitializer;
-    ::std::unique_ptr<::DebuggerDiagnostics>                                  mDebuggerDiagnostics;
-    ::ll::UntypedStorage<8, 8>                                                mDebuggerDiagnosticsToken;
-    ::std::unique_ptr<::ServerPerformanceData>                                mServerPerformanceData;
-    ::ll::UntypedStorage<8, 8>                                                mServerPerformanceDataRegistrationToken;
+#if !defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
+#endif
+#if defined(LL_PLAT_A)
+    ::brstd::move_only_function<bool() const> mShouldDisableNetworkOnSuspend;
+#endif
+    ::std::unique_ptr<::ChatLoggingEventListener>                 mChatLoggingEventListener;
+    ::Bedrock::UniqueOwnerPointer<::LocalProfilerControlBroker>   mLocalProfilerControlBroker;
+    ::std::unique_ptr<::ServerInitialization::IServerInitializer> mInitializer;
+    ::std::unique_ptr<::DebuggerDiagnostics>                      mDebuggerDiagnostics;
+    ::ServiceRegistrationToken<::DebuggerDiagnostics>             mDebuggerDiagnosticsToken;
+    ::std::unique_ptr<::ServerPerformanceData>                    mServerPerformanceData;
+    ::ServiceRegistrationToken<::ServerPerformanceData>           mServerPerformanceDataRegistrationToken;
     // NOLINTEND
 
 public:

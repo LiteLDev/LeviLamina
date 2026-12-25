@@ -8,6 +8,7 @@
 #include "mc/client/renderer/ImageCacheMode.h"
 #include "mc/client/renderer/TextureLoadMode.h"
 #include "mc/deps/core/resource/ResourceLocation.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/threading/CountTracker.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
@@ -26,7 +27,6 @@ class BedrockTexture;
 class IAdvancedGraphicsOptions;
 class ResourceLoadManager;
 class ResourceLocationPair;
-namespace Bedrock::Threading { template <typename T0> class Async; }
 namespace Bedrock::Threading { template <typename T0> class SharedAsync; }
 namespace cg { class TextureSetDefinition; }
 #if defined(LL_PLAT_A)
@@ -72,7 +72,7 @@ public:
     ::std::unique_ptr<::mce::LRUCache>                                                 mLRUCache;
     ::std::map<::std::pair<::ResourceLocation, ::TextureLoadMode>, ::Bedrock::Threading::SharedAsync<void>>
                                        mLoadQueueResults;
-    ::ll::UntypedStorage<8, 16>        mQueueLoadResultCoroutine;
+    ::Bedrock::Threading::Async<void>  mQueueLoadResultCoroutine;
     ::Bedrock::Threading::CountTracker mPendingLoadTaskCounter;
     ::std::atomic<uint64>              mOutstandingTaskMemory;
     ::std::atomic<uint64>              mOutstandingTaskCount;

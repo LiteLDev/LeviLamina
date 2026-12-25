@@ -6,6 +6,7 @@
 #if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #endif
+#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/actor/ai/util/BossEventUpdateType.h"
 #include "mc/world/level/BossEventSubscriptionManager.h"
 
@@ -13,6 +14,7 @@
 // clang-format off
 class BossEventPacket;
 namespace Bedrock::PubSub { class Subscription; }
+namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 struct ActorUniqueID;
 // clang-format on
 
@@ -20,8 +22,13 @@ class BossEventSubscriptionManagerImpl : public ::BossEventSubscriptionManager {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnBossEvent;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mOnBossEventWithPacket;
+    ::Bedrock::PubSub::Publisher<void(::BossEventUpdateType), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+        mOnBossEvent;
+    ::Bedrock::PubSub::Publisher<
+        void(::BossEventUpdateType, ::ActorUniqueID const&, ::BossEventPacket const&),
+        ::Bedrock::PubSub::ThreadModel::MultiThreaded,
+        0>
+        mOnBossEventWithPacket;
     // NOLINTEND
 
 public:

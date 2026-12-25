@@ -3,8 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/external/webrtc/BufferT.h"
 #include "mc/external/webrtc/ByteBufferWriterT.h"
+
+// auto generated forward declare list
+// clang-format off
+namespace webrtc { template <typename T0, bool T1> class BufferT; }
+// clang-format on
 
 namespace webrtc {
 

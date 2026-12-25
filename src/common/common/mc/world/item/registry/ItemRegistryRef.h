@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/common/WeakPtr.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/game_refs/WeakRef.h"
 #include "mc/deps/puv/puv_load_data/LoadResultWithTiming.h"
@@ -48,7 +49,6 @@ struct ItemIconInfo;
 #endif
 struct ItemRegistryComplexAlias;
 struct ItemTag;
-template <typename T0> class WeakPtr;
 // clang-format on
 
 class ItemRegistryRef {
@@ -79,7 +79,7 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>          mItem;
+        ::WeakPtr<::Item>                   mItem;
         ::PuvLoadData::LoadResultWithTiming mTiming;
         // NOLINTEND
     };

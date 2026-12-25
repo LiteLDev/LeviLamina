@@ -2,6 +2,10 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
+#include "mc/client/gui/oreui/input/GamepadButton.h"
+
 // auto generated forward declare list
 // clang-format off
 namespace GameplayUI { struct ContainerInputLegendEntry; }
@@ -14,8 +18,8 @@ struct ContainerInputLegendEntryBindings {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> button;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)> locKey;
+    ::OreUI::Property<::OreUI::GamepadButton, ::OreUI::GamepadButton> button;
+    ::OreUI::Property<::std::string, ::std::string>                   locKey;
     // NOLINTEND
 
 public:

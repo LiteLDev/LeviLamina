@@ -3,13 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/world/events/EventCoordinatorNoTracking.h"
 
 // auto generated forward declare list
 // clang-format off
 class ScriptDeferredEventListener;
 class ScriptDeferredFlushTracker;
+namespace Bedrock::PubSub { template <typename T0, typename T1, auto T2> class Publisher; }
 namespace Bedrock::PubSub::ThreadModel { struct MultiThreaded; }
 namespace Json { class Value; }
 namespace Scripting { struct ModuleDescriptor; }

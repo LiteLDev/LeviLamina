@@ -3,7 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/threading/InstancedThreadLocalBase.h"
+#include "mc/deps/core/threading/InstancedThreadLocalValue.h"
 #include "mc/deps/core/threading/SharedRecursiveMutexBase.h"
+#include "mc/platform/threading/TlsSlot.h"
 
 namespace Bedrock::Threading {
 
@@ -11,7 +14,7 @@ class SharedRecursiveMutex : public ::Bedrock::Threading::SharedRecursiveMutexBa
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mSharedRecursionCount;
+    ::Bedrock::Threading::InstancedThreadLocalValue<uint> mSharedRecursionCount;
     // NOLINTEND
 
 public:

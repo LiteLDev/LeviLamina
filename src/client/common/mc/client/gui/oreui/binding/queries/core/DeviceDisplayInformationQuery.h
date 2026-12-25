@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
 // auto generated forward declare list
@@ -20,17 +21,17 @@ class DeviceDisplayInformationQuery : public ::OreUI::QueryBase<::OreUI::DeviceD
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::PubSub::Subscription                  mSplitScreenToken;
-    ::Bedrock::PubSub::Subscription                  mGuiScaleChangedToken;
-    ::Bedrock::PubSub::Subscription                  mGuiAccessibilityScalingToken;
-    ::std::reference_wrapper<::AppPlatform>          mAppPlatform;
-    ::std::reference_wrapper<::IClientInstance>      mClient;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDisplayWidth;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mDisplayHeight;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mGuiScaleModifier;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mGuiScaleBase;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mPixelsPerMillimeter;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mGuiAccessibilityScaling;
+    ::Bedrock::PubSub::Subscription             mSplitScreenToken;
+    ::Bedrock::PubSub::Subscription             mGuiScaleChangedToken;
+    ::Bedrock::PubSub::Subscription             mGuiAccessibilityScalingToken;
+    ::std::reference_wrapper<::AppPlatform>     mAppPlatform;
+    ::std::reference_wrapper<::IClientInstance> mClient;
+    ::OreUI::Property<int, int>                 mDisplayWidth;
+    ::OreUI::Property<int, int>                 mDisplayHeight;
+    ::OreUI::Property<int, int>                 mGuiScaleModifier;
+    ::OreUI::Property<int, int>                 mGuiScaleBase;
+    ::OreUI::Property<float, float>             mPixelsPerMillimeter;
+    ::OreUI::Property<bool, bool>               mGuiAccessibilityScaling;
     // NOLINTEND
 
 public:

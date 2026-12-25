@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/world/level/block/actor/BlockActorRendererId.h"
 
@@ -31,6 +30,7 @@ class ResourceLoadManager;
 class ResourcePackManager;
 class Tessellator;
 class Vec3;
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
 namespace dragon { struct RenderMetadata; }
 namespace mce { class MaterialPtr; }
 namespace mce { class TextureGroup; }

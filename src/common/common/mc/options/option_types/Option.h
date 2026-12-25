@@ -6,9 +6,7 @@
 #include "mc/common/GameVersion.h"
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
-#if !defined(LL_PLAT_S)
 #include "mc/deps/input/InputMode.h"
-#endif
 #include "mc/events/PrivacyTagEnterprise.h"
 #include "mc/options/option_types/OptionID.h"
 #include "mc/options/option_types/OptionOwnerType.h"
@@ -39,9 +37,13 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mValueChangedPublisher;
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mInputModeChangedPublisher;
-        ::ll::UntypedStorage<8, LL_PLATVAL_CA(128, 88)> mValueResetPublisher;
+        ::Bedrock::PubSub::Publisher<void(::Option const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mValueChangedPublisher;
+        ::Bedrock::PubSub::
+            Publisher<void(::Option const&, ::InputMode), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+                mInputModeChangedPublisher;
+        ::Bedrock::PubSub::Publisher<void(::Option const&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>
+            mValueResetPublisher;
         ::std::unique_ptr<::Bedrock::PubSub::Publisher<void(bool&), ::Bedrock::PubSub::ThreadModel::MultiThreaded, 0>>
                                                mLock;
         ::std::string                          mSaveTag;

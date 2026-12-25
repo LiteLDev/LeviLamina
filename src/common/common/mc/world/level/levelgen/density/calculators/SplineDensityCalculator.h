@@ -5,6 +5,8 @@
 // auto generated inclusion list
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/container/small_vector.h"
+#include "mc/deps/core/container/small_vector_base.h"
+#include "mc/deps/core/container/small_vector_header.h"
 #endif
 #include "mc/world/level/levelgen/density/calculators/IDensityCalculator.h"
 #if !defined(LL_PLAT_A)
@@ -17,6 +19,7 @@
 class DensityAllocator;
 class DensityCalculators;
 class DensityVolume;
+namespace DensitySplineEvaluation { struct EvaluationControlPoint; }
 #endif
 // clang-format on
 

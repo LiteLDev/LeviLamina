@@ -3,9 +3,13 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/ViewT.h"
+#if defined(LL_PLAT_S)
+#include "mc/deps/ecs/details/EntityViewer.h"
+#include "mc/deps/ecs/strict/Global.h"
+#endif
 #include "mc/deps/ecs/strict/OptionalGlobal.h"
+#if defined(LL_PLAT_S)
 #include "mc/deps/ecs/systems/ISystem.h"
 #endif
 #include "mc/deps/ecs/systems/ITickingSystem.h"
@@ -53,14 +57,12 @@ struct VanillaOffsetComponent;
 struct VehicleComponent;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
 template <typename T0> class Optional;
-#if !defined(LL_PLAT_S)
-template <typename T0> class OptionalGlobal;
-#endif
 template <typename... T0> struct AddRemove;
 template <typename... T0> struct EntityFactoryT;
 template <typename... T0> struct Filter;
 template <typename... T0> struct GlobalRead;
 template <typename... T0> struct GlobalWrite;
+template <typename... T0> struct Include;
 template <typename... T0> struct Read;
 template <typename... T0> struct Write;
 // clang-format on
@@ -79,8 +81,20 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 8>    mExternalData;
-        ::ll::UntypedStorage<8, 112>  mView;
+        ::OptionalGlobal<::ExternalDataComponent const> mExternalData;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::LocalPlayerComponent, ::ActorMovementTickNeededComponent>,
+            ::AABBShapeComponent const,
+            ::ActorRotationComponent const,
+            ::MovementAttributesComponent const,
+            ::StateVectorComponent const,
+            ::ActorDataFlagComponent const,
+            ::ClientInputLockComponent const,
+            ::MoveInputComponent,
+            ::Optional<::OnGroundFlagComponent const>,
+            ::Optional<::PassengerComponent const>>
+                                      mView;
         ::ViewEachWithBlockSourceArgs mBlockSource;
         ::GetCollisionShapeViews      mCollisionViews;
         // NOLINTEND

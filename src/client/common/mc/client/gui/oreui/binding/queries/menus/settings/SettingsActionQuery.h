@@ -4,7 +4,9 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/CommonProperties.h"
+#include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsActionType.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsAsyncProgressInformation.h"
 #include "mc/client/gui/oreui/binding/queries/menus/settings/SettingsConfirmationRequest.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
@@ -21,10 +23,11 @@ class SettingsActionQuery : public ::OreUI::QueryBase<::OreUI::SettingsActionQue
 public:
     // member variables
     // NOLINTBEGIN
-    ::std::shared_ptr<::Settings::IRegistry>                   mSettingsRegistry;
-    ::OreUI::CommonProperties                                  mCommonProperties;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(168, 200)>           mActionLabel;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>           mActionType;
+    ::std::shared_ptr<::Settings::IRegistry>        mSettingsRegistry;
+    ::OreUI::CommonProperties                       mCommonProperties;
+    ::OreUI::Property<::std::string, ::std::string> mActionLabel;
+    ::OreUI::Property<::std::optional<::OreUI::SettingsActionType>, ::std::optional<::OreUI::SettingsActionType>>
+                                                               mActionType;
     ::std::optional<::OreUI::SettingsConfirmationRequest>      mConfirmationRequest;
     ::std::optional<::OreUI::SettingsAsyncProgressInformation> mAsyncInfo;
     ::Bedrock::PubSub::Subscription                            mSettingsChangedSubscription;

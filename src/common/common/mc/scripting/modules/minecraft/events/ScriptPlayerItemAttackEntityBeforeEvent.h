@@ -4,11 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec3.h"
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 
 // auto generated forward declare list
 // clang-format off
 class Actor;
 class Player;
+namespace ScriptModuleMinecraft { class ScriptActor; }
+namespace ScriptModuleMinecraft { class ScriptItemStack; }
+namespace ScriptModuleMinecraft { class ScriptPlayer; }
 namespace Scripting { class WeakLifetimeScope; }
 namespace Scripting { struct ClassBinding; }
 struct PlayerItemAttackEntityBeforeEvent;
@@ -20,11 +24,11 @@ struct ScriptPlayerItemAttackEntityBeforeEvent {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, 32> mPlayer;
-    ::ll::UntypedStorage<8, 32> mTarget;
-    ::ll::UntypedStorage<8, 40> mItemStack;
-    ::std::optional<::Vec3>     mAimDirection;
-    bool                        mCancel;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptPlayer>                     mPlayer;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptActor>                      mTarget;
+    ::std::optional<::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptItemStack>> mItemStack;
+    ::std::optional<::Vec3>                                                                         mAimDirection;
+    bool                                                                                            mCancel;
     // NOLINTEND
 
 public:

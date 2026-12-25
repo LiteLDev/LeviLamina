@@ -3,7 +3,9 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/client/gui/oreui/binding/properties/PropertyObject.h"
+#include "mc/client/gui/oreui/binding/properties/PropertyVector.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -17,9 +19,9 @@ class RefreshPolicyObject : public ::OreUI::PropertyObject<::OreUI::RefreshPolic
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mMinRefreshDelayInSeconds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mTimeToLiveInSeconds;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(104, 120)> mEvents;
+    ::OreUI::Property<int, int>                                   mMinRefreshDelayInSeconds;
+    ::OreUI::Property<::std::optional<int>, ::std::optional<int>> mTimeToLiveInSeconds;
+    ::OreUI::PropertyVector<::std::string, ::std::string>         mEvents;
     // NOLINTEND
 
 public:

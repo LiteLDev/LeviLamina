@@ -4,12 +4,15 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/container/list.h"
+#include "mc/deps/core/container/list_base_hook.h"
+#include "mc/deps/core/container/list_standard_operations.h"
 #include "mc/deps/core/utility/pub_sub/detail/PublisherBase.h"
 #include "mc/deps/core/utility/pub_sub/detail/PublisherDisconnector.h"
 
 // auto generated forward declare list
 // clang-format off
 namespace Bedrock::PubSub::Detail { class DispatchTargets; }
+namespace Bedrock::PubSub::Detail { class SubscriptionBodyBase; }
 namespace Bedrock::Threading { template <typename T0> class LockGuard; }
 // clang-format on
 

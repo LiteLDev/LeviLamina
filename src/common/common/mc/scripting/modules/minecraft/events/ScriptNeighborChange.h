@@ -3,10 +3,12 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/script_core/lifetime_registry/scripting/StrongTypedObjectHandle.h"
 #include "mc/scripting/modules/minecraft/ScriptFacing.h"
 
 // auto generated forward declare list
 // clang-format off
+namespace ScriptModuleMinecraft { class ScriptBlockPermutation; }
 namespace Scripting { struct InterfaceBinding; }
 // clang-format on
 
@@ -16,9 +18,9 @@ struct ScriptNeighborChange {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ScriptModuleMinecraft::ScriptFacing mDirection;
-    ::ll::UntypedStorage<8, 32>           mPreviousPermutation;
-    ::ll::UntypedStorage<8, 32>           mBlockPermutation;
+    ::ScriptModuleMinecraft::ScriptFacing                                                 mDirection;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> mPreviousPermutation;
+    ::Scripting::StrongTypedObjectHandle<::ScriptModuleMinecraft::ScriptBlockPermutation> mBlockPermutation;
     // NOLINTEND
 
 public:

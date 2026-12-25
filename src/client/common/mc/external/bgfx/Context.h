@@ -12,11 +12,11 @@
 #include "mc/external/bgfx/RendererType.h"
 #include "mc/external/bgfx/TextureFormat.h"
 #include "mc/external/bgfx/UniformType.h"
-#include "mc/external/bgfx/UpdateBatchT.h"
 #include "mc/external/bgfx/VertexBuffer.h"
 #include "mc/external/bgfx/VertexDeclRef.h"
 #include "mc/external/bgfx/View.h"
 #include "mc/external/bgfx/ViewStats.h"
+#include "mc/external/bx/HandleAllocT.h"
 #include "mc/external/bx/HandleHashMapT.h"
 #include "mc/external/bx/Mutex.h"
 #include "mc/external/bx/Semaphore.h"
@@ -51,6 +51,7 @@ namespace bgfx { struct UniformInfo; }
 namespace bgfx { struct VertexBufferHandle; }
 namespace bgfx { struct VertexDecl; }
 namespace bgfx { struct VertexDeclHandle; }
+namespace bgfx { template <uint T0> struct UpdateBatchT; }
 namespace bx { class HandleAlloc; }
 namespace bx { class StringView; }
 // clang-format on
@@ -266,25 +267,25 @@ public:
     ::ll::UntypedStorage<2, LL_PLATVAL_SC(32768, 8192)>    m_freeDynamicVertexBufferHandle;
     ::ll::UntypedStorage<2, 512>                           m_freeOcclusionQueryHandle;
     ::ll::UntypedStorage<8, 56>                            m_dynIndexBufferAllocator;
-    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_dynamicIndexBufferHandle;
+    ::bx::HandleAllocT<LL_PLATVAL_SC(16384, 4096)>         m_dynamicIndexBufferHandle;
     ::ll::UntypedStorage<8, 56>                            m_dynVertexBufferAllocator;
-    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_dynamicVertexBufferHandle;
-    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_indexBufferHandle;
-    ::ll::UntypedStorage<2, 260>                           m_vertexDeclHandle;
-    ::ll::UntypedStorage<2, LL_PLATVAL_SC(65540, 16388)>   m_vertexBufferHandle;
-    ::ll::UntypedStorage<2, 16388>                         m_shaderHandle;
-    ::ll::UntypedStorage<2, 8196>                          m_programHandle;
+    ::bx::HandleAllocT<LL_PLATVAL_SC(16384, 4096)>         m_dynamicVertexBufferHandle;
+    ::bx::HandleAllocT<LL_PLATVAL_SC(16384, 4096)>         m_indexBufferHandle;
+    ::bx::HandleAllocT<64>                                 m_vertexDeclHandle;
+    ::bx::HandleAllocT<LL_PLATVAL_SC(16384, 4096)>         m_vertexBufferHandle;
+    ::bx::HandleAllocT<4096>                               m_shaderHandle;
+    ::bx::HandleAllocT<2048>                               m_programHandle;
     ::ll::UntypedStorage<8, LL_PLATVAL_SC(16416, 16424)>   m_textureHandle;
-    ::ll::UntypedStorage<2, 16388>                         m_shaderBufferHandle;
-    ::ll::UntypedStorage<2, 516>                           m_frameBufferHandle;
-    ::ll::UntypedStorage<2, 2052>                          m_uniformHandle;
-    ::ll::UntypedStorage<2, 1028>                          m_occlusionQueryHandle;
-    ::ll::UntypedStorage<2, 131076>                        m_accelerationStructureBufferHandle;
-    ::ll::UntypedStorage<4, 6152>                          m_uniformHashMap;
+    ::bx::HandleAllocT<4096>                               m_shaderBufferHandle;
+    ::bx::HandleAllocT<128>                                m_frameBufferHandle;
+    ::bx::HandleAllocT<512>                                m_uniformHandle;
+    ::bx::HandleAllocT<256>                                m_occlusionQueryHandle;
+    ::bx::HandleAllocT<32768>                              m_accelerationStructureBufferHandle;
+    ::bx::HandleHashMapT<1024, uint>                       m_uniformHashMap;
     ::bgfx::Context::UniformRef                            m_uniformRef[512];
-    ::ll::UntypedStorage<4, 49160>                         m_shaderHashMap;
+    ::bx::HandleHashMapT<8192, uint>                       m_shaderHashMap;
     ::bgfx::Context::ShaderRef                             m_shaderRef[4096];
-    ::ll::UntypedStorage<4, 24584>                         m_programHashMap;
+    ::bx::HandleHashMapT<4096, uint>                       m_programHashMap;
     ::bgfx::Context::ProgramRef                            m_programRef[2048];
     ::ll::UntypedStorage<8, 163872>                        m_textureRef;
     ::bgfx::Context::ShaderBufferRef                       m_shaderBufferRef[4096];

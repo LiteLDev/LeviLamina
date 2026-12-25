@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 
 // auto generated forward declare list
@@ -19,8 +20,8 @@ class BrewingStandQuery : public ::OreUI::QueryBase<::OreUI::BrewingStandQuery> 
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mBrewProgress;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)>               mFuelProgress;
+    ::OreUI::Property<float, float>                                mBrewProgress;
+    ::OreUI::Property<float, float>                                mFuelProgress;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUI::GameplayUIContext> mContext;
     // NOLINTEND
 

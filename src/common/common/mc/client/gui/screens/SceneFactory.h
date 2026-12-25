@@ -26,6 +26,7 @@
 #include "mc/client/tts/TTSEnabledStatus.h"
 #include "mc/deps/core/file/FileUploadType.h"
 #include "mc/deps/core/string/HashedString.h"
+#include "mc/deps/core/threading/Async.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 #include "mc/deps/input/interface/GameControllerErrorType.h"
@@ -132,7 +133,7 @@ public:
         ::std::unique_ptr<::VisualTree>       visualTree;
         ::std::unique_ptr<::LayoutManager>    layoutManager;
         ::std::shared_ptr<::UIControl>        rootControl;
-        ::ll::UntypedStorage<8, 16>           taskHandle;
+        ::Bedrock::Threading::Async<void>     taskHandle;
         // NOLINTEND
     };
 #endif

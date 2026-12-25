@@ -6,6 +6,7 @@
 #if !defined(LL_PLAT_A)
 #include "mc/deps/core/file/DirectoryIterationFlags.h"
 #include "mc/deps/core/file/FileBufferingMode.h"
+#include "mc/platform/brstd/function_ref.h"
 #endif
 
 // auto generated forward declare list
@@ -24,9 +25,6 @@ namespace Core { struct DirectoryIterationItem; }
 namespace Core { struct ExcludedPath; }
 #endif
 namespace Core { template <typename T0> class PathBuffer; }
-#if !defined(LL_PLAT_A)
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#endif
 // clang-format on
 
 namespace Core {

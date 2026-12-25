@@ -4,9 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/NonOwnerPointer.h"
-#if defined(LL_PLAT_A)
 #include "mc/deps/core/utility/pub_sub/Publisher.h"
-#endif
 #include "mc/legacy/ActorUniqueID.h"
 
 // auto generated forward declare list
@@ -15,9 +13,7 @@ class GameplayUserManager;
 class LayeredAbilities;
 class PacketSender;
 class Player;
-#if defined(LL_PLAT_A)
 namespace Bedrock::PubSub::ThreadModel { struct SingleThreaded; }
-#endif
 // clang-format on
 
 class PlayerAbilitiesManager {
@@ -27,7 +23,8 @@ public:
     ::std::unordered_map<::ActorUniqueID, ::LayeredAbilities>  mAbilitiesData;
     ::Bedrock::NotNullNonOwnerPtr<::GameplayUserManager> const mGameplayUserManager;
     ::Bedrock::NonOwnerPointer<::PacketSender>                 mPacketSender;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(48, 40)>             mPlayerAbilitiesChanged;
+    ::Bedrock::PubSub::Publisher<void(::ActorUniqueID const&), ::Bedrock::PubSub::ThreadModel::SingleThreaded, 0>
+        mPlayerAbilitiesChanged;
     // NOLINTEND
 
 public:

@@ -2,9 +2,6 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
-// auto generated inclusion list
-#include "mc/external/webrtc/ArrayView.h"
-
 // auto generated forward declare list
 // clang-format off
 namespace webrtc { class AudioTrackInterface; }
@@ -18,6 +15,7 @@ namespace webrtc { struct VideoSenderInfo; }
 namespace webrtc { struct VoiceMediaInfo; }
 namespace webrtc { struct VoiceReceiverInfo; }
 namespace webrtc { struct VoiceSenderInfo; }
+namespace webrtc { template <typename T0, ::std::ptrdiff_t T1> class ArrayView; }
 namespace webrtc { template <typename T0> class scoped_refptr; }
 // clang-format on
 

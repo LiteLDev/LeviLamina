@@ -36,6 +36,7 @@ class DataLoadHelper;
 class FurnaceBlockActor;
 class ILevel;
 class SaveContext;
+struct ItemStackNetIdTag;
 // clang-format on
 
 class HopperBlockActor : public ::VanillaBlockActor, public ::Container, public ::Hopper {

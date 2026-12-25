@@ -3,6 +3,7 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/ecs/ViewT.h"
 #include "mc/deps/ecs/systems/ITickingSystem.h"
 #include "mc/entity/utilities/ViewEachWithBlockSourceArgs.h"
 
@@ -23,7 +24,6 @@ struct OffsetsComponent;
 struct StateVectorComponent;
 struct TickingSystemWithInfo;
 template <typename T0, typename T1, typename T2, typename T3, typename T4, typename T5, typename T6> class StrictExecutionContext;
-template <typename T0, typename... T1> class ViewT;
 #if !defined(LL_PLAT_A)
 template <typename T0> class IStrictTickingSystem;
 #endif
@@ -64,10 +64,17 @@ public:
     public:
         // member variables
         // NOLINTBEGIN
-        ::ll::UntypedStorage<8, 88>   mView;
-        ::ll::UntypedStorage<8, 24>   mBlazeView;
-        ::ll::UntypedStorage<8, 24>   mLavaSlimeView;
-        ::ViewEachWithBlockSourceArgs mBlockSource;
+        ::ViewT<
+            ::StrictEntityContext,
+            ::Include<::ActorMovementTickNeededComponent, ::MonsterFlagComponent>,
+            ::AABBShapeComponent const,
+            ::OffsetsComponent const,
+            ::StateVectorComponent const,
+            ::NoActionTimeComponent>
+                                                                            mView;
+        ::ViewT<::StrictEntityContext, ::Include<::BlazeFlagComponent>>     mBlazeView;
+        ::ViewT<::StrictEntityContext, ::Include<::LavaSlimeFlagComponent>> mLavaSlimeView;
+        ::ViewEachWithBlockSourceArgs                                       mBlockSource;
         // NOLINTEND
 
     public:

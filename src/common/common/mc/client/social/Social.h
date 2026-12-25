@@ -22,6 +22,7 @@
 #if defined(LL_PLAT_A)
 #include "mc/identity/SignInResult.h"
 #endif
+#include "mc/platform/brstd/function_ref.h"
 #if !defined(LL_PLAT_S)
 #include "mc/platform/brstd/move_only_function.h"
 #endif
@@ -55,9 +56,6 @@ namespace Social { struct XboxLiveLimits; }
 #endif
 #if !defined(LL_PLAT_S)
 namespace Social::Events { struct ServerTelemetryData; }
-#endif
-namespace brstd { template <typename T0, typename T1> class function_ref; }
-#if !defined(LL_PLAT_S)
 namespace cohtml { class Binder; }
 #endif
 #if defined(LL_PLAT_A)

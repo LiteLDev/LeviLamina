@@ -3,7 +3,6 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
-#include "mc/deps/core/string/BasicStackString.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/editor/serviceproviders/ServerThumbnailCacheServiceProvider.h"
 #include "mc/editor/services/IEditorService.h"
@@ -12,6 +11,7 @@
 // auto generated forward declare list
 // clang-format off
 namespace Core { class FileSystem; }
+namespace Core { template <typename T0, uint64 T1> class BasicStackString; }
 namespace Core { template <typename T0> class PathBuffer; }
 namespace Editor { class ServiceProviderCollection; }
 namespace Editor::Network { class PayloadServiceProvider; }

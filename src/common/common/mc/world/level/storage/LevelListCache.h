@@ -5,6 +5,7 @@
 // auto generated inclusion list
 #include "mc/deps/core/minecraft/threading/EnableQueueForMainThread.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/deps/core/utility/Subject.h"
 #include "mc/deps/core/utility/UniqueOwnerPointer.h"
 #include "mc/world/level/LevelListCacheObserver.h"
 #include "mc/world/level/storage/ILevelListCache.h"
@@ -25,6 +26,7 @@ class LevelStorageSource;
 class Scheduler;
 namespace Bedrock::Threading { template <typename T0> class LockGuard; }
 namespace Core { class Path; }
+namespace Core { class SingleThreadedLock; }
 namespace Core { template <typename T0> class PathBuffer; }
 struct LevelSummary;
 // clang-format on
@@ -39,15 +41,15 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::LevelStorageSource&                                    mLevelStorageSource;
-    ::std::unordered_map<::std::string, ::LevelCache>        mCachedLevelData;
-    ::std::unordered_map<::std::string, ::LevelSummary>      mCachedUnSyncedLevelData;
-    bool                                                     mDiscoverLevels;
-    ::ll::UntypedStorage<8, 32>                              mSubject;
-    ::std::recursive_mutex                                   mCacheLock;
-    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform const> const mAppPlatform;
-    ::std::function<bool()>                                  mCheckIsSafeToFlushCache;
-    ::std::function<bool()>                                  mCheckIsCloudSyncAvailable;
+    ::LevelStorageSource&                                                 mLevelStorageSource;
+    ::std::unordered_map<::std::string, ::LevelCache>                     mCachedLevelData;
+    ::std::unordered_map<::std::string, ::LevelSummary>                   mCachedUnSyncedLevelData;
+    bool                                                                  mDiscoverLevels;
+    ::Core::Subject<::LevelListCacheObserver, ::Core::SingleThreadedLock> mSubject;
+    ::std::recursive_mutex                                                mCacheLock;
+    ::Bedrock::NotNullNonOwnerPtr<::AppPlatform const> const              mAppPlatform;
+    ::std::function<bool()>                                               mCheckIsSafeToFlushCache;
+    ::std::function<bool()>                                               mCheckIsCloudSyncAvailable;
     // NOLINTEND
 
 public:

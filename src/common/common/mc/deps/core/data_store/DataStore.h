@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
+#include "mc/platform/brstd/copyable_function.h"
 
 // auto generated forward declare list
 // clang-format off
@@ -15,7 +16,6 @@ namespace Bedrock::Threading { template <typename T0> class LockGuard; }
 namespace Bedrock::Threading { template <typename T0> class SharedLock; }
 #endif
 namespace Core { class Path; }
-namespace brstd { template <typename T0> class copyable_function; }
 // clang-format on
 
 namespace Bedrock {

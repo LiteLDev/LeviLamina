@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/client/gui/oreui/binding/QueryBase.h"
+#include "mc/client/gui/oreui/binding/properties/Property.h"
 #include "mc/deps/core/utility/NonOwnerPointer.h"
 #include "mc/deps/core/utility/pub_sub/Subscription.h"
 
@@ -20,11 +21,11 @@ class ActiveLevelHardcoreModeQuery : public ::OreUI::QueryBase<::OreUI::ActiveLe
 public:
     // member variables
     // NOLINTBEGIN
-    ::Bedrock::NotNullNonOwnerPtr<::Minecraft const> mMinecraft;
-    ::Level const*                                   mCurrentLevel;
-    ::Bedrock::PubSub::Subscription                  mLevelSubscription;
-    ::Bedrock::PubSub::Subscription                  mIsHardcoreSubscription;
-    ::ll::UntypedStorage<8, LL_PLATVAL_SC(152, 176)> mIsHardcoreMode;
+    ::Bedrock::NotNullNonOwnerPtr<::Minecraft const>                mMinecraft;
+    ::Level const*                                                  mCurrentLevel;
+    ::Bedrock::PubSub::Subscription                                 mLevelSubscription;
+    ::Bedrock::PubSub::Subscription                                 mIsHardcoreSubscription;
+    ::OreUI::Property<::std::optional<bool>, ::std::optional<bool>> mIsHardcoreMode;
     // NOLINTEND
 
 public:

@@ -4,7 +4,6 @@
 
 // auto generated inclusion list
 #if defined(LL_PLAT_A)
-#include "mc/deps/core/container/DenseEnumMap.h"
 #include "mc/deps/shared_types/legacy/Difficulty.h"
 #endif
 #include "mc/world/level/storage/loot/predicates/LootItemCondition.h"
@@ -13,6 +12,9 @@
 // clang-format off
 class LootTableContext;
 class Random;
+#if defined(LL_PLAT_A)
+namespace Bedrock { template <typename T0, typename T1, T0 T2> class DenseEnumMap; }
+#endif
 namespace Json { class Value; }
 // clang-format on
 

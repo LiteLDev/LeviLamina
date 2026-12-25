@@ -4,6 +4,7 @@
 
 // auto generated inclusion list
 #include "mc/deps/core/math/Vec2.h"
+#include "mc/platform/brstd/bitset.h"
 
 struct MoveInputState {
 public:
@@ -42,11 +43,11 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<4, 4> mFlagValues;
-    ::Vec2                     mAnalogMoveVector;
-    uchar                      mLookSlightDirField;
-    uchar                      mLookNormalDirField;
-    uchar                      mLookSmoothDirField;
+    ::brstd::bitset<27, uint> mFlagValues;
+    ::Vec2                    mAnalogMoveVector;
+    uchar                     mLookSlightDirField;
+    uchar                     mLookNormalDirField;
+    uchar                     mLookSmoothDirField;
     // NOLINTEND
 
 public:
