@@ -122,8 +122,7 @@ LL_TYPE_INSTANCE_HOOK(
     MinecraftPacketIds                packetId,
     uint64                            packetSize
 ) {
-    if (packetId == MinecraftPacketIds::LeviLaminaRuntimePacket
-        && isLoggingIn(*thisFor<NetEventCallback>(), sender.id)) {
+    if (packetId == MinecraftPacketIds::LeviLaminaRuntimePacket && isLoggingIn(*this, sender.id)) {
         return IncomingPacketFilterResult::Allowed;
     }
     return origin(sender, packetId, packetSize);

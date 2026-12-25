@@ -32,8 +32,7 @@ LL_TYPE_INSTANCE_HOOK(
     PlayerAuthInputPacket const& packet
 ) {
     origin(source, packet);
-    auto handle = thisFor<NetEventCallback>();
-    if (auto player = handle->_getServerPlayer(source, packet.mSenderSubId);
+    if (auto player = _getServerPlayer(source, packet.mSenderSubId);
         player
         && packet.mPayload.mInputData.as<::PlayerAuthInputPacketPayload::InputDataSet>().contains(
             ::PlayerAuthInputPacketPayload::InputData::Jumping

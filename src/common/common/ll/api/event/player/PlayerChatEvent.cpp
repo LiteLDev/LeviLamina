@@ -30,7 +30,7 @@ LL_TYPE_INSTANCE_HOOK(
     NetworkIdentifier const& identifier,
     TextPacket const&        packet
 ) {
-    if (auto player = thisFor<NetEventCallback>()->_getServerPlayer(identifier, packet.mSenderSubId); player) {
+    if (auto player = _getServerPlayer(identifier, packet.mSenderSubId); player) {
         auto msg   = std::visit([](auto&& arg) { return arg.mMessage; }, packet.mPayload.mBody);
         auto event = PlayerChatEvent{*player, msg};
         EventBus::getInstance().publish(event);
