@@ -43,7 +43,7 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::StructurePiece* generateAndAddPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateAndAddPiece(
         ::StructurePiece&                                   startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,

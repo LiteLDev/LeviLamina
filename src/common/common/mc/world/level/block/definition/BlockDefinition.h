@@ -55,7 +55,7 @@ public:
     // NOLINTBEGIN
     MCNAPI static ::CerealDocumentUpgrader& initCerealDocumentUpgrader(::cereal::ReflectionCtx& ctx);
 
-    MCNAPI static void registerBlockDefinitionTypes(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void registerBlockDefinitionTypes(::cereal::ReflectionCtx& ctx);
 
 #if defined(LL_PLAT_S)
     MCNAPI static ::std::pair<bool, ::SemVersion> upgradeJson(

@@ -183,7 +183,7 @@ public:
 
     MCNAPI ::BiomeArea $getBiomeArea(::BoundingBox const& area, uint scale) const;
 
-    MCNAPI ::std::unique_ptr<::Aquifer> $tryMakeAquifer(
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::std::unique_ptr<::Aquifer> $tryMakeAquifer(
         ::ChunkPos const&          chunkPos,
         ::SurfaceLevelCache const& surfaceLevelCache,
         short                      minHeight,

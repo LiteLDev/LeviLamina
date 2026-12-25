@@ -340,8 +340,8 @@ public:
 
     MCNAPI void $handleButtonRelease(uint buttonId, ::FocusImpact focusImpact);
 
-    MCNAPI bool
-    $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    bool $handlePointerLocation(::PointerLocationEventData const& pointerLocationData, ::FocusImpact focusImpact);
 
     MCNAPI void $handlePointerPressed(bool pressed);
 

@@ -380,7 +380,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void registerItemComponentTypes(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void registerItemComponentTypes(::cereal::ReflectionCtx& ctx);
 
 #if !defined(LL_PLAT_A)
     MCNAPI static ::std::tuple<

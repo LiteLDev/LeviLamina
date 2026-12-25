@@ -80,7 +80,7 @@ public:
 
     MCNAPI bool $isDarkEnoughToSpawn() const;
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
 

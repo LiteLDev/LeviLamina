@@ -255,8 +255,11 @@ public:
     MCNAPI void _preRegisterItem(::HashedString const& itemName, ::SharedPtr<::Item> item);
 
 #if !defined(LL_PLAT_S)
-    MCNAPI ::WeakPtr<::Item>
-    _registerOrPromoteItem(::HashedString const& itemName, bool isComponentBased, ::cereal::ReflectionCtx const& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::WeakPtr<::Item> _registerOrPromoteItem(
+        ::HashedString const&          itemName,
+        bool                           isComponentBased,
+        ::cereal::ReflectionCtx const& ctx
+    );
 #endif
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::ItemRegistry::ParsedName _tryParseItemName(::Puv::Input const& input);
@@ -296,7 +299,7 @@ public:
 #if !defined(LL_PLAT_S)
     MCNAPI void findAllAttachableDefinitions();
 
-    MCNAPI void finishedRegistration(::Experiments const& experiments);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void finishedRegistration(::Experiments const& experiments);
 #endif
 
     MCNAPI ::std::vector<::std::reference_wrapper<::HashedString const>> const&
@@ -391,7 +394,9 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void unregisterItem(::HashedString const& itemName);
 
-    MCNAPI ::std::vector<::std::string> validateServerItemComponents(::std::vector<::ItemData> const& items);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> validateServerItemComponents(
+        ::std::vector<::ItemData> const& items
+    );
     // NOLINTEND
 
 public:
@@ -410,7 +415,8 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_S)
-    MCNAPI static ::std::vector<::ItemRegistry::LoadedItemAsset> _loadAllItemAssets(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::vector<::ItemRegistry::LoadedItemAsset> _loadAllItemAssets(
         ::ResourcePackManager const&   resourcePackManager,
         ::Experiments const&           experiments,
         ::cereal::ReflectionCtx const& ctx

@@ -14,7 +14,7 @@ namespace VanillaFeatures {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void registerFeatureTypes(::FeatureTypeFactory& typeFactories);
+LL_PLATVAL_CA(MCAPI, MCNAPI) void registerFeatureTypes(::FeatureTypeFactory& typeFactories);
 
 LL_PLATVAL_CA(MCAPI, MCNAPI)
 void registerFeatures(

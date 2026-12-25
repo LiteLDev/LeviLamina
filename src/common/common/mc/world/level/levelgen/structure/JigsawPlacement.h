@@ -85,7 +85,8 @@ public:
 
     MCNAPI ~JigsawPlacement();
 
-    MCNAPI void _addPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _addPiece(
         ::PoolElementStructurePiece const&         sourcePiece,
         ::BlockPos const&                          position,
         ::Rotation const&                          rotation,

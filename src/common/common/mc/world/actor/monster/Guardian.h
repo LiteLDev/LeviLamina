@@ -143,7 +143,7 @@ public:
 
     MCNAPI void $reloadHardcodedClient(::ActorInitializationMethod method);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI void $setTarget(::Actor* target);
 

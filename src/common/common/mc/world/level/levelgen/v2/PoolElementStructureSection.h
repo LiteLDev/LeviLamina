@@ -60,7 +60,7 @@ public:
     MCNAPI bool isNearChunk(::ChunkPos chunkPos, int const distance) const;
 #endif
 
-    MCNAPI ::SharedTypes::v1_21_50::PoolElementStructureSection serialize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SharedTypes::v1_21_50::PoolElementStructureSection serialize() const;
     // NOLINTEND
 
 public:

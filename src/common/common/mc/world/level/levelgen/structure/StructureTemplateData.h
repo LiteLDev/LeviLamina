@@ -38,21 +38,21 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::StructureLoadResult _parseBlockIndices(::CompoundTag const& structureTag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureLoadResult _parseBlockIndices(::CompoundTag const& structureTag);
 
-    MCNAPI ::StructureLoadResult _parseEntities(::CompoundTag const& structureTag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureLoadResult _parseEntities(::CompoundTag const& structureTag);
 
-    MCNAPI ::StructureLoadResult _parsePalettes(::CompoundTag const& structureTag);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureLoadResult _parsePalettes(::CompoundTag const& structureTag);
 
     MCNAPI void _saveSize(::CompoundTag& tag) const;
 
-    MCNAPI bool _saveStructureTag(::CompoundTag& tag, ::StructureCompression compression) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool _saveStructureTag(::CompoundTag& tag, ::StructureCompression compression) const;
 
-    MCNAPI void _saveStructureWorldOrigin(::CompoundTag& tag) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _saveStructureWorldOrigin(::CompoundTag& tag) const;
 
-    MCNAPI ::StructureLoadResult _validateSizeAndBlockIndicesSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureLoadResult _validateSizeAndBlockIndicesSize() const;
 
-    MCNAPI void clear();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void clear();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::unordered_map<::std::string, ::StructureBlockPalette> const& getAllPalettes() const;
@@ -71,17 +71,17 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool load(::CompoundTag const& tag);
+    MCAPI bool load(::CompoundTag const& tag);
 
     MCNAPI ::StructureTemplateData& operator=(::StructureTemplateData&&);
 
     MCNAPI bool operator==(::StructureTemplateData const& other) const;
 #endif
 
-    MCNAPI ::std::unique_ptr<::CompoundTag> save(::StructureCompression compression) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> save(::StructureCompression compression) const;
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void setBlockIndices(::std::vector<int> blockIndices);
+    MCAPI void setBlockIndices(::std::vector<int> blockIndices);
 #endif
     // NOLINTEND
 

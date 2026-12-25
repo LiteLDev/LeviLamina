@@ -22,19 +22,20 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SpawnGroupDataLoader();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SpawnGroupDataLoader();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::SemVersion const& firstCerealSlice() const;
 #endif
 
-    MCNAPI ::Puv::LoadResult<::ActorSpawnRuleData>
-    load(::Bedrock::Resources::MinecraftDocumentInput const& input) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Puv::LoadResult<::ActorSpawnRuleData> load(
+        ::Bedrock::Resources::MinecraftDocumentInput const& input
+    ) const;
     // NOLINTEND
 
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor();
     // NOLINTEND
 };

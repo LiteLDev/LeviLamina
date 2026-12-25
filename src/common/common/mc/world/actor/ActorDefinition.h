@@ -159,7 +159,7 @@ public:
     MCNAPI ::DefinitionInstanceGroup const& getDefinitionGroup() const;
 #endif
 
-    MCNAPI ::ActorDefinitionParseStatus parse(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionParseStatus parse(
         ::ActorDocumentDataParams    deserializeDataParams,
         ::ActorDefinitionDescriptor& desc,
         ::ActorFactory&              actorFactory,
@@ -167,7 +167,8 @@ public:
         ::LogArea                    logArea
     );
 
-    MCNAPI bool parseEntityDescription(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool parseEntityDescription(
         ::cereal::DynamicValue const& description,
         ::SemVersion const&           formatVersion,
         ::PackLoadContext const&      packLoadContext

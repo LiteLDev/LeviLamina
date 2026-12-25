@@ -82,7 +82,8 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) StrongholdFeature(::VillageFeature* villages, uint seed);
 
-    MCNAPI void generatePositions(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generatePositions(
         ::Random&                            random,
         ::BiomeSource const&                 biomeSource,
         uint                                 levelSeed,
@@ -131,7 +132,8 @@ public:
         ::Dimension const&                   dimension
     );
 
-    MCNAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -141,7 +143,7 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension& generator,
         ::BiomeSource const&,
         ::Random&         random,

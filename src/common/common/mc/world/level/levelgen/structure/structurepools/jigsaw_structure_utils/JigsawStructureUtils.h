@@ -48,9 +48,9 @@ MCNAPI bool canAttach(
 );
 #endif
 
-MCNAPI uchar getFrontFacing(::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle, ::Rotation rotation);
+LL_PLATVAL_CA(MCAPI, MCNAPI) uchar getFrontFacing(::JigsawStructureUtils::JigsawBlockMetadataCacheHandle cacheHandle, ::Rotation rotation);
 
-MCNAPI ::std::string getSerializationIdString(::CompoundTag const& blockIdTag);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string getSerializationIdString(::CompoundTag const& blockIdTag);
 
 #if defined(LL_PLAT_A)
 MCNAPI ::BoundingBox getBoundingBox(::BlockPos const& size, ::BlockPos const& offset, ::Rotation rotation);

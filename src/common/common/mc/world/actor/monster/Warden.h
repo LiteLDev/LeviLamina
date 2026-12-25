@@ -114,7 +114,7 @@ public:
 
     MCNAPI void $setTarget(::Actor* target);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI bool $checkSpawnObstruction() const;
 

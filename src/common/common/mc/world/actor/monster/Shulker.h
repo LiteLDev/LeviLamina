@@ -121,7 +121,7 @@ public:
 
     MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
 
-    MCNAPI bool $checkSpawnRules(bool);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool);
 
     MCNAPI int $getArmorValue() const;
 

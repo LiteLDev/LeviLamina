@@ -94,14 +94,16 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) StructureTemplate(::std::string_view name, ::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
 
-    MCNAPI void _fillBlockInfo(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _fillBlockInfo(
         ::BlockSource&    region,
         ::BlockPos const& minCorner,
         ::BlockPos const& maxCorner,
         ::BlockPos const& size
     );
 
-    MCNAPI void _fillEntityList(::BlockSource& region, ::BlockPos const& minCorner, ::BlockPos const& maxCorner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _fillEntityList(::BlockSource& region, ::BlockPos const& minCorner, ::BlockPos const& maxCorner);
 
     MCNAPI int _getOrCreateIndex(
         ::Block const&                   block,
@@ -109,14 +111,16 @@ public:
         ::StructureBlockPalette&         palette
     );
 
-    MCNAPI void _placeEntitiesInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _placeEntitiesInWorld(
         ::BlockSource&                 region,
         ::DataLoadHelper&              dataLoadHelper,
         bool                           shouldReloadActorEquipment,
         ::std::optional<::BoundingBox> overlapBB
     ) const;
 
-    MCNAPI void _placeNextBlockSegmentInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _placeNextBlockSegmentInWorld(
         ::BlockSource&                 region,
         uint64                         startPlacement,
         uint64                         endPlacement,
@@ -165,7 +169,8 @@ public:
 
     MCNAPI void optimizePalette(::std::string const& paletteName);
 
-    MCNAPI void placeEntitiesInWorld(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void placeEntitiesInWorld(
         ::BlockSource&             region,
         ::BlockPos const&          position,
         ::StructureSettings const& structureSettings,
@@ -189,9 +194,10 @@ public:
     ) const;
 #endif
 
-    MCNAPI bool setBlock(::BlockPos const& pos, ::Block const* block, bool waterlogged);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool setBlock(::BlockPos const& pos, ::Block const* block, bool waterlogged);
 
-    MCNAPI bool structureTemplateDataIsValid(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool structureTemplateDataIsValid(
         ::BlockSource const&       region,
         ::std::string const&       structureName,
         ::BlockPos const&          capturePosition,
@@ -279,7 +285,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool $load(::CompoundTag const& tag);
 
-    MCNAPI ::std::unique_ptr<::CompoundTag> $save() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::CompoundTag> $save() const;
 
     MCNAPI void $clear();
 

@@ -45,7 +45,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void _makeStairs(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void _makeStairs(
         ::BlockPos const&    startPos,
         ::Block const&       stairBlock,
         uchar                xStepDir,
@@ -58,7 +59,8 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI ::std::string_view $getStructureName() const;
     // NOLINTEND

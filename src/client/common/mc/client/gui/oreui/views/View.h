@@ -209,7 +209,7 @@ public:
 
     LL_PLATVAL_SC(MCNAPI, MCAPI) void $update(double time);
 
-    MCNAPI void $render(::ScreenContext& screenContext);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $render(::ScreenContext& screenContext);
 
     MCNAPI void $renderOffscreen(::ScreenContext& screenContext);
 

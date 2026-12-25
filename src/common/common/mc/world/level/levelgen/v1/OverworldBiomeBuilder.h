@@ -80,7 +80,7 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void _populateBiomeArrays(::BiomeRegistry const& biomeRegistry) const;
+    MCAPI void _populateBiomeArrays(::BiomeRegistry const& biomeRegistry) const;
 #endif
 
 #if defined(LL_PLAT_A)

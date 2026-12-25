@@ -95,7 +95,7 @@ public:
     MCNAPI ::std::unordered_map<::BlockPos, ::StructureSpawnEntityInfo>
     getEntitiesToPlace(::BlockPos const& position, ::LegacyStructureSettings& settings) const;
 
-    MCNAPI ::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::JigsawStructureBlockInfo> getJigsawMarkers() const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::BlockPos getSize(::Rotation rotation) const;

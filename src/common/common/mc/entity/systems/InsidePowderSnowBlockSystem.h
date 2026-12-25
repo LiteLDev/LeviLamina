@@ -13,7 +13,7 @@ namespace InsidePowderSnowBlockSystem {
 // NOLINTBEGIN
 MCNAPI ::TickingSystemWithInfo createClientSideSpawnParticleSystem();
 
-MCNAPI ::TickingSystemWithInfo createServerSideClearFireSystem();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::TickingSystemWithInfo createServerSideClearFireSystem();
 // NOLINTEND
 
 } // namespace InsidePowderSnowBlockSystem

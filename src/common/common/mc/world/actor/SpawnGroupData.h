@@ -18,10 +18,10 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI SpawnGroupData(::std::string const& identifier, ::MobSpawnRules& spawnRules);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) SpawnGroupData(::std::string const& identifier, ::MobSpawnRules& spawnRules);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ~SpawnGroupData();
+    MCAPI ~SpawnGroupData();
 #endif
 
 #if defined(LL_PLAT_A)
@@ -40,14 +40,14 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(::std::string const& identifier, ::MobSpawnRules& spawnRules);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(::std::string const& identifier, ::MobSpawnRules& spawnRules);
     // NOLINTEND
 
 public:
     // destructor thunk
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void $destructor();
+    MCAPI void $destructor();
 #endif
     // NOLINTEND
 };

@@ -12,7 +12,10 @@ class SpawnFinder {
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::std::optional<::BlockPos>
-    findStandupPosition(::BlockPos const& requestedPosition, ::BlockSource const& region);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::optional<::BlockPos> findStandupPosition(
+        ::BlockPos const&    requestedPosition,
+        ::BlockSource const& region
+    );
     // NOLINTEND
 };

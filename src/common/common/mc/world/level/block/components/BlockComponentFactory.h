@@ -96,9 +96,9 @@ public:
     MCNAPI explicit BlockComponentFactory(::PackLoadContext const* packLoadContext);
 #endif
 
-    MCNAPI void _buildBlockComponentsSchema();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _buildBlockComponentsSchema();
 
-    MCNAPI void _registerLegacyDescriptions(::PackLoadContext const* packLoadContext);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _registerLegacyDescriptions(::PackLoadContext const* packLoadContext);
 
     MCNAPI ::std::unique_ptr<::BlockComponentDescription>
     createDescription(::std::string const& name, ::cereal::ReflectionCtx const& ctx) const;
@@ -138,8 +138,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void
-    addAllComponentUpgrades(::CerealDocumentUpgrader& documentUpgrader, ::cereal::ReflectionCtx const& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void addAllComponentUpgrades(::CerealDocumentUpgrader& documentUpgrader, ::cereal::ReflectionCtx const& ctx);
 
 #if defined(LL_PLAT_A)
     MCNAPI static void addComponentMetadata(
@@ -149,7 +149,7 @@ public:
     );
 #endif
 
-    MCNAPI static void registerAllCerealDescriptions(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void registerAllCerealDescriptions(::cereal::ReflectionCtx& ctx);
 
 #if defined(LL_PLAT_A)
     MCNAPI static void registerComponentUpgrade(
@@ -161,8 +161,10 @@ public:
     MCNAPI static ::std::unordered_map<::std::string, ::BlockComponentFactory::ComponentMetadata> const*
     registeredCerealComponents(::cereal::ReflectionCtx const& ctx);
 
-    MCNAPI static ::std::unordered_map<::std::string, ::BlockComponentFactory::ComponentMetadata>&
-    setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unordered_map<
+        ::std::string,
+        ::BlockComponentFactory::ComponentMetadata>& setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
     // NOLINTEND
 
 public:

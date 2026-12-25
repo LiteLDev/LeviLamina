@@ -5206,7 +5206,7 @@ MCNAPI void doTickTriggerJumpSystem(
 
 LL_PLATVAL_CA(MCFOLD, MCNAPI)::I18n& getI18n();
 
-MCNAPI ::std::string makeGuestDisplayName(::std::string hostName, ::SubClientId subclientId);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::string makeGuestDisplayName(::std::string hostName, ::SubClientId subclientId);
 
 MCNAPI ::mce::UUID makeGuestUUID(::mce::UUID const& hostUuid, ::SubClientId subclientId);
 

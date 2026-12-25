@@ -15,7 +15,8 @@ namespace BiomeSourceUtil {
 
 // functions
 // NOLINTBEGIN
-MCNAPI short determineDestinationHeight(::Dimension const& dimension, ::BlockPos const& destination);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+short determineDestinationHeight(::Dimension const& dimension, ::BlockPos const& destination);
 
 MCNAPI ::BlockPos determineUndergroundDestination(
     ::Dimension const&                           dimension,

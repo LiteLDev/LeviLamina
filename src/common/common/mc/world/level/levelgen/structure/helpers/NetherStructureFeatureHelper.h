@@ -15,7 +15,7 @@ namespace NetherStructureFeatureHelper {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::HashedString getStructureFeatureTypeForChunk(
+LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString getStructureFeatureTypeForChunk(
     ::BiomeSource const&                biomeSource,
     ::Random&                           random,
     ::ChunkPos const&                   chunkPos,

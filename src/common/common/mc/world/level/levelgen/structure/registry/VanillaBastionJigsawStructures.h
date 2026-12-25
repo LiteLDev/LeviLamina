@@ -16,7 +16,8 @@ class VanillaBastionJigsawStructures {
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void initialize(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void initialize(
         ::Bedrock::NotNullNonOwnerPtr<::IStructureTemplateManager> manager,
         ::FeatureRegistry&                                         featureRegistry,
         ::JigsawStructureRegistry&                                 registry

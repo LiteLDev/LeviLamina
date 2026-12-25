@@ -16,7 +16,8 @@ namespace PlayerDataSystem {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void forEachIdByPrecedence(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void forEachIdByPrecedence(
     ::PlayerStorageIds const&                                         ids,
     ::std::function<bool(::std::string const&, ::std::string const&)> callback
 );

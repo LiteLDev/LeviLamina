@@ -13,7 +13,7 @@ namespace SpawnGroupsLegacyParser {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::ActorSpawnRuleData parseSpawnRulesData(::Puv::Input const& input, ::Puv::Logger& logger);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorSpawnRuleData parseSpawnRulesData(::Puv::Input const& input, ::Puv::Logger& logger);
 // NOLINTEND
 
 } // namespace SpawnGroupsLegacyParser

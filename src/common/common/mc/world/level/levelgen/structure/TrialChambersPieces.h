@@ -11,7 +11,7 @@ namespace TrialChambersPieces {
 
 // static variables
 // NOLINTBEGIN
-MCNAPI ::std::vector<::std::shared_ptr<::PoolAliasBinding>> const& ALIAS_BINDINGS();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::shared_ptr<::PoolAliasBinding>> const& ALIAS_BINDINGS();
 // NOLINTEND
 
 } // namespace TrialChambersPieces

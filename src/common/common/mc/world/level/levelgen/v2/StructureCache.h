@@ -56,18 +56,19 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::std::shared_ptr<::br::worldgen::StructureInstance const> at(::BlockPos pos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::shared_ptr<::br::worldgen::StructureInstance const> at(::BlockPos pos) const;
 
-    MCNAPI ::std::vector<::std::vector<::std::shared_ptr<::br::worldgen::StructureInstance const>>>
-    collectGroupByStep() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<
+        ::std::vector<::std::shared_ptr<::br::worldgen::StructureInstance const>>> collectGroupByStep() const;
 
-    MCNAPI bool setInstanceForStructure(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool setInstanceForStructure(
         ::br::worldgen::Structure const&                       structure,
         ::std::shared_ptr<::br::worldgen::StructureInstance>&& instance,
         ::ChunkPos                                             chunkPos
     );
 
-    MCNAPI void tick();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tick();
 
 #if defined(LL_PLAT_A)
     MCNAPI ~StructureCache();

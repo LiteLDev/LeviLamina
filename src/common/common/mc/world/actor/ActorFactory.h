@@ -73,13 +73,14 @@ public:
         ::std::vector<::std::string> const* previousDefinitions
     ) const;
 
-    MCNAPI void _loadDefinitionGroups(::ActorDefinitionGroup* group);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _loadDefinitionGroups(::ActorDefinitionGroup* group);
 
 #if !defined(LL_PLAT_A)
     MCAPI void _loadDefinitionsHelper();
 #endif
 
-    MCNAPI void applyEntityInitializer(::std::unique_ptr<::Actor> actor, ::EntityContext& entity) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void applyEntityInitializer(::std::unique_ptr<::Actor> actor, ::EntityContext& entity) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::std::vector<::std::pair<::std::string, ::ActorDefinitionIdentifier const*>>

@@ -45,9 +45,9 @@ public:
     MCNAPI void _removeDefinition(::ActorDefinitionDescriptor& def);
 #endif
 
-    MCNAPI void _updateStack();
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _updateStack();
 
-    MCNAPI void addDefinition(::std::string const& def);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void addDefinition(::std::string const& def);
 
     MCNAPI void addPendingPropertyChange(uint64 overallPropertyIndex, ::std::variant<int, float, bool, uint64> value);
 
@@ -69,7 +69,7 @@ public:
     MCNAPI bool hasDefinition(::std::string const& def) const;
 #endif
 
-    MCNAPI void removeDefinition(::std::string const& def);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void removeDefinition(::std::string const& def);
 
 #if defined(LL_PLAT_C)
     MCNAPI void setDefinitionStack(::std::vector<::DiffListPair>& stack);

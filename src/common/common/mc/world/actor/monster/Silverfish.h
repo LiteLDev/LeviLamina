@@ -70,7 +70,7 @@ public:
 
     MCNAPI float $_getWalkTargetValue(::BlockPos const& pos);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
     // NOLINTEND
 
 public:

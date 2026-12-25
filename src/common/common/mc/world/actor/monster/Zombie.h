@@ -90,7 +90,7 @@ public:
 
     MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI int $getArmorValue() const;
     // NOLINTEND

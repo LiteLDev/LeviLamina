@@ -101,7 +101,7 @@ public:
         ::Dimension const&                   dimension
     );
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension&                         generator,
         ::BiomeSource const&                 biomeSource,
         ::Random&                            random,

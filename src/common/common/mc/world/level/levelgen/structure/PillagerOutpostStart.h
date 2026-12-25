@@ -37,7 +37,8 @@ public:
 public:
     // virtual function thunks
     // NOLINTBEGIN
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
 
     MCNAPI int $getMaxYSpawnOffset() const;
 

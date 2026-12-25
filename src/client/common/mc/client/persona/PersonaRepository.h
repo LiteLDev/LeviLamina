@@ -627,7 +627,7 @@ public:
 
     MCNAPI bool $isLoadingAppearance(::persona::PersonaCharacterHandle const& handle) const;
 
-    MCNAPI ::persona::PersonaCharacterHandle $createPersonaOnUser(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::persona::PersonaCharacterHandle $createPersonaOnUser(
         ::persona::ProfileType                      profileType,
         ::PersonaAppearance const&                  appearance,
         ::std::string const&                        playFabId,
@@ -648,7 +648,7 @@ public:
         ::SharedTypes::persona::ArmSizeType const&                                     armSize
     );
 
-    MCNAPI ::SkinHandle $createPersona(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::SkinHandle $createPersona(
         ::persona::ProfileType                      profileType,
         ::PersonaAppearance const&                  newAppearance,
         ::std::string const&                        playFabId,
@@ -698,10 +698,11 @@ public:
 
     MCNAPI ::persona::DefaultAppearanceManager const& $getDefaultAppearanceManager() const;
 
-    MCNAPI void $createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $createSplitscreenUser(::std::string xuid, int splitscreenID, ::Json::Value&& appearanceData);
 
 #if defined(LL_PLAT_C)
-    MCNAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int controllerID);
+    MCAPI ::PersonaAppearance const $getSplitscreenAppearance(::std::string const& xuid, int controllerID);
 #endif
 
 #if defined(LL_PLAT_A)

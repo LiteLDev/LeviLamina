@@ -285,14 +285,17 @@ public:
     public:
         // member functions
         // NOLINTBEGIN
-        MCNAPI void
-        _identifyRooms(::WoodlandMansionPieces::SimpleGrid& fromGrid, ::WoodlandMansionPieces::SimpleGrid& roomGrid);
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        void _identifyRooms(
+            ::WoodlandMansionPieces::SimpleGrid& fromGrid,
+            ::WoodlandMansionPieces::SimpleGrid& roomGrid
+        );
 
-        MCNAPI void
-        _recursiveCorridor(::WoodlandMansionPieces::SimpleGrid& grid, int x, int y, uchar heading, int depth);
+        LL_PLATVAL_CA(MCAPI, MCNAPI)
+        void _recursiveCorridor(::WoodlandMansionPieces::SimpleGrid& grid, int x, int y, uchar heading, int depth);
 
 #if !defined(LL_PLAT_A)
-        MCNAPI uchar get1x2RoomDirection(int x, int y, int floorNum, int roomId) const;
+        MCAPI uchar get1x2RoomDirection(int x, int y, int floorNum, int roomId) const;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -332,7 +335,7 @@ public:
     public:
         // static functions
         // NOLINTBEGIN
-        MCNAPI static bool _cleanEdges(::WoodlandMansionPieces::SimpleGrid& grid);
+        LL_PLATVAL_CA(MCAPI, MCNAPI) static bool _cleanEdges(::WoodlandMansionPieces::SimpleGrid& grid);
         // NOLINTEND
 
     public:

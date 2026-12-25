@@ -74,7 +74,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
+    MCAPI void _maybeReplaceGoldBlock(::Random& random, ::BlockSource& region, ::BlockPos pos);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -119,10 +119,11 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos pos);
+    MCAPI static void _addNetherrackDripColumn(::Random& random, ::BlockSource& region, ::BlockPos pos);
 #endif
 
-    MCNAPI static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::Block const& _getRandomFacingStairs(::Random& random, ::Block const& stairBlock);
 
 #if defined(LL_PLAT_A)
     MCNAPI static bool _isLava(::BlockSource& region, ::BlockPos const pos);
@@ -134,7 +135,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::StructurePieceType $getType() const;
 
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
     // NOLINTEND
 
 public:

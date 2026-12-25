@@ -78,7 +78,7 @@ public:
     // NOLINTBEGIN
     MCNAPI explicit StructureManager(::ResourcePackManager& packManager);
 
-    MCNAPI ::StructureTemplate* _createAndLoadStructure(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureTemplate* _createAndLoadStructure(
         ::std::string const&         structureName,
         ::ResourcePackManager const* packManager,
         ::LevelStorage*              levelStorage
@@ -144,7 +144,8 @@ public:
 
     MCNAPI void loadMetadataRegistries();
 
-    MCNAPI void loadPlacementQueue(::LevelStorage& storage, ::Level& level, ::Dimension& dimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void loadPlacementQueue(::LevelStorage& storage, ::Level& level, ::Dimension& dimension);
 
 #if defined(LL_PLAT_A)
     MCNAPI void queueLoad(::std::unique_ptr<::StructureAnimationData> structureAnimationData);
@@ -157,7 +158,7 @@ public:
 
     MCNAPI void setUnknownBlockRegistry(::Bedrock::NonOwnerPointer<::IUnknownBlockTypeRegistry> unknownBlockRegistry);
 
-    MCNAPI void tick(::Dimension const& dimension);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void tick(::Dimension const& dimension);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::QueueRequestResult tryPlaceStructureInWorld(
         ::std::unique_ptr<::CommandArea>            cmdArea,

@@ -6,7 +6,7 @@ namespace StructureFeatureTypeNames {
 
 // functions
 // NOLINTBEGIN
-MCNAPI ::std::map<::std::string, ::std::string> const& getFeatureNameAliasesMap();
+LL_PLATVAL_CA(MCAPI, MCNAPI)::std::map<::std::string, ::std::string> const& getFeatureNameAliasesMap();
 
 #if defined(LL_PLAT_A)
 MCNAPI ::std::string const& dealiasFeatureName(::std::string const& aliasedFeatureName);

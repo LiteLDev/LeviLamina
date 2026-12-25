@@ -2114,9 +2114,9 @@ public:
 
     MCNAPI bool $isStartingGame() const;
 
-    MCNAPI bool $isSplitscreenJoinEnabled() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $isSplitscreenJoinEnabled() const;
 
-    MCNAPI bool $canAddSplitscreenSubClient(int controllerId) const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) bool $canAddSplitscreenSubClient(int controllerId) const;
 
     MCNAPI void $addSubClientInstanceAndAssociateToUser(int controllerId);
 
@@ -2125,7 +2125,7 @@ public:
     MCNAPI ::Bedrock::PubSub::Subscription
     $registerSplitScreenChangedListener(::std::function<void(uchar)> callback) const;
 
-    MCNAPI uchar $getSplitScreenCount() const;
+    LL_PLATVAL_SC(MCNAPI, MCAPI) uchar $getSplitScreenCount() const;
 
 #if defined(LL_PLAT_C)
     MCNAPI float $calculateScreenSizeToResolutionScalar(int width, int height) const;
@@ -2503,6 +2503,7 @@ LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusLost, void(), ::AppPlatformList
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onAppFocusGained, void(), ::AppPlatformListener);
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinMultiplayerGame, ::Bedrock::Threading::Async<void>(::Social::MultiplayerGameInfo const&, ::PlayerJoinWorldContext, ::OnlineSafetyDialogVisibility), ::INetworkGameConnector);
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $joinRemoteServerWithAddress, void(::Social::GameConnectionInfo, ::std::string const&, ::std::string const&, ::NetworkType, ::std::shared_ptr<bool>, ::PlayerJoinWorldContext), ::INetworkGameConnector);
+LL_VIRTUAL_THIS_BASE(::MinecraftGame, $getSplitScreenCount, uchar() const, ::ISplitScreenChangedPublisher);
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onFullPackStackInvalid, bool(), ::ResourcePackListener);
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $onLanguageChanged, void(::std::string const&, bool), ::I18nObserver);
 LL_VIRTUAL_THIS_BASE(::MinecraftGame, $completeServerStartup, void(::std::shared_ptr<::LocalServerLauncher::ServerInitData>, ::LocalServerLauncher::ServerLaunchResult&&), ::LocalServerLauncher::ILocalServerLauncherImpl);

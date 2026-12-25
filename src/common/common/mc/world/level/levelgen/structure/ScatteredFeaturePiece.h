@@ -77,7 +77,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ScatteredFeaturePiece(int west, int floor, int north, int width, int height, int depth);
 
-    MCNAPI bool updateAverageGroundHeight(::BlockSource& region, ::BoundingBox const& chunkBB, int offset);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool updateAverageGroundHeight(::BlockSource& region, ::BoundingBox const& chunkBB, int offset);
     // NOLINTEND
 
 public:

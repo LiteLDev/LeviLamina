@@ -36,7 +36,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePoolElement const* lookupByName(::std::string name) const;
 
-    MCNAPI ::StructurePoolElement const* lookupEmptyElement() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePoolElement const* lookupEmptyElement() const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePoolElement const& registerElement(
         ::std::string                               name,

@@ -33,7 +33,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void generateSmallDoor(
+    MCAPI void generateSmallDoor(
         ::BlockSource&                   region,
         ::BoundingBox const&             chunkBB,
         ::StrongholdPiece::SmallDoorType doorType,
@@ -43,7 +43,7 @@ public:
     );
 #endif
 
-    MCNAPI ::StructurePiece* generateSmallDoorChildForward(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateSmallDoorChildForward(
         ::SHStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -51,7 +51,7 @@ public:
         int                                                 yOff
     );
 
-    MCNAPI ::StructurePiece* generateSmallDoorChildRight(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateSmallDoorChildRight(
         ::SHStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -89,7 +89,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::std::unique_ptr<::StructurePiece> findAndCreatePieceFactory(
         ::std::string const&                                pieceClass,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -100,7 +101,8 @@ public:
         int                                                 depth
     );
 
-    MCNAPI static ::StructurePiece* generateAndAddPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::StructurePiece* generateAndAddPiece(
         ::SHStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,

@@ -1514,14 +1514,15 @@ public:
 
     MCNAPI void _startWorldPrimaryClient(::PlayerAuthenticationType authType, ::RawGameServerToken&& token);
 
-    MCNAPI void _startWorldSubClient(::PlayerAuthenticationType authType, ::RawGameServerToken&& token);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _startWorldSubClient(::PlayerAuthenticationType authType, ::RawGameServerToken&& token);
 
     MCNAPI ::std::shared_ptr<void const> _teardown();
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _tickBuildAction(::HitResult const& solidHitResult_, ::HitResult const& liquidHitResult_, bool advanceTime);
 
-    MCNAPI void _updateScreenSizeVariables(::Vec2 const& totalScreenSize, ::Vec2 const& safeZone);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void _updateScreenSizeVariables(::Vec2 const& totalScreenSize, ::Vec2 const& safeZone);
 
     MCNAPI void fireEventDiskStatus(::DiskStatus status, ::Core::LevelStorageState errorCode);
 
@@ -1688,7 +1689,7 @@ public:
 
     MCNAPI bool $useLowFrequencyUIRender() const;
 
-    MCNAPI bool $isSplitScreenActive() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $isSplitScreenActive() const;
 
     MCNAPI bool $isExitingLevel() const;
 
@@ -1700,7 +1701,7 @@ public:
 
     MCNAPI bool $hasCommands() const;
 
-    MCNAPI int $getSplitScreenCount() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) int $getSplitScreenCount() const;
 
     MCNAPI bool $isShowingLoadingScreen() const;
 
@@ -1993,7 +1994,7 @@ public:
 
     MCNAPI void $setViewportInfo(::mce::ViewportInfo const& viewportInfo);
 
-    MCNAPI ::Vec2 $getNormalizedViewportSize() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Vec2 $getNormalizedViewportSize() const;
 
     MCNAPI void $updateChunkRadius();
 
@@ -2503,7 +2504,7 @@ public:
 #endif
 
 #if defined(LL_PLAT_C)
-    MCNAPI ::cg::math::Rect<float> $calculateViewPortModifiers(
+    MCAPI ::cg::math::Rect<float> $calculateViewPortModifiers(
         ::SubClientId          clientId,
         uint64                 clientCount,
         ::SplitScreenDirection splitScreenConfiguration

@@ -42,7 +42,7 @@ public:
     // member functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI OceanMonumentPiece(
+    MCAPI OceanMonumentPiece(
         int&                                orientation,
         ::std::shared_ptr<::RoomDefinition> roomDefinition,
         int                                 roomWidth,
@@ -51,11 +51,17 @@ public:
     );
 #endif
 
-    MCNAPI void
-    generateDefaultFloor(::BlockSource& region, ::BoundingBox const& chunkBB, int xOff, int zOff, bool downOpening);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generateDefaultFloor(
+        ::BlockSource&       region,
+        ::BoundingBox const& chunkBB,
+        int                  xOff,
+        int                  zOff,
+        bool                 downOpening
+    );
 
 #if !defined(LL_PLAT_A)
-    MCNAPI void spawnElder(::BlockSource& region, int x, int z);
+    MCAPI void spawnElder(::BlockSource& region, int x, int z);
 #endif
 
 #if defined(LL_PLAT_A)
@@ -98,7 +104,7 @@ public:
     // constructor thunks
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI void* $constructor(
+    MCAPI void* $constructor(
         int&                                orientation,
         ::std::shared_ptr<::RoomDefinition> roomDefinition,
         int                                 roomWidth,

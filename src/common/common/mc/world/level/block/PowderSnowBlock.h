@@ -76,7 +76,8 @@ public:
     MCNAPI static bool canWalkOnTop(::GetCollisionShapeInterface const& actor);
 #endif
 
-    MCNAPI static void clearFire(::BlockSource& region, ::BlockPos const& pos, ::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void clearFire(::BlockSource& region, ::BlockPos const& pos, ::Block const& block);
 
 #if defined(LL_PLAT_A)
     MCNAPI static void spawnPowderSnowParticles(::Level& level, ::BlockPos const& pos);

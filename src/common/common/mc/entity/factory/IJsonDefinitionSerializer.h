@@ -14,7 +14,7 @@ class IJsonDefinitionSerializer {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk4fe8f5;
+    ::std::string mName;
     // NOLINTEND
 
 public:
@@ -60,14 +60,6 @@ public:
         bool const                isBaseGamePack
     ) const = 0;
 #endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IJsonDefinitionSerializer& operator=(IJsonDefinitionSerializer const&);
-    IJsonDefinitionSerializer();
-    IJsonDefinitionSerializer(IJsonDefinitionSerializer const&);
     // NOLINTEND
 
 public:

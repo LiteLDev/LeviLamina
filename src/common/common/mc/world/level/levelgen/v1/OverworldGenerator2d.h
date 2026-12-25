@@ -87,8 +87,9 @@ public:
     // NOLINTBEGIN
     MCNAPI OverworldGenerator2d(::Dimension& dimension, uint seed, bool isLegacyWorld, ::Biome const* biomeOverride);
 
-    MCNAPI ::Util::MultidimensionalArray<float, 5, 5, 41>
-    _generateDensityCellsForChunk(::ChunkPos const& chunkPos) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Util::MultidimensionalArray<float, 5, 5, 41> _generateDensityCellsForChunk(
+        ::ChunkPos const& chunkPos
+    ) const;
     // NOLINTEND
 
 public:
@@ -127,8 +128,13 @@ public:
 
     MCNAPI ::std::unique_ptr<::PerlinSimplexNoise> const& $getMaterialAdjNoise() const;
 
-    MCNAPI void
-    $decorateWorldGenPostProcess(::Biome const& biome, ::LevelChunk& lc, ::BlockSource& source, ::Random& random) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)
+    void $decorateWorldGenPostProcess(
+        ::Biome const& biome,
+        ::LevelChunk&  lc,
+        ::BlockSource& source,
+        ::Random&      random
+    ) const;
 
     MCNAPI void $_prepareHeights(
         ::BlockVolume&                                                  box,

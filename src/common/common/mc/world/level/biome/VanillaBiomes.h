@@ -32,7 +32,8 @@ public:
 
     MCNAPI static void initBiomeDimensionComponent(::BiomeRegistry& registry);
 
-    MCNAPI static void initBiomes(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void initBiomes(
         ::BiomeRegistry&         registry,
         ::SpawnSettings const&   spawnSettings,
         ::BaseGameVersion const& baseGameVersion,

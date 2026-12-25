@@ -74,7 +74,7 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void _checkInsideCauldron(::ActorOwnerComponent& actorOwner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void _checkInsideCauldron(::ActorOwnerComponent& actorOwner);
     // NOLINTEND
 
 public:

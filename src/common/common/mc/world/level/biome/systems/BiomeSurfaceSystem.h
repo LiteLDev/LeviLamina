@@ -33,7 +33,8 @@ namespace BiomeSurfaceSystem {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void buildChunkSurface(
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void buildChunkSurface(
     ::LevelChunk const&                                     levelChunk,
     ::BlockVolume&                                          blocks,
     ::SurfaceLevelCache const&                              surfaceLevelCache,
@@ -43,7 +44,9 @@ MCNAPI void buildChunkSurface(
     ::BiomeSurfaceSystem::SurfaceBuilderParamsResult const& surfaceBuilderParamsResult
 );
 
-MCNAPI ::BiomeSurfaceSystem::SurfaceBuilderParamsResult findBiomesAndPrepareChunkParams(::LevelChunk const& levelChunk);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::BiomeSurfaceSystem::SurfaceBuilderParamsResult findBiomesAndPrepareChunkParams(
+    ::LevelChunk const& levelChunk
+);
 
 #if !defined(LL_PLAT_S)
 MCNAPI void resolveBuilderImplementation(

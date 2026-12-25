@@ -148,7 +148,7 @@ public:
 
     MCNAPI ~ActorDefinitionDescriptor();
 
-    MCNAPI ::ActorDefinitionDescriptor& combine(::ActorDefinitionDescriptor const& rhs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionDescriptor& combine(::ActorDefinitionDescriptor const& rhs);
 
     MCNAPI ::std::optional<::ActorDefinitionAttribute> findAttributeByName(::std::string const& attributeName) const;
 
@@ -168,7 +168,7 @@ public:
 
     MCNAPI ::ActorDefinitionDescriptor& operator=(::ActorDefinitionDescriptor&&);
 
-    MCNAPI ::ActorDefinitionDescriptor& subtract(::ActorDefinitionDescriptor const& rhs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::ActorDefinitionDescriptor& subtract(::ActorDefinitionDescriptor const& rhs);
     // NOLINTEND
 
 public:

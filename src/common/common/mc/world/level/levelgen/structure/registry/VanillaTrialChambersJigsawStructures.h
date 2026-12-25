@@ -12,7 +12,8 @@ namespace VanillaTrialChambersJigsawStructures {
 
 // functions
 // NOLINTBEGIN
-MCNAPI void initialize(::StructureTemplateRegistrationContext& context, ::JigsawStructureRegistry& registry);
+LL_PLATVAL_CA(MCAPI, MCNAPI)
+void initialize(::StructureTemplateRegistrationContext& context, ::JigsawStructureRegistry& registry);
 // NOLINTEND
 
 } // namespace VanillaTrialChambersJigsawStructures

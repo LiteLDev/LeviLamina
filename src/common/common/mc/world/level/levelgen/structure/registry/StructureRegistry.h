@@ -61,10 +61,12 @@ public:
     notifyOnStructurePlaced(::Dimension& dimension, ::br::worldgen::StructureInstance const& instance) const;
 #endif
 
-    MCNAPI ::br::worldgen::OnStructurePlacedToken
-    record(::std::string_view name, ::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>&& cb);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::OnStructurePlacedToken record(
+        ::std::string_view                                                              name,
+        ::std::function<void(::Dimension&, ::br::worldgen::StructureInstance const&)>&& cb
+    );
 
-    MCNAPI ::br::worldgen::OnStructurePlacedToken reserveOnPlaced(::std::string_view name);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::OnStructurePlacedToken reserveOnPlaced(::std::string_view name);
 
 #if defined(LL_PLAT_A)
     MCNAPI uint64 size() const;

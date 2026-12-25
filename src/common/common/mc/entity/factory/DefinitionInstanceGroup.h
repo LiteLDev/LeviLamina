@@ -25,7 +25,7 @@ public:
     MCNAPI void clear();
 #endif
 
-    MCNAPI void combine(::DefinitionInstanceGroup const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void combine(::DefinitionInstanceGroup const& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI bool contains(::DefinitionInstanceGroup const& other) const;
@@ -33,7 +33,7 @@ public:
     MCNAPI bool overlaps(::DefinitionInstanceGroup const& other) const;
 #endif
 
-    MCNAPI void subtract(::DefinitionInstanceGroup const& other);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void subtract(::DefinitionInstanceGroup const& other);
 
 #if defined(LL_PLAT_A)
     MCNAPI ~DefinitionInstanceGroup();

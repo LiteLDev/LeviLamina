@@ -2,13 +2,15 @@
 
 #include "mc/_HeaderOutputPredefine.h"
 
+// auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
+
 // auto generated forward declare list
 // clang-format off
 #if defined(LL_PLAT_A)
 class EntityContext;
 class GoalDefinitionInstanceGroup;
 #endif
-class HashedString;
 class IJsonDefinitionSerializer;
 // clang-format on
 
@@ -28,22 +30,13 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnka76c35;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::IJsonDefinitionSerializer>> mDefinitionSerializers;
     // NOLINTEND
 
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::IJsonDefinitionSerializer* tryGetDefinitionSerializer(::std::string const& name);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    EntityGoalFactory& operator=(EntityGoalFactory const&);
-    EntityGoalFactory();
-#endif
+    LL_PLATVAL_CA(MCFOLD, MCNAPI)::IJsonDefinitionSerializer* tryGetDefinitionSerializer(::std::string const& name);
     // NOLINTEND
 
 public:

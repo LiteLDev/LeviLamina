@@ -73,7 +73,7 @@ public:
     // NOLINTBEGIN
     MCNAPI bool $canBePulledIntoVehicle() const;
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI bool $isDarkEnoughToSpawn() const;
 

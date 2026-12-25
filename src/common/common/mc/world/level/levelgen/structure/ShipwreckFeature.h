@@ -100,7 +100,8 @@ public:
     // NOLINTBEGIN
     MCNAPI ::gsl::span<::BiomeIdType const> $getRequiredBiomes() const;
 
-    MCNAPI bool $getNearestGeneratedFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $getNearestGeneratedFeature(
         ::Dimension&                           dimension,
         ::BiomeSource const&                   biomeSource,
         ::BlockPos const&                      origin,
@@ -110,7 +111,7 @@ public:
         ::std::optional<::HashedString> const& biomeTag
     );
 
-    MCNAPI ::std::unique_ptr<::StructureStart> $createStructureStart(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::StructureStart> $createStructureStart(
         ::Dimension&         generator,
         ::BiomeSource const& biomeSource,
         ::Random&            random,

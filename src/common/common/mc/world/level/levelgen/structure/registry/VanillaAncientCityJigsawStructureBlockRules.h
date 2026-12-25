@@ -14,7 +14,7 @@ public:
     // static functions
     // NOLINTBEGIN
 #if !defined(LL_PLAT_A)
-    MCNAPI static void initialize(::JigsawStructureRegistry& jigsawRegistry);
+    MCAPI static void initialize(::JigsawStructureRegistry& jigsawRegistry);
 #endif
     // NOLINTEND
 };

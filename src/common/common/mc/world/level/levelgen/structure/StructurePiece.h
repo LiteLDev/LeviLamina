@@ -100,7 +100,8 @@ public:
     generateAirBox(::BlockSource& region, ::BoundingBox const& chunkBB, int x0, int y0, int z0, int x1, int y1, int z1);
 #endif
 
-    MCNAPI void generateBox(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generateBox(
         ::BlockSource&         region,
         ::BoundingBox const&   chunkBB,
         int                    x0,
@@ -114,7 +115,8 @@ public:
         ::BlockSelector const& selector
     );
 
-    MCNAPI void generateMaybeBox(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generateMaybeBox(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         ::Random&            random,
@@ -131,7 +133,8 @@ public:
         bool                 excludeSky
     );
 
-    MCNAPI void generateUpperHalfSphere(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void generateUpperHalfSphere(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         int                  x0,
@@ -144,13 +147,16 @@ public:
         bool                 skipAir
     );
 
-    MCNAPI ::Block const& getBlock(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::Block const& getBlock(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Direction::Type getOrientation() const;
 #endif
 
-    MCNAPI ushort getOrientationData(::Block const* block, ushort data);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) ushort getOrientationData(::Block const* block, ushort data);
 
 #if defined(LL_PLAT_A)
     MCNAPI int getWorldY(int y);
@@ -160,7 +166,7 @@ public:
     MCNAPI bool isAir(::BlockSource& region, int x, int y, int z, ::BoundingBox const& chunkBB);
 #endif
 
-    MCNAPI bool isReplaceableBlock(::Block const& block);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isReplaceableBlock(::Block const& block);
 
 #if defined(LL_PLAT_A)
     MCNAPI void maybeGenerateBlock(
@@ -175,7 +181,8 @@ public:
     );
 #endif
 
-    MCNAPI void maybeGenerateBlockIfNotFloating(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void maybeGenerateBlockIfNotFloating(
         ::BlockSource&       region,
         ::BoundingBox const& chunkBB,
         ::Random&            random,

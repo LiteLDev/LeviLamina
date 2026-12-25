@@ -98,7 +98,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void addComponentMetadata(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static void addComponentMetadata(
         ::cereal::ReflectionCtx&                          ctx,
         ::std::string const&                              componentName,
         ::CerealItemComponentFactory::ComponentMetadata&& metadata,
@@ -134,7 +135,7 @@ public:
     getReleasedMinFormatVersionForAnyComponent(::cereal::ReflectionCtx const& ctx);
 
 #if !defined(LL_PLAT_A)
-    MCNAPI static ::CerealItemComponentFactory& setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
+    MCAPI static ::CerealItemComponentFactory& setupContextInstanceIfRequired(::cereal::ReflectionCtx& ctx);
 
     MCNAPI static void
     updateReleasedMinFormatVersionForAnyComponentIfLower(::CerealItemComponentFactory& instance, ::SemVersion version);

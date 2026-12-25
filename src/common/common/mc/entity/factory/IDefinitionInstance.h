@@ -13,7 +13,7 @@ class IDefinitionInstance {
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(32, 24)> mUnk8890bd;
+    ::std::string mName;
     // NOLINTEND
 
 public:
@@ -40,13 +40,6 @@ public:
     IDefinitionInstance() = default;
 
     explicit IDefinitionInstance(::std::string);
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-    IDefinitionInstance& operator=(IDefinitionInstance const&);
-    IDefinitionInstance(IDefinitionInstance const&);
     // NOLINTEND
 
 public:

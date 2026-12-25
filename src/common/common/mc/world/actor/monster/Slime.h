@@ -158,7 +158,7 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void $remove();
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
 
     MCNAPI bool $_shouldSquish() const;
 

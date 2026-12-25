@@ -85,7 +85,10 @@ public:
 
     MCNAPI ~MobSpawnRules();
 
-    MCNAPI ::MobSpawnRules& addPermutation(int weight, int guaranteedCount, ::ActorDefinitionIdentifier const& id);
+    LL_PLATVAL_CA(
+        MCAPI,
+        MCNAPI
+    )::MobSpawnRules& addPermutation(int weight, int guaranteedCount, ::ActorDefinitionIdentifier const& id);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     bool canSpawnInConditions(::SpawnConditions const& conditions, ::BlockSource& region) const;
@@ -160,8 +163,9 @@ public:
     MCNAPI ::MobSpawnRules& setExperimentalGameplay();
 #endif
 
-    MCNAPI ::MobSpawnRules&
-    setHardcodedSpawnRuleCallback(::std::function<bool(::SpawnConditions const&, ::BlockSource&)> callback);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MobSpawnRules& setHardcodedSpawnRuleCallback(
+        ::std::function<bool(::SpawnConditions const&, ::BlockSource&)> callback
+    );
 
 #if defined(LL_PLAT_A)
     MCNAPI ::MobSpawnRules& setHeightRange(int minHeight, int maxHeight);

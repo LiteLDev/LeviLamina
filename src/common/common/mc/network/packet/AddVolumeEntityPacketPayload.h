@@ -42,7 +42,7 @@ public:
     MCNAPI ~AddVolumeEntityPacketPayload();
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload const& other);
+    MCAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload const& other);
 
     MCNAPI ::AddVolumeEntityPacketPayload& operator=(::AddVolumeEntityPacketPayload&& other);
 #endif

@@ -28,12 +28,12 @@ public:
     MCNAPI static bool canSpawnFromMobSpawnerBlock(::ILevel const& level);
 #endif
 
-    MCNAPI static bool canSpawnNaturally(::ILevel const& level);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool canSpawnNaturally(::ILevel const& level);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     static bool canSpawnPigZombieFromPortal(::Dimension const& dimension, ::IRandom& random);
 
-    MCNAPI static bool canSpawnSkeletonTrap(::ILevel const& level, ::IRandom& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool canSpawnSkeletonTrap(::ILevel const& level, ::IRandom& random);
 
 #if defined(LL_PLAT_A)
     MCNAPI static bool canSpawnTadpoles(::ILevel const& level);
@@ -41,7 +41,7 @@ public:
     MCNAPI static bool canSpawnVillageDwellers(::ILevel const& level);
 #endif
 
-    MCNAPI static bool canSpawnWanderingTrader(::ServerLevel const& level);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static bool canSpawnWanderingTrader(::ServerLevel const& level);
 
 #if defined(LL_PLAT_A)
     MCNAPI static bool canSpawnWarden(::ILevel const& level);

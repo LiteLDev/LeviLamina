@@ -120,16 +120,16 @@ public:
         uint64 assignSeasonTextureRow(::BiomeRegistry::SeasonTextureRowSettings const& desiredSettings, uint64 maxSize);
 #endif
 
-    MCNAPI ::std::vector<::std::string> const biomeGetTags(::Biome const& biome) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::std::string> const biomeGetTags(::Biome const& biome) const;
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) bool biomeHasTag(::Biome const& biome, ::HashedString const& id) const;
 
     MCNAPI bool biomeHasTag(::Biome const& biome, ::WellKnownTagID const& tagID) const;
 
-    MCNAPI bool biomeHasTag(::Biome const& biome, ::IDType<::BiomeTagIDType> const& tagID) const;
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool biomeHasTag(::Biome const& biome, ::IDType<::BiomeTagIDType> const& tagID) const;
 
 #if !defined(LL_PLAT_A)
-    MCNAPI bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
+    MCAPI bool biomeHasTag(::Biome const& biome, uint64 tagHash) const;
 #endif
 
 #if defined(LL_PLAT_A)
@@ -189,12 +189,12 @@ public:
 #endif
 
 #if !defined(LL_PLAT_A)
-    MCNAPI ::Biome* lookupByHashId(::BiomeHashType id);
+    MCFOLD ::Biome* lookupByHashId(::BiomeHashType id);
 
-    MCNAPI ::Biome const* lookupByHashId(::BiomeHashType id) const;
+    MCFOLD ::Biome const* lookupByHashId(::BiomeHashType id) const;
 #endif
 
-    MCNAPI ::Biome* lookupById(::BiomeIdType id);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Biome* lookupById(::BiomeIdType id);
 
 #if defined(LL_PLAT_A)
     MCNAPI ::Biome const* lookupById(::BiomeIdType id) const;

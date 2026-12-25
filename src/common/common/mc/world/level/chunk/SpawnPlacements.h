@@ -145,7 +145,7 @@ public:
     );
 #endif
 
-    MCNAPI ::br::spawn::EntityPredicateToken record(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::EntityPredicateToken record(
         ::std::string_view key,
         ::std::function<bool(
             ::br::spawn::EntityType const&,
@@ -156,19 +156,19 @@ public:
         )>                 predicate
     );
 
-    MCNAPI ::br::spawn::SpawnPlacements::PlacementRecord record(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::SpawnPlacements::PlacementRecord record(
         ::std::string_view                typeId,
         ::br::spawn::PlacementTypeToken   placementType,
         ::br::spawn::HeightmapToken       heightmap,
         ::br::spawn::EntityPredicateToken spawnPlacement
     );
 
-    MCNAPI ::br::spawn::ObstructionPredicateToken recordReloadable(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::ObstructionPredicateToken recordReloadable(
         ::std::string_view                                                                  key,
         ::std::function<bool(::BlockSource&, ::Mob const&, ::br::spawn::EntityType const&)> predicate
     );
 
-    MCNAPI ::br::spawn::EntityPredicateToken recordReloadable(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::spawn::EntityPredicateToken recordReloadable(
         ::std::string_view key,
         ::std::function<bool(
             ::br::spawn::EntityType const&,

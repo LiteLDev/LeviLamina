@@ -292,7 +292,7 @@ public:
     MCNAPI void
     _replaceSlotHandle(::persona::ProfileType profileType, ::persona::PersonaCharacterHandle const& newHandle);
 
-    MCNAPI void _runSync(::PersonaClient::SyncSource source);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void _runSync(::PersonaClient::SyncSource source);
 
     MCNAPI void _setAppearanceOption(::Skin const* newAppearance);
 
@@ -436,7 +436,7 @@ public:
     MCNAPI ::PersonaPiece const& getPersonaPieceFromRepo(::std::string const& pieceId) const;
 #endif
 
-    MCNAPI ::std::string getPlayFabIdFromUser();
+    LL_PLATVAL_SC(MCNAPI, MCAPI)::std::string getPlayFabIdFromUser();
 
 #if defined(LL_PLAT_A)
     MCNAPI ::persona::ProfileType getSelectedPersonaSkinSlot() const;
@@ -666,7 +666,7 @@ public:
 
     MCNAPI ::IPersonaRepository const& $getPersonaRepository() const;
 
-    MCNAPI void $savePersona(::persona::PersonaCharacterHandle const& characterHandle);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $savePersona(::persona::PersonaCharacterHandle const& characterHandle);
 
     MCNAPI void
     $updateCharacterSkinData(::persona::PersonaCharacterHandle const& characterHandle, ::SkinHandle const& handle);

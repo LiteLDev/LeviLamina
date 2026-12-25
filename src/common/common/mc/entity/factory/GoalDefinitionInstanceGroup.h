@@ -16,8 +16,8 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 56)> mUnk43db74;
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(72, 56)> mUnk9fa215;
+    ::entt::dense_map<ushort, ::std::shared_ptr<::IDefinitionInstance>>   mUniqueDefinitionMap;
+    ::entt::dense_map<::GoalId, ::std::shared_ptr<::IDefinitionInstance>> mGenericDefinitionMap;
     // NOLINTEND
 
 public:
@@ -45,15 +45,6 @@ public:
 
 #if defined(LL_PLAT_A)
     MCNAPI void subtract(::GoalDefinitionInstanceGroup const& other);
-#endif
-    // NOLINTEND
-
-public:
-    // prevent constructor by default
-    // NOLINTBEGIN
-#if !defined(LL_PLAT_A)
-    GoalDefinitionInstanceGroup& operator=(GoalDefinitionInstanceGroup const&);
-    GoalDefinitionInstanceGroup();
 #endif
     // NOLINTEND
 };

@@ -44,13 +44,15 @@ public:
     // NOLINTBEGIN
     MCNAPI ::StructurePieceType $getType() const;
 
-    MCNAPI void $addChildren(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void $addChildren(
         ::StructurePiece&                                   startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random
     );
 
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
     // NOLINTEND
 
 public:

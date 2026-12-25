@@ -36,7 +36,10 @@ public:
 
     MCNAPI ~JigsawSectionData();
 
-    MCNAPI ::br::worldgen::JigsawSectionDataKey push(::StructurePoolElement const* element, int depth);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::br::worldgen::JigsawSectionDataKey push(
+        ::StructurePoolElement const* element,
+        int                           depth
+    );
     // NOLINTEND
 
 public:

@@ -3,14 +3,10 @@
 #include "mc/_HeaderOutputPredefine.h"
 
 // auto generated inclusion list
+#include "mc/deps/core/string/HashedString.h"
 #include "mc/deps/core/utility/EnableNonOwnerReferences.h"
 #include "mc/entity/factory/EntityComponentFactoryBase.h"
-
-// auto generated forward declare list
-// clang-format off
-class HashedString;
-class IJsonDefinitionSerializer;
-// clang-format on
+#include "mc/entity/factory/IJsonDefinitionSerializer.h"
 
 class EntityComponentFactoryJson : public ::EntityComponentFactoryBase {
 public:
@@ -28,7 +24,7 @@ public:
 public:
     // member variables
     // NOLINTBEGIN
-    ::ll::UntypedStorage<8, LL_PLATVAL_CA(64, 40)> mUnk3d33e7;
+    ::std::unordered_map<::HashedString, ::std::unique_ptr<::IJsonDefinitionSerializer>> mDefinitionSerializers;
     // NOLINTEND
 
 public:
@@ -40,7 +36,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI ::IJsonDefinitionSerializer* tryGetDefinitionSerializer(::std::string const& name) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::IJsonDefinitionSerializer* tryGetDefinitionSerializer(
+        ::std::string const& name
+    ) const;
     // NOLINTEND
 
 public:

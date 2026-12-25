@@ -94,7 +94,7 @@ public:
 
     MCNAPI void $normalTick();
 
-    MCNAPI bool $checkSpawnRules(bool);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool $checkSpawnRules(bool);
     // NOLINTEND
 
 public:

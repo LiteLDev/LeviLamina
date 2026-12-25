@@ -969,7 +969,7 @@ public:
     $allowOutgoingPacket(::std::vector<::NetworkIdentifierWithSubId> const& ids, ::Packet const& packet);
 
 #if defined(LL_PLAT_C)
-    MCNAPI void $handlePacketViolation(
+    MCAPI void $handlePacketViolation(
         ::std::shared_ptr<::IPacketSecurityController> const& packetSecurityController,
         ::std::error_code const&                              errorCode,
         ::PacketViolationResponse                             response,

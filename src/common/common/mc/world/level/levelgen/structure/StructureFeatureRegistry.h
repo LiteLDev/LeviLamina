@@ -38,7 +38,8 @@ public:
 
     MCNAPI ~StructureFeatureRegistry();
 
-    MCNAPI bool findNearestStructureFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool findNearestStructureFeature(
         ::Dimension&                    dimension,
         ::IPreliminarySurfaceProvider&  surfaceProvider,
         ::HashedString                  feature,
@@ -50,11 +51,11 @@ public:
         int                             searchRadiusCells
     );
 
-    MCNAPI ::HashedString findStructureFeatureTypeAt(::BlockPos const& pos);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::HashedString findStructureFeatureTypeAt(::BlockPos const& pos);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::StructureFeature* getStructureFeatureOfType(::HashedString type) const;
 
-    MCNAPI bool isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) bool isStructureFeatureTypeAt(::BlockPos const& pos, ::HashedString type) const;
 
 #if defined(LL_PLAT_A)
     MCNAPI ::br::worldgen::StructureCache& structureCache();
@@ -62,7 +63,7 @@ public:
     MCNAPI void tick();
 #endif
 
-    MCNAPI void waitForBlueprints() const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void waitForBlueprints() const;
     // NOLINTEND
 
 public:

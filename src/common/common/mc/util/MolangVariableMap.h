@@ -64,7 +64,7 @@ public:
     getOrAddMolangVariable(::HashedString const& variableName, bool allowSpecialCharacters);
 #endif
 
-    MCNAPI ::MolangVariableMap& operator=(::MolangVariableMap const& rhs);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::MolangVariableMap& operator=(::MolangVariableMap const& rhs);
 
     MCNAPI ::MolangVariableMap& operator=(::MolangVariableMap&& rhs);
 

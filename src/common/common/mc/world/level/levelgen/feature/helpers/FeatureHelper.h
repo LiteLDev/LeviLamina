@@ -41,8 +41,12 @@ LL_PLATVAL_CA(MCAPI, MCNAPI)::FeatureHelper::PlaceFeatureResult placeFeature(
     ::FeaturePlacementFailureLogProxy logger
 );
 
-MCNAPI ::FeatureHelper::PlaceFeatureResult
-placeFeatureRule(::BiomeDecorationFeature const& rule, ::BlockSource& source, ::BlockPos const& pos, ::Random& random);
+LL_PLATVAL_CA(MCAPI, MCNAPI)::FeatureHelper::PlaceFeatureResult placeFeatureRule(
+    ::BiomeDecorationFeature const& rule,
+    ::BlockSource&                  source,
+    ::BlockPos const&               pos,
+    ::Random&                       random
+);
 
 #if defined(LL_PLAT_A)
 MCNAPI bool isEmptyBlock(::IBlockWorldGenAPI const& target, ::BlockPos const& pos);

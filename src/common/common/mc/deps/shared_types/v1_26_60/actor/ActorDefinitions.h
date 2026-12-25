@@ -16,7 +16,7 @@ struct ActorDefinitions : public ::SharedTypes::v1_26_50::ActorDefinitions {
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static void bindType(::cereal::ReflectionCtx& ctx);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) static void bindType(::cereal::ReflectionCtx& ctx);
     // NOLINTEND
 };
 

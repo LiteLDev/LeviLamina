@@ -127,7 +127,8 @@ public:
     MCNAPI bool postProcess(::BlockSource& region, ::Random& random, int chunkX, int chunkZ);
 #endif
 
-    MCNAPI void postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void postProcessMobsAt(::BlockSource& region, int chunkWestBlock, int chunkNorthBlock, ::Random& random);
     // NOLINTEND
 
 public:
@@ -164,7 +165,8 @@ public:
     );
 #endif
 
-    MCNAPI static ::ChunkPos getChunkPosInSpace(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::ChunkPos getChunkPosInSpace(
         ::ChunkPos const& cp,
         ::Random&         random,
         uint              levelSeed,

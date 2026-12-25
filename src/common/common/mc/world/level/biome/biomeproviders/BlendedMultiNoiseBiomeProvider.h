@@ -38,9 +38,9 @@ public:
 
     MCNAPI ~BlendedMultiNoiseBiomeProvider();
 
-    MCNAPI ::Biome const* tryGetBiome(::GetBiomeOptions const& getBiomeOptions) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Biome const* tryGetBiome(::GetBiomeOptions const& getBiomeOptions) const;
 
-    MCNAPI ::Biome const* tryGetBiome(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::Biome const* tryGetBiome(
         ::GetBiomeOptions const&                  getBiomeOptions,
         ::ChunkLocalNoiseCache::CacheEntry const& xzCacheEntry,
         ::RTree::Hint*                            hint

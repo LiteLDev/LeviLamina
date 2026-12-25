@@ -64,9 +64,9 @@ public:
 public:
     // member functions
     // NOLINTBEGIN
-    MCNAPI explicit NetherFortressPiece(int genDepth);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) explicit NetherFortressPiece(int genDepth);
 
-    MCNAPI ::StructurePiece* generateChildForward(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateChildForward(
         ::NBStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -75,7 +75,7 @@ public:
         bool                                                isCastle
     );
 
-    MCNAPI ::StructurePiece* generateChildRight(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::StructurePiece* generateChildRight(
         ::NBStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -94,7 +94,8 @@ public:
 public:
     // static functions
     // NOLINTBEGIN
-    MCNAPI static ::StructurePiece* generateAndAddPiece(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    static ::StructurePiece* generateAndAddPiece(
         ::NBStartPiece&                                     startPiece,
         ::std::vector<::std::unique_ptr<::StructurePiece>>& pieces,
         ::Random&                                           random,
@@ -110,7 +111,7 @@ public:
 public:
     // constructor thunks
     // NOLINTBEGIN
-    MCNAPI void* $constructor(int genDepth);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void* $constructor(int genDepth);
     // NOLINTEND
 
 public:
@@ -118,7 +119,8 @@ public:
     // NOLINTBEGIN
     MCNAPI void $addHardcodedSpawnAreas(::LevelChunk& chunk) const;
 
-    MCNAPI bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool $postProcess(::BlockSource& region, ::Random& random, ::BoundingBox const& chunkBB);
     // NOLINTEND
 
 public:

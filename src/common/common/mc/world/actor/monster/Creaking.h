@@ -72,7 +72,7 @@ public:
     // NOLINTBEGIN
     MCNAPI float $getShadowRadius() const;
 
-    MCNAPI bool $checkSpawnRules(bool fromSpawner);
+    LL_PLATVAL_CA(MCFOLD, MCNAPI) bool $checkSpawnRules(bool fromSpawner);
     // NOLINTEND
 
 public:

@@ -320,7 +320,7 @@ public:
     // NOLINTBEGIN
     MCNAPI void $onPlayerReady(::Player& player);
 
-    MCNAPI void $onConnect(::NetworkIdentifier const& hostId);
+    LL_PLATVAL_SC(MCNAPI, MCAPI) void $onConnect(::NetworkIdentifier const& hostId);
 
     MCNAPI void $onUnableToConnect(
         ::Connection::DisconnectFailReason discoReason,

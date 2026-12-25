@@ -200,8 +200,8 @@ public:
 
     MCNAPI void $render(::BaseActorRenderContext&);
 
-    MCNAPI void
-    $render(::BaseActorRenderContext& baseActorRenderContext, ::Actor&, float, float, float, float, float, float);
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $render(::BaseActorRenderContext& baseActorRenderContext, ::Actor&, float, float, float, float, float, float);
 
     MCNAPI void $setupAnim(float time, float r, float bob, float yRot, float xRot, float scale);
 

@@ -29,7 +29,7 @@ public:
     // NOLINTBEGIN
     LL_PLATVAL_CA(MCAPI, MCNAPI) ~ChunkGeneratorStructureState();
 
-    MCNAPI ::std::optional<::BlockPos> findNearestStructureFeature(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::optional<::BlockPos> findNearestStructureFeature(
         ::Dimension&         dimension,
         ::HashedString       feature,
         ::BlockPos const&    origin,

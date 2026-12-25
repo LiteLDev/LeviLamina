@@ -176,7 +176,8 @@ public:
     MCNAPI void $recalculateRenderDistance(float const renderDistanceScalar);
 #endif
 
-    MCNAPI void $preRenderUpdate(
+    LL_PLATVAL_SC(MCNAPI, MCAPI)
+    void $preRenderUpdate(
         ::ScreenContext&                        screenContext,
         ::LevelRenderPreRenderUpdateParameters& levelRenderPreRenderUpdateParameters
     );

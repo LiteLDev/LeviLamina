@@ -116,7 +116,8 @@ public:
     // NOLINTBEGIN
     MCNAPI BedrockSpawner(::Level& level, ::IMinecraftEventing& eventing);
 
-    MCNAPI void _spawnMobCluster(::BlockSource& region, ::BlockPos const& pos, ::SpawnConditions& conditions);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _spawnMobCluster(::BlockSource& region, ::BlockPos const& pos, ::SpawnConditions& conditions);
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)
     void _spawnMobInCluster(
@@ -200,7 +201,7 @@ public:
         int                throwTime
     );
 
-    MCNAPI void $postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void $postProcessSpawnMobs(::BlockSource& region, int xo, int zo, ::Random& random);
 
 #if !defined(LL_PLAT_A)
     MCAPI void $tick(::BlockSource& region, ::LevelChunkVolumeData const& levelChunkVolumeData, ::ChunkPos chunkPos);
@@ -217,7 +218,7 @@ public:
 
     MCNAPI uint $getSpawnableTickedMobCountPrevious() const;
 
-    MCNAPI ::std::unordered_set<::ActorUniqueID> $spawnMobGroup(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unordered_set<::ActorUniqueID> $spawnMobGroup(
         ::BlockSource&                  region,
         ::std::string const&            spawnGroupId,
         ::Vec3 const&                   pos,

@@ -43,13 +43,14 @@ public:
     MCNAPI SpawnGroupRegistry(::ResourcePackManager& resourcePackManager, ::IMinecraftEventing& eventing);
 #endif
 
-    MCNAPI void _getResources(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    void _getResources(
         ::ResourcePackManager& resourcePackManager,
         ::std::function<void(::std::string const&, int, ::BiomeFilterGroup&, ::MobSpawnRules&, ::SemVersion const&)>
             callback
     );
 
-    MCNAPI ::SpawnGroupData const* getSpawnGroup(::std::string const& identifier) const;
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::SpawnGroupData const* getSpawnGroup(::std::string const& identifier) const;
     // NOLINTEND
 
 public:

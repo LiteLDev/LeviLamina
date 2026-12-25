@@ -55,7 +55,7 @@ public:
     MCNAPI void offSetDelayByCurrentTick(::Tick const& currentTick);
 #endif
 
-    MCNAPI void resetDelayEnd(::MobSpawnRules spawnRules, uint64 age, ::Random& random);
+    LL_PLATVAL_CA(MCAPI, MCNAPI) void resetDelayEnd(::MobSpawnRules spawnRules, uint64 age, ::Random& random);
     // NOLINTEND
 
 public:

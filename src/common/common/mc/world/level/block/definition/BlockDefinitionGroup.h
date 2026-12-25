@@ -95,7 +95,8 @@ public:
     );
 #endif
 
-    MCNAPI bool _parseComponents(
+    LL_PLATVAL_CA(MCAPI, MCNAPI)
+    bool _parseComponents(
         ::Json::Value const&              blockRoot,
         ::BlockComponentGroupDescription& componentGroupDescription,
         ::std::string const&              blockIdentifier,
@@ -106,8 +107,10 @@ public:
 
     LL_PLATVAL_CA(MCAPI, MCNAPI) void digestServerBlockProperties(::std::vector<::ServerBlockProperty> const& blocks);
 
-    MCNAPI ::std::unique_ptr<::BlockDefinition>
-    generateBlockDefinition(::BlockDefinitionGroup::BlockResource const& resource, ::PackLoadContext& packLoadContext);
+    LL_PLATVAL_CA(MCAPI, MCNAPI)::std::unique_ptr<::BlockDefinition> generateBlockDefinition(
+        ::BlockDefinitionGroup::BlockResource const& resource,
+        ::PackLoadContext&                           packLoadContext
+    );
 
     LL_PLATVAL_CA(MCAPI, MCNAPI)::std::vector<::ServerBlockProperty> generateServerBlockProperties() const;
 
