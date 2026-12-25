@@ -2,6 +2,7 @@
 
 #include <bit>
 #include <cstddef>
+#include <initializer_list>
 #include <memory>
 #include <type_traits>
 #include <utility>
@@ -17,34 +18,43 @@ struct UntypedStorage {
     template <class T>
     [[nodiscard]] T& as() & {
         if constexpr (std::is_reference_v<T>) {
-            return **reinterpret_cast<std::remove_reference_t<T>**>(data);
+            return **held<std::remove_reference_t<T>*>();
         } else {
-            return *reinterpret_cast<T*>(data);
+            return *held<T>();
         }
     }
     template <class T>
     [[nodiscard]] T const& as() const& {
         if constexpr (std::is_reference_v<T>) {
-            return **reinterpret_cast<std::remove_reference_t<T> const**>(data);
+            return **held<std::remove_reference_t<T> const*>();
         } else {
-            return *reinterpret_cast<T const*>(data);
+            return *held<T const>();
         }
     }
     template <class T>
     [[nodiscard]] T&& as() && {
         if constexpr (std::is_reference_v<T>) {
-            return std::move(**reinterpret_cast<std::remove_reference_t<T>**>(data));
+            return std::move(**held<std::remove_reference_t<T>*>());
         } else {
-            return std::move(*reinterpret_cast<T*>(data));
+            return std::move(*held<T>());
         }
     }
     template <class T>
     [[nodiscard]] T const&& as() const&& {
         if constexpr (std::is_reference_v<T>) {
-            return std::move(**reinterpret_cast<std::remove_reference_t<T> const**>(data));
+            return std::move(**held<std::remove_reference_t<T> const*>());
         } else {
-            return std::move(*reinterpret_cast<T const*>(data));
+            return std::move(*held<T const>());
         }
+    }
+
+private:
+    template <class T>
+    [[nodiscard]] T* held() const {
+        if constexpr (requires { sizeof(T); }) {
+            static_assert(sizeof(T) <= Size, "the type is larger than the game's member it stands for");
+        }
+        return reinterpret_cast<T*>(const_cast<std::byte*>(data));
     }
 };
 
@@ -57,9 +67,18 @@ struct TypedStorageImpl {
         std::construct_at(this->operator->(), std::forward<Args>(args)...);
     }
 
+    template <class U = T>
+        requires requires { typename U::value_type; }
+              && std::is_constructible_v<U, std::initializer_list<typename U::value_type>>
+    constexpr TypedStorageImpl(std::initializer_list<typename U::value_type> list) {
+        std::construct_at(this->operator->(), list);
+    }
+
     TypedStorageImpl(TypedStorageImpl const& other) { std::construct_at(this->operator->(), other.get()); }
 
-    TypedStorageImpl(TypedStorageImpl&& other) { std::construct_at(this->operator->(), std::move(other.get())); }
+    TypedStorageImpl(TypedStorageImpl&& other) noexcept(std::is_nothrow_move_constructible_v<T>) {
+        std::construct_at(this->operator->(), std::move(other.get()));
+    }
 
     template <class U>
     constexpr T& operator=(U&& u) {
@@ -79,23 +98,29 @@ struct TypedStorageImpl {
 
     constexpr ~TypedStorageImpl() { std::destroy_at(this->operator->()); }
 
-    [[nodiscard]] T*        operator->() { return reinterpret_cast<T*>(data); }
-    [[nodiscard]] T const*  operator->() const { return reinterpret_cast<T const*>(data); }
-    [[nodiscard]] T&        get() & { return *reinterpret_cast<T*>(data); }
-    [[nodiscard]] T const&  get() const& { return *reinterpret_cast<T const*>(data); }
-    [[nodiscard]] T&&       get() && { return std::move(*reinterpret_cast<T*>(data)); }
-    [[nodiscard]] T const&& get() const&& { return std::move(*reinterpret_cast<T const*>(data)); }
+    [[nodiscard]] T*        operator->() { return held(); }
+    [[nodiscard]] T const*  operator->() const { return held(); }
+    [[nodiscard]] T&        get() & { return *held(); }
+    [[nodiscard]] T const&  get() const& { return *held(); }
+    [[nodiscard]] T&&       get() && { return std::move(*held()); }
+    [[nodiscard]] T const&& get() const&& { return std::move(*held()); }
     [[nodiscard]] T&        operator*() & { return get(); }
     [[nodiscard]] T const&  operator*() const& { return get(); }
     [[nodiscard]] T&&       operator*() && { return std::move(get()); }
     [[nodiscard]] T const&& operator*() const&& { return std::move(get()); }
     [[nodiscard]]           operator T&() { return get(); }
     [[nodiscard]]           operator T const&() const { return get(); }
+
+private:
+    [[nodiscard]] T* held() const {
+        static_assert(sizeof(T) <= Size, "the type is larger than the game's member it stands for");
+        return reinterpret_cast<T*>(const_cast<std::byte*>(data));
+    }
 };
 
 template <size_t A, size_t S, class T>
 struct TypedStorageType {
-    using Type = typename TypedStorageImpl<A, S, typename std::remove_cv_t<T>>;
+    using Type = TypedStorageImpl<A, S, std::remove_cv_t<T>>;
 };
 template <size_t A, size_t S, class T>
     requires(std::is_reference_v<T> || (std::is_scalar_v<T> && !std::is_member_pointer_v<T>))

@@ -25,6 +25,7 @@
 
 #include "ll/core/Config.h"
 #include "ll/core/CrashLogger.h"
+#include "ll/core/ServerStart.h"
 #include "ll/core/Version.h"
 #include "ll/core/command/BuiltinCommands.h"
 #include "ll/core/io/Output.h"
@@ -36,6 +37,7 @@
 #include "mc/deps/core/resource/PackOrigin.h"
 #include "mc/deps/core/resource/PackType.h"
 #include "mc/events/IMinecraftEventing.h"
+#include "mc/locale/I18n.h"
 #include "mc/network/ServerNetworkHandler.h"
 #include "mc/resources/CompositePackSource.h"
 #include "mc/resources/DirectoryPackSource.h"
@@ -47,13 +49,12 @@
 #include "mc/resources/RepositorySources.h"
 #include "mc/resources/ResourcePack.h"
 #include "mc/resources/ResourcePackStack.h"
-#include "mc/scripting/ServerScriptManager.h"
 #include "mc/scripting/modules/PackManifest.h"
 #include "mc/server/DedicatedServer.h"
 #include "mc/server/ServerInstance.h"
 #include "mc/server/module/VanillaGameModuleServer.h"
 #include "mc/util/BaseGameVersion.h"
-#include "mc/world/events/EventResult.h"
+#include "mc/world/Minecraft.h"
 #include "mc/world/level/block/BlockType.h"
 
 #include "windows.h"
@@ -185,6 +186,10 @@ namespace i18n {
 std::string& defaultLocaleCode();
 }
 
+namespace service::inline bedrock {
+void setLevel(Level*);
+}
+
 // #blameMojang - MCPE-240610: BDS skips the server advertisement when the level's LANBroadcast flag is off,
 // leaving RakNet's offline ping response empty. Clients refuse to start the handshake without a valid pong.
 void fixServerAnnouncement() {
@@ -277,16 +282,9 @@ LL_AUTO_STATIC_HOOK(LeviLaminaMainHook, HookPriority::High, "main"_sym, int, int
     return res;
 }
 
-LL_AUTO_TYPE_INSTANCE_HOOK(
-    EnableAllModsHook,
-    HookPriority::High,
-    ServerScriptManager,
-    &ServerScriptManager::$onServerThreadStarted,
-    EventResult,
-    ::ServerInstance& ins
-) {
-    auto result = origin(ins);
+void prepareServerStart(ServerInstance& instance) { service::setLevel(instance.mMinecraft->getLevel()); }
 
+void finishServerStart() {
     CrashLogger::init();
 
     fixServerAnnouncement();
@@ -294,8 +292,8 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     mod::ModRegistrar::getInstance().enableAllMods();
 
     setGamingStatus(GamingStatus::Running);
-    return result;
 }
+
 LL_AUTO_TYPE_INSTANCE_HOOK(
     DisableAllModsHook,
     HookPriority::Low,
@@ -353,18 +351,21 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     ::std::optional<::std::string>                                  worldId
 ) {
     repo->forEachPack([&](::ResourcePack const& pack) {
+        auto const& packPath = pack.mImpl->mPack->mManifest->mLocation.mPath.value;
+        if (packPath.find(pl::pl_mods_path) == std::string::npos) {
+            return;
+        }
         if (pack.mImpl->mPack->mManifest->mPackType == PackType::Behavior) {
-            auto packPath = pack.mImpl->mPack->mManifest->mLocation.mPath.value;
-            if (packPath.find(pl::pl_mods_path) != std::string::npos) {
-                auto& identity = pack.mImpl->mPack->mManifest->mIdentity;
-                auto  newPack  = repo->getResourcePackForPackId(identity);
-                if (newPack) {
-                    PackSettingsFactory& factory  = repo->getPackSettingsFactory();
-                    auto&                manifest = newPack->mImpl->mPack->mManifest;
-                    PackSettings*        settings = factory.getPackSettings(*manifest, {});
-                    stack.add({newPack, -1, false, settings}, repo, false);
-                }
+            auto& identity = pack.mImpl->mPack->mManifest->mIdentity;
+            auto  newPack  = repo->getResourcePackForPackId(identity);
+            if (newPack) {
+                PackSettingsFactory& factory  = repo->getPackSettingsFactory();
+                auto&                manifest = newPack->mImpl->mPack->mManifest;
+                PackSettings*        settings = factory.getPackSettings(*manifest, {});
+                stack.add({newPack, -1, false, settings}, repo, false);
             }
+        } else if (pack.mImpl->mPack->mManifest->mPackType == PackType::Resources) {
+            ::getI18n().appendLanguageStrings(pack.mImpl->mPack->mAccessStrategy.get());
         }
     });
     origin(experiments, repo, stack, baseGameVersion, includeEditorPacks, worldId);

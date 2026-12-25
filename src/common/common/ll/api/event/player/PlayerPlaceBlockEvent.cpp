@@ -5,14 +5,14 @@
 #include "ll/api/memory/Hook.h"
 
 #include "mc/deps/nbt/CompoundTag.h"
-#include "mc/scripting/event_handlers/ScriptBlockGameplayHandler.h"
-#include "mc/world/events/BlockTryPlaceByPlayerEvent.h"
+#include "mc/gameplayhandlers/BlockGameplayHandler.h"
+#include "mc/world/actor/player/Player.h"
+#include "mc/world/events/BlockEventListener.h"
+#include "mc/world/events/BlockGameplayEvent.h"
+#include "mc/world/events/EventCoordinatorPimpl.h"
 #include "mc/world/gamemode/GameMode.h"
 #include "mc/world/gamemode/InteractionResult.h"
 #include "mc/world/level/BlockSource.h"
-
-
-#include "mc/gameplayhandlers/GameplayHandlerResult.h"
 
 namespace ll::event::inline player {
 void PlayerPlaceBlockEvent::serialize(CompoundTag& nbt) const {
@@ -75,22 +75,34 @@ LL_TYPE_INSTANCE_HOOK(
     return origin(actor, blockpos, face, item, genParticle);
 }
 
+using BlockEventCoordinatorPimpl = EventCoordinatorPimpl<BlockEventListener>;
+
 LL_TYPE_INSTANCE_HOOK(
     PlayerPlacedBlockEventHook,
     HookPriority::Normal,
-    ScriptBlockGameplayHandler,
-    &ScriptBlockGameplayHandler::$handleEvent,
-    GameplayHandlerResult<::CoordinatorResult>,
-    BlockTryPlaceByPlayerEvent const& eventData
+    BlockEventCoordinatorPimpl,
+    (&BlockEventCoordinatorPimpl::_processEvent<BlockGameplayHandler, BlockGameplayEvent<CoordinatorResult> const>),
+    CoordinatorResult,
+    BlockGameplayHandler*                        handler,
+    BlockGameplayEvent<CoordinatorResult> const& event
 ) {
-    auto actor = eventData.mPlayer.tryUnwrap();
-    if (!actor) {
-        return origin(eventData);
+    auto const* data = event.visit([](auto const& alternative) -> BlockTryPlaceByPlayerEvent const* {
+        if constexpr (std::is_same_v<std::remove_cvref_t<decltype(alternative.value())>, BlockTryPlaceByPlayerEvent>) {
+            return &alternative.value();
+        } else {
+            return nullptr;
+        }
+    });
+    if (data == nullptr) {
+        return origin(handler, event);
     }
-    auto& player = static_cast<Player&>(actor.value());
-    auto  event  = PlayerPlacedBlockEvent{player, eventData.mPos, eventData.mPermutationToPlace};
-    EventBus::getInstance().publish(event);
-    return origin(eventData);
+    auto actor = data->mPlayer.tryUnwrap();
+    if (!actor || actor->isClientSide() || actor->getEntityTypeId() != ActorType::Player) {
+        return origin(handler, event);
+    }
+    PlayerPlacedBlockEvent published{static_cast<Player&>(actor.value()), data->mPos, data->mPermutationToPlace};
+    EventBus::getInstance().publish(published);
+    return origin(handler, event);
 }
 
 

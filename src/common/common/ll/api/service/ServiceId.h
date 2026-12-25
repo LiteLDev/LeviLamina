@@ -15,7 +15,7 @@ public:
     std::string name;
 
     [[nodiscard]] constexpr explicit ServiceId(std::string_view id, size_t ver) noexcept
-    : HashedIdBase(hash_utils::HashCombiner{hash_utils::doHash(id)}.add(ver)),
+    : HashedIdBase(static_cast<size_t>(hash_utils::combineHash64(hash_utils::doHash(id), ver))),
       version(ver),
       name(id) {}
 
@@ -27,7 +27,7 @@ public:
     std::string_view name;
 
     [[nodiscard]] constexpr explicit ServiceIdView(std::string_view id, size_t ver) noexcept
-    : HashedIdBase(hash_utils::HashCombiner{hash_utils::doHash(id)}.add(ver)),
+    : HashedIdBase(static_cast<size_t>(hash_utils::combineHash64(hash_utils::doHash(id), ver))),
       version(ver),
       name(id) {}
     [[nodiscard]] constexpr ServiceIdView(ServiceId const& id) noexcept

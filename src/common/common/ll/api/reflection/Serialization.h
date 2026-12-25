@@ -1,9 +1,14 @@
 #pragma once
 #include "ll/api/base/FixedString.h"
 #include "ll/api/base/TypeTraits.h"
+#include "mc/deps/nbt/CompoundTagVariant.h"
 #include <ll/api/reflection/Reflection.h>
 #include <ll/api/reflection/ReflectionError.h>
 #include <ll/api/reflection/Serializer.h>
+#include <ranges>
+#include <string>
+#include <type_traits>
+#include <utility>
 
 // Priority:
 // 11. Arithmetic
@@ -21,6 +26,28 @@
 // 0. Not Reflectable
 
 namespace ll::reflection {
+
+namespace detail {
+
+template <class J, class K>
+inline void set_member(J& object, K&& key, std::type_identity_t<J>&& value) {
+    if constexpr (std::same_as<J, CompoundTagVariant>) {
+        object.template get<CompoundTag>().mTags.insert_or_assign(std::string{std::forward<K>(key)}, std::move(value));
+    } else {
+        object[key] = std::move(value);
+    }
+}
+
+template <class J>
+inline void reserve_elements(J& array, size_t size) {
+    if constexpr (std::same_as<J, CompoundTagVariant>) {
+        array.template get<ListTag>().reserve(size);
+    } else if constexpr (requires { array.template get_ref<typename J::array_t&>().reserve(size); }) {
+        array.template get_ref<typename J::array_t&>().reserve(size);
+    }
+}
+
+} // namespace detail
 
 namespace {
 
@@ -106,7 +133,7 @@ inline Expected<> member_serialize(J& j, T&& t, F const& keyFormatter) noexcept
     if (!j.is_object()) return makeSerObjectTypeError();
     auto result = serialize<J>(t.*MemberPtr, keyFormatter);
     if (!result) return ll::forwardError(result.error());
-    j[keyFormatter(typeNameStem(getRawName<MemberPtr>()))] = *std::move(result);
+    detail::set_member(j, keyFormatter(typeNameStem(getRawName<MemberPtr>())), *std::move(result));
     return {};
 }
 
@@ -125,11 +152,11 @@ inline Expected<> field_serialize(J& j, T&& t, F const& keyFormatter) noexcept
         }
         auto result = serialize<J>(*t, keyFormatter);
         if (!result) return ll::forwardError(result.error());
-        j[key] = *std::move(result);
+        detail::set_member(j, std::move(key), *std::move(result));
     } else {
         auto result = serialize<J>(std::forward<T>(t), keyFormatter);
         if (!result) return ll::forwardError(result.error());
-        j[key] = *std::move(result);
+        detail::set_member(j, std::move(key), *std::move(result));
     }
 
     return {};
@@ -329,7 +356,10 @@ inline Expected<J> serialize_impl(T&& t, F const& keyFormatter, meta::PriorityTa
     requires(concepts::ArrayLike<std::remove_cvref_t<T>>)
 {
     Expected<J> res{J::array()};
-    size_t      iter{0};
+    if constexpr (std::ranges::sized_range<T>) {
+        detail::reserve_elements(*res, static_cast<size_t>(std::ranges::size(t)));
+    }
+    size_t iter{0};
     for (auto&& val : std::forward<T>(t)) {
         if (auto v = serialize_impl<J>(std::forward<decltype(val)>(val), keyFormatter, meta::PriorityTag<11>{}); v) {
             res->push_back(*std::move(v));
@@ -355,7 +385,7 @@ inline Expected<J> serialize_impl(T&& t, F const& keyFormatter, meta::PriorityTa
     for (auto&& [k, v] : t) {
         auto key = type_to_string(k, keyFormatter);
         if (auto sv = serialize_impl<J>(std::forward<decltype(v)>(v), keyFormatter, meta::PriorityTag<11>{}); sv) {
-            (*res)[key] = *std::move(sv);
+            detail::set_member(*res, std::move(key), *std::move(sv));
         } else {
             res = makeSerKeyError(key, sv.error());
             break;
@@ -374,7 +404,7 @@ inline Expected<J> serialize_impl(T&& t, F const& keyFormatter, meta::PriorityTa
         auto key = keyFormatter(name);
         auto v   = serialize_impl<J>(std::forward<decltype((member))>(member), keyFormatter, meta::PriorityTag<11>{});
         if (v) {
-            if (!v->is_null()) (*res)[key] = *std::move(v);
+            if (!v->is_null()) detail::set_member(*res, std::move(key), *std::move(v));
         } else {
             res = makeSerMemberError(key, v.error());
         }

@@ -1,20 +1,8 @@
 #pragma once
 
 #include "mc/_HeaderOutputPredefine.h"
+#include "mc/gameplayhandlers/CoordinatorResult.h"
 #include "mc/world/events/EventResult.h"
-
-
-namespace EventCoordinatorDetail {
-template <template <class> class TEvent, class TReturn>
-TReturn gameplayEventReturn(TEvent<TReturn> const&) {
-    if constexpr (std::is_void_v<TReturn>) {
-        return;
-    } else {
-        return TReturn{};
-    }
-}
-} // namespace EventCoordinatorDetail
-
 
 template <class T0>
 class EventCoordinatorPimpl {
@@ -36,7 +24,5 @@ public:
     MCAPI void processEvent(EventFuncPtr processor);
 
     template <class T1, class T2>
-    MCAPI auto _processEvent(T1*, T2& event) {
-        return EventCoordinatorDetail::gameplayEventReturn(event);
-    }
+    MCAPI CoordinatorResult _processEvent(T1*, T2& event);
 };

@@ -4,6 +4,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "ll/api/network/packet/PacketRegistrar.h"
@@ -27,6 +28,11 @@ public:
 
     [[nodiscard]] bool serverHandles(PacketRuntimeId id) const;
 
+    [[nodiscard]] static std::vector<std::string> requiredModsOn(PacketSide side);
+
+    [[nodiscard]] static std::vector<std::pair<std::string, std::string>>
+    versionsOfLoadedMods(std::vector<std::string> const& names);
+
     void beginLogin(NetworkIdentifier const& client);
 
     [[nodiscard]] static bool acceptsFromClient(NetworkIdentifier const& client, PacketRuntimeId id);
@@ -35,6 +41,10 @@ public:
     checkClient(NetworkIdentifier const& client, std::string_view locale) const;
 
     void updateClient(NetworkIdentifier const& client, std::vector<PacketRuntimeId> const& packets, bool handled);
+
+    void setClientMods(NetworkIdentifier const& client, std::vector<std::pair<std::string, std::string>> mods);
+
+    void setServerMods(std::vector<std::pair<std::string, std::string>> mods);
 
     void removeClient(NetworkIdentifier const& client);
 

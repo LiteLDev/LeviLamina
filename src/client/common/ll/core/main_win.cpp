@@ -12,8 +12,10 @@
 
 #include "ll/core/Config.h"
 #include "ll/core/CrashLogger.h"
+#include "ll/core/ServerStart.h"
 #include "ll/core/command/BuiltinCommands.h"
 #include "ll/core/mod/ModRegistrar.h"
+#include "ll/core/tweak/ScreenCloseOnHurtFix.h"
 #include "ll/core/tweak/VulnerabilityFixes.h"
 
 #include "mc/client/game/ClientInstance.h"
@@ -97,6 +99,9 @@ void leviLaminaMain() {
     if (config.targeted.vulnerabilityFixes.enable) {
         vulnerability_fixes::enableFixes();
     }
+    if (config.targeted.screenCloseOnHurtFix.enable) {
+        screen_close_on_hurt_fix::enable();
+    }
 }
 
 LL_AUTO_TYPE_INSTANCE_HOOK(
@@ -120,6 +125,10 @@ LL_AUTO_TYPE_INSTANCE_HOOK(EnableAllModsHook, HookPriority::High, MinecraftGame,
     setGamingStatus(GamingStatus::Running);
     origin();
 }
+
+void prepareServerStart(ServerInstance&) {}
+
+void finishServerStart() {}
 
 LL_AUTO_TYPE_INSTANCE_HOOK(
     InitPacksHook,

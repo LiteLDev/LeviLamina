@@ -1,5 +1,7 @@
 #include "ll/core/network/RuntimePacket.h"
 
+#include <utility>
+
 #include "ll/api/network/packet/PacketRegistrar.h"
 
 #include "mc/deps/core/utility/BinaryStream.h"
@@ -21,15 +23,21 @@ Bedrock::Result<void> RuntimePacket::_read(ReadOnlyBinaryStream& bs) {
     if (!runtimeId) {
         return nonstd::make_unexpected(runtimeId.error());
     }
-    mRuntimeId   = *runtimeId;
-    mOwnedPacket = PacketRegistrar::getInstance().createPacket(mRuntimeId);
-    if (!mOwnedPacket) {
+    mRuntimeId = *runtimeId;
+    mPacket    = nullptr;
+    mOwnedPacket.reset();
+    auto packet = PacketRegistrar::getInstance().createPacket(mRuntimeId);
+    if (!packet) {
         bs.mReadPointer = bs.mView.size();
         return {};
     }
-    mPacket                    = *mOwnedPacket;
-    mOwnedPacket->mSenderSubId = mSenderSubId;
-    return mOwnedPacket->read(bs);
+    packet->mSenderSubId = mSenderSubId;
+    if (auto read = packet->read(bs); !read) {
+        return read;
+    }
+    mOwnedPacket = std::move(packet);
+    mPacket      = *mOwnedPacket;
+    return {};
 }
 
 } // namespace ll::network

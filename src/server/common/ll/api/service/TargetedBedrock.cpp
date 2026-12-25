@@ -9,7 +9,6 @@
 #include "mc/network/ServerNetworkHandler.h"
 #include "mc/resources/IRepositoryFactory.h"
 #include "mc/resources/ResourcePackRepository.h"
-#include "mc/scripting/ServerScriptManager.h"
 #include "mc/server/DedicatedServer.h"
 #include "mc/server/PropertiesSettings.h"
 #include "mc/server/ServerInstance.h"
@@ -123,17 +122,6 @@ LL_TYPE_INSTANCE_HOOK(NetworkSystemDestructor, HookPriority::High, NetworkSystem
 // Level
 static std::atomic<Level*> level;
 
-LL_TYPE_INSTANCE_HOOK(
-    ServerLevelInit,
-    ll::memory::HookPriority::Highest,
-    ServerScriptManager,
-    &ServerScriptManager::$onServerThreadStarted,
-    EventResult,
-    ::ServerInstance& ins
-) {
-    level = ins.mMinecraft->getLevel();
-    return origin(ins);
-}
 LL_TYPE_INSTANCE_HOOK(LevelDestructor, HookPriority::High, Level, &Level::$destructor, void) {
     level = nullptr;
     origin();
@@ -271,6 +259,8 @@ optional_ref<Minecraft> getMinecraft(bool) { return minecraft.load(); }
 
 optional_ref<Level> getLevel() { return level.load(); }
 
+void setLevel(Level* value) { level = value; }
+
 optional_ref<ServerNetworkHandler> getServerNetworkHandler(bool) { return serverNetworkHandler.load(); }
 
 optional_ref<RakNet::RakPeer> getRakPeer() { return rakPeer.load(); }
@@ -295,7 +285,6 @@ using HookReg = memory::HookRegistrar<
     ServerNetworkHandlerShutdown,
     NetworkSystemConstructor,
     NetworkSystemDestructor,
-    ServerLevelInit,
     LevelDestructor,
     RakNetRakPeerConstructor,
     RakNetRakPeerShutdown,

@@ -177,6 +177,10 @@ LLNDAPI std::string toSnakeCase(std::string_view str);
 
 LLNDAPI std::string toLowerCase(std::string_view str);
 
+[[nodiscard]] constexpr unsigned char toLowerAscii(unsigned char c) noexcept {
+    return c >= 'A' && c <= 'Z' ? static_cast<unsigned char>(c + ('a' - 'A')) : c;
+}
+
 namespace CodePage {
 enum : uint {
     DefaultACP = 0,  // default to ANSI code page

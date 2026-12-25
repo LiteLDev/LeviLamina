@@ -10,16 +10,259 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Added `LL_VIRTUAL_THIS_BASE`, which records that a virtual function overridden from a secondary base is called with `this` pointing at that base
+- `hash_utils::combineHash64(seed, value)` combines two 64-bit values at full width on every platform.
+- `string_utils::toLowerAscii` lowercases ASCII letters in a byte without changing other bytes or consulting the locale.
+- `ModManagerRegistry::preventUnload` keeps a mod loaded for the rest of the process: unloading or reloading it
+  fails with the reasons given, for mods whose code the game still holds, such as content they registered
+- `network::PayloadPacket<Derived, Payload>` sends a reflectable struct as a packet: the payload goes over the
+  network as NBT through LeviLamina's reflection, and a payload that doesn't read back is a malformed packet. The
+  payload outlives the packet it is read from, so it holds its text in `std::string`: a payload type with a
+  `std::string_view` doesn't compile
+- `reflection::borrows_text_v<T, J>` tells whether reading a `T` from `J` through LeviLamina's reflection would leave
+  `std::string_view`s pointing into the source, for values that outlive what they are read from
+- `data::WorldData<T>` keeps a reflectable value per world as the game's own saved data: it loads when a mod first
+  reads it, `update` marks it changed, and the world writes it at its save points, with the game's other world data.
+  An id is `<namespace>:<name>`, and a value saved before its type gained fields reads back with the new fields at
+  their defaults. A saved value that doesn't read back stays as it was saved, and `tryGet` and `update` refuse it.
+  When the mod that declares a value unloads, changes the world hasn't written yet stay with the world until its next
+  save point, and a declaration of the same id takes them back, so `/ll reload` keeps them. An id that other saved
+  data of a world already holds is reported once, and the declaration holds nothing in that world. The value outlives
+  the saved data it is read from, so it holds its text in `std::string`: a value type with a `std::string_view`
+  doesn't compile
+- `reflection::AuthoredKeys` reads hand-written documents: keys in snake_case, absent fields keep their default
+  values, and an unknown field is an error that names it. Key formatters opt into either rule with
+  `keepsAbsentFields` and `rejectsUnknownFields`
+- `reflection::SavedKeys` reads data saved earlier, perhaps by an older version of its types: keys are the field
+  names, absent fields keep their default values and unknown fields are ignored
+- `SemVersion` is made from its major, minor and patch numbers, and `Bedrock::StaticOptimizedString` starts empty and
+  reads its text with `get`, `length` and `view` or as a `std::string_view`, so versions compare the way the game
+  compares them
+- `BeforeClientUpdateEvent` and `AfterClientUpdateEvent` fire around every update of a client instance, once a frame,
+  in menus too
+- `ModManagerRegistry::checkUnload` tells whether a mod may be unloaded, with the reasons when it may not
+- `Settings::OptionData` is made from its value, label, description and whether it is disabled, and copied, so a mod's
+  `Settings::IOptionsDataProvider` can list its choices for a setting, also in a vector
+- `ItemTag` compares and hashes like the game's, so `ItemRegistry`'s map of tags can be searched by tag
+- `brstd::flat_map` and `brstd::flat_set` have the game's `contains`, `lower_bound`, `size` and `empty`, `flat_map`
+  has `insert_or_assign`, and `find`, `contains`, `lower_bound` and `insert_or_assign` take any type that a
+  transparent comparator compares with the keys, such as a `std::string_view` with `std::less<void>`
+- The game's item and block components and its other document types that mods build, such as entity components and
+  goals, biomes, structures and particles, start with the game's default values, so a designated initializer only has to
+  name the fields it changes: a durability component without a damage chance wears down like the game's instead of
+  never, and friction, light dampening and the food saturation modifier are the game's instead of 0, and a dimension's
+  height starts at -64 and spans 384 blocks. Members whose game default is zero start at zero instead of an
+  indeterminate value. Goals whose game constructor changes what they inherit, such as the 16-block search range of
+  `HarvestFarmBlockGoalDefinition`, the goal radius of 0.5 that every move-to-block goal starts with or
+  `OwnerHurtTargetGoalDefinition` only going after targets it can see, have that constructor too, so they are no
+  longer aggregates; the members of their bases could not be named in a designated initializer anyway. The target
+  goals, such as `HurtByTargetGoalDefinition`, can be destroyed, so mods can build them. The block placer and entity
+  placer item components can be built and copied, the entity placer also compared, and the deprecated block trigger
+  components, such as `DeprecatedQueuedTickingComponent`, built and copied
+- `GameControllerButtonBinding` and `GameControllerTriggerBinding` start with the game's defaults, a button that
+  doesn't repeat and isn't exclusive and a trigger that fires halfway, and `Puv::Logger` and
+  `cereal::SerializerContext` start as the game's do, so a mod can run the game's document checks with them
+- `Bedrock::EnumSet` starts empty and, as in the game, is made from a list (`EnumSet{a, b}`) or a mask; `all()` gives
+  the full set
+- `LL_LIFETIMEBOUND` marks a parameter that the result or the constructed object refers to, so clang warns when it
+  outlives a temporary passed there, and MSVC does under code analysis
+- `SharedTypes::Legacy::ExpressionNode` is made from a constant value, as the game's is
+- `ItemInstance` can be default-constructed and copy-assigned in mods, and `Bedrock::PubSub::Subscription`
+  default-constructed and move-constructed, as the game's inline versions are
+- `ChordButtonMapping` can be default-constructed and copy-assigned, so mods add key combinations to the game's input
+  mappings and take them out again
+- `PlayerJoinWorldContext` can be default-constructed and `ServerSupportedAuthenticationTypes` copied, so a mod can
+  join a server from the game's server lists, such as a LAN game, the way the game joins it
+- `ServerReadyEvent` follows `ServerStartedEvent` on each server start, once every mod is enabled and before the
+  server's first tick, so a listener that a mod adds in `enable` hears it on a dedicated server too, where LeviLamina
+  enables mods after `ServerStartedEvent`
+- `PacketRegistrar::getOwnedPacket(id)` names what holds a runtime id and the mod that registered it, with the mod's
+  version: the packet's `name`, which has no value only when a handler alone holds the id, so a packet registered with
+  an empty name still reads as a packet. `OwnedPacket::describe()` puts the holder in the words of LeviLamina's own
+  messages, translated: the packet's name followed by the mod and its version, or a packet handler of the mod
+- `PacketRegistrar::setOptional(id, optional)` makes a registered packet required or optional later, for a mod that
+  learns only after registering it whether the other side needs it; each join checks the packets required by then
+- `ServiceLocator<T>::mService()` and `mMutex()` reach a service the game registers and the lock that guards it, for
+  services whose locator the game keeps but doesn't give `get()`; take the lock shared while using the service. They
+  are open for `ContentLog` only, and for any other service they don't link
+- `PuvLoadData::LoadResultWithTiming` names its parse, upgrade and validation times and whether the load succeeded,
+  and starts as the game's does, as a successful load that took no time, so a load result a mod makes, such as one a
+  hook returns to the game, reads as a load that succeeded. It can be default-constructed and copied
 
 ### Changed
 
 - On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so
 - Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
 - **Redesigned** the Minecraft headers
+- A refused join names each mod the other side lacks with its version, and says whether that side has another version of
+  the mod, has it without a version or has the same version that doesn't match; each side names the mods it needs on
+  the other in a new optional packet, and the other side answers with its versions of the named mods it has loaded and
+  of no others, so neither side tells the other about a mod it wasn't asked about, and a mod that is loaded there but
+  registers nothing on that side is named with its version too; a peer without these packets still gets the names. A
+  server refuses a client that lacks mods it needs before it sends the client any of the world's resource packs,
+  instead of when its player would spawn: a client with LeviLamina as soon as it answers the LeviLamina handshake, any
+  other client when it answers the offer of the packs. The server writes each refusal into its log, with the player's
+  name and the reason in the server's language
+- A packet type or packet handler type that a mod registers through `PacketBase` or `PacketHandlerBase` and that can't
+  be registered, because something else holds its runtime id or the packet already has a handler on that side, is
+  reported in the log of that mod, naming what holds the id, instead of failing silently
+- `TypedStorage` members of container type take brace lists the way the container does: `{1, 2}` gives a vector member
+  two elements, and `{5}` gives one element where it gave five
+- A `TypedStorage` member refuses to compile where it is used when its type is larger than the game's member it stands
+  for, and so does `UntypedStorage::as` with such a type, so a header or a mod that gets a game type wrong fails to
+  build instead of writing past the member; `UntypedStorage::as` still takes a type that is only declared where it is
+  used, and checks its size where the type is complete
+- `WeightedRandomList` holds its items in the game's `std::tuple` of value and weight instead of a `std::pair` and
+  starts with no total weight, so `Biome`'s lists of mobs read right; an `erase_if` predicate reads an item with
+  `std::get`
+- `ServerStartedEvent` and, on a dedicated server, the enabling of mods follow every listener of the game that handles
+  the start of the server thread, where they ran inside the script manager's, so a mod's hook on
+  `ServerScriptManager::$onServerThreadStarted` now runs entirely before them; work that has to follow the enabling of
+  mods belongs in a `ServerReadyEvent` listener
+- Reflection reads NBT in place: the members and list elements of a `CompoundTagVariant` or `UniqueTagPtr` are read
+  where they are instead of copying every compound, list and string at each level, so a `std::string_view` member reads
+  from an NBT source that outlives the read, as from JSON. A field of NBT or JSON is looked up once, and fields that
+  `SavedKeys` and `AuthoredKeys` leave at their defaults take them from one default-constructed value per read instead
+  of one per field
+- A reflection read builds its value, and the defaults of absent fields, where they end up instead of moving them
+  there; a key format without state, such as `AuthoredKeys`, formats a type's field names once instead of on every
+  read, and keeps them for every later read with that key format, so the key it gives a field must depend on the
+  field's name alone, and the check for unknown fields searches the formatted names instead of comparing each field
+  with every name. Writing NBT reserves the elements of each list and adds every member and map entry without first
+  inserting an empty tag
 
 ### Fixed
 
 - Fixed several headers related issues
+- `hash_utils::doHash` and `_h` use unsigned bytes for 64-bit FNV-1a regardless of the compiler's `char` mode.
+  ASCII hashes are unchanged. Rebuild mods that share non-ASCII event, service or packet IDs together.
+  The first half of `mce::UUID::fromStringHash` can also change for non-ASCII text.
+- Versioned packet IDs now combine the full 64-bit name hash with the version even on 32-bit targets.
+- A mod that fails to load leaves the way an unloaded mod does: the unload callbacks run before its library is freed, so
+  the event listeners, packets, services and mod callbacks it registered while loading go with it instead of pointing
+  into the freed library. This includes a mod refused for not using the unified memory allocation operator, whose static
+  initializers have run by then
+- `Bedrock::EnumSet` stores its bits in the smallest unsigned type that holds them, as the game's does, instead of the
+  enum's underlying type, and `brstd::bitset` picks that type when none is given, so a set in the game's structs, such
+  as `RedstoneProducerComponent`'s connected faces, no longer writes over the member after it, and vectors of sets have
+  the game's elements
+- `WeightedRandomList::erase_if` takes off the weights of the items it erases; it took off those of the items at the end
+  of the list, so erasing a mob from a biome's list left a wrong total weight and the other mobs spawned at the wrong
+  odds
+- `ll::input` keys bound to a mouse button work: their bindings use the button numbers the game's own mouse bindings
+  use, instead of the key code players see in the settings
+- `TextToIconMapper::preprocessText` and other functions that take a parameter by value declare the `const` that lets
+  mods call and hook them
+- `ll::input` keys join only the keyboard layouts: they were also added to the controller layout, where their keyboard
+  and mouse codes stand for other buttons, so the Controller settings listed them on buttons such as the right trigger
+  or the left stick button, where they conflicted with the game's own controls
+- Script object handles (`Scripting::ObjectHandleValue`) have the game's entity traits and plain storages, so
+  `LifetimeRegistry`'s registry has the game's layout also where entt's signal mixins are on, as in LeviLamina's own
+  build
+- `Core::FileStream` and the input and output file streams derived from it are 296 bytes like the game's instead of
+  400, so they fit the members that hold them, such as `ProfilerLite`'s log files: their last member also counted the
+  virtual `std::ios` base that follows it
+- A client that leaves a world answers the next server's LeviLamina handshake again: it used to forget a server only
+  when the connection dropped, so after leaving a server on purpose, joining any world whose mods need packets of the
+  client, the same server included, was refused as a client without LeviLamina
+- Versions that differ only in their pre-release compare by its text instead of the bytes of the string objects
+- Pre-release versions compare part by part the way the game compares them: numeric parts by their value, a part too
+  long for a number as text, and the first part that differs decides; parts too long for an `int` used to throw
+- Unsigned integers with their highest bit set read back from NBT, which keeps them in the signed tag of their width
+- `GlobalThreadPauser` lists the threads first and suspends them while it holds the process heap lock, so a paused
+  thread can't hold that lock and hang every allocation made during the pause, such as installing hooks
+- Components of the game's entities are stored without EnTT's signal mixin, as the game stores them, so adding one
+  that an entity doesn't have yet no longer writes past the game's storage, and LeviLamina's registry type has the
+  game's size
+- Every component of the game's entities that holds data, a game type or a mod's, is removed in place, as the game
+  removes components: removing a component or an entity leaves the components of the other entities where they are,
+  so a reference to one stays valid while another entity loses its own, and a view of a single component skips the
+  removed ones instead of handing them out. A mod's own component types get this when the mod is rebuilt, and keep a
+  page size they set with EnTT's `page_size`
+- `Bedrock::Threading::PrioritizeSharedOwnership`, the lock that guards the game's service locators, works like the
+  game's: a reader comes in while a writer waits instead of waiting for the writer while it holds the lock, which hung
+  a thread that took the lock shared a second time and could hang the game's writer; `lock()` and `try_lock()` keep
+  the lock until `unlock()`, so readers stay out until then; and `try_lock_shared()` takes the lock shared.
+  `PrioritySharedMutex` has `try_lock_shared()` too
+- `SharedTypes::CreativeItemCategory` hashes like the game's, so `CreativeItemRegistry`'s map of categories finds
+  every category
+- `brstd::flat_set` gives iterators, so `begin`, `end` and `find` compile, and `cereal::internal::OverrideState`
+  compares with other states and with type ids like the game's, so a member's overriding types can be searched by a
+  type's id
+- A cascaded unload or reload fails before unloading anything when one of the mods it would unload can't be unloaded,
+  instead of unloading the mods that depend on it first
+- The settings components (`Settings::ActionComponent` and the rest) have the game's layout, with the 480-byte
+  `Settings::Component` base and `NumberComponent`'s members, so a setting read through `Settings::IRegistry::getSetting`
+  holds the component it says it holds
+- `ChunkKey` is packed like the game's, 12 bytes instead of 16, so containers and members of it have the game's layout
+- Screens that close when their player is hurt, such as chests, close on the first hit instead of never closing for the
+  rest of a session: the game never sets the cooldown between two such closes, so it started from whatever the memory
+  held. Setting `targeted.screenCloseOnHurtFix.enable` to false in the client's config turns the fix off
+- The dedicated server's translations include the language files of mods' resource packs, so text the server writes in
+  its own language, such as the names in selector results and command output, names mods' content too
+- `BidirectionalUnorderedMap::erase`, `eraser` and `erasel` remove both sides of the pair; they used to remove the key
+  and then the reverse entry of a default value, leaving the key's own reverse entry behind
+- `BlockTypeRegistry::registerBlock` gives the block the registry's shape registry, as the game does, and a block
+  registered under a name that is taken replaces the old one instead of being deleted while its reference is returned
+- `memory::getVtableIndex` finds the slot of a class's first sixteen virtual functions too; clang-cl encodes their
+  offset in a single byte, and only longer offsets were read
+- `mc/world/actor/AnimationScriptsDescription.h` and the tag headers that use `UniqueTagPtr`, such as
+  `mc/deps/nbt/ListTag.h`, can be included on their own
+- A `cereal::SchemaReader` or `cereal::SchemaWriter` a mod builds starts with no serialization traits, as the game's
+  do; they were left uninitialized
+- `Block::tryGetFromRegistry` with a name and states gives the block with those states; it used to give the default
+  state of blocks that are not legacy aliases, and to skip every state of the others
+- `DividedPos2d` built from a position divides the position's z for its z instead of its x
+- `Actor::isClientSide` is true for the actors of a client's level, like the game's; it used to be true only for actors
+  without a level
+- `ExpressionNode::evalGeneric` evaluates constant expressions to a float like the game; it used to stop the game
+- Indexing a const vector such as `Vec3 const` with `operator[]` compiles
+- Changing the damage in `ActorHurtEvent` marks the game's hurt event as modified, so the invulnerability check after it
+  uses the new damage; a listener that set a fixed damage used to hurt a mob again during its invulnerability
+- Servers publish `ActorHurtEvent`, `PlayerDestroyBlockEvent` and `PlayerPlacedBlockEvent` with scripting on or off,
+  including dedicated servers with `enable-script=false`. These events cover actors in server levels only.
+  Cancelling `PlayerDestroyBlockEvent` prevents the player from breaking the block.
+- The player and level gameplay event variants include crafting, cursor, command, attack and world clock events
+  in the same order as their notifications.
+- `MutableActorGameplayEvent<CoordinatorResult>` and `ActorGameplayEvent<void>` hold the game's events in the game's
+  order, with the taming events they lacked (`BeforeTamingEvent`, `BeforeMountTamingEvent` and `TamingEvent`), so an
+  event the game sends through them is visited as the event it is: a taming event and the events after it were read as
+  another event or past the end of the variant
+- A LeviLamina packet whose content doesn't read is dropped instead of reaching its handler with what was read before
+  the error
+- `NewType` copies trivially like the game's, so a `NewType` such as `Brightness`, `GameRuleId` or `NewBlockID` passed by
+  value to a game function, or received by a hook, carries its value; it used to pass the address of a copy
+- `UIItemRenderInfo` can be made from its flags, and a mod that calls a function returning it by value, such as the
+  static `InventoryItemRenderer::getItemRenderInfo`, gets the value the game returns
+- `SynchedActorData::set` and `SynchedActorDataEntityWrapper::set` set any data item type and mark it for sending, like
+  the game's inline templates; they were declared as game functions the game does not export, so calls did not link
+- `GameInput::v2::IGameInput` is declared with the game's class key everywhere, so functions that take it name the
+  game's symbols
+- An `ll::input` key registered without default keys gets an unbound one, as the game's settings pages expect of
+  every mapping; they read the first key of an empty list
+- `StringHash`, `HashedString` and `ScreenController::_getNameId` hash the bytes of a text as unsigned values like the
+  game, so their hashes of text beyond ASCII match the game's; `HashedString` hashes up to the first null character,
+  like the game's
+- `BlockChangeContext` schedules block ticks by default and takes the current command version, like the game's;
+  `LoopingSoundState` names its position, pitch and volume; `IBlockWorldGenAPI` has its default chunk functions, so
+  mods can derive from it; and `IFeature::PlacementContext` is an aggregate
+- `ILayoutServiceProvider` and `IDlcBatcher` declare their interfaces, so `MinecraftGame` and the other classes that
+  derive from them have the game's layout
+- `Factory` has the game's map of creators with `create` and `registerFactory`, so `EventResponseFactory` and the block
+  component and trait factories have the game's layout
+- `Bedrock::type_id` takes the next id from the game's counter the way the game does; it skipped one and handed out the
+  id the game took next, so a command parameter type registered by a mod could share its id with one the game
+  registered later
+- `TypedStorage` moves without exceptions, so vectors of engine structs move their elements when they grow
+- `Bedrock::NonOwnerPointer<Base>` can be made from a derived object
+- `Bedrock::NonOwnerPointer` orders with `<`, `<=>` and the rest, which didn't compile, and compares with `==` as a
+  const object too
+- `Experiments::isExperimentEnabled` reads the game's whole table of experiments; the last three were read past the end
+  of LeviLamina's shorter copy
+- `ClientExitLevelEvent::self()` is the client instance itself: `ClientInstance::onLevelExit` overrides
+  `GameCallbacks::onLevelExit`, so the game calls it with its `GameCallbacks` part, which the event handed out as the whole
+  client instance
+- A server without scripting, such as a dedicated server with `enable-script=false`, enables its mods, publishes
+  `ServerStartedEvent` and gives its level to `service::getLevel()`.
 
 ## [26.60.14] - 2026-12-07
 

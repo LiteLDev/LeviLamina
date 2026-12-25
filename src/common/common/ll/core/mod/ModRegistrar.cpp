@@ -546,6 +546,20 @@ Expected<> ModRegistrar::unloadMod(std::string_view name, bool cascade) noexcept
     std::lock_guard lock(impl->mutex);
 
     if (cascade) {
+        std::vector<std::string> affected{std::string{name}};
+        DenseSet<std::string>    seen{std::string{name}};
+        for (size_t index = 0; index < affected.size(); ++index) {
+            for (auto const& dependent : impl->lifecycleDependencies.dependentBy(affected[index])) {
+                if (impl->registry.hasMod(dependent) && seen.emplace(dependent).second) {
+                    affected.emplace_back(dependent);
+                }
+            }
+        }
+        for (auto const& mod : affected) {
+            if (auto allowed = impl->registry.checkUnload(mod); !allowed) {
+                return allowed;
+            }
+        }
         std::function<Expected<>(std::string_view)> unload = [&](std::string_view current) -> Expected<> {
             auto dependents = impl->lifecycleDependencies.dependentBy(std::string{current});
             for (auto const& loaded : std::ranges::reverse_view(impl->loadedOrder)) {

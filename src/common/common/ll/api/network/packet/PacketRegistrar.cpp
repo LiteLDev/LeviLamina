@@ -5,10 +5,14 @@
 #include <utility>
 
 #include "ll/api/base/Containers.h"
+#include "ll/api/i18n/I18n.h"
 #include "ll/api/memory/Hook.h"
 #include "ll/api/mod/ModManagerRegistry.h"
+#include "ll/api/network/packet/Packet.h"
 #include "ll/api/service/Bedrock.h"
+#include "ll/api/utils/ErrorUtils.h"
 #include "ll/api/utils/HashUtils.h"
+#include "ll/core/LeviLamina.h"
 #include "ll/core/network/PacketPeers.h"
 #include "ll/core/network/RuntimePacket.h"
 #include "mc/network/IPacketHandlerDispatcher.h"
@@ -22,6 +26,11 @@ namespace ll::network {
 static std::string ownerName(std::weak_ptr<mod::Mod> const& mod) {
     auto ptr = mod.lock();
     return ptr ? ptr->getName() : std::string{};
+}
+
+static std::string ownerVersion(std::weak_ptr<mod::Mod> const& mod) {
+    auto ptr = mod.lock();
+    return ptr && ptr->getManifest().version ? ptr->getManifest().version->to_string() : std::string{};
 }
 
 static constexpr std::array<PacketSide, 2> SingleSides{PacketSide::Server, PacketSide::Client};
@@ -42,10 +51,12 @@ struct PacketRegistrar::Impl {
         PacketSide    side;
         bool          optional;
         std::string   mod;
+        std::string   version;
     };
     struct HandlerEntry {
         PacketHandler handler;
         std::string   mod;
+        std::string   version;
     };
     using HandlerMap = ConcurrentDenseMap<PacketRuntimeId, HandlerEntry>;
 
@@ -107,7 +118,17 @@ bool PacketRegistrar::registerPacket(
         id,
         [](auto&) {},
         [&](auto const& ctor) {
-            ctor(id, Impl::PacketEntry{std::move(factory), std::string{name}, side, optional, ownerName(mod)});
+            ctor(
+                id,
+                Impl::PacketEntry{
+                    std::move(factory),
+                    std::string{name},
+                    side,
+                    optional,
+                    ownerName(mod),
+                    ownerVersion(mod)
+                }
+            );
             inserted = true;
         }
     );
@@ -147,10 +168,11 @@ bool PacketRegistrar::registerHandler(
                 return false;
             }
         }
-        auto owner = ownerName(mod);
+        auto owner   = ownerName(mod);
+        auto version = ownerVersion(mod);
         for (auto single : SingleSides) {
             if (includes(side, single)) {
-                impl->handlers(single).emplace(id, Impl::HandlerEntry{handler, owner});
+                impl->handlers(single).emplace(id, Impl::HandlerEntry{handler, owner, version});
             }
         }
     }
@@ -180,6 +202,10 @@ bool PacketRegistrar::unregisterHandler(PacketRuntimeId id, PacketSide side) {
     return removed;
 }
 
+bool PacketRegistrar::setOptional(PacketRuntimeId id, bool optional) {
+    return impl->packets.modify_if(id, [&](auto& v) { v.second.optional = optional; });
+}
+
 std::unique_ptr<Packet> PacketRegistrar::createPacket(PacketRuntimeId runtimeId) {
     PacketFactory factory;
     impl->packets.if_contains(runtimeId, [&](auto const& v) { factory = v.second.factory; });
@@ -206,6 +232,98 @@ std::vector<std::pair<PacketRuntimeId, std::string>> PacketRegistrar::getRequire
         }
     });
     return packets;
+}
+
+std::vector<PacketRegistrar::RequiredPacket> PacketRegistrar::requiredPacketsOf(PacketSide side) const {
+    std::vector<RequiredPacket> packets;
+    impl->packets.for_each([&](auto const& v) {
+        if (!v.second.optional && includes(v.second.side, side)) {
+            packets.push_back({v.first, v.second.name, v.second.mod, v.second.version});
+        }
+    });
+    return packets;
+}
+
+std::optional<PacketRegistrar::OwnedPacket> PacketRegistrar::getOwnedPacket(PacketRuntimeId id) const {
+    std::optional<OwnedPacket> owned;
+    impl->packets.if_contains(id, [&](auto const& v) {
+        owned = OwnedPacket{v.first, v.second.name, v.second.mod, v.second.version};
+    });
+    return owned ? owned : getOwnedHandler(id, PacketSide::Both);
+}
+
+std::optional<PacketRegistrar::OwnedPacket>
+PacketRegistrar::getOwnedHandler(PacketRuntimeId id, PacketSide side) const {
+    std::optional<OwnedPacket> owned;
+    for (auto single : SingleSides) {
+        if (!includes(side, single)) {
+            continue;
+        }
+        if (owned) {
+            break;
+        }
+        impl->handlers(single).if_contains(id, [&](auto const& v) {
+            owned = OwnedPacket{v.first, std::nullopt, v.second.mod, v.second.version};
+        });
+    }
+    return owned;
+}
+
+static std::string modWithVersion(std::string const& mod, std::string const& version) {
+    return version.empty() ? mod : mod + ' ' + version;
+}
+
+std::string PacketRegistrar::OwnedPacket::describe() const {
+    if (!name) {
+        return mod.empty() ? "a packet handler of no mod"_tr()
+                           : "a packet handler of {0}"_tr(modWithVersion(mod, version));
+    }
+    return mod.empty() ? *name : fmt::format("{} ({})", *name, modWithVersion(mod, version));
+}
+
+static void reportTo(std::weak_ptr<mod::Mod> const& mod, std::string const& message) {
+    if (auto const owner = mod.lock()) {
+        owner->getLogger().error(message);
+    } else {
+        getLogger().error(message);
+    }
+}
+
+void detail::reportUnregisteredPacket(
+    std::string_view               packet,
+    PacketRuntimeId                id,
+    std::weak_ptr<mod::Mod> const& mod
+) noexcept try {
+    auto const owned = PacketRegistrar::getInstance().getOwnedPacket(id);
+    reportTo(
+        mod,
+        "Packet {0} isn't registered, since {1} holds its runtime id"_tr(
+            packet,
+            owned ? owned->describe() : "another packet"_tr()
+        )
+    );
+} catch (...) {
+    error_utils::printCurrentException(getLogger());
+}
+
+void detail::reportUnregisteredHandler(
+    std::string_view               handler,
+    std::string_view               packet,
+    PacketRuntimeId                id,
+    PacketSide                     side,
+    std::weak_ptr<mod::Mod> const& mod
+) noexcept try {
+    auto const occupied = PacketRegistrar::getInstance().getOwnedHandler(id, side);
+    reportTo(
+        mod,
+        "{0} isn't registered as a handler of packet {1}, since {2} already handles it"_tr(
+            handler,
+            packet,
+            occupied ? occupied->describe() : "another handler"_tr()
+        )
+    );
+} catch (...) {
+    error_utils::printCurrentException(getLogger());
 }
 
 } // namespace ll::network

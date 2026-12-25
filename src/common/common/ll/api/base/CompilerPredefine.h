@@ -38,6 +38,16 @@
 #endif
 #endif
 
+#ifndef LL_LIFETIMEBOUND
+#if __has_cpp_attribute(clang::lifetimebound)
+#define LL_LIFETIMEBOUND [[clang::lifetimebound]]
+#elif __has_cpp_attribute(msvc::lifetimebound)
+#define LL_LIFETIMEBOUND [[msvc::lifetimebound]]
+#else
+#define LL_LIFETIMEBOUND
+#endif
+#endif
+
 namespace ll::internal {
 
 template <class T>

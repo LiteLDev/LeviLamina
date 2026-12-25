@@ -30,5 +30,6 @@ LLNDAPI Unexpected makeDeserEnumTypeError() noexcept;
 LLNDAPI Unexpected makeDeserInvalidKeyError(std::string_view key) noexcept;
 LLNDAPI Unexpected makeDeserArraySizeError(std::size_t expectedSize) noexcept;
 LLNDAPI Unexpected makeDeserMissingRequiredFieldError(std::string const& fieldName) noexcept;
+LLNDAPI Unexpected makeDeserUnknownFieldError(std::string_view fieldName) noexcept;
 LLNDAPI Unexpected makeDeserVariantCastError(std::string_view actualType, std::string_view dumpedValue) noexcept;
 } // namespace ll::reflection

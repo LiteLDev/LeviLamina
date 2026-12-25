@@ -15,5 +15,8 @@ struct TargetedConfig {
         bool subChunkRequest             = true;
         bool simulatedPlayerChunkLoading = true;
     } vulnerabilityFixes;
+    struct {
+        bool enable = true;
+    } screenCloseOnHurtFix;
 };
 } // namespace ll

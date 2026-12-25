@@ -94,10 +94,15 @@ Expected<> NativeModManager::load(Manifest manifest) {
     }
     auto& lib = currentLoadingMod->getDynamicLibrary();
     if (!lib.getAddress("ll_memory_operator_overrided")) {
-        return makeI18nStringError<
-            "{0} will not be loaded because it isn't using the unified memory allocation operator">(
-            currentLoadingMod->getName()
-        );
+        Expected<> error{
+            makeI18nStringError<"{0} will not be loaded because it isn't using the unified memory allocation operator">(
+                currentLoadingMod->getName()
+            )
+        };
+        if (auto released = currentLoadingMod->onUnload(); !released) {
+            error.error().join(std::move(released.error()));
+        }
+        return error;
     }
     currentLoadingMod->onLoad(lib.getAddress<Mod::callback_t*>("ll_mod_load"));
     currentLoadingMod->onUnload(lib.getAddress<Mod::callback_t*>("ll_mod_unload"));

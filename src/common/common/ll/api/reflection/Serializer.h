@@ -25,6 +25,29 @@ inline constexpr auto default_key_formatter = [](std::string_view sv) -> std::st
 template <typename F>
 concept IsKeyFormatter = detail::is_key_formatter_v<std::remove_cvref_t<F>>;
 
+namespace detail {
+
+template <typename F>
+constexpr bool keeps_absent_fields_v = requires { requires std::remove_cvref_t<F>::keepsAbsentFields; };
+
+template <typename F>
+constexpr bool rejects_unknown_fields_v = requires { requires std::remove_cvref_t<F>::rejectsUnknownFields; };
+
+} // namespace detail
+
+struct AuthoredKeys {
+    static constexpr bool keepsAbsentFields    = true;
+    static constexpr bool rejectsUnknownFields = true;
+
+    [[nodiscard]] std::string operator()(std::string_view name) const { return string_utils::toSnakeCase(name); }
+};
+
+struct SavedKeys {
+    static constexpr bool keepsAbsentFields = true;
+
+    [[nodiscard]] constexpr std::string_view operator()(std::string_view name) const noexcept { return name; }
+};
+
 template <typename T, typename J = void>
 struct Serializer {};
 

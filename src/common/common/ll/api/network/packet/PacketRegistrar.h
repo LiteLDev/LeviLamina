@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -26,14 +27,38 @@ enum class PacketSide : uchar {
     Both   = Server | Client,
 };
 
+class PacketPeers;
+
 class PacketRegistrar {
     struct Impl;
     std::unique_ptr<Impl> impl;
+
+    friend PacketPeers;
+
+public:
+    struct OwnedPacket {
+        PacketRuntimeId            id;
+        std::optional<std::string> name;
+        std::string                mod;
+        std::string                version;
+
+        LLNDAPI std::string describe() const;
+    };
+
+private:
+    struct RequiredPacket {
+        PacketRuntimeId id;
+        std::string     name;
+        std::string     mod;
+        std::string     version;
+    };
 
     PacketRegistrar();
     ~PacketRegistrar();
 
     void removeMod(std::string_view name);
+
+    [[nodiscard]] std::vector<RequiredPacket> requiredPacketsOf(PacketSide side) const;
 
 public:
     using PacketFactory = std::function<std::unique_ptr<Packet>()>;
@@ -69,12 +94,17 @@ public:
     LLAPI bool unregisterPacket(PacketRuntimeId id);
     LLAPI bool unregisterHandler(PacketRuntimeId id, PacketSide side = PacketSide::Both);
 
+    LLAPI bool setOptional(PacketRuntimeId id, bool optional);
+
     LLNDAPI std::unique_ptr<Packet> createPacket(PacketRuntimeId runtimeId);
     LLNDAPI PacketHandler           getHandler(PacketRuntimeId runtimeId, PacketSide side);
 
     LLNDAPI std::vector<PacketRuntimeId> getHandledPackets(PacketSide side) const;
 
     LLNDAPI std::vector<std::pair<PacketRuntimeId, std::string>> getRequiredPackets(PacketSide side) const;
+
+    LLNDAPI std::optional<OwnedPacket> getOwnedPacket(PacketRuntimeId id) const;
+    LLNDAPI std::optional<OwnedPacket> getOwnedHandler(PacketRuntimeId id, PacketSide side) const;
 };
 
 } // namespace ll::network

@@ -28,14 +28,26 @@ LLNDAPI std::optional<uint> getVtableIndex(FuncPtr virtualFunction) noexcept {
         code += 5 + relativeOffset;
     }
 
-    constexpr uint8 vcallPrefix[] = {0x48, 0x8B, 0x01, 0x48, 0x8B, 0x80};
+    constexpr uint8 vcallPrefix[] = {0x48, 0x8B, 0x01, 0x48, 0x8B};
     for (size_t i = 0; i <= 32 - sizeof(vcallPrefix); ++i) {
         if (std::memcmp(code + i, vcallPrefix, sizeof(vcallPrefix)) != 0) {
             continue;
         }
 
-        int32 byteOffset{};
-        std::memcpy(&byteOffset, code + i + sizeof(vcallPrefix), sizeof(byteOffset));
+        auto const* operand = code + i + sizeof(vcallPrefix);
+        int32       byteOffset{};
+        switch (operand[0]) {
+        case 0x00:
+            break;
+        case 0x40:
+            byteOffset = static_cast<std::int8_t>(operand[1]);
+            break;
+        case 0x80:
+            std::memcpy(&byteOffset, operand + 1, sizeof(byteOffset));
+            break;
+        default:
+            continue;
+        }
         if (byteOffset < 0 || byteOffset % sizeof(void*) != 0) {
             return std::nullopt;
         }

@@ -133,6 +133,10 @@ Unexpected makeDeserMissingRequiredFieldError(std::string const& fieldName) noex
     return makeI18nStringError<"missing required field \"{0}\" when deserializing">(fieldName);
 }
 
+Unexpected makeDeserUnknownFieldError(std::string_view fieldName) noexcept {
+    return makeI18nStringError<"unknown field \"{0}\" when deserializing">(std::string{fieldName});
+}
+
 Unexpected makeDeserVariantCastError(std::string_view actualType, std::string_view dumpedValue) noexcept {
     return makeI18nStringError<"could not cast target {0} ({1}) to any type in the variant">(
         std::string{actualType},

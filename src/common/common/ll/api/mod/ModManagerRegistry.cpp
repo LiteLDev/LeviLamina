@@ -14,6 +14,7 @@ struct ModManagerRegistry::Impl {
     std::recursive_mutex                   modMtx;
     StringMap<std::shared_ptr<ModManager>> managers;
     StringMap<std::string>                 loadedMods; // k, v: name, type
+    StringMap<std::vector<std::string>>    unloadPrevented;
 
     std::recursive_mutex           fnMtx;
     std::vector<ModCallbackRecord> onModLoad;
@@ -70,6 +71,9 @@ Expected<> ModManagerRegistry::unloadMod(std::string_view name) noexcept try {
     std::lock_guard lock(impl->modMtx);
     if (!hasMod(name)) {
         return makeI18nStringError<"Mod {0} not found">(name);
+    }
+    if (auto prevented = impl->unloadPrevented.find(name); prevented != impl->unloadPrevented.end()) {
+        return makeI18nStringError<"Mod {0} can't be unloaded: {1}">(name, fmt::join(prevented->second, "; "));
     }
     return getManagerForMod(name)->unload(name).transform([&, this] { impl->loadedMods.erase(std::string{name}); });
 } catch (...) {
@@ -174,6 +178,21 @@ std::shared_ptr<Mod> ModManagerRegistry::getMod(std::string_view name) const {
         return {};
     }
     return getManagerForMod(name)->getMod(name);
+}
+
+void ModManagerRegistry::preventUnload(std::string_view name, std::string reason) {
+    std::lock_guard lock(impl->modMtx);
+    impl->unloadPrevented[std::string{name}].push_back(std::move(reason));
+}
+
+Expected<> ModManagerRegistry::checkUnload(std::string_view name) const noexcept try {
+    std::lock_guard lock(impl->modMtx);
+    if (auto prevented = impl->unloadPrevented.find(name); prevented != impl->unloadPrevented.end()) {
+        return makeI18nStringError<"Mod {0} can't be unloaded: {1}">(name, fmt::join(prevented->second, "; "));
+    }
+    return {};
+} catch (...) {
+    return makeExceptionError();
 }
 
 ModManagerRegistry::CallbackId ModManagerRegistry::executeOnMod(

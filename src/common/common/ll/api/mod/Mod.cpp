@@ -96,21 +96,29 @@ bool Mod::hasOnEnable() const noexcept { return mImpl->onEnable != nullptr; }
 bool Mod::hasOnDisable() const noexcept { return mImpl->onDisable != nullptr; }
 
 Expected<> Mod::onLoad() noexcept {
-    try {
-        if (!mImpl->onLoad || mImpl->onLoad(*this)) {
-            if (auto res = ModManagerRegistry::getInstance().onModLoad(getName()); !res) {
-                return res;
+    auto loaded = [this]() noexcept -> Expected<> {
+        try {
+            if (!mImpl->onLoad || mImpl->onLoad(*this)) {
+                if (auto res = ModManagerRegistry::getInstance().onModLoad(getName()); !res) {
+                    return res;
+                }
+                if (getGamingStatus() == GamingStatus::Running) {
+                    return onEnable();
+                }
+                return {};
+            } else {
+                return makeI18nStringError<"The mod cannot be loaded">();
             }
-            if (getGamingStatus() == GamingStatus::Running) {
-                return onEnable();
-            }
-            return {};
-        } else {
-            return makeI18nStringError<"The mod cannot be loaded">();
+        } catch (...) {
+            return makeExceptionError();
         }
-    } catch (...) {
-        return makeExceptionError();
+    }();
+    if (!loaded) {
+        if (auto released = ModManagerRegistry::getInstance().onModUnload(getName()); !released) {
+            loaded.error().join(std::move(released.error()));
+        }
     }
+    return loaded;
 }
 
 Expected<> Mod::onUnload() noexcept {

@@ -112,8 +112,8 @@ constexpr std::string_view getPacketId = []() -> std::string_view {
 }();
 
 [[nodiscard]] constexpr PacketRuntimeId makePacketRuntimeId(std::string_view id, uint version = 0) {
-    auto hash = hash_utils::doHash(id);
-    return version == 0 ? hash : hash_utils::HashCombiner{hash}.add(version).hash();
+    auto const hash = hash_utils::doHash(id);
+    return version == 0 ? hash : hash_utils::combineHash64(hash, version);
 }
 
 template <class T>
@@ -121,24 +121,48 @@ constexpr PacketRuntimeId getPacketRuntimeId =
     makePacketRuntimeId(getPacketId<T>, std::remove_cvref_t<T>::PacketVersion);
 
 namespace detail {
+LLAPI void
+reportUnregisteredPacket(std::string_view packet, PacketRuntimeId id, std::weak_ptr<mod::Mod> const& mod) noexcept;
+
+LLAPI void reportUnregisteredHandler(
+    std::string_view               handler,
+    std::string_view               packet,
+    PacketRuntimeId                id,
+    PacketSide                     side,
+    std::weak_ptr<mod::Mod> const& mod
+) noexcept;
+
 template <class Derived>
 inline bool packetRegistration = [] {
-    PacketRegistrar::getInstance().registerPacket(
+    auto const registered = PacketRegistrar::getInstance().registerPacket(
         getPacketId<Derived>,
         getPacketRuntimeId<Derived>,
         []() -> std::unique_ptr<Packet> { return std::make_unique<Derived>(); },
         Derived::Side,
         Derived::Optional
     );
-    return true;
+    if (!registered) {
+        reportUnregisteredPacket(getPacketId<Derived>, getPacketRuntimeId<Derived>, mod::NativeMod::current());
+    }
+    return registered;
 }();
 
 template <class Derived, class PacketType, PacketSide Side>
 inline bool packetHandlerRegistration = [] {
     static Derived instance;
-    PacketRegistrar::getInstance()
-        .registerHandler(getPacketId<PacketType>, getPacketRuntimeId<PacketType>, instance, Side);
-    return true;
+    auto const     registered =
+        PacketRegistrar::getInstance()
+            .registerHandler(getPacketId<PacketType>, getPacketRuntimeId<PacketType>, instance, Side);
+    if (!registered) {
+        reportUnregisteredHandler(
+            reflection::type_unprefix_name_v<Derived>,
+            getPacketId<PacketType>,
+            getPacketRuntimeId<PacketType>,
+            Side,
+            mod::NativeMod::current()
+        );
+    }
+    return registered;
 }();
 } // namespace detail
 

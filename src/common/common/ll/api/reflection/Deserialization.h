@@ -5,9 +5,15 @@
 #include "ll/api/reflection/ReflectionError.h"
 #include "ll/api/reflection/Serializer.h"
 #include "mc/deps/nbt/CompoundTagVariant.h"
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
 #include <memory>
+#include <new>
+#include <optional>
+#include <string_view>
+#include <utility>
 
 // Priority:
 // 11. Arithmetic
@@ -24,6 +30,180 @@
 // 0.  Convertible
 
 namespace ll::reflection {
+
+namespace detail {
+
+template <class J>
+constexpr bool is_tag_ptr_v = std::same_as<std::remove_cvref_t<J>, UniqueTagPtr>;
+
+template <class J>
+constexpr bool is_nbt_node_v = std::same_as<std::remove_cvref_t<J>, CompoundTagVariant> || is_tag_ptr_v<J>;
+
+template <class T, class J, class F>
+constexpr bool reads_tag_as_variant_v = false;
+
+template <class T, class J, class F>
+    requires(is_tag_ptr_v<J>)
+constexpr bool reads_tag_as_variant_v<T, J, F> =
+    has_inplace_deserializer_v<T, CompoundTagVariant, F> || has_value_deserializer_v<T, CompoundTagVariant, F>;
+
+template <class F>
+using formatted_key_t = std::conditional_t<
+    std::is_convertible_v<std::invoke_result_t<F const&, std::string_view>, std::string_view>,
+    std::remove_cvref_t<std::invoke_result_t<F const&, std::string_view>>,
+    std::string>;
+
+template <class J, class K>
+[[nodiscard]] inline auto find_member(J& j, K const& key) {
+    if constexpr (is_nbt_node_v<J>) {
+        CompoundTagVariant const* member = nullptr;
+        if (j.is_object()) {
+            auto const& tags = std::as_const(j).template get<CompoundTag>().mTags;
+            if (auto const found = tags.find(std::string_view{key}); found != tags.end()) {
+                member = std::addressof(found->second);
+            }
+        }
+        return member;
+    } else if constexpr (requires {
+                             j.find(key) == j.end();
+                             requires std::same_as<std::remove_cvref_t<decltype(*j.find(key))>, std::remove_cv_t<J>>;
+                         }) {
+        auto const found = j.find(key);
+        return found == j.end() ? nullptr : std::addressof(*found);
+    } else {
+        return j.contains(key) ? std::addressof(j[key]) : nullptr;
+    }
+}
+
+template <class J, class Child>
+[[nodiscard]] inline decltype(auto) bind_child(Child& child) {
+    if constexpr (is_nbt_node_v<J>) {
+        if constexpr (std::is_lvalue_reference_v<J>) {
+            return std::as_const(child);
+        } else {
+            return std::move(std::as_const(child));
+        }
+    } else if constexpr (std::is_lvalue_reference_v<J>) {
+        return static_cast<J&&>(child);
+    } else {
+        return std::remove_cvref_t<J>(child);
+    }
+}
+
+[[nodiscard]] inline UniqueTagPtr const& end_tag_slot() {
+    static UniqueTagPtr const slot{std::make_unique<EndTag>()};
+    return slot;
+}
+
+[[nodiscard]] inline CompoundTagVariant number_tag(UniqueTagPtr const& tag) {
+    switch (tag.getId()) {
+    case ::Tag::Byte:
+        return static_cast<::ByteTag const&>(*tag);
+    case ::Tag::Short:
+        return static_cast<::ShortTag const&>(*tag);
+    case ::Tag::Int:
+        return static_cast<::IntTag const&>(*tag);
+    case ::Tag::Int64:
+        return static_cast<::Int64Tag const&>(*tag);
+    case ::Tag::Float:
+        return static_cast<::FloatTag const&>(*tag);
+    case ::Tag::Double:
+        return static_cast<::DoubleTag const&>(*tag);
+    default:
+        return {};
+    }
+}
+
+template <class J>
+[[nodiscard]] inline decltype(auto) object_items(J const& j) {
+    if constexpr (is_tag_ptr_v<J>) {
+        return std::as_const(j.template get<CompoundTag>().mTags);
+    } else {
+        return j.items();
+    }
+}
+
+constexpr size_t nbtIntegerWidth(CompoundTagVariant const& tag) noexcept {
+    if (tag.hold(::Tag::Byte)) return sizeof(::ByteTag::data);
+    if (tag.hold(::Tag::Short)) return sizeof(::ShortTag::data);
+    if (tag.hold(::Tag::Int)) return sizeof(::IntTag::data);
+    if (tag.hold(::Tag::Int64)) return sizeof(::Int64Tag::data);
+    return 0;
+}
+
+template <class T>
+class AbsentDefaults {
+public:
+    AbsentDefaults() noexcept {}
+
+    AbsentDefaults(AbsentDefaults const&)            = delete;
+    AbsentDefaults& operator=(AbsentDefaults const&) = delete;
+
+    ~AbsentDefaults() {
+        if (mBuilt) {
+            std::destroy_at(std::addressof(mValue));
+        }
+    }
+
+    [[nodiscard]] T& get() {
+        if (!mBuilt) {
+            ::new (static_cast<void*>(std::addressof(mValue))) T{};
+            mBuilt = true;
+        }
+        return mValue;
+    }
+
+private:
+    union {
+        T mValue;
+    };
+    bool mBuilt{};
+};
+
+template <class T, class F>
+class MemberKeys {
+public:
+    using Key = formatted_key_t<F>;
+
+    std::array<Key, member_count_v<T>> keys;
+
+    explicit MemberKeys(F const& keyFormatter) : keys(formatted(keyFormatter)) {
+        if constexpr (rejects_unknown_fields_v<F>) {
+            std::ranges::transform(keys, mSorted.begin(), [](Key const& key) { return std::string_view{key}; });
+            std::ranges::sort(mSorted);
+        }
+    }
+
+    MemberKeys(MemberKeys const&)            = delete;
+    MemberKeys& operator=(MemberKeys const&) = delete;
+
+    [[nodiscard]] bool contains(std::string_view key) const { return std::ranges::binary_search(mSorted, key); }
+
+private:
+    std::array<std::string_view, member_count_v<T>> mSorted{};
+
+    [[nodiscard]] static std::array<Key, member_count_v<T>> formatted(F const& keyFormatter) {
+        if constexpr (member_count_v<T> == 0) {
+            return {};
+        } else {
+            return [&]<size_t... I>(std::index_sequence<I...>) {
+                return std::array<Key, sizeof...(I)>{Key(keyFormatter(member_name_array_v<T>[I]))...};
+            }(std::make_index_sequence<member_count_v<T>>{});
+        }
+    }
+};
+
+template <class T, class F>
+[[nodiscard]] inline decltype(auto) member_keys(F const& keyFormatter) {
+    if constexpr (std::is_empty_v<F>) {
+        static MemberKeys<T, F> const cached{keyFormatter};
+        return (cached);
+    } else {
+        return MemberKeys<T, F>{keyFormatter};
+    }
+}
+
+} // namespace detail
 
 namespace {
 
@@ -87,10 +267,28 @@ inline Expected<std::remove_cvref_t<T>> deserialize_construct(J&& j, F const& ke
 
 } // namespace
 
+namespace detail {
+
+template <class T, class J, IsKeyFormatter F>
+inline Expected<std::remove_cvref_t<T>> deserialize_element(J&& j, size_t index, F const& keyFormatter) {
+    if constexpr (is_nbt_node_v<J>) {
+        auto const& element = std::as_const(j)[index];
+        return deserialize_construct<T>(bind_child<J>(element ? element : end_tag_slot()), keyFormatter);
+    } else if constexpr (std::is_lvalue_reference_v<J&&>) {
+        return deserialize_construct<T>(static_cast<J&&>(j[index]), keyFormatter);
+    } else {
+        return deserialize_construct<T>(std::remove_cvref_t<J>(j[index]), keyFormatter);
+    }
+}
+
+} // namespace detail
+
 template <class T, class J, IsKeyFormatter F>
 inline Expected<> deserialize(T& t, J&& j, F const& keyFormatter) noexcept try {
     using RT = std::remove_cvref_t<T>;
-    if constexpr (detail::has_inplace_deserializer_v<RT, J, F>) {
+    if constexpr (detail::reads_tag_as_variant_v<RT, J, F>) {
+        return deserialize(t, CompoundTagVariant{std::as_const(j)}, keyFormatter);
+    } else if constexpr (detail::has_inplace_deserializer_v<RT, J, F>) {
         return deserialize_inplace_impl(t, std::forward<J>(j), keyFormatter);
     } else {
         auto value = deserialize_impl<RT>(std::forward<J>(j), keyFormatter, meta::PriorityTag<11>{});
@@ -174,7 +372,9 @@ inline void replace_deserialized_value(T& target, V&& value) {
 template <class T, class J, IsKeyFormatter F>
 inline Expected<std::remove_cvref_t<T>> deserialize_construct(J&& j, F const& keyFormatter) {
     using RT = std::remove_cvref_t<T>;
-    if constexpr (can_deserialize_construct_from_inplace_v<RT, J, F>) {
+    if constexpr (detail::reads_tag_as_variant_v<RT, J, F>) {
+        return deserialize_construct<T>(CompoundTagVariant{std::as_const(j)}, keyFormatter);
+    } else if constexpr (can_deserialize_construct_from_inplace_v<RT, J, F>) {
         RT   value{};
         auto res = deserialize(value, std::forward<J>(j), keyFormatter);
         if (!res) return forwardError(res.error());
@@ -224,38 +424,13 @@ inline void associative_insert_value(T& t, K&& key, V&& value) {
     }
 }
 
-template <typename Child, typename J>
-[[nodiscard]] inline decltype(auto) array_child_at(J&& j, size_t index) {
-    if constexpr (std::same_as<std::remove_cvref_t<J>, CompoundTagVariant>) {
-        return CompoundTagVariant{j[index]};
-    } else if constexpr (std::same_as<std::remove_cvref_t<J>, UniqueTagPtr>) {
-        return CompoundTagVariant{j[index]};
-    } else if constexpr (std::is_lvalue_reference_v<J&&>) {
-        return static_cast<J&&>(j[index]);
-    } else {
-        return std::remove_cvref_t<J>(j[index]);
-    }
-}
-
-template <typename J, typename K>
-[[nodiscard]] inline decltype(auto) object_child_at(J&& j, K&& key) {
-    if constexpr (std::same_as<std::remove_cvref_t<J>, CompoundTagVariant>) {
-        return CompoundTagVariant{j[std::forward<K>(key)]};
-    } else if constexpr (std::same_as<std::remove_cvref_t<J>, UniqueTagPtr>) {
-        return CompoundTagVariant{j[std::forward<K>(key)]};
-    } else if constexpr (std::is_lvalue_reference_v<J&&>) {
-        return static_cast<J&&>(j[std::forward<K>(key)]);
-    } else {
-        return std::remove_cvref_t<J>(j[std::forward<K>(key)]);
-    }
-}
-
 template <auto MemberPtr, bool AllowOptionalMissing, class T, class J, IsKeyFormatter F>
 inline Expected<> member_deserialize_impl(T& t, J&& j, F const& keyFormatter) {
     static_assert(!typeNameStem(getRawName<MemberPtr>()).empty(), "member name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
-    auto key = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         using MemberT = decltype(t.*MemberPtr);
         if constexpr (AllowOptionalMissing && concepts::IsOptional<std::remove_cvref_t<MemberT>>) {
             t.*MemberPtr = std::nullopt;
@@ -264,8 +439,7 @@ inline Expected<> member_deserialize_impl(T& t, J&& j, F const& keyFormatter) {
             return makeDeserMissingRequiredFieldError(std::string{key});
         }
     }
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t.*MemberPtr, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t.*MemberPtr, detail::bind_child<J>(*child), keyFormatter);
 }
 
 template <auto MemberPtr, class T, class D, class J, IsKeyFormatter F>
@@ -273,14 +447,14 @@ inline Expected<> member_deserialize_or_impl(T& t, J&& j, D&& defaultValue, F co
     static_assert(!typeNameStem(getRawName<MemberPtr>()).empty(), "member name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
 
-    auto key = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         t.*MemberPtr = std::forward<D>(defaultValue);
         return {};
     }
 
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t.*MemberPtr, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t.*MemberPtr, detail::bind_child<J>(*child), keyFormatter);
 }
 
 template <auto MemberPtr, class T, class J, IsKeyFormatter F>
@@ -288,13 +462,13 @@ inline Expected<> member_deserialize_default_impl(T& t, J&& j, F const& keyForma
     static_assert(!typeNameStem(getRawName<MemberPtr>()).empty(), "member name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
 
-    auto key = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(typeNameStem(getRawName<MemberPtr>()));
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         return {};
     }
 
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t.*MemberPtr, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t.*MemberPtr, detail::bind_child<J>(*child), keyFormatter);
 }
 
 template <ll::FixedString Key, bool AllowOptionalMissing, class T, class J, IsKeyFormatter F>
@@ -302,8 +476,9 @@ inline Expected<> field_deserialize_impl(T& t, J&& j, F const& keyFormatter) {
     static_assert(Key.size() != 0, "field name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
 
-    auto key = keyFormatter(Key.sv());
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(Key.sv());
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         if constexpr (AllowOptionalMissing && concepts::IsOptional<std::remove_cvref_t<T>>) {
             t = std::nullopt;
             return {};
@@ -312,8 +487,7 @@ inline Expected<> field_deserialize_impl(T& t, J&& j, F const& keyFormatter) {
         }
     }
 
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t, detail::bind_child<J>(*child), keyFormatter);
 }
 
 template <ll::FixedString Key, class T, class D, class J, IsKeyFormatter F>
@@ -321,14 +495,14 @@ inline Expected<> field_deserialize_or_impl(T& t, J&& j, D&& defaultValue, F con
     static_assert(Key.size() != 0, "field name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
 
-    auto key = keyFormatter(Key.sv());
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(Key.sv());
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         t = std::forward<D>(defaultValue);
         return {};
     }
 
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t, detail::bind_child<J>(*child), keyFormatter);
 }
 
 template <ll::FixedString Key, class T, class J, IsKeyFormatter F>
@@ -336,13 +510,13 @@ inline Expected<> field_deserialize_default_impl(T& t, J&& j, F const& keyFormat
     static_assert(Key.size() != 0, "field name is empty");
     if (!j.is_object()) return makeDeserObjectTypeError();
 
-    auto key = keyFormatter(Key.sv());
-    if (!j.contains(key)) {
+    auto       key   = keyFormatter(Key.sv());
+    auto const child = detail::find_member(j, key);
+    if (!child) {
         return {};
     }
 
-    decltype(auto) child = object_child_at(std::forward<J>(j), key);
-    return deserialize(t, std::forward<decltype(child)>(child), keyFormatter);
+    return deserialize(t, detail::bind_child<J>(*child), keyFormatter);
 }
 
 } // namespace
@@ -747,8 +921,7 @@ inline Expected<std::remove_cvref_t<T>> tuple_deserialize_value(J&& j, F const& 
         return RT{std::forward<Args>(args)...};
     } else {
         using element_type = std::remove_cvref_t<std::tuple_element_t<I, RT>>;
-        auto child         = array_child_at<element_type>(std::forward<J>(j), I);
-        auto value         = deserialize_construct<element_type>(std::forward<decltype(child)>(child), keyFormatter);
+        auto value         = detail::deserialize_element<element_type>(std::forward<J>(j), I, keyFormatter);
         if (!value) {
             return makeDeserIndexError(I, value.error());
         }
@@ -761,35 +934,53 @@ inline Expected<std::remove_cvref_t<T>> tuple_deserialize_value(J&& j, F const& 
     }
 }
 
-template <class T, class J, IsKeyFormatter F, size_t I = 0, class... Args>
-inline Expected<std::remove_cvref_t<T>> reflectable_deserialize_value(J&& j, F const& keyFormatter, Args&&... args) {
+template <class T, class J, class Keys, IsKeyFormatter F, size_t I = 0, class... Args>
+inline Expected<std::remove_cvref_t<T>> reflectable_deserialize_value(
+    J&&                                             j,
+    Keys const&                                     keys,
+    detail::AbsentDefaults<std::remove_cvref_t<T>>& defaults,
+    F const&                                        keyFormatter,
+    Args&&... args
+) {
     using RT = std::remove_cvref_t<T>;
     if constexpr (I == member_count_v<RT>) {
-        return RT{std::forward<Args>(args)...};
+        return Expected<RT>{std::in_place, std::forward<Args>(args)...};
     } else {
         using member_type = std::remove_cvref_t<member_t<I, RT>>;
-        auto        key   = keyFormatter(member_name_array_v<RT>[I]);
-        std::string sname{key};
-        if (!j.contains(sname)) {
-            if constexpr (concepts::IsOptional<member_type>) {
-                return reflectable_deserialize_value<RT, J, F, I + 1>(
+        std::string_view const key{keys[I]};
+        auto const             child = detail::find_member(j, key);
+        if (!child) {
+            if constexpr (detail::keeps_absent_fields_v<F>) {
+                return reflectable_deserialize_value<RT, J, Keys, F, I + 1>(
                     std::forward<J>(j),
+                    keys,
+                    defaults,
+                    keyFormatter,
+                    std::forward<Args>(args)...,
+                    std::move(boost::pfr::get<I>(defaults.get()))
+                );
+            } else if constexpr (concepts::IsOptional<member_type>) {
+                return reflectable_deserialize_value<RT, J, Keys, F, I + 1>(
+                    std::forward<J>(j),
+                    keys,
+                    defaults,
                     keyFormatter,
                     std::forward<Args>(args)...,
                     member_type{std::nullopt}
                 );
             } else {
-                return makeDeserMissingRequiredFieldError(sname);
+                return makeDeserMissingRequiredFieldError(std::string{key});
             }
         }
 
-        decltype(auto) child = object_child_at(std::forward<J>(j), sname);
-        auto           value = deserialize_construct<member_type>(std::forward<decltype(child)>(child), keyFormatter);
+        auto value = deserialize_construct<member_type>(detail::bind_child<J>(*child), keyFormatter);
         if (!value) {
-            return makeDeserMemberError(sname, value.error());
+            return makeDeserMemberError(key, value.error());
         }
-        return reflectable_deserialize_value<RT, J, F, I + 1>(
+        return reflectable_deserialize_value<RT, J, Keys, F, I + 1>(
             std::forward<J>(j),
+            keys,
+            defaults,
             keyFormatter,
             std::forward<Args>(args)...,
             std::move(*value)
@@ -834,16 +1025,21 @@ inline Expected<RT> narrowIntegral(uint64 value) {
 }
 
 template <class T, class J, IsKeyFormatter F>
-inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const&, meta::PriorityTag<11>)
+inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyFormatter, meta::PriorityTag<11>)
     requires(std::is_arithmetic_v<std::remove_cvref_t<T>>)
 {
     using RT = std::remove_cvref_t<T>;
     if (!j.is_number() && !j.is_boolean()) return makeDeserArithmeticTypeError();
 
-    if constexpr (std::same_as<RT, bool>) {
+    if constexpr (detail::is_tag_ptr_v<J>) {
+        return deserialize_impl<T>(detail::number_tag(j), keyFormatter, meta::PriorityTag<11>{});
+    } else if constexpr (std::same_as<RT, bool>) {
         return static_cast<RT>(j);
     } else if constexpr (std::integral<RT> && !std::same_as<RT, bool>) {
         if (!j.is_number()) return static_cast<RT>(static_cast<bool>(j));
+        if constexpr (std::unsigned_integral<RT> && std::same_as<std::remove_cvref_t<J>, CompoundTagVariant>) {
+            if (detail::nbtIntegerWidth(j) == sizeof(RT)) return static_cast<RT>(static_cast<int64>(j));
+        }
         if (j.is_number_float()) {
             auto value = static_cast<double>(j);
             if (std::trunc(value) != value) return makeDeserNumberFractionError(fmt::to_string(value));
@@ -966,8 +1162,7 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     Expected<> res;
     RT::forEachComponent([&]<typename axis_type, size_t iter> {
         if (res) {
-            auto child = array_child_at<axis_type>(std::forward<J>(j), iter);
-            auto value = deserialize_construct<axis_type>(std::forward<decltype(child)>(child), keyFormatter);
+            auto value = detail::deserialize_element<axis_type>(std::forward<J>(j), iter, keyFormatter);
             if (!value) {
                 res = makeDeserIndexError(iter, value.error());
             } else {
@@ -984,6 +1179,9 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     requires(std::is_enum_v<std::remove_cvref_t<T>>)
 {
     using enum_type = std::remove_cvref_t<T>;
+    if constexpr (detail::is_tag_ptr_v<J>) {
+        if (j.is_number()) return deserialize_impl<T>(detail::number_tag(j), keyFormatter, meta::PriorityTag<7>{});
+    }
     if (j.is_string()) {
         std::string s = std::string{std::forward<J>(j)};
         if (auto res = detail::string_to_enum<enum_type>(s, keyFormatter)) {
@@ -1012,41 +1210,45 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     using RT = std::remove_cvref_t<T>;
     std::optional<RT> matched;
 
-    [&]<typename... Ts>(std::type_identity<std::variant<Ts...>>) {
-        (
-            [&] {
-                if (matched.has_value()) return;
-                if constexpr (std::is_arithmetic_v<Ts>) {
-                    Expected<Ts> value = [&]() -> Expected<Ts> {
-                        if constexpr (std::same_as<Ts, bool>) {
-                            if (j.is_boolean()) return j.template get<bool>();
-                        } else if constexpr (std::is_floating_point_v<Ts>) {
-                            if (j.is_number_float()) {
-                                auto number = j.template get<double>();
-                                if (std::abs(number) <= static_cast<double>((std::numeric_limits<Ts>::max)())) {
-                                    return static_cast<Ts>(number);
+    if constexpr (detail::is_tag_ptr_v<J>) {
+        if (j.is_number()) return deserialize_impl<T>(detail::number_tag(j), keyFormatter, meta::PriorityTag<6>{});
+    } else {
+        [&]<typename... Ts>(std::type_identity<std::variant<Ts...>>) {
+            (
+                [&] {
+                    if (matched.has_value()) return;
+                    if constexpr (std::is_arithmetic_v<Ts>) {
+                        Expected<Ts> value = [&]() -> Expected<Ts> {
+                            if constexpr (std::same_as<Ts, bool>) {
+                                if (j.is_boolean()) return j.template get<bool>();
+                            } else if constexpr (std::is_floating_point_v<Ts>) {
+                                if (j.is_number_float()) {
+                                    auto number = j.template get<double>();
+                                    if (std::abs(number) <= static_cast<double>((std::numeric_limits<Ts>::max)())) {
+                                        return static_cast<Ts>(number);
+                                    }
+                                }
+                            } else if constexpr (std::is_signed_v<Ts>) {
+                                if (j.is_number_integer() && !j.is_number_unsigned()) {
+                                    auto number = j.template get<int64>();
+                                    if (isRepresentable<Ts>(number)) return static_cast<Ts>(number);
+                                }
+                            } else if constexpr (std::is_unsigned_v<Ts>) {
+                                if (j.is_number_unsigned()) {
+                                    auto number = j.template get<uint64>();
+                                    if (isRepresentable<Ts>(number)) return static_cast<Ts>(number);
                                 }
                             }
-                        } else if constexpr (std::is_signed_v<Ts>) {
-                            if (j.is_number_integer() && !j.is_number_unsigned()) {
-                                auto number = j.template get<int64>();
-                                if (isRepresentable<Ts>(number)) return static_cast<Ts>(number);
-                            }
-                        } else if constexpr (std::is_unsigned_v<Ts>) {
-                            if (j.is_number_unsigned()) {
-                                auto number = j.template get<uint64>();
-                                if (isRepresentable<Ts>(number)) return static_cast<Ts>(number);
-                            }
+                            return makeDeserNumberTypeError(j.type_name());
+                        }();
+                        if (value) {
+                            matched.emplace(std::in_place_type<Ts>, std::move(*value));
                         }
-                        return makeDeserNumberTypeError(j.type_name());
-                    }();
-                    if (value) {
-                        matched.emplace(std::in_place_type<Ts>, std::move(*value));
                     }
-                }
-            }(),
-            ...);
-    }(std::type_identity<RT>{});
+                }(),
+                ...);
+        }(std::type_identity<RT>{});
+    }
 
     [&]<typename... Ts>(std::type_identity<std::variant<Ts...>>) {
         (
@@ -1059,7 +1261,14 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
             ...);
     }(std::type_identity<RT>{});
 
-    if (!matched) return makeDeserVariantCastError(j.type_name(), j.dump());
+    if (!matched) {
+        if constexpr (detail::is_tag_ptr_v<J>) {
+            CompoundTagVariant const tag{std::as_const(j)};
+            return makeDeserVariantCastError(tag.type_name(), tag.dump());
+        } else {
+            return makeDeserVariantCastError(j.type_name(), j.dump());
+        }
+    }
     return std::move(*matched);
 }
 
@@ -1109,9 +1318,12 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     if constexpr (requires(RT& a) { a.clear(); }) {
         result.clear();
     }
-    for (size_t i = 0; i < j.size(); ++i) {
-        auto child = array_child_at<value_type>(std::forward<J>(j), i);
-        auto value = deserialize_construct<value_type>(std::forward<decltype(child)>(child), keyFormatter);
+    auto const size = j.size();
+    if constexpr (requires(RT& a) { a.reserve(size); }) {
+        result.reserve(size);
+    }
+    for (size_t i = 0; i < size; ++i) {
+        auto value = detail::deserialize_element<value_type>(std::forward<J>(j), i, keyFormatter);
         if (!value) return makeDeserIndexError(i, value.error());
         array_append_value(result, std::move(*value));
     }
@@ -1134,9 +1346,9 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     if constexpr (requires(RT& a) { a.clear(); }) {
         result.clear();
     }
-    for (auto&& [k, v] : jConst.items()) {
-        std::string keyString{k};
-        auto        keyOpt = string_to_type<typename RT::key_type>(keyString, keyFormatter);
+    for (auto&& [k, v] : detail::object_items(jConst)) {
+        std::string_view const keyString{k};
+        auto                   keyOpt = string_to_type<typename RT::key_type>(keyString, keyFormatter);
         if (!keyOpt.has_value()) {
             auto error = makeDeserInvalidKeyError(keyString);
             return makeDeserKeyError(keyString, error.error());
@@ -1156,7 +1368,17 @@ inline Expected<std::remove_cvref_t<T>> deserialize_impl(J&& j, F const& keyForm
     using RT        = std::remove_cvref_t<T>;
     J const& jConst = j;
     if (!jConst.is_object()) return makeDeserObjectTypeError();
-    return reflectable_deserialize_value<RT>(std::forward<J>(j), keyFormatter);
+    decltype(auto) keys = detail::member_keys<RT>(keyFormatter);
+    if constexpr (detail::rejects_unknown_fields_v<F>) {
+        for (auto&& [k, v] : detail::object_items(jConst)) {
+            std::string_view const key{k};
+            if (!keys.contains(key)) {
+                return makeDeserUnknownFieldError(key);
+            }
+        }
+    }
+    detail::AbsentDefaults<RT> defaults;
+    return reflectable_deserialize_value<RT>(std::forward<J>(j), keys.keys, defaults, keyFormatter);
 }
 
 template <class T, class J, class F>

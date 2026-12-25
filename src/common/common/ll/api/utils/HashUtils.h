@@ -1,9 +1,11 @@
 #pragma once
 
 #include <compare>
+#include <functional>
 #include <span>
 #include <string_view>
 #include <type_traits>
+#include <utility>
 
 #include "ll/api/base/Meta.h"
 #include "ll/api/base/StdInt.h"
@@ -24,6 +26,10 @@ public:
     }
 };
 
+[[nodiscard]] constexpr uint64 combineHash64(uint64 seed, uint64 value) noexcept {
+    return seed ^ (value + 0x9e3779b9ull + (seed << 6) + (seed >> 2));
+}
+
 class HashCombiner {
     size_t seed;
 
@@ -33,9 +39,9 @@ public:
     template <class T>
     constexpr HashCombiner& add(T const& v) {
         if constexpr (std::is_integral_v<T>) {
-            seed ^= v + 0x9e3779b9ull + (seed << 6ull) + (seed >> 2ull);
+            seed = static_cast<size_t>(combineHash64(seed, static_cast<uint64>(v)));
         } else {
-            seed ^= std::hash<T>{}(v) + 0x9e3779b9ull + (seed << 6ull) + (seed >> 2ull);
+            seed = static_cast<size_t>(combineHash64(seed, std::hash<T>{}(v)));
         }
         return *this;
     }
@@ -56,7 +62,7 @@ public:
     // hash_64_fnv1a
     uint64           hash  = 0xcbf29ce484222325;
     constexpr uint64 prime = 0x100000001b3;
-    for (char c : x) {
+    for (unsigned char c : x) {
         hash ^= c;
         hash *= prime;
     }

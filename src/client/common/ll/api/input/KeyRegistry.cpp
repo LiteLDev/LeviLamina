@@ -174,6 +174,8 @@ void KeyRegistry::registerKeyboardInputs(
 ) {
     std::lock_guard lock{impl->mutex};
 
+    auto layout = inputs.mKeyboardRemappingLayout.lock();
+
     for (auto& [name, handle] : impl->keys) {
         if (!handle.isValid()) continue;
 
@@ -181,14 +183,14 @@ void KeyRegistry::registerKeyboardInputs(
 
         std::string buttonName = "button." + name;
         std::string keyName    = "key." + name;
-        auto        keyMapping = inputs.mKeyboardRemappingLayout.lock()->getKeymappingByAction(keyName);
+        auto        keyMapping = layout->getKeymappingByAction(keyName);
 
         for (int key : keyMapping.mKeys) {
             if (!keyMapping.isAssigned()) continue;
             if (keyMapping.isAltKey()) {
-                mouseMapping.buttonBindings.emplace_back(buttonName, key);
+                mouseMapping.buttonBindings.emplace_back(buttonName, layout->getAdjustedKey(key));
             } else {
-                keyboardMapping.keyBindings.emplace_back(buttonName, key, focusImpact);
+                keyboardMapping.keyBindings.emplace_back(buttonName, layout->getAdjustedKey(key), focusImpact);
             }
         }
     }
@@ -197,8 +199,8 @@ void KeyRegistry::registerKeyboardInputs(
 void KeyRegistry::processPendingKeyMappings(std::vector<::Keymapping>& newDefaultMapping) {
     std::lock_guard lock{impl->mutex};
     for (auto const& pending : impl->pendingKeyMappings) {
-        Keymapping map("key." + pending.name, pending.keyCodes, pending.allowRemap, false);
-        newDefaultMapping.emplace_back(map);
+        auto const& keyCodes = pending.keyCodes.empty() ? std::vector<int>{0} : pending.keyCodes;
+        newDefaultMapping.emplace_back("key." + pending.name, keyCodes, pending.allowRemap, false);
     }
 }
 

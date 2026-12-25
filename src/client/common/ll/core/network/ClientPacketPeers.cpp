@@ -83,6 +83,14 @@ LL_TYPE_INSTANCE_HOOK(
     );
 }
 
-static memory::HookRegistrar<ClientStartGameHook, ClientDisconnectionScreenHook, ClientDisconnectHook> hooks;
+LL_TYPE_INSTANCE_HOOK(ClientLevelExitHook, HookPriority::Normal, ClientInstance, &ClientInstance::$onLevelExit, void) {
+    PacketPeers::getInstance().removeServer();
+    origin();
+}
+
+using HookReg = memory::
+    HookRegistrar<ClientStartGameHook, ClientDisconnectionScreenHook, ClientDisconnectHook, ClientLevelExitHook>;
+
+static HookReg hooks;
 
 } // namespace ll::network

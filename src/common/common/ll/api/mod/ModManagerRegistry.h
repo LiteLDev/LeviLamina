@@ -68,6 +68,10 @@ public:
 
     LLNDAPI std::shared_ptr<Mod> getMod(std::string_view name) const;
 
+    LLAPI void preventUnload(std::string_view name, std::string reason);
+
+    LLNDAPI Expected<> checkUnload(std::string_view name) const noexcept;
+
     LLAPI CallbackId executeOnMod(
         ModCallbackType                              type,
         std::function<void(std::string_view name)>&& fn,
