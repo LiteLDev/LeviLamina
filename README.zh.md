@@ -1,6 +1,6 @@
 # LeviLamina
 
-![LeviLamina](https://socialify.git.ci/LiteLDev/LeviLamina/image?description=1&font=Raleway&forks=1&issues=1&logo=https%3A%2F%2Fgithub.com%2FLiteLDev%2FLeviLamina%2Fraw%2Frefs%2Fheads%2Fmain%2Fdocs%2Fmain%2Fcontents%2Flogo.svg&name=1&owner=1&pattern=Circuit+Board&pulls=1&stargazers=1&theme=Auto)
+![LeviLamina](https://socialify.git.ci/LiteLDev/LeviLamina/image?description=1&font=Raleway&forks=1&issues=1&logo=https%3A%2F%2Flevimc.org%2FLeviLamina%2Flogo.svg&name=1&owner=1&pattern=Circuit+Board&pulls=1&stargazers=1&theme=Auto)
 
 [![Discord](https://img.shields.io/discord/849252980430864384?style=for-the-badge&logo=discord)](https://discord.gg/v5R5P4vRZk)
 [![Telegram](https://img.shields.io/badge/Telegram-blue?style=for-the-badge&logo=telegram)](https://t.me/LiteLoader)
@@ -17,16 +17,16 @@ LeviLamina 是一个非官方的模组加载器，旨在为 Minecraft 基岩版�
 
 开发者可以轻松地用 C++ 编写模组。这种无缝集成赋予了他们轻松扩展和个性化游戏功能的能力，带来直观且高度灵活的开发体验。
 
-有关更多信息，请参阅[文档](https://docs.levimc.org/LeviLamina/zh/).
+有关更多信息，请参阅[文档](https://levimc.org/zh-Hans/LeviLamina/).
 
 ## EULA 和使用指南
 
 > [!WARNING]
-> **你应该仔细阅读并遵守我们的 [EULA](EULA.zh.md) 与 [使用指南](docs/main/contents/common_guides/usage_guidelines.zh.md)。**
+> **你应该仔细阅读并遵守我们的 [EULA](EULA.zh.md) 与 [使用指南](https://levimc.org/zh-Hans/LeviLamina/common_guides/usage_guidelines/)。**
 
 ## 安装和使用
 
-请参考 [在Windows上安装服务器](https://docs.levimc.org/LeviLamina/zh/user_guides/install/) 和 [在Windows上安装客户端](https://docs.levimc.org/LeviLamina/zh/user_guides/install_on_client/)。
+请跟随教程：[开你的第一个服务器](https://levimc.org/zh-Hans/tutorials/server/first-server/)搭建带 LeviLamina 的服务器，[玩模组](https://levimc.org/zh-Hans/tutorials/play/install-mods/?platform=windows)在客户端中运行它。想编写模组，请从[你的第一个模组](https://levimc.org/zh-Hans/tutorials/develop/first-mod/?platform=windows)开始。
 
 ## 星标蹭蹭涨
 
@@ -38,7 +38,7 @@ LeviLamina 是一个非官方的模组加载器，旨在为 Minecraft 基岩版�
 
 ## 贡献
 
-欢迎参与贡献！你可以[提出问题](https://github.com/LiteLDev/LeviLamina/issues/new/choose)或为我们提交拉取请求。
+欢迎参与贡献！你可以[提出问题](https://github.com/LiteLDev/LeviLamina/issues/new/choose)或为我们提交拉取请求。[CONTRIBUTING.md](CONTRIBUTING.md)（英文）介绍了如何构建 LeviLamina、代码风格以及如何编辑文档。
 
 LeviLamina 遵循 [Contributor Covenant](https://www.contributor-covenant.org/zh-cn/version/2/1/code_of_conduct/) 行为准则。
 

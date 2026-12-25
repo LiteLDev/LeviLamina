@@ -1,6 +1,6 @@
 # LeviLamina
 
-![LeviLamina](https://socialify.git.ci/LiteLDev/LeviLamina/image?description=1&font=Raleway&forks=1&issues=1&logo=https%3A%2F%2Fgithub.com%2FLiteLDev%2FLeviLamina%2Fraw%2Frefs%2Fheads%2Fmain%2Fdocs%2Fmain%2Fcontents%2Flogo.svg&name=1&owner=1&pattern=Circuit+Board&pulls=1&stargazers=1&theme=Auto)
+![LeviLamina](https://socialify.git.ci/LiteLDev/LeviLamina/image?description=1&font=Raleway&forks=1&issues=1&logo=https%3A%2F%2Flevimc.org%2FLeviLamina%2Flogo.svg&name=1&owner=1&pattern=Circuit+Board&pulls=1&stargazers=1&theme=Auto)
 
 [![Discord](https://img.shields.io/discord/849252980430864384?style=for-the-badge&logo=discord)](https://discord.gg/v5R5P4vRZk)
 [![Telegram](https://img.shields.io/badge/Telegram-blue?style=for-the-badge&logo=telegram)](https://t.me/LiteLoader)
@@ -17,16 +17,16 @@ LeviLamina is an unofficial mod loader designed to provide essential API support
 
 Developers can easily write mods in C++. This seamless integration allows developers to expand and personalize the game’s functionality effortlessly, providing an intuitive and highly flexible development experience.
 
-For more information, please refer to [the documentation](https://docs.levimc.org/LeviLamina/).
+For more information, please refer to [the documentation](https://levimc.org/LeviLamina/).
 
 ## EULA & Usage Guidelines
 
 > [!WARNING]
-> **As a developer, you should carefully read and adhere to our [EULA](EULA.en.md) and [usage guidelines](docs/main/contents/common_guides/usage_guidelines.md).**
+> **As a developer, you should carefully read and adhere to our [EULA](EULA.en.md) and [usage guidelines](https://levimc.org/LeviLamina/common_guides/usage_guidelines/).**
 
 ## Install & Usage
 
-Please refer to [Install server on Windows](https://docs.levimc.org/LeviLamina/user_guides/install/) and [Install client on Windows](https://docs.levimc.org/LeviLamina/user_guides/install_on_client/).
+Follow the tutorials: [Your first server](https://levimc.org/tutorials/server/first-server/) sets up a server with LeviLamina, and [Play with mods](https://levimc.org/tutorials/play/install-mods/?platform=windows) runs it in the client. To write a mod, start with [Your first mod](https://levimc.org/tutorials/develop/first-mod/?platform=windows).
 
 ## Star History
 
@@ -38,7 +38,7 @@ We sincerely thank [all donors](https://5g8svn.sharepoint.com/:x:/s/LiteLDev/EXx
 
 ## Contributing
 
-Feel free to dive in! [Open an issue](https://github.com/LiteLDev/LeviLamina/issues/new/choose) or submit pull requests (PRs).
+Feel free to dive in! [Open an issue](https://github.com/LiteLDev/LeviLamina/issues/new/choose) or submit pull requests (PRs). [CONTRIBUTING.md](CONTRIBUTING.md) explains how to build LeviLamina, the code style and how to work on the docs.
 
 LeviLamina follows the [Contributor Covenant](https://www.contributor-covenant.org/version/2/1/code_of_conduct/) Code of Conduct.
 

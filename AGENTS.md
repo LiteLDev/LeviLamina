@@ -5,19 +5,25 @@ C++23 features enabled), built with xmake and clang-cl on Windows x64.
 
 ## Repository layout
 
-| Path          | What it is                                                             |
-| ------------- | ---------------------------------------------------------------------- |
-| `src/ll/api`  | Public, exported API for mod developers. Changes here are breaking.    |
-| `src/ll/core` | Internal loader implementation, not visible to mods.                   |
-| `src/mc`      | Bedrock headers, mostly generated, shared by server and client.        |
-| `src-server`  | Server-only code, compiled when `target_type=server`.                  |
-| `src-client`  | Client-only code, compiled when `target_type=client`.                  |
-| `src-test`    | GTest suites split into `common/`, `server/`, `client/`.               |
-| `scripts`     | `format_all.py`, `coverage_report.py`, `validate_release.py`.          |
-| `docs/main`   | Docs site (levimc-kit); pages in `contents/`, as `*.md` + `*.zh.md`.   |
-| `docs/api`    | Doxygen config for the API reference at `/LeviLamina/api/`.            |
+| Path                        | What it is                                                             |
+| --------------------------- | ---------------------------------------------------------------------- |
+| `src/common/common/ll/api`  | Public, exported API for mod developers. Changes here are breaking.    |
+| `src/common/common/ll/core` | Internal loader implementation, not visible to mods.                   |
+| `src/common/common/mc`      | Bedrock headers, mostly generated, shared by server and client.        |
+| `src/server`                | Server-only code, compiled when `target_type=server`.                  |
+| `src/client`                | Client-only code, compiled when `target_type=client`.                  |
+| `test`                      | GTest suites, laid out like `src`.                                     |
+| `scripts`                   | `format_all.py`, `coverage_report.py`, `validate_release.py`, `prepare_release.py`. |
+| `docs/contributing`         | Contributor guides (building, C++ style); not part of the site.        |
 
-## Editing `src/mc` (and `mc/` under src-server/src-client)
+Under `src` and `test` the first level is the side (`common`, `server`, `client`) and the second is the
+platform: `common`, or an xmake platform name such as `windows` or `android` that is only compiled for
+that platform. Every `<side>/<platform>` directory is an include root, so includes stay `ll/...` and
+`mc/...`, and xmake picks up a new one without changes.
+
+`CONTRIBUTING.md` is the human-facing version of these rules and links the contributor guides.
+
+## Editing `mc/` under `src/<side>/<platform>`
 
 These headers are produced by the external tool, but they are not off-limits.
 The generator **merges** with what is already there, so hand-written
@@ -82,35 +88,33 @@ functional changes out of those commits.
 
 ## Build and test
 
-xmake configuration is sticky, so reconfigure whenever you switch target or toggle tests.
+Toolchain, `xmake` options, dependencies and version numbers: `docs/contributing/building.md`. What
+matters when you build here: xmake configuration is sticky, so reconfigure whenever you switch target or
+toggle tests.
 
 ```powershell
 xmake f -a x64 -m debug -p windows -y --target_type=server --tests=y
 xmake
 ```
 
-`--target_type` is `server` (default) or `client`; only `server` builds on Linux. `--tests=y` pulls
-in gtest, compiles `src-test`, and regenerates the `include_all.cpp` files before each build. They
-are truncated again afterwards, so leave those diffs alone.
+`--target_type` is `server` (default) or `client`. `--tests=y` pulls in gtest, compiles `test`, and
+compiles every header through `include_all.cpp` files generated in the build directory.
 
 CI runs the full matrix of server/client x debug/release x tests on/off, and warnings matter: the
 Windows build uses `/W4` with several warnings promoted. A change to a public header should compile
-under both target types, since `src-client` and `src-server` are never built together.
+under both target types, since `src/client` and `src/server` are never built together.
 
 ## Style
 
 Run `python scripts/format_all.py` after touching C++ files; it applies `.clang-format` across
-`src`, `src-server`, `src-client`, and `src-test`. Sources use CRLF (normalized via
+`src` and `test`. Sources use CRLF (normalized via
 `.gitattributes`); `CHANGELOG.md` stays LF.
 
-Naming follows `docs/main/contents/maintainer_guides/cpp_style_guide.md`:
-
-- directories `snake_case`, files and types `PascalCase`, namespaces lowercase
-- functions and locals `camelCase`, constants `PascalCase`, macros `UPPER_SNAKE_CASE`
-- non-public data members Hungarian `mMember`, public ones plain `camelCase`
+Naming follows `docs/contributing/cpp_style.md` (`camelCase` functions and locals, `PascalCase` files,
+types and constants, `mMember` for non-public data members, …).
 
 Code explains itself: do not add explanatory or Doxygen comments, choose clear names instead, and
-put usage explanations and tutorials in `docs/main/contents`.
+put usage explanations and tutorials in the docs (LiteLDev/liteldev.github.io, `docs/LeviLamina/`).
 
 Do not use anonymous namespaces. Give file-local functions and variables `static`, and put helper
 classes in the file's named namespace.
@@ -137,29 +141,7 @@ output or bump versions manually.
 
 ## Docs
 
-Documentation in `docs/main/contents` is bilingual. When you change an English page, update its
-`.zh.md` sibling in the same pass, and register new pages in the `nav` of `docs/main/docs.config.ts`
-(with their Chinese label in `navTranslations.zh` when the entry is titled).
-
-The site is built with levimc-kit (Vite + React, statically prerendered), which lives in
-LiteLDev/levimc.org (`kit/`) and is published at https://levimc.org/kit/v2/: `npm ci` fetches it into
-`docs/main/kit/` (git-ignored; `npm run kit` refreshes it, `kit/.vendored` records the build, and
-`LEVIMC_KIT_SOURCE=<path to a levimc.org checkout>/kit npm run kit` tries unpublished kit changes). Never
-edit `kit/`: the LeviMC bar, footer, docs engine and Doxygen header/footer are changed in levimc.org, and
-this site picks them up with its next build (levimc.org triggers it, and an hourly check catches up).
-Markdown follows MkDocs /
-Python-Markdown conventions (4-space list nesting, `!!! note` admonitions, `=== "Tab"` tabs) and links
-use relative `.md` paths. From `docs/main` (Node 24):
-
-```sh
-npm ci
-npm run typecheck   # tsc over docs.config.ts and the kit
-npm run build       # → dist/; prints unresolved links and missing anchors
-npm run preview     # http://127.0.0.1:4173/LeviLamina/ with GitHub Pages semantics
-npm run linkcheck   # internal links, anchors and redirects of dist/ (`-- --external` checks external URLs)
-npm run dev         # dev server with hot reload
-```
-
-The Doxygen reference (`docs/api/Doxyfile`, run from the repository root after `npm ci` in `docs/main`)
-uses the kit's header, footer and stylesheets from `docs/main/kit/static/`; CI merges it into the site
-under `api/`.
+The documentation at <https://levimc.org/LeviLamina/> (Simplified Chinese at `/zh-Hans/LeviLamina/`) is not in
+this repository: its pages live in LiteLDev/liteldev.github.io under `docs/LeviLamina/`, and levimc.org builds the
+site and the Doxygen C++ reference (`/LeviLamina/api/`, from this repository's headers). Change the docs there; see
+the "Working on the docs" section of `CONTRIBUTING.md`. Contributor material stays in `docs/contributing/`.

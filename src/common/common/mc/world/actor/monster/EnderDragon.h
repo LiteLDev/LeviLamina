@@ -1,0 +1,170 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+// auto generated inclusion list
+#include "mc/deps/core/math/Vec3.h"
+#include "mc/legacy/ActorUniqueID.h"
+#include "mc/world/actor/ActorEvent.h"
+#include "mc/world/actor/ActorInitializationMethod.h"
+#include "mc/world/actor/monster/Monster.h"
+#include "mc/world/level/pathfinder/BinaryHeap.h"
+#include "mc/world/level/pathfinder/PathCompletionType.h"
+
+// auto generated forward declare list
+// clang-format off
+class AABB;
+class Actor;
+class ActorDamageSource;
+class ActorDefinitionGroup;
+class ActorHurtResult;
+class BlockPos;
+class EnderCrystal;
+class EntityContext;
+class Path;
+class PathfinderNode;
+struct ActorDefinitionIdentifier;
+struct HurtParameters;
+struct VariantParameterList;
+// clang-format on
+
+class EnderDragon : public ::Monster {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::TypedStorage<8, 8, ::std::unique_ptr<::Path>>                  mPath;
+    ::ll::TypedStorage<4, 768, ::std::array<::std::array<float, 3>, 64>> mPositions;
+    ::ll::TypedStorage<4, 4, int>                                        mPosPointer;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mHead;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mNeck;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mBody;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail1;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail2;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mTail3;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mWing1;
+    ::ll::TypedStorage<8, 8, ::AABB*>                                    mWing2;
+    ::ll::TypedStorage<1, 1, bool>                                       mInWall;
+    ::ll::TypedStorage<4, 4, int>                                        mGrowlTime;
+    ::ll::TypedStorage<4, 4, int>                                        mSittingDamageReceived;
+    ::ll::TypedStorage<4, 4, float>                                      mTurnSpeed;
+    ::ll::TypedStorage<4, 12, ::Vec3>                                    mTargetPos;
+    ::ll::TypedStorage<4, 4, int>                                        mFlameAttackCount;
+    ::ll::TypedStorage<1, 1, bool>                                       mNodesFinalized;
+    ::ll::TypedStorage<8, 24, ::std::vector<::PathfinderNode>>           mNodes;
+    ::ll::TypedStorage<8, 24, ::std::vector<int>>                        mNodeAdjacency;
+    ::ll::TypedStorage<8, 32, ::BinaryHeap>                              mOpenSet;
+    ::ll::TypedStorage<8, 8, ::ActorUniqueID>                            mNearestCrystal;
+    ::ll::TypedStorage<4, 4, int>                                        mEnderCrystalsAlive;
+    ::ll::TypedStorage<1, 1, bool>                                       mDragonKilledPreviously;
+    ::ll::TypedStorage<8, 64, ::std::function<void(::EnderDragon&)>>     mDragonKilledCallback;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    EnderDragon();
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~EnderDragon() /*override*/ = default;
+
+    virtual void reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params) /*override*/;
+
+    virtual void remove() /*override*/;
+
+    virtual void setSitting(bool value) /*override*/;
+
+    virtual bool canBeAffected(uint id) const /*override*/;
+
+    virtual bool isImmobile() const /*override*/;
+
+    virtual void handleEntityEvent(::ActorEvent id, int data) /*override*/;
+
+    virtual ::Vec3 getHeadLookVector(float a) const /*override*/;
+
+    virtual void die(::ActorDamageSource const& source) /*override*/;
+
+    virtual float getShadowRadius() const /*override*/;
+
+    virtual bool isInvulnerableTo(::ActorDamageSource const& source) const /*override*/;
+
+    virtual bool canBePulledIntoVehicle() const /*override*/;
+
+    virtual ::ActorHurtResult
+    _hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters) /*override*/;
+    // NOLINTEND
+
+public:
+    // member functions
+    // NOLINTBEGIN
+    MCNAPI EnderDragon(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+
+    MCAPI bool _checkWalls(::AABB bb);
+
+    MCNAPI ::ActorHurtResult _hurt(::AABB* part, ::ActorDamageSource const& source, float damage);
+
+    MCNAPI void _hurtEntities(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
+
+    MCNAPI void _knockBack(::gsl::span<::gsl::not_null<::Actor*>> actors) const;
+
+    MCNAPI ::std::unique_ptr<::Path>
+    _reconstructPath(::PathfinderNode& from, ::PathfinderNode& to, ::PathCompletionType const completionType);
+
+    MCNAPI int findClosestNode();
+
+    MCNAPI ::std::unique_ptr<::Path> findPath(int startIndex, int endIndex, ::PathfinderNode* finalNode);
+
+    MCNAPI ::std::vector<float> const getLatencyPos(int step, float a) const;
+
+    MCAPI void onCrystalDestroyed(::EnderCrystal const& crystal, ::BlockPos pos, ::ActorDamageSource const& source);
+
+    MCNAPI void postAiStep();
+
+    MCNAPI void setDragonKilledCallback(::std::function<void(::EnderDragon&)> onKilled);
+    // NOLINTEND
+
+public:
+    // constructor thunks
+    // NOLINTBEGIN
+    MCNAPI void* $ctor(
+        ::ActorDefinitionGroup*            definitions,
+        ::ActorDefinitionIdentifier const& definitionName,
+        ::EntityContext&                   entityContext
+    );
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+    MCNAPI void $reloadHardcoded(::ActorInitializationMethod method, ::VariantParameterList const& params);
+
+    MCNAPI void $remove();
+
+    MCNAPI void $setSitting(bool value);
+
+    MCNAPI bool $canBeAffected(uint id) const;
+
+    MCNAPI bool $isImmobile() const;
+
+    MCNAPI void $handleEntityEvent(::ActorEvent id, int data);
+
+    MCNAPI ::Vec3 $getHeadLookVector(float a) const;
+
+    MCAPI void $die(::ActorDamageSource const& source);
+
+    MCNAPI float $getShadowRadius() const;
+
+    MCNAPI bool $isInvulnerableTo(::ActorDamageSource const& source) const;
+
+    MCNAPI bool $canBePulledIntoVehicle() const;
+
+    MCNAPI ::ActorHurtResult
+    $_hurt(::ActorDamageSource const& source, float damage, ::HurtParameters const& hurtParameters);
+
+
+    // NOLINTEND
+};

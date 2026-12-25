@@ -3,17 +3,13 @@ on:
     paths:
       - .github/workflows/build.yml
       - src/**
-      - src-server/**
-      - src-client/**
-      - src-test/**
+      - test/**
       - xmake.lua
   push:
     paths:
       - .github/workflows/build.yml
       - src/**
-      - src-server/**
-      - src-client/**
-      - src-test/**
+      - test/**
       - xmake.lua
     branches:
       - '**'

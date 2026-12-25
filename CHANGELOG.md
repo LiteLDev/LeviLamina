@@ -15,6 +15,121 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - On Windows, instance hooks on functions recorded with `LL_VIRTUAL_THIS_BASE` receive `this` as the whole object, and `origin` passes the base pointer back; `thisFor<T>()` is unaffected, but hooks that offset `this` by hand must stop doing so
 
+- Declared the client game `github.com/LiteLDev/minecraft` 1.26.60 as a dependency of the client build in `lip.toml`
+
+## [26.60.14] - 2026-12-07
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.13] - 2026-12-04
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+- Moved sources and headers to `src/<side>/<platform>` and tests to `test/` @OEOTYAN
+
+## [26.60.12] - 2026-11-30
+
+### Changed
+
+- Bumped bedrock-runtime-data to v26.60.5-client.20
+
+## [26.60.11] - 2026-11-30
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.10] - 2026-11-28
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.9] - 2026-11-22
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.8] - 2026-11-17
+
+### Added
+
+- Enhanced `function_traits` @zimuya4153
+- Added the member serializer @zimuya4153
+
+### Changed
+
+- Migrated the lip package file from tooth.json to lip.toml (format 4)
+- `lip install github.com/LiteLDev/LeviLamina` on the client side now installs the client build (it installed the server build before)
+- Removed the variant `client`: the default variant holds the client build, so from this release on install and depend on `github.com/LiteLDev/LeviLamina` on both sides (LeviLauncher resolves `#client` dependencies declared in tooth.json to it)
+- Bumped bedrock-runtime-data versions
+
+### Fixed
+
+- Fixed the Bedrock::Application::ThreadOwner @zimuya4153
+- Fixed the coroutine test @zimuya4153
+- Fixed an issue where spear attacks did not trigger the player attack event (#1872) @zimuya4153
+
+## [26.60.7] - 2026-11-12
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.6] - 2026-11-10
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+## [26.60.5] - 2026-11-08
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+### Fixed
+
+- Fixed the issue where the service automatically unregisters and update the documentation @zimuya4153
+- Fixed constructor of SerializedSkinRef
+- Fixed ServerInstance lifecycle on client, broken lifecycle will cause crash
+
+## [26.60.4] - 2026-11-07
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+### Fixed
+
+- Fixed client crashes on exit [#1869]
+
+## [26.60.3] - 2026-11-06
+
+### Changed
+
+- Bumped bedrock-runtime-data versions
+
+### Fixed
+
+- Fixed DBStorage related log blocking @zimuya4153
+
+## [26.60.2] - 2026-11-05
+
+### Changed
+
+- The server checks the packets a client handles before creating its player instead of holding back StartGame, so a client lacking required packets is disconnected before `PlayerConnectEvent`
+- Bumped bedrock-runtime-data versions
+
+### Fixed
+
+- Fixed a player joining near other players never loading some chunks, not seeing those players and being unable to move when client-side chunk generation is on [#1868]
+- Fixed size of ResourcePointer [#1867]
+
 ## [26.60.1] - 2026-11-05
 
 ### Changed
@@ -2079,8 +2194,24 @@ For lip and tooth-hub test only.
 [#1835]: https://github.com/LiteLDev/LeviLamina/issues/1835
 [#1836]: https://github.com/LiteLDev/LeviLamina/issues/1836
 [#1837]: https://github.com/LiteLDev/LeviLamina/issues/1837
+[#1867]: https://github.com/LiteLDev/LeviLamina/issues/1867
+[#1868]: https://github.com/LiteLDev/LeviLamina/issues/1868
+[#1869]: https://github.com/LiteLDev/LeviLamina/issues/1869
 
-[Unreleased]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.1...HEAD
+[Unreleased]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.14...HEAD
+[26.60.14]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.13...v26.60.14
+[26.60.13]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.12...v26.60.13
+[26.60.12]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.11...v26.60.12
+[26.60.11]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.10...v26.60.11
+[26.60.10]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.9...v26.60.10
+[26.60.9]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.8...v26.60.9
+[26.60.8]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.7...v26.60.8
+[26.60.7]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.6...v26.60.7
+[26.60.6]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.5...v26.60.6
+[26.60.5]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.4...v26.60.5
+[26.60.4]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.3...v26.60.4
+[26.60.3]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.2...v26.60.3
+[26.60.2]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.1...v26.60.2
 [26.60.1]: https://github.com/LiteLDev/LeviLamina/compare/v26.60.0...v26.60.1
 [26.60.0]: https://github.com/LiteLDev/LeviLamina/compare/v26.51.9...v26.60.0
 [26.51.9]: https://github.com/LiteLDev/LeviLamina/compare/v26.51.8...v26.51.9

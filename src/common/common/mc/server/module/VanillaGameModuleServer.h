@@ -1,0 +1,134 @@
+#pragma once
+
+#include "mc/_HeaderOutputPredefine.h"
+
+// auto generated inclusion list
+#include "mc/deps/core/utility/NonOwnerPointer.h"
+#include "mc/world/module/GameModuleServer.h"
+
+// auto generated forward declare list
+// clang-format off
+class BaseGameVersion;
+class CommandRegistry;
+class Experiments;
+class IGameModuleDocumentation;
+class IResourcePackRepository;
+class ItemRegistryRef;
+class Level;
+class Player;
+class ResourcePackManager;
+class ResourcePackStack;
+class ServerInstance;
+class ServerNetworkHandler;
+class ServerScriptManager;
+struct BiomeJsonDocumentGlueResolvedBiomeData;
+// clang-format on
+
+class VanillaGameModuleServer : public ::GameModuleServer {
+public:
+    // member variables
+    // NOLINTBEGIN
+    ::ll::UntypedStorage<8, 8>  mUnk7ee23b;
+    ::ll::UntypedStorage<8, 8>  mUnk3398c6;
+    ::ll::UntypedStorage<8, 8>  mUnkf51e1c;
+    ::ll::UntypedStorage<8, 16> mUnkf08fc4;
+    // NOLINTEND
+
+public:
+    // prevent constructor by default
+    VanillaGameModuleServer& operator=(VanillaGameModuleServer const&);
+    VanillaGameModuleServer(VanillaGameModuleServer const&);
+    VanillaGameModuleServer();
+
+public:
+    // virtual functions
+    // NOLINTBEGIN
+    virtual ~VanillaGameModuleServer() /*override*/ = default;
+
+    virtual void init(::ServerInstance& server, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level) /*override*/;
+
+    virtual void initializeBehaviorStack(
+        ::Experiments const&                                            experiments,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository> const& repo,
+        ::ResourcePackStack&                                            stack,
+        ::BaseGameVersion const&                                        baseGameVersion,
+        bool                                                            includeEditorPacks,
+        ::std::optional<::std::string>                                  worldId
+    ) /*override*/;
+
+    virtual void configureLevel(
+        ::Bedrock::NotNullNonOwnerPtr<::Level>& level,
+        ::Experiments const&                    experiments,
+        ::ResourcePackManager&                  resourcePackManager,
+        ::BaseGameVersion const&                baseGameVersion,
+        ::ServerScriptManager const*            scriptManager,
+        ::std::optional<::std::reference_wrapper<
+            ::std::unordered_map<::std::string, ::std::unique_ptr<::BiomeJsonDocumentGlueResolvedBiomeData>>>>
+            biomeIdToResolvedData
+    ) /*override*/;
+
+    virtual void configureNewPlayer(::Player&) /*override*/;
+
+    virtual void configureDocumentation(
+        ::IGameModuleDocumentation& moduleDocumentation,
+        ::ItemRegistryRef const     docItemRegistry
+    ) /*override*/;
+
+    virtual void tick() /*override*/;
+
+    virtual void setupCommands(::CommandRegistry& commandRegistry) /*override*/;
+
+    virtual void configureServerNetworkHandler(
+        ::ServerInstance&                                     server,
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> handler
+    ) /*override*/;
+    // NOLINTEND
+
+public:
+    // virtual function thunks
+    // NOLINTBEGIN
+    MCNAPI void $init(::ServerInstance& server, ::Bedrock::NotNullNonOwnerPtr<::Level> const& level);
+
+    MCAPI void $initializeBehaviorStack(
+        ::Experiments const&                                            experiments,
+        ::Bedrock::NotNullNonOwnerPtr<::IResourcePackRepository> const& repo,
+        ::ResourcePackStack&                                            stack,
+        ::BaseGameVersion const&                                        baseGameVersion,
+        bool                                                            includeEditorPacks,
+        ::std::optional<::std::string>                                  worldId
+    );
+
+    MCNAPI void $configureLevel(
+        ::Bedrock::NotNullNonOwnerPtr<::Level>& level,
+        ::Experiments const&                    experiments,
+        ::ResourcePackManager&                  resourcePackManager,
+        ::BaseGameVersion const&                baseGameVersion,
+        ::ServerScriptManager const*            scriptManager,
+        ::std::optional<::std::reference_wrapper<
+            ::std::unordered_map<::std::string, ::std::unique_ptr<::BiomeJsonDocumentGlueResolvedBiomeData>>>>
+            biomeIdToResolvedData
+    );
+
+    MCNAPI void $configureNewPlayer(::Player&);
+
+    MCNAPI void
+    $configureDocumentation(::IGameModuleDocumentation& moduleDocumentation, ::ItemRegistryRef const docItemRegistry);
+
+    MCNAPI void $tick();
+
+    MCAPI void $setupCommands(::CommandRegistry& commandRegistry);
+
+    MCNAPI void $configureServerNetworkHandler(
+        ::ServerInstance&                                     server,
+        ::Bedrock::NotNullNonOwnerPtr<::ServerNetworkHandler> handler
+    );
+
+
+    // NOLINTEND
+
+public:
+    // vftables
+    // NOLINTBEGIN
+    MCNAPI static void** $vftable();
+    // NOLINTEND
+};

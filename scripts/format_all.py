@@ -87,7 +87,7 @@ def check_directory_structure():
     print(f"当前目录内容: {os.listdir('.')}")
 
     # 检查目标目录是否存在
-    target_dirs = ["./src", "./src-server", "./src-client"]
+    target_dirs = ["./src", "./test"]
     for dir_path in target_dirs:
         exists = os.path.exists(dir_path)
         print(f"目录 {dir_path} 存在: {exists}")
@@ -107,7 +107,5 @@ if __name__ == "__main__":
     check_directory_structure()
     print(f"开始 {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime())}")
     format_code_files("./src", clang_format_path)
-    format_code_files("./src-server", clang_format_path)
-    format_code_files("./src-client", clang_format_path)
-    format_code_files("./src-test", clang_format_path)
+    format_code_files("./test", clang_format_path)
     print(f"结束 {time.strftime('%Y-%m-%d %H:%M:%S', time.localtime())}")
